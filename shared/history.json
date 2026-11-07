@@ -2229,6 +2229,14 @@
 		{
 			"type": "category",
 			"id": "monic coproduct inclusions"
+		},
+		{
+			"type": "category",
+			"id": "Grothendieck quasicotopos"
+		},
+		{
+			"type": "category",
+			"id": "Grothendieck quasitopos"
 		}
 	]
 }
