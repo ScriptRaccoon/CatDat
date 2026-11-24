@@ -213,16 +213,40 @@
   is_equivalence: true
   check_redundancy: false
 
-- id: grothendieck_quasitopos_consequence
+- id: grothendieck_quasitopos_lfp
   assumptions:
     - Grothendieck quasitopos
   conclusions:
     - locally presentable
+  proof: >-
+    This is part of the characterization of Grothendieck quasitopoi in <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, Part C, Theorem 2.2.13, $(ii)\iff(iv)$. Here is a direct proof.
+
+    Consider a Grothendieck quasitopos $\BiSep(\C, J, K)$, where $J \subseteq K$. It is a reflective subcategory of $\Sh(\C, J)$ (see the proof of <a href="/category-implication/grothendieck_quasitopos_filtered_monos">this result</a>), and $\Sh(\C, J)$ is locally presentable by <a href="/category-implication/grothendieck_topos_consequence">this result</a>. By <a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, 2.78, it suffices to find a regular cardinal $\kappa$ such that $\BiSep(\C, J, K)$ is closed under $\kappa$-filtered colimits in $\Sh(\C, J)$.
+
+    Since $\C$ is small, there is a regular cardinal $\kappa$ such that every sieve $S \subseteq \Hom(-,U)$ for $U \in \C$ is $\kappa$-presentable in $[\C^{\op},\Set]$. Now let $(\F_i)_{i \in \I}$ be a $\kappa$-filtered diagram of presheaves with colimit $\F$ in $[\C^{\op},\Set]$. By the Yoneda lemma, the restriction map $\F(U) \to \Hom(S, \F)$ is the map $\Hom(\Hom(-,U), \F) \to \Hom(S, \F)$ given by composition with $S \hookrightarrow \Hom(-,U)$. Since $\Hom(-,U)$ and $S$ are $\kappa$-presentable, this map is the colimit of the restriction maps $\F_i(U) \to \Hom(S, \F_i)$. Filtered colimits in $\Set$ preserve injective and bijective maps. Hence, if every $\F_i$ is a $J$-sheaf, then so is $\F$, and if every $\F_i$ is $K$-separated, then so is $\F$.
+
+    Therefore, the $\kappa$-filtered colimit in $[\C^{\op},\Set]$ of a diagram in $\BiSep(\C, J, K)$ lies in $\BiSep(\C, J, K)$. Since $\Sh(\C, J)$ and $\BiSep(\C, J, K)$ are full subcategories of $[\C^{\op},\Set]$, it is also the colimit in both of them.
+
+- id: grothendieck_quasitopos_filtered_monos
+  assumptions:
+    - Grothendieck quasitopos
+  conclusions:
     - filtered-colimit-stable monomorphisms
+  proof: >-
+    Consider a Grothendieck quasitopos $\BiSep(\C, J, K)$, where $J \subseteq K$. We first show that $\BiSep(\C, J, K)$ is a reflective subcategory of $\Sh(\C, J)$ whose reflector preserves monomorphisms. Since $J \subseteq K$, every $K$-sheaf is a $J$-sheaf. For a $J$-sheaf $\F$, let $\eta_\F : \F \to \F^+_K$ be the unit of the $K$-sheafification, and let
+    $$\F \xrightarrow{q_\F} \F_\sep \hookrightarrow \F^+_K$$
+    be its epi-mono factorization in the topos $\Sh(\C, J)$. As a sub-presheaf of a $K$-sheaf, $\F_\sep$ is $K$-separated, so $\F_\sep \in \BiSep(\C, J, K)$. Now let $g : \F \to \G$ be a morphism into some $\G \in \BiSep(\C, J, K)$. Since $\G$ is $K$-separated, $\eta_\G$ is a monomorphism (<a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Lemma III.5.2, or <a href="https://stacks.math.columbia.edu/tag/00WB">SP/00WB</a>). If $s, t : \T \rightrightarrows \F$ are morphisms with $\eta_\F \circ s = \eta_\F \circ t$, then naturality of $\eta$ gives
+    $$\eta_\G \circ g \circ s = g^+_K \circ \eta_\F \circ s = g^+_K \circ \eta_\F \circ t = \eta_\G \circ g \circ t,$$
+    hence $g \circ s = g \circ t$. So $g$ coequalizes the kernel pair of $\eta_\F$, which is the kernel pair of $q_\F$ since $\F_\sep \hookrightarrow \F^+_K$ is a monomorphism. Every epimorphism in a topos is the coequalizer of its kernel pair, so $g$ factors uniquely through $q_\F$. This shows that $q_\F : \F \to \F_\sep$ is the reflection of $\F$ into $\BiSep(\C, J, K)$. If $f : \F \to \F'$ is a monomorphism of $J$-sheaves, then $f^+_K$ is a monomorphism since $K$-sheafification is left exact (<a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Theorem III.5.1). The composite $\F_\sep \hookrightarrow \F^+_K \xrightarrow{f^+_K} \F'^+_K$ is therefore a monomorphism. It equals the composite $\F_\sep \xrightarrow{f_\sep} \F'_\sep \hookrightarrow \F'^+_K$, so $f_\sep$ is a monomorphism.
+
+    Now suppose $(f_i : \F_i \to \G_i)_{i\in \I}$ is a filtered diagram of monomorphisms in $\BiSep(\C, J, K)$. In order to form the filtered colimit in $\BiSep(\C, J, K)$, we can take the filtered colimit in $\Sh(\C, J)$, and then apply the reflector to $\BiSep(\C, J, K)$. Since $\Sh(\C, J)$ has exact filtered colimits by <a href="/category-implication/grothendieck_topos_consequence">this result</a>, the first step results in a monomorphism, and since the reflector preserves monomorphisms, the filtered colimit in $\BiSep(\C, J, K)$ is also a monomorphism.
+
+- id: grothendieck_quasitopos_cogenerator
+  assumptions:
+    - Grothendieck quasitopos
+  conclusions:
     - cogenerator
   proof: >-
-    Local presentability is part of <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, Part C, Theorem 2.2.13, $(ii)\iff(iv)$.
+    Consider a Grothendieck quasitopos $\BiSep(\C, J, K)$, where $J \subseteq K$. We first prove that the Grothendieck topos $\Sh(\C, K)$ has a cogenerator (which follows formally from other implications, but we make this more explicit). The representable presheaves form a generating collection of $[\C^{\op},\Set]$. By <a href="/content/subcategories#lemma_7">Lemma 7 on subcategories</a>, their $K$-sheafifications form a generating collection of $\Sh(\C, K)$, which therefore has a cogenerating collection by <a href="/category-implication/topos_generating_collection_implies_cogenerating_collection">this result</a>. Since finite coproducts in $\Sh(\C, K)$ are disjoint by <a href="/category-implication/topos_consequences">this result</a>, all coproducts are disjoint, so $\Sh(\C, K)$ has a cogenerator by <a href="/category-implication/disjoint_coproduct_cogenerator">this result</a>.
 
-    To show that a Grothendieck quasitopos has filtered-colimit-stable monomorphisms, suppose $(f_i : \F_i \to \G_i)_{i\in \I}$ is a filtered diagram of monomorphisms in $\BiSep(\C, J, K)$. In order to form the filtered colimit in $\BiSep(\C, J, K)$, we can take the filtered colimit in $\Sh(\C, J)$, and then apply the reflector to $\BiSep(\C, J, K)$. Since $\Sh(\C, J)$ has exact filtered colimits, the first step results in a monomorphism, and since the reflector preserves monomorphisms by Lemma 1 <a href="/content/separated_objects_quasitopos">here</a>, the filtered colimit in $\BiSep(\C, J, K)$ is also a monomorphism.
-
-    As for having a cogenerator: we have that $\Sh(\C, K)$ is a reflective subcategory of $\BiSep(\C, J, K)$, with the reflector being the restriction of the $K$-sheafification functor to the subcategory $\BiSep(\C, J, K)$. This reflector is faithful, because for every $K$-separated presheaf $\F$ the morphism $\eta_\F : \F \to \F^+_K$ is a monomorphism and so for $f,g:\G \to \F$ satisfying $f^+_K = g^+_K$ it follows from $\eta_\F\circ f = f^+_K\circ\eta_\G = g^+_K\circ\eta_\G = \eta_\F\circ g$ that $f = g$. By the dual of Lemma 9 <a href="/content/subcategories">here</a>, this implies that the cogenerators of $\Sh(\C, K)$ are also cogenerator in $\BiSep(\C, J, K)$.
+    Now, $\Sh(\C, K)$ is a reflective subcategory of $\BiSep(\C, J, K)$, with the reflector being the restriction of the $K$-sheafification functor to the subcategory $\BiSep(\C, J, K)$. For every $K$-separated presheaf $\F$, the unit $\eta_\F : \F \to \F^+_K$ is a monomorphism (<a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Lemma III.5.2, or <a href="https://stacks.math.columbia.edu/tag/00WB">SP/00WB</a>), so the reflector is faithful (Prop. 3.4 at the <a href="https://ncatlab.org/nlab/show/adjoint+functor#FullyFaithfulAndInvertibleAdjoints">nLab</a>). By the dual of the mentioned <a href="/content/subcategories#lemma_7">Lemma 7 on subcategories</a>, the cogenerator of $\Sh(\C, K)$ is also a cogenerator of $\BiSep(\C, J, K)$.
