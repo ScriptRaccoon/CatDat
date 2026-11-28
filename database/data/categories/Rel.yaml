@@ -57,10 +57,10 @@ satisfied_properties:
       Conversely, if $(a,a') \in S \circ R$, there is some $b \in B$ with $(a,b) \in R$ and $(b,a') \in S$. Since $a'$ is the only element of $A$ related to $b$, we get $a = a'$.
 
   - property: quotients of congruences
-    proof: This follows from <a href="/content/congruences_in_rel#proposition_1">Proposition 1 on congruences in $\Rel$</a>.
+    proof: This follows from <a href="/content/congruences_in_rel">this proposition</a>.
 
   - property: effective congruences
-    proof: This follows from <a href="/content/congruences_in_rel#proposition_1">Proposition 1 on congruences in $\Rel$</a>.
+    proof: This follows from <a href="/content/congruences_in_rel">this proposition</a>.
 
 unsatisfied_properties:
   - property: skeletal

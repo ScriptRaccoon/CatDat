@@ -7,7 +7,7 @@ description: The classification will prove in particular that the category of se
 
 We will give a classification of congruences in $\Rel$, the [category of sets and relations](/category/Rel). This classification will prove in particular that $\Rel$ has quotients of congruences and that congruences are effective.
 
-::: Proposition 1
+::: Proposition
 Let $q_1, q_2 : E \rightrightarrows X$ be a congruence in $\Rel$. Then there is a subset $A \subseteq X$ with the following properties:
 
 1. Let $E' \coloneqq X +_A X$ be the pushout in $\Set$ with inclusion maps $i_1, i_2 : X \rightrightarrows E'$. Then the congruence is equivalent to the congruence $E' \rightrightarrows X$ given by the inverse relations of the graphs of $i_1$ and $i_2$.
@@ -77,24 +77,5 @@ Now, without loss of generality we will assume from now on that the congruence i
 
 With this classification, we can show that $A$ is a quotient for the congruence, with quotient morphism $\Delta_A \subseteq A \times A \subseteq X \times A$. In fact, we can define a morphism $\Delta_A^\circ : A \to X$ as the inverse relation to $\Delta_A$, and a morphism $X \to E$ as the graph of $i_1$. It is then straightforward to verify that these maps together make $A$ a split coequalizer of $q_1$ and $q_2$.
 
-We can also conclude that $E$ is the kernel pair of this quotient by [Lemma 2](#lemma_2) below.
-:::
-
-::: Lemma 2
-Suppose we have a congruence $q_1, q_2 : E \rightrightarrows X$ with a contractible coequalizer
-$$ E \, \overset{q_1}{\underset{q_2}{\rightrightarrows}} \, X \overset{e}{\rightarrow} Q $$
-with maps in the reverse direction $s : Q \to X$ and $t : X \to E$. Then $E$ is the kernel pair of this quotient, i.e. we have a pullback square
-
-$$
-\begin{CD}
-E @> q_1 >> X \\
-@V q_2 VV @VV e V \\
-X @> e >> Q.
-\end{CD}
-$$
-
-:::
-
-::: Proof
-Suppose we have generalized elements $x_1, x_2 : U \rightrightarrows X$ with $e x_1 = e x_2$. Then $q_1 t x_1 = x_1$ and $q_2 t x_1 = s e x_1$, so the pair $x_1, s e x_1$ factors through $E$. Similarly, the pair $x_2, s e x_2$ factors through $E$. However, by the assumption, we also have $s e x_1 = s e x_2$. Therefore, since $E$ is a congruence, we conclude that the pair $x_1, x_2$ factors through $E$.
+We can also conclude that $E$ is the kernel pair of this quotient by [this lemma](/content/effective-congruence-quotients).
 :::
