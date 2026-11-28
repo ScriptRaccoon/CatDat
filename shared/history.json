@@ -935,6 +935,10 @@
 		{
 			"type": "category",
 			"id": "SupLat"
+		},
+		{
+			"type": "category",
+			"id": "Span(Set)"
 		}
 	],
 	"properties": [

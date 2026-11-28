@@ -1,0 +1,196 @@
+id: Span(Set)
+name: category of sets and spans
+notation: $\Span(\Set)$
+objects: sets
+morphisms: >-
+  A morphism from $A$ to $B$ is an isomorphism class of spans $A \leftarrow S \rightarrow B$ of sets. Here, an isomorphism between two spans $A \leftarrow S \rightarrow B$ and $A \leftarrow S' \rightarrow B$ is a bijection $S \to S'$ that is compatible with the maps to $A$ and $B$.
+description: >-
+  The composition of (the isomorphism classes of) two spans $A \leftarrow S \rightarrow B$ and $B \leftarrow T \rightarrow C$ is (the isomorphism class of) the span $A \leftarrow S \times_B T \rightarrow C$. The identity of $A$ is $A \xleftarrow{\id_A} A \xrightarrow{\id_A} A$. More generally, the category $\Span(\C)$ of objects and spans in $\C$ is defined in the same way for every category $\C$ with pullbacks.
+
+  This category is isomorphic to the category whose objects are sets and whose morphisms $\kappa : A \to B$ are matrices of cardinal numbers $\kappa(b,a)$ indexed by $(b,a) \in B \times A$, i.e. $\Hom(A,B) = \Card^{B \times A}$, and with composition given by matrix multiplication:
+  $$\textstyle (\lambda \circ \kappa)(c,a) = \sum_{b \in B} \lambda(c,b) \cdot \kappa(b,a)$$
+  The identity of $A$ has the entries $\id_A(a,a) = 1$ and $\id_A(a,a') = 0$ for $a \neq a'$. The isomorphism is the identity on objects and maps the isomorphism class of a span $A \leftarrow S \rightarrow B$ to the matrix of the cardinalities $\kappa(b,a)$ of the fibers of $S \to A \times B$ over $(a,b)$. We will use this category in most of the proofs. For a morphism $v : \{\ast\} \to A$, we abbreviate $v(a,\ast)$ to $v(a)$, except when morphisms with codomain $\{\ast\}$ occur as well. In particular, we have $\Hom(\{\ast\},A) = \Card^A$.
+
+  More generally, the same construction works for every semiring $R$ with infinite sums that are associative and distributive (a <i>complete semiring</i>), and the category above is the case $R = \Card$. However, the proofs of properties use specific properties of $\Card$, for example that the multiplication is commutative, that a sum is $0$ only if all summands are $0$, that a product is $0$ only if one of the factors is $0$, that $1$ is not a sum of two non-zero elements, and that $\lambda + \mu = \max(\lambda,\mu)$ if $\lambda$ or $\mu$ is infinite.
+nlab_link: https://ncatlab.org/nlab/show/span#the_1category_of_spans
+keywords:
+  - correspondences
+  - matrices of cardinal numbers
+  - spans of sets
+
+tags:
+  - set theory
+
+related:
+  - Rel
+  - Set
+
+satisfied_properties:
+  - property: self-dual
+    proof: 'There is an isomorphism $\Span(\Set) \to \Span(\Set)^{\op}$ that is the identity on objects and maps a morphism $\kappa : A \to B$ to the transposed morphism $\kappa^{\top} : B \to A$ defined by $\kappa^{\top}(a,b) \coloneqq \kappa(b,a)$. In terms of spans, it maps $A \leftarrow S \rightarrow B$ to $B \leftarrow S \rightarrow A$.'
+
+  - property: infinitary biproducts
+    proof: >-
+      The zero morphisms are the matrices with all entries equal to $0$. Let $(A_i)_{i \in I}$ be a family of sets, and let $A \coloneqq \coprod_{i \in I} A_i$ be their disjoint union. As usual, we identify each $A_i$ with a subset of $A$. Define the morphisms $\iota_i : A_i \to A$ by
+      $$\iota_i(a',a) \coloneqq \begin{cases} 1 & a' = a \\ 0 & a' \neq a \end{cases}$$
+      for $a' \in A$ and $a \in A_i$. For every morphism $\kappa : A \to B$, $b \in B$, and $a \in A_i$ we have
+      $$\textstyle (\kappa \circ \iota_i)(b,a) = \sum_{a' \in A} \kappa(b,a') \cdot \iota_i(a',a) = \kappa(b,a),$$
+      which means that $\kappa \circ \iota_i$ is the restriction of the matrix $\kappa$ to $B \times A_i$. Since $B \times A$ is the disjoint union of the sets $B \times A_i$, for every family of morphisms $(\kappa_i : A_i \to B)_{i \in I}$ there is exactly one morphism $\kappa : A \to B$ with $\kappa \circ \iota_i = \kappa_i$ for all $i \in I$. Hence, $A$ is a coproduct of the $A_i$ with inclusions $\iota_i$.
+
+      Since $\Span(\Set)$ is self-dual by transposing the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>), $A$ is also a product of the $A_i$ with projections
+      $$\pi_i \coloneqq \iota_i^{\top} : A \to A_i.$$
+      Moreover, $\pi_j \circ \iota_i$ is the restriction of $\pi_j$ to $A_j \times A_i$. For $i = j$ this is $\id_{A_i}$, and for $i \neq j$ it is $0$ since $A_i$ and $A_j$ are disjoint subsets of $A$. Hence, the canonical morphism from the coproduct to the product is the identity.
+
+  - property: extremal generator
+    proof: >-
+      We claim that $\{\ast\}$ is an extremal generator. Every set $A$ is the disjoint union of its one-element subsets. Hence, $A$ is the coproduct of $A$ copies of $\{\ast\}$ in $\Span(\Set)$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). The inclusion morphism $\delta_a : \{\ast\} \to A$ with index $a \in A$ is given by $\delta_a(a) = 1$ and $\delta_a(a') = 0$ for $a' \neq a$. In particular, $\{\ast\}$ is a generator.
+
+      For every morphism $\kappa : A \to B$, $b \in B$, and $a \in A$ we have
+      $$\textstyle (\kappa \circ \delta_a)(b) = \sum_{a' \in A} \kappa(b,a') \cdot \delta_a(a') = \kappa(b,a),$$
+      i.e. $\kappa \circ \delta_a$ is the column of $\kappa$ with index $a$. Hence, $\kappa$ is a permutation matrix with bijection $f : A \to B$, i.e. $\kappa(f(a),a) = 1$ and $\kappa(b,a) = 0$ for $b \neq f(a)$, if and only if $\kappa \circ \delta_a = \delta_{f(a)}$ for all $a \in A$.
+
+      <strong>Claim 1.</strong> Every permutation matrix $\kappa : A \to B$ is an isomorphism.
+
+      To see this, let $f : A \to B$ be its bijection. By the universal property of the coproduct $B$, there is a morphism $\lambda : B \to A$ with $\lambda \circ \delta_b = \delta_{f^{-1}(b)}$ for all $b \in B$. Then we have
+      $$\kappa \circ \lambda \circ \delta_b = \kappa \circ \delta_{f^{-1}(b)} = \delta_b, \quad \lambda \circ \kappa \circ \delta_a = \lambda \circ \delta_{f(a)} = \delta_a$$
+      for all $b \in B$ and $a \in A$. By the universal properties of the coproducts $B$ and $A$, this implies $\kappa \circ \lambda = \id_B$ and $\lambda \circ \kappa = \id_A$. This proves Claim 1.
+
+      <strong>Claim 2.</strong> Every morphism $\kappa : A \to B$ such that
+      $$\kappa \circ {-} : \Hom(\{\ast\},A) \to \Hom(\{\ast\},B)$$
+      is bijective is a permutation matrix.
+
+      To see this, note that the collection $\Hom(\{\ast\},A) = \Card^A$ is a commutative monoid with respect to pointwise addition, and that $\kappa \circ {-}$ is an isomorphism of commutative monoids. An <i>atom</i> of a commutative monoid is a non-zero element $v$ such that $v = v_1 + v_2$ implies $v_1 = 0$ or $v_2 = 0$. The atoms of $\Card^A$ are precisely the $\delta_a$ for $a \in A$. Since isomorphisms preserve atoms, there is a bijection $f : A \to B$ with $\kappa \circ \delta_a = \delta_{f(a)}$ for all $a \in A$. This proves Claim 2.
+
+      By Claims 1 and 2, $\{\ast\}$ is an extremal generator.
+
+  - property: kernels
+    proof: >-
+      Let $\kappa : A \to B$ be a morphism, and let $K \subseteq A$ be the subset of those $a \in A$ such that $\kappa(b,a) = 0$ for all $b \in B$. We claim that $K$ is a kernel of $\kappa$, with the inclusion morphism $\iota : K \to A$ given by the span $K \xleftarrow{\id} K \hookrightarrow A$, i.e. $\iota(a,k) = 1$ for $a = k$ and $\iota(a,k) = 0$ for $a \neq k$. For all $b \in B$ and $k \in K$ we have
+      $$\textstyle (\kappa \circ \iota)(b,k) = \sum_{a \in A} \kappa(b,a) \cdot \iota(a,k) = \kappa(b,k) = 0,$$
+      i.e. $\kappa \circ \iota = 0$. For every morphism $\nu : T \to K$, $a \in A$, and $t \in T$ we have
+      $$\textstyle (\iota \circ \nu)(a,t) = \sum_{k \in K} \iota(a,k) \cdot \nu(k,t) = \begin{cases} \nu(a,t) & a \in K \\ 0 & a \in A \setminus K, \end{cases}$$
+      which means that $\iota \circ \nu$ is the extension of the matrix $\nu$ by $0$. In particular, $\nu$ is the restriction of $\iota \circ \nu$ to $K \times T$, so that $\iota$ is a monomorphism.
+
+      Now let $\mu : T \to A$ be a morphism with $\kappa \circ \mu = 0$. Then $\sum_{a \in A} \kappa(b,a) \cdot \mu(a,t) = 0$ for all $b \in B$ and $t \in T$, so that all summands are $0$. For $a \in A \setminus K$ there is some $b \in B$ with $\kappa(b,a) \neq 0$, and hence $\mu(a,t) = 0$ for all $t \in T$. Therefore, the restriction $\nu : T \to K$ of $\mu$ to $K \times T$ satisfies $\iota \circ \nu = \mu$.
+
+  - property: quotients of congruences
+    proof: >-
+      We will show that every congruence on a set $X$ has a split coequalizer of the form $p : X \to Y$ for a subset $Y \subseteq X$. In particular, every congruence has a coequalizer.
+
+      The elements $v$ of $\Hom(\{\ast\},A) = \Card^A$ can be added pointwise, even for infinitely many summands, and multiplied pointwise with a cardinal number $\mu$, i.e. $(\mu \cdot v)(a) \coloneqq \mu \cdot v(a)$. The latter is the sum of $\mu$ copies of $v$. For $a \in A$ let $\delta_a : \{\ast\} \to A$ be given by $\delta_a(a) = 1$ and $\delta_a(a') = 0$ for $a' \neq a$. We use the following facts:
+      <ol>
+        <li>Every morphism $\kappa : A \to B$ preserves sums and multiples, i.e. $\kappa \circ \sum_{i \in I} v_i = \sum_{i \in I} \kappa \circ v_i$ and $\kappa \circ (\mu \cdot v) = \mu \cdot (\kappa \circ v)$.</li>
+        <li>A sum $\sum_{i \in I} v_i$ is $0$ only if $v_i = 0$ for all $i \in I$, and $\mu \cdot v = 0$ only if $\mu = 0$ or $v = 0$.</li>
+        <li>Every $v : \{\ast\} \to A$ satisfies $v = \sum_{a \in A} v(a) \cdot \delta_a$, and hence $\kappa \circ v = \sum_{a \in A} v(a) \cdot (\kappa \circ \delta_a)$ for every morphism $\kappa : A \to B$ by the first fact.</li>
+        <li>If $\delta_a = \sum_{i \in I} v_i$, then there is exactly one $i \in I$ with $v_i \neq 0$, and it satisfies $v_i = \delta_a$.</li>
+        <li>The set $A$ is the coproduct of $A$ copies of $\{\ast\}$, with inclusions $\delta_a$ (<a href="/category/Span(Set)?proof=extremal_generator">proof</a>). Thus, a morphism $\kappa : A \to B$ is uniquely determined by the composites $\kappa \circ \delta_a$, which can be prescribed arbitrarily.</li>
+      </ol>
+
+      Let $q_1,q_2 : E \rightrightarrows X$ be a congruence. By reflexivity and symmetry, there are morphisms $r : X \to E$ and $s : E \to E$ with
+      $$q_1 \circ r = q_2 \circ r = \id_X, \quad q_1 \circ s = q_2, \quad q_2 \circ s = q_1.$$
+      The map
+      $$\begin{align*}
+      q : \Hom(\{\ast\},E) & \to \Hom(\{\ast\},X) \times \Hom(\{\ast\},X), \\
+      v & \mapsto (q_1 \circ v, q_2 \circ v)
+      \end{align*}$$
+      is injective since $q_1,q_2$ are jointly monomorphic. Since $s \circ s = \id_E$ and every isomorphism is a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism">proof</a>), there is a bijection $\sigma : E \to E$ with $s \circ \delta_e = \delta_{\sigma(e)}$ for all $e \in E$. Therefore, if $q(\delta_e) = (v,w)$, then
+      $$q(\delta_{\sigma(e)}) = (q_1 \circ s \circ \delta_e, q_2 \circ s \circ \delta_e) = (q_2 \circ \delta_e, q_1 \circ \delta_e) = (w,v).$$
+
+      <strong>Claim 1.</strong> For every $x \in X$, there is some $e \in E$ such that one of the following two statements holds:
+      <ol>
+        <li>We have $r \circ \delta_x = \delta_e$ and $q(\delta_e) = (\delta_x,\delta_x)$.</li>
+        <li>We have $r \circ \delta_x = \delta_e + \delta_{\sigma(e)}$, $q(\delta_e) = (\delta_x,0)$, and $q(\delta_{\sigma(e)}) = (0,\delta_x)$.</li>
+      </ol>
+      To see this, let $v \coloneqq r \circ \delta_x : \{\ast\} \to E$. For $j \in \{1,2\}$, using $q_j \circ r = \id_X$ and the third fact, we get
+      $$\textstyle \delta_x = q_j \circ r \circ \delta_x = q_j \circ v = \sum_{e \in E} v(e) \cdot (q_j \circ \delta_e).$$
+      By the fourth fact, there is exactly one $e_j \in E$ with $v(e_j) \cdot (q_j \circ \delta_{e_j}) \neq 0$, and it satisfies $v(e_j) \cdot (q_j \circ \delta_{e_j}) = \delta_x$. The entries at $x$ give $v(e_j) \cdot (q_j \circ \delta_{e_j})(x) = 1$, so that $v(e_j) = 1$, and hence $q_j \circ \delta_{e_j} = \delta_x$. For $e \neq e_j$ we have $v(e) \cdot (q_j \circ \delta_e) = 0$, so that $v(e) = 0$ or $q_j \circ \delta_e = 0$ by the second fact.
+
+      Now let $e \in E$ with $e \neq e_1,e_2$. If $v(e) \neq 0$, then $q_1 \circ \delta_e = 0$ and $q_2 \circ \delta_e = 0$, i.e. $q(\delta_e) = (0,0) = q(0)$. Since $q$ is injective, this implies $\delta_e = 0$, which is false. Hence, $v(e) = 0$ for all $e \neq e_1,e_2$.
+
+      If $e_1 = e_2$, then $v = v(e_1) \cdot \delta_{e_1} = \delta_{e_1}$ by the third fact, and $q(\delta_{e_1}) = (\delta_x,\delta_x)$. Thus, the first statement holds for $e \coloneqq e_1$.
+
+      If $e_1 \neq e_2$, then $v = \delta_{e_1} + \delta_{e_2}$ by the third fact. Since $e_1 \neq e_2$ and $v(e_1) = 1 \neq 0$, we have $q_2 \circ \delta_{e_1} = 0$. Similarly, $q_1 \circ \delta_{e_2} = 0$. Together with $q_1 \circ \delta_{e_1} = \delta_x$ and $q_2 \circ \delta_{e_2} = \delta_x$, this means
+      $$q(\delta_{e_1}) = (\delta_x,0), \quad q(\delta_{e_2}) = (0,\delta_x).$$
+      It follows that $q(\delta_{\sigma(e_1)}) = (0,\delta_x) = q(\delta_{e_2})$, and hence $\delta_{\sigma(e_1)} = \delta_{e_2}$ since $q$ is injective, i.e. $\sigma(e_1) = e_2$. Thus, the second statement holds for $e \coloneqq e_1$. This proves Claim 1.
+
+      For every $x \in X$ choose some $e \in E$ as in Claim 1 and denote it by $e_x$. Let $Y \subseteq X$ be the subset of those $x \in X$ for which the first statement of Claim 1 holds for $e_x$. For $x \in X$ we have $q_1 \circ \delta_{e_x} = \delta_x$ in both cases, and
+      $$q_2 \circ \delta_{e_x} = \begin{cases} \delta_x & x \in Y \\ 0 & x \in X \setminus Y. \end{cases}$$
+
+      <strong>Claim 2.</strong> For every $e \in E$ there is some $x \in X$ with $e = e_x$ or $e = \sigma(e_x)$.
+
+      To see this, let $w \coloneqq q_1 \circ \delta_e + q_2 \circ \delta_e : \{\ast\} \to X$. Using $q(\delta_{\sigma(e)}) = (q_2 \circ \delta_e, q_1 \circ \delta_e)$ and the first fact, we get
+      $$q(\delta_e + \delta_{\sigma(e)}) = (q_1 \circ \delta_e + q_2 \circ \delta_e, q_2 \circ \delta_e + q_1 \circ \delta_e) = (w,w).$$
+      Since $q_1 \circ r = q_2 \circ r = \id_X$, we also have $q(r \circ w) = (w,w)$. Using that $q$ is injective and the third fact, we get
+      $$\textstyle \delta_e + \delta_{\sigma(e)} = r \circ w = \sum_{x \in X} w(x) \cdot (r \circ \delta_x).$$
+      The entry at $e$ of the left-hand side is not $0$. Since the entry at $e$ of the right-hand side is $\sum_{x \in X} w(x) \cdot (r \circ \delta_x)(e)$, there is some $x \in X$ such that the entry at $e$ of $r \circ \delta_x$ is not $0$. But $r \circ \delta_x$ is $\delta_{e_x}$ or $\delta_{e_x} + \delta_{\sigma(e_x)}$ by Claim 1. Hence, $e = e_x$ or $e = \sigma(e_x)$. This proves Claim 2.
+
+      We define morphisms
+      $$p : X \to Y, \quad i : Y \to X, \quad t : X \to E$$
+      with the fifth fact as follows, where $\delta_y$ for $y \in Y$ denotes both the morphism $\{\ast\} \to Y$ and the morphism $\{\ast\} \to X$ defined above: for $x \in Y$ let $p \circ \delta_x \coloneqq \delta_x$, and for $x \in X \setminus Y$ let $p \circ \delta_x \coloneqq 0$. For $y \in Y$ let $i \circ \delta_y \coloneqq \delta_y$. For $x \in X$ let $t \circ \delta_x \coloneqq \delta_{e_x}$.
+
+      <strong>Claim 3.</strong> The morphism $p$ is a split coequalizer of $q_1,q_2$, i.e.
+      $$p \circ q_1 = p \circ q_2, \quad p \circ i = \id_Y, \quad q_1 \circ t = \id_X, \quad q_2 \circ t = i \circ p.$$
+      The second equation holds since $p \circ i \circ \delta_y = p \circ \delta_y = \delta_y$ for all $y \in Y$. The third equation holds since $q_1 \circ t \circ \delta_x = q_1 \circ \delta_{e_x} = \delta_x$ for all $x \in X$. For the fourth equation, we have $q_2 \circ t \circ \delta_x = q_2 \circ \delta_{e_x}$, and
+      $$i \circ p \circ \delta_x = \begin{cases} i \circ \delta_x = \delta_x & x \in Y \\ i \circ 0 = 0 & x \in X \setminus Y, \end{cases}$$
+      which agrees with $q_2 \circ \delta_{e_x}$ as computed above.
+
+      For the first equation, it suffices to show $p \circ q_1 \circ \delta_e = p \circ q_2 \circ \delta_e$ for $e \in \{e_x,\sigma(e_x)\}$ and all $x \in X$ because of Claim 2. For $x \in Y$, we have $q(\delta_{e_x}) = (\delta_x,\delta_x)$, and hence also $q(\delta_{\sigma(e_x)}) = (\delta_x,\delta_x)$. So in this case, already $q_1 \circ \delta_e = q_2 \circ \delta_e$. For $x \in X \setminus Y$, we have $q(\delta_{e_x}) = (\delta_x,0)$ and $q(\delta_{\sigma(e_x)}) = (0,\delta_x)$. Since $p \circ \delta_x = 0$ and $p \circ 0 = 0$, all four composites are $0$.
+
+  - property: effective congruences
+    proof: 'Every congruence $q_1,q_2 : E \rightrightarrows X$ has a split coequalizer by Claim 3 in the <a href="/category/Span(Set)?proof=quotients_of_congruences">proof</a> that $\Span(\Set)$ has quotients of congruences. By <a href="/content/effective-congruence-quotients">this lemma</a>, the congruence is the kernel pair of this coequalizer.'
+
+unsatisfied_properties:
+  - property: skeletal
+    proof: Two distinct sets with one element are isomorphic, but not equal.
+
+  - property: locally essentially small
+    proof: The collection $\Hom(\{\ast\},\{\ast\}) = \Card$ is not essentially small.
+
+  - property: well-powered
+    proof: >-
+      For every cardinal number $\kappa$ let $i_\kappa : \{\ast\} \to \{0,1\}$ be the morphism with $i_\kappa(0,\ast) = 1$ and $i_\kappa(1,\ast) = \kappa$. It is a split monomorphism: the morphism $p : \{0,1\} \to \{\ast\}$ with $p(\ast,0) = 1$ and $p(\ast,1) = 0$ satisfies $(p \circ i_\kappa)(\ast,\ast) = 1 \cdot 1 + 0 \cdot \kappa = 1$. Since every isomorphism is a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism">proof</a>), the identity is the only automorphism of $\{\ast\}$. Hence, the $i_\kappa$ represent pairwise distinct subobjects of $\{0,1\}$, and the collection $\Card$ is not essentially small.
+
+  - property: Cauchy complete
+    proof: >-
+      The morphism $\aleph_0 : \{\ast\} \to \{\ast\}$ is idempotent since $\aleph_0 \cdot \aleph_0 = \aleph_0$. Assume that it splits, i.e. there are morphisms $p : \{\ast\} \to Y$ and $i : Y \to \{\ast\}$ with $i \circ p = \aleph_0$ and $p \circ i = \id_Y$. The second equation means that for all $y,y' \in Y$ we have
+      $$p(y,\ast) \cdot i(\ast,y') = \begin{cases} 1 & y = y' \\ 0 & y \neq y'. \end{cases}$$
+      For $y = y'$ this implies $p(y,\ast) = i(\ast,y) = 1$. But then the left-hand side is always $1$, so that $Y$ has at most one element. It follows that
+      $$\textstyle \aleph_0 = (i \circ p)(\ast,\ast) = \sum_{y \in Y} i(\ast,y) \cdot p(y,\ast) = \card(Y) \leq 1,$$
+      which is a contradiction.
+
+  - property: balanced
+    proof: 'The morphism $2 : \{\ast\} \to \{\ast\}$ is a monomorphism since its only entry is finite and non-zero (<a href="/category/Span(Set)?proof=monomorphism">proof</a>), and for the same reason an epimorphism (<a href="/category/Span(Set)?proof=epimorphism">proof</a>). It is not an isomorphism, since every isomorphism is a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism">proof</a>).'
+
+special_objects:
+  initial object:
+    description: empty set
+  terminal object:
+    description: empty set
+  coproducts:
+    description: disjoint unions
+  products:
+    description: disjoint unions (!)
+
+special_morphisms:
+  isomorphism:
+    description: >-
+      permutation matrices, i.e. matrices of cardinal numbers $\kappa : A \to B$ such that there is a bijection $f : A \to B$ with $\kappa(f(a),a) = 1$ and $\kappa(b,a) = 0$ for $b \neq f(a)$
+    proof: >-
+      Every permutation matrix is an isomorphism by Claim 1 in the <a href="/category/Span(Set)?proof=extremal_generator">proof</a> that $\{\ast\}$ is an extremal generator. Conversely, for every isomorphism $\kappa : A \to B$, the map $\kappa \circ {-}$ on $\Hom(\{\ast\},A)$ is bijective, so that $\kappa$ is a permutation matrix by Claim 2 in the same proof.
+  monomorphism:
+    description: >-
+      matrices of cardinal numbers $\kappa : A \to B$ such that for every $a \in A$ there is some $b \in B$ such that $\kappa(b,a)$ is finite and non-zero, and $\kappa(b,a') = 0$ for all $a' \neq a$
+    proof: >-
+      Assume that the condition is satisfied. Since $\{\ast\}$ is a generator (<a href="/category/Span(Set)?proof=extremal_generator">proof</a>), it suffices to prove that for all $v,w : \{\ast\} \rightrightarrows A$ with $\kappa \circ v = \kappa \circ w$ we have $v = w$. Let $a \in A$, and choose $b \in B$ as in the condition. In the sum $(\kappa \circ v)(b) = \sum_{a' \in A} \kappa(b,a') \cdot v(a')$, only the summand for $a' = a$ can be non-zero, and the same holds for $w$. Hence,
+      $$\kappa(b,a) \cdot v(a) = (\kappa \circ v)(b) = (\kappa \circ w)(b) = \kappa(b,a) \cdot w(a).$$
+      Since $\kappa(b,a)$ is finite and non-zero, we conclude $v(a) = w(a)$.
+
+      Conversely, assume that the condition is violated for some $a \in A$. Let $\lambda$ be an infinite cardinal number with $\lambda \geq \kappa(b,a)$ for all $b \in B$. Define $v,w : \{\ast\} \rightrightarrows A$ by
+      $$v(a) \coloneqq 1, \quad w(a) \coloneqq 2, \quad v(a') \coloneqq w(a') \coloneqq \lambda \quad (a' \neq a).$$
+      We claim that $\kappa \circ v = \kappa \circ w$, so that $\kappa$ is not a monomorphism. For this, let $b \in B$ and $\mu \coloneqq \sum_{a' \neq a} \kappa(b,a') \cdot \lambda$. Then we have
+      $$(\kappa \circ v)(b) = \kappa(b,a) + \mu, \quad (\kappa \circ w)(b) = \kappa(b,a) \cdot 2 + \mu.$$
+      If $\kappa(b,a') = 0$ for all $a' \neq a$, then $\kappa(b,a)$ is zero or infinite by assumption, so that $\kappa(b,a) = \kappa(b,a) \cdot 2$. Otherwise, $\mu$ is infinite and $\mu \geq \lambda \geq \kappa(b,a)$, so that both sides are equal to $\mu$.
+  epimorphism:
+    description: >-
+      matrices of cardinal numbers $\kappa : A \to B$ such that for every $b \in B$ there is some $a \in A$ such that $\kappa(b,a)$ is finite and non-zero, and $\kappa(b',a) = 0$ for all $b' \neq b$
+    proof: This follows from the classification of monomorphisms (<a href="/category/Span(Set)?proof=monomorphism">proof</a>), since the isomorphism $\Span(\Set) \cong \Span(\Set)^{\op}$ transposes the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>).
