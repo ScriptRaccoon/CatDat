@@ -3,7 +3,7 @@ name: pull-request-description
 description: Summarize the commits of the current branch as a pull request title and description, focusing on what changed rather than how it was implemented. Use when asked to write or draft a PR description.
 argument-hint: '[optional base branch or additional context] (base defaults to main)'
 disable-model-invocation: true
-allowed-tools: Bash(git log:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git branch:*), Bash(git rev-parse:*), Bash(gh pr list:*), Bash(gh issue view:*), Read, Grep, Glob
+allowed-tools: Bash(git log:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git branch:*), Bash(git rev-parse:*), Bash(gh pr list:*), Bash(gh issue view:*), Bash(pnpm db:combinations:*), Read, Grep, Glob
 ---
 
 # Pull request description
@@ -18,6 +18,7 @@ Arguments: `$ARGUMENTS`
 - Collect the commits with `git log --reverse <base>..HEAD` (full messages) and the overall changes with `git diff --stat <base>...HEAD` and `git diff <base>...HEAD`. If there are no commits, say so and stop.
 - The commit messages are only a starting point. Read the diff to understand what each change does for the reader, and summarize the branch as a whole: drop changes that were reverted or reworked in later commits, and merge commits that belong to the same change.
 - If a commit message or the arguments mention an issue or PR (`#123`), you may look it up with `gh issue view` to get its context.
+- If the branch adds structures, run `pnpm db:combinations <id> [<id> ...]` with their IDs (on a database built from the branch) to find the combinations p ∧ ¬q that only they witness. List these combinations in the description, e.g. in a section "New combinations".
 
 ## Focus
 
