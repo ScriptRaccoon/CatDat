@@ -71,6 +71,7 @@
 \even: \operatorname{even}
 \odd: \operatorname{odd}
 \card: \operatorname{card}
+\Card: \operatorname{Card}
 \colim: \operatorname{colim}
 \coker: \operatorname{coker}
 \im: \operatorname{im}
