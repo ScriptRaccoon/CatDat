@@ -189,3 +189,4 @@ special_morphisms:
 comments:
   - >-
     The cardinal numbers form a <i>complete semiring</i>, i.e. a complete commutative monoid $R$ with an associative multiplication with a unit that distributes over all sums. For every complete semiring $R$, the sets and the matrices with entries in $R$ form a category in the same way, with composition given by matrix multiplication, and $\Span(\Set)$ is the case $R = \Card$. However, the proofs of properties use specific properties of $\Card$, for example that the multiplication is commutative, that a sum is $0$ only if all summands are $0$, that a product is $0$ only if one of the factors is $0$, that $1$ is not a sum of two non-zero elements, and that $\lambda + \mu = \max(\lambda,\mu)$ if $\lambda$ or $\mu$ is infinite.
+  - Partial results on regular monomorphisms are collected on <a href="/content/span-regular-monomorphisms">this page</a>.
