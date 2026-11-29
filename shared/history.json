@@ -947,6 +947,10 @@
 		{
 			"type": "functor",
 			"id": "span_graph"
+		},
+		{
+			"type": "functor",
+			"id": "span_support"
 		}
 	],
 	"properties": [

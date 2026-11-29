@@ -1,0 +1,77 @@
+id: span_support
+name: support functor from spans to relations
+notation: $\supp$
+associated:
+  domain: Span(Set)
+  codomain: Rel
+  left_adjoint: null
+  right_adjoint: null
+description: >-
+  This functor maps a set $A$ to itself and the isomorphism class of a span $A \xleftarrow{p} S \xrightarrow{q} B$ to the image of the map $(p,q) : S \to A \times B$, which is a relation from $A$ to $B$. Viewing morphisms of $\Span(\Set)$ as matrices of cardinal numbers, a morphism $\kappa : A \to B$ is mapped to its support
+  $$\supp(\kappa) = \{(a,b) \in A \times B : \kappa(b,a) \neq 0\}.$$
+  This defines a functor: the support of an identity matrix is the identity relation, and for morphisms $\kappa : A \to B$ and $\lambda : B \to C$ the entry
+  $$\textstyle (\lambda \circ \kappa)(c,a) = \sum_{b \in B} \lambda(c,b) \cdot \kappa(b,a)$$
+  is non-zero if and only if $\lambda(c,b) \neq 0$ and $\kappa(b,a) \neq 0$ for some $b \in B$, i.e. $\supp(\lambda \circ \kappa) = \supp(\lambda) \circ \supp(\kappa)$.
+nlab_link: null
+
+tags:
+  - set theory
+
+related:
+  - span_graph
+
+satisfied_properties:
+  - property: essentially surjective
+    proof: This functor is the identity on objects.
+
+  - property: full
+    proof: 'Every relation $R \subseteq A \times B$ is the support of the morphism $A \to B$ in $\Span(\Set)$ whose entries are $1$ at the pairs in $R$ and $0$ otherwise, i.e. of the isomorphism class of the span $A \leftarrow R \rightarrow B$ given by the two projections.'
+
+  - property: full on isomorphisms
+    proof: 'Every isomorphism $A \to B$ in $\Rel$ is the graph of a bijection $f : A \to B$ (<a href="/category/Rel?proof=isomorphism" data-allow-deduced>proof</a>). It is the support of the permutation matrix with bijection $f$, which is an isomorphism in $\Span(\Set)$ (<a href="/category/Span(Set)?proof=isomorphism" data-allow-deduced>proof</a>).'
+
+  - property: preserves products
+    proof: >-
+      The disjoint union $A$ of a family of sets $(A_i)_{i \in I}$ is a biproduct of the $A_i$ in $\Span(\Set)$, whose inclusions and projections are the matrices with entries $1$ at the pairs $(a,a)$ for $a \in A_i$ and $0$ otherwise (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). Their supports are the graph of the inclusion $A_i \hookrightarrow A$ and its opposite relation, which are the inclusions and projections of the biproduct $A$ of the $A_i$ in $\Rel$ (<a href="/category/Rel?proof=infinitary_biproducts">proof</a>). Hence, $\supp$ preserves products.
+
+  - property: preserves coproducts
+    proof: >-
+      The square of functors
+      $$\begin{CD} \Span(\Set) @>\supp>> \Rel \\ @V{\cong}VV @VV{\cong}V \\ \Span(\Set)^{\op} @>>{\supp^{\op}}> \Rel^{\op} \end{CD}$$
+      commutes, where the vertical isomorphisms transpose matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>) and relations (<a href="/category/Rel?proof=self-dual">proof</a>). Since $\supp$ preserves products (<a href="/functor/span_support?proof=preserves_products">proof</a>), $\supp^{\op}$ preserves coproducts. Since isomorphisms of categories preserve all limits and colimits, the square shows that $\supp$ preserves coproducts as well.
+
+  - property: preserves monomorphisms
+    proof: >-
+      Let $\kappa : A \to B$ be a monomorphism in $\Span(\Set)$, and $R \coloneqq \supp(\kappa)$. For every $a \in A$ there is some $b_a \in B$ with $\kappa(b_a,a) \neq 0$ and $\kappa(b_a,a') = 0$ for all $a' \neq a$ (<a href="/category/Span(Set)?proof=monomorphism" data-allow-deduced>proof</a>), i.e. $b_a$ is related by $R$ to $a$ and to no other element of $A$. Hence, for every subset $S \subseteq A$ we have $a \in S$ if and only if $b_a \in R_*(S)$, so that $R_* : P(A) \to P(B)$ is injective, i.e. $R$ is a monomorphism (<a href="/category/Rel?proof=monomorphism" data-allow-deduced>proof</a>).
+    check_redundancy: false
+
+  - property: preserves equalizers
+    proof: >-
+      Let $f,g : B \rightrightarrows C$ be morphisms in $\Span(\Set)$ that have an equalizer $\kappa : A \to B$ (which does not exist for all pairs (<a href="/category/Span(Set)?proof=equalizers" data-allow-deduced>proof</a>)). Then $\supp(f) \circ \supp(\kappa) = \supp(g) \circ \supp(\kappa)$ by functoriality, and $\supp(\kappa)$ is a monomorphism (<a href="/functor/span_support?proof=preserves_monomorphisms">proof</a>). Since every set $T$ is the coproduct of $T$ copies of $\{\ast\}$ in $\Rel$ (<a href="/category/Rel?proof=infinitary_biproducts">proof</a>), it suffices to show that every relation $S : \{\ast\} \to B$, i.e. subset $S \subseteq B$, with $\supp(f) \circ S = \supp(g) \circ S$ factors through $\supp(\kappa)$. This assumption means that for every $c \in C$ there is some $b \in S$ with $f(c,b) \neq 0$ if and only if there is some $b \in S$ with $g(c,b) \neq 0$.
+
+      Choose an infinite cardinal number $\lambda$ that is at least $\card(B)$ and at least every entry of $f$ and $g$, and let $w : \{\ast\} \to B$ be the morphism in $\Span(\Set)$ given by $w(b) \coloneqq \lambda$ for $b \in S$ and $w(b) \coloneqq 0$ otherwise. For $c \in C$, every non-zero summand of
+      $$\textstyle (f \circ w)(c) = \sum_{b \in S} f(c,b) \cdot \lambda$$
+      is $\lambda$, and there are at most $\card(B) \leq \lambda$ summands. Hence, $(f \circ w)(c)$ is $\lambda$ if $f(c,b) \neq 0$ for some $b \in S$, and $0$ otherwise. The same holds for $g$, so that $f \circ w = g \circ w$ by the assumption on $S$. Since $\kappa$ is an equalizer of $f,g$, there is some $u : \{\ast\} \to A$ with $w = \kappa \circ u$. Then $S = \supp(w) = \supp(\kappa) \circ \supp(u)$.
+
+  - property: preserves coequalizers
+    proof: 'Since $\supp$ preserves equalizers (<a href="/functor/span_support?proof=preserves_equalizers">proof</a>), $\supp^{\op}$ preserves coequalizers. As in the <a href="/functor/span_support?proof=preserves_coproducts">proof</a> for coproducts, it follows that $\supp$ preserves coequalizers as well.'
+
+unsatisfied_properties:
+  - property: conservative
+    proof: 'The morphism $2 : \{\ast\} \to \{\ast\}$ in $\Span(\Set)$ is not an isomorphism, since every isomorphism is a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism" data-allow-deduced>proof</a>). But its support is the identity relation.'
+
+  - property: left adjoint
+    proof: >-
+      Assume that $\supp$ has a right adjoint $R : \Rel \to \Span(\Set)$. Then
+      $$\begin{align*}
+      \Hom_{\Rel}(\{\ast\},\{\ast\}) & = \Hom_{\Rel}(\supp(\{\ast\}),\{\ast\}) \\
+      & \cong \Hom_{\Span(\Set)}(\{\ast\},R(\{\ast\})) = \Card^{R(\{\ast\})}.
+      \end{align*}$$
+      The left-hand side has two elements. But $\Card^X$ has a single element if $X = \varnothing$ and is not essentially small otherwise, a contradiction.
+
+  - property: right adjoint
+    proof: 'If $\supp$ were a right adjoint, then $\supp^{\op}$ would be a left adjoint. Using the square in the <a href="/functor/span_support?proof=preserves_coproducts">proof</a> for coproducts, $\supp$ would be a left adjoint as well, which is not the case (<a href="/functor/span_support?proof=left_adjoint">proof</a>).'
+
+  - property: right-invertible
+    proof: >-
+      The idea is that in $\Rel$ the identity of $\{\ast\}$ factors through $\{0,1\}$ via relations that relate everything, whereas in $\Span(\Set)$ such a factorization always produces an entry at least $2$. Assume that $G : \Rel \to \Span(\Set)$ satisfies ${\supp} \circ G \cong \id_{\Rel}$. Since isomorphisms in $\Rel$ are bijections (<a href="/category/Rel?proof=isomorphism" data-allow-deduced>proof</a>), $G(\{\ast\})$ has a single element, $G(\{0,1\})$ has two elements, and for every relation $R$ the support of $G(R)$ is obtained from $R$ by composing with bijections. Let $T : \{\ast\} \to \{0,1\}$ be the relation that relates $\ast$ to both elements, so that $T^{\op} \circ T = \id_{\{\ast\}}$ in $\Rel$. Then the supports of $G(T)$ and $G(T^{\op})$ are total relations, i.e. all their entries are non-zero. Hence, the only entry of $G(T^{\op}) \circ G(T)$ is a sum of two non-zero cardinal numbers, which is at least $2$. But $G(T^{\op}) \circ G(T) = G(\id_{\{\ast\}})$ is an identity, whose only entry is $1$, a contradiction.

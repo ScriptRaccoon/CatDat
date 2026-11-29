@@ -15,7 +15,8 @@ nlab_link: null
 tags:
   - set theory
 
-related: []
+related:
+  - span_support
 
 satisfied_properties:
   - property: essentially surjective
