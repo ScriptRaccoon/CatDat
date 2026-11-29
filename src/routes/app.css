@@ -171,6 +171,10 @@ ul.with-margins > li + li {
 	margin-top: 0.125rem;
 }
 
+ul.with-big-margins > li + li {
+	margin-top: 0.5rem;
+}
+
 ol {
 	padding-left: 2.5rem;
 	margin-block: 1rem;
