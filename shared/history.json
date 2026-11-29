@@ -939,6 +939,10 @@
 		{
 			"type": "category",
 			"id": "Span(Set)"
+		},
+		{
+			"type": "category",
+			"id": "Span(FinSet)"
 		}
 	],
 	"properties": [

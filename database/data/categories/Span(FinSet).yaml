@@ -1,0 +1,122 @@
+id: Span(FinSet)
+name: category of finite sets and spans
+notation: $\Span(\FinSet)$
+objects: finite sets
+morphisms: >-
+  A morphism from $A$ to $B$ is an isomorphism class of spans $A \leftarrow S \rightarrow B$ of finite sets. Here, an isomorphism between two spans $A \leftarrow S \rightarrow B$ and $A \leftarrow S' \rightarrow B$ is a bijection $S \to S'$ that is compatible with the maps to $A$ and $B$.
+description: >-
+  This is the (non-full) subcategory of $\Span(\Set)$, the <a href="/category/Span(Set)">category of sets and spans</a>, that consists of the finite sets and the spans of finite sets. When morphisms of $\Span(\Set)$ are viewed as matrices of cardinal numbers, a morphism between finite sets belongs to $\Span(\FinSet)$ if and only if all of its entries are finite. So $\Span(\FinSet)$ is isomorphic to the category of finite sets and matrices of natural numbers, i.e. $\Hom(A,B) = \IN^{B \times A}$, with composition given by matrix multiplication. We will use this description in most of the proofs.
+
+  The functor $\Span(\FinSet) \to \CMon$ that maps $A$ to $\Hom(\{\ast\},A) = \IN^A$ and $n : A \to B$ to the homomorphism $v \mapsto n \circ v$ is fully faithful. Its essential image is the full subcategory $\FreeCMon_\fg \subseteq \CMon$ of finitely generated free commutative monoids, so that $\Span(\FinSet) \simeq \FreeCMon_\fg$.
+nlab_link: https://ncatlab.org/nlab/show/span#the_1category_of_spans
+keywords:
+  - correspondences
+  - matrices of natural numbers
+  - finitely generated free commutative monoids
+  - spans of finite sets
+
+tags:
+  - set theory
+
+related:
+  - Span(Set)
+  - FinSet
+  - CMon
+
+satisfied_properties:
+  - property: essentially countable
+    proof: Every finite set is isomorphic to $\{1,\dotsc,n\}$ for some $n \in \IN$, and the collection $\Hom(A,B) \cong \IN^{B \times A}$ is countable for all finite sets $A,B$.
+
+  - property: self-dual
+    proof: The isomorphism $\Span(\Set) \to \Span(\Set)^{\op}$ that transposes matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>) restricts to an isomorphism $\Span(\FinSet) \to \Span(\FinSet)^{\op}$.
+
+  - property: biproducts
+    proof: >-
+      Let $A_1,\dotsc,A_n$ be finite sets, and let $A$ be their disjoint union. In $\Span(\Set)$, $A$ is a biproduct of the $A_i$, whose inclusions $\iota_i$ and projections $\pi_i$ have entries $0$ and $1$, and for every morphism $\kappa : A \to B$ the composite $\kappa \circ \iota_i$ is the restriction of the matrix $\kappa$ to $B \times A_i$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). Hence, $\iota_i$ and $\pi_i$ belong to $\Span(\FinSet)$. If $B$ is finite and the morphisms $\kappa_i : A_i \to B$ belong to $\Span(\FinSet)$, then so does the induced morphism $\kappa : A \to B$, since its entries are those of the $\kappa_i$. Since the inclusion functor is faithful, $A$ is a coproduct of the $A_i$ in $\Span(\FinSet)$. By self-duality, it is also a product with projections $\pi_i$, and the canonical morphism from the coproduct to the product is the identity, as in $\Span(\Set)$.
+
+  - property: extremal generator
+    proof: 'The functor $\Hom(\{\ast\},{-}) : \Span(\FinSet) \to \Set$ is the composite of the fully faithful functor $\Span(\FinSet) \to \CMon$, $A \mapsto \IN^A$ and the forgetful functor $\CMon \to \Set$. Both are faithful and conservative, hence so is $\Hom(\{\ast\},{-})$.'
+
+  - property: kernels
+    proof: >-
+      Let $\kappa : A \to B$ be a morphism in $\Span(\FinSet)$. In $\Span(\Set)$, it has a kernel $\iota : K \to A$ with $K \subseteq A$ and entries $0$ and $1$, and every morphism $\mu : T \to A$ with $\kappa \circ \mu = 0$ factors through $\iota$ via the restriction of $\mu$ to $K \times T$ (<a href="/category/Span(Set)?proof=kernels">proof</a>). If $\mu$ belongs to $\Span(\FinSet)$, then so does this restriction. Since the inclusion functor is faithful, $\iota$ is a kernel of $\kappa$ in $\Span(\FinSet)$.
+
+  - property: Cauchy complete
+    proof: >-
+      Since $\Span(\FinSet)$ is equivalent to the full subcategory $\FreeCMon_\fg \subseteq \CMon$, and $\CMon$ is Cauchy complete (<a href="/category/CMon?proof=Cauchy_complete" data-allow-deduced>proof</a>), it suffices to prove that every retract $P$ of some $F \in \FreeCMon_\fg$ in $\CMon$ is again finitely generated and free. Let $i : P \to F$ and $p : F \to P$ be homomorphisms with $p \circ i = \id_P$. Since $F$ is finitely generated and $p$ is surjective, $P$ is finitely generated.
+
+      An <i>atom</i> of $P$ is a non-zero element $m \in P$ such that $m = m_1 + m_2$ implies $m_1 = 0$ or $m_2 = 0$. Let $M \subseteq P$ be the set of atoms. It is contained in every generating set of $P$, and therefore finite. Choose an isomorphism $F \cong \IN^A$ for a finite set $A$. By considering the sum of the coordinates of $i(x) \in \IN^A$ for $x \in P$, which is positive for $x \neq 0$ since $i$ is injective, we see by induction that every element of $P$ is a sum of atoms. This means that the homomorphism $\pi : \IN^M \to P$ that maps each standard basis element $\delta_m$ to $m$ is surjective.
+
+      Since $F$ is free, there is a homomorphism $\widetilde{p} : F \to \IN^M$ with $\pi \circ \widetilde{p} = p$. Then $s \coloneqq \widetilde{p} \circ i : P \to \IN^M$ satisfies $\pi \circ s = p \circ i = \id_P$. For every atom $m \in M$ write $s(m) = \sum_{j=1}^k \delta_{m_j}$ with $m_1,\dotsc,m_k \in M$. Then $m = \pi(s(m)) = \sum_{j=1}^k m_j$. Since $m$ is an atom, the $m_j$ are non-zero, and sums of non-zero elements of $P$ are non-zero (by the sum of the coordinates of $i(x)$ as above), it follows that $k = 1$ and $m_1 = m$, and hence $s(\pi(\delta_m)) = s(m) = \delta_m$. This shows $s \circ \pi = \id_{\IN^M}$. Therefore, $\pi$ is an isomorphism, and $P$ is free.
+    check_redundancy: false
+
+  - property: quotients of congruences
+    proof: The <a href="/category/Span(Set)?proof=quotients_of_congruences">proof</a> for $\Span(\Set)$ works verbatim with $\Hom(\{\ast\},A) = \IN^A$ in place of $\Card^A$, since all sums there are finite for finite sets, and the five facts listed there hold for $\IN^A$ as well. For the fifth fact, we use that every finite set $A$ is the coproduct of $A$ copies of $\{\ast\}$ in $\Span(\FinSet)$ (<a href="/category/Span(FinSet)?proof=biproducts">proof</a>). In particular, Claim 3 there shows that every congruence in $\Span(\FinSet)$ has a split coequalizer.
+
+  - property: effective congruences
+    proof: 'Every congruence in $\Span(\FinSet)$ has a split coequalizer (<a href="/category/Span(FinSet)?proof=quotients_of_congruences">proof</a>). By <a href="/content/effective-congruence-quotients">this lemma</a>, the congruence is the kernel pair of this coequalizer.'
+
+  - property: ℵ₁-accessible
+    proof: >-
+      We work in the equivalent category $\FreeCMon_\fg$, which is a full subcategory of $\CMon$. First, we prove that $\FreeCMon_\fg$ is closed under $\aleph_1$-filtered colimits in $\CMon$. Let $(F_i)$ be an $\aleph_1$-filtered diagram in $\FreeCMon_\fg$, and let $M$ be its colimit in $\CMon$. The group completion functor $\CMon \to \Ab$ is a left adjoint and therefore preserves colimits. It maps $\IN^A$ to $\IZ^A$. Hence, the group completion of $M$ is an $\aleph_1$-filtered colimit in $\Ab$ of objects of $\FreeAb_\fg$, and therefore itself belongs to $\FreeAb_\fg$ (<a href="/category/FreeAb_fg?proof=aleph1-accessible">proof</a>). In particular, it is countable. Since filtered colimits of cancellative commutative monoids are cancellative, $M$ embeds into its group completion. This shows that $M$ is countable.
+
+      Since the diagram is $\aleph_1$-filtered and $M$ is countable, there is some $i$ such that $F_i \to M$ is surjective. Moreover, since $F_i$ is countable, there are only countably many pairs $(x,y) \in F_i \times F_i$ such that $x,y$ have the same image in $M$, and for each such pair there is some morphism $i \to j$ such that $x,y$ have the same image in $F_j$. Since the diagram is $\aleph_1$-filtered, there is a single morphism $i \to j$ such that this holds for all these pairs. Thus, $F_i \to F_j$ factors as $F_i \to M \to F_j$. The composite $M \to F_j \to M$ is the identity since it is the identity after composition with the surjective homomorphism $F_i \to M$. Therefore, $M$ is a retract of $F_j$, and hence $M \in \FreeCMon_\fg$ (<a href="/category/Span(FinSet)?proof=Cauchy_complete">proof</a>).
+
+      It follows that $\FreeCMon_\fg$ has $\aleph_1$-filtered colimits, and that they are preserved by the inclusion functor $\FreeCMon_\fg \hookrightarrow \CMon$. Since the objects of $\FreeCMon_\fg$ are finitely presentable in $\CMon$, hence $\aleph_1$-presentable, they are $\aleph_1$-presentable in $\FreeCMon_\fg$. Up to isomorphism, there is only a set of objects.
+
+unsatisfied_properties:
+  - property: locally small
+    proof: 'The collection $\Hom(\{\ast\},\{\ast\})$ is isomorphic to $\IN$, but it is not a set: The isomorphism class of the identity span $\{\ast\} \xleftarrow{\id} \{\ast\} \xrightarrow{\id} \{\ast\}$ contains the span $\{\ast\} \leftarrow \{X\} \rightarrow \{\ast\}$ for every set $X$, and therefore is not a set, whereas every element of a set is a set. However, this result is not relevant for category theory; only the fact that the category is locally essentially small matters, which holds since it is essentially countable (<a href="/category/Span(FinSet)?proof=essentially_countable">proof</a>).'
+
+  - property: countable
+    proof: Even the collection of all sets with one element is not countable.
+
+  - property: skeletal
+    proof: Two distinct sets with one element are isomorphic, but not equal.
+
+  - property: locally finite
+    proof: The collection $\Hom(\{\ast\},\{\ast\}) \cong \IN$ is not finite.
+
+  - property: balanced
+    proof: 'The morphism $2 : \{\ast\} \to \{\ast\}$ is a monomorphism since its only column is linearly independent over $\IQ$ (<a href="/category/Span(FinSet)?proof=monomorphism">proof</a>), and for the same reason an epimorphism (<a href="/category/Span(FinSet)?proof=epimorphism">proof</a>). It is not an isomorphism, since every isomorphism is a permutation matrix (<a href="/category/Span(FinSet)?proof=isomorphism">proof</a>).'
+
+  - property: kernel pairs
+    proof: >-
+      We work in the equivalent category $\FreeCMon_\fg$. The inclusion functor $\FreeCMon_\fg \hookrightarrow \CMon$ preserves limits: the forgetful functor $\CMon \to \Set$ is conservative and preserves limits, hence reflects them since $\CMon$ is complete, and the composite $\FreeCMon_\fg \to \Set$ is represented by $\IN \in \FreeCMon_\fg$, hence preserves limits.
+
+      Consider the homomorphism $\sigma : \IN^2 \to \IN$, $(a,b) \mapsto a + b$. Assume that it has a kernel pair in $\FreeCMon_\fg$. Then its kernel pair in $\CMon$,
+      $$M \coloneqq \bigl\{(v,w) \in \IN^2 \times \IN^2 : \sigma(v) = \sigma(w)\bigr\},$$
+      is free. Let $\delta_1,\delta_2 \in \IN^2$ be the standard basis elements. For $i,j \in \{1,2\}$ the element $(\delta_i,\delta_j) \in M$ cannot be written as a sum of two non-zero elements of $M$: if $(\delta_i,\delta_j) = (v,w) + (v',w')$, then $\sigma(v) + \sigma(v') = \sigma(\delta_i) = 1$, so that, say, $\sigma(w) = \sigma(v) = 0$ and hence $v = w = 0$. Thus, it belongs to the basis of $M$. But this contradicts the linear relation
+      $$(\delta_1,\delta_1) + (\delta_2,\delta_2) = (\delta_1,\delta_2) + (\delta_2,\delta_1).$$
+
+special_objects:
+  initial object:
+    description: empty set
+  terminal object:
+    description: empty set
+  coproducts:
+    description: '[finite case] disjoint unions'
+  products:
+    description: '[finite case] disjoint unions (!)'
+
+special_morphisms:
+  isomorphism:
+    description: permutation matrices
+    proof: Every isomorphism in $\Span(\FinSet)$ is an isomorphism in $\Span(\Set)$, and hence a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism">proof</a>). Conversely, a permutation matrix with bijection $f$ is an isomorphism in $\Span(\Set)$ (<a href="/category/Span(Set)?proof=isomorphism">proof</a>), whose inverse is the permutation matrix with bijection $f^{-1}$. Since the inverse belongs to $\Span(\FinSet)$, the permutation matrix is an isomorphism in $\Span(\FinSet)$.
+  monomorphism:
+    description: 'matrices of natural numbers $n : A \to B$ whose columns are linearly independent over $\IQ$ (or $\IZ$)'
+    proof: 'Since $\{\ast\}$ is a generator (<a href="/category/Span(FinSet)?proof=extremal_generator">proof</a>), a morphism $n : A \to B$ is a monomorphism if and only if the homomorphism $\IN^A \to \IN^B$, $v \mapsto n \circ v$ is injective. Since every element of $\IZ^A$ is a difference of two elements of $\IN^A$, this holds if and only if the induced homomorphism $\IZ^A \to \IZ^B$ is injective, i.e. if and only if the columns $n({-},a)$ for $a \in A$ are linearly independent over $\IZ$, or equivalently over $\IQ$.'
+  epimorphism:
+    description: 'matrices of natural numbers $n : A \to B$ whose rows are linearly independent over $\IQ$ (or $\IZ$)'
+    proof: This follows from the classification of monomorphisms (<a href="/category/Span(FinSet)?proof=monomorphism">proof</a>), since the isomorphism $\Span(\FinSet) \cong \Span(\FinSet)^{\op}$ transposes the matrices (<a href="/category/Span(FinSet)?proof=self-dual">proof</a>).
+  regular monomorphism:
+    description: 'matrices of natural numbers $n : A \to B$ whose columns are linearly independent over $\IQ$ and satisfy the following condition: every element of $\IN^B$ that is a $\IQ$-linear combination of the columns is an $\IN$-linear combination of the columns'
+    proof: >-
+      Let $n : A \to B$ be a monomorphism, which means that the columns of $n$ are linearly independent over $\IQ$ (<a href="/category/Span(FinSet)?proof=monomorphism">proof</a>). Let $R \subseteq \IN^B$ be the image of the injective homomorphism $\IN^A \to \IN^B$, $v \mapsto n \circ v$, which consists of the $\IN$-linear combinations of the columns of $n$, and let $\langle R \rangle \subseteq \IQ^B$ be the $\IQ$-linear subspace generated by $R$. The condition says that $\IN^B \cap \langle R \rangle = R$.
+
+      Assume that $n$ is the equalizer of $f,g : B \rightrightarrows C$. Identifying morphisms $\{\ast\} \to B$ with elements of $\IN^B$, the universal property of the equalizer gives $R = \{v \in \IN^B : f \circ v = g \circ v\}$. Let $W \subseteq \IQ^B$ be the kernel of the $\IQ$-linear map $\IQ^B \to \IQ^C$ induced by the integer matrix $f - g$. Then $R = \IN^B \cap W$. Since $R \subseteq W$, we have $\langle R \rangle \subseteq W$, and it follows that $\IN^B \cap \langle R \rangle \subseteq \IN^B \cap W = R$.
+
+      Conversely, assume that $\IN^B \cap \langle R \rangle = R$. The subspace $\langle R \rangle \subseteq \IQ^B$ is the solution space of a finite system of linear equations with rational coefficients. By clearing denominators, we may assume that the coefficients are integers, and by moving the negative coefficients to the other side, we see that there are a finite set $C$ and morphisms $f,g : B \rightrightarrows C$ in $\Span(\FinSet)$ such that $\langle R \rangle$ is the kernel of the $\IQ$-linear map $\IQ^B \to \IQ^C$ induced by $f - g$. By assumption, it follows that $R = \IN^B \cap \langle R \rangle = \{v \in \IN^B : f \circ v = g \circ v\}$. This means that $\IN^A \to \IN^B$ is an equalizer of $\IN^B \rightrightarrows \IN^C$ in $\CMon$. Since fully faithful functors reflect limits, $n$ is an equalizer of $f,g$ in $\Span(\FinSet)$.
+  regular epimorphism:
+    description: 'matrices of natural numbers $n : A \to B$ whose rows are linearly independent over $\IQ$ and satisfy the following condition: every element of $\IN^A$ that is a $\IQ$-linear combination of the rows is an $\IN$-linear combination of the rows'
+    proof: This follows from the classification of regular monomorphisms (<a href="/category/Span(FinSet)?proof=regular_monomorphism">proof</a>), since the isomorphism $\Span(\FinSet) \cong \Span(\FinSet)^{\op}$ transposes the matrices (<a href="/category/Span(FinSet)?proof=self-dual">proof</a>).
