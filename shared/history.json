@@ -943,6 +943,10 @@
 		{
 			"type": "category",
 			"id": "Span(FinSet)"
+		},
+		{
+			"type": "functor",
+			"id": "span_graph"
 		}
 	],
 	"properties": [

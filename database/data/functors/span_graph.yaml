@@ -1,0 +1,93 @@
+id: span_graph
+name: graph functor from sets to spans
+notation: $\Gamma$
+associated:
+  domain: Set
+  codomain: Span(Set)
+  left_adjoint: null
+  right_adjoint: null
+description: >-
+  This functor maps a set $A$ to itself and a map $f : A \to B$ to the morphism $\Gamma(f) : A \to B$ given by the isomorphism class of the span
+  $$A \xleftarrow{\id_A} A \xrightarrow{f} B.$$
+  This class also contains the span $A \leftarrow G_f \rightarrow B$ given by the graph $G_f = \{(a,f(a)) : a \in A\} \subseteq A \times B$ and the two projections. Viewing morphisms of $\Span(\Set)$ as matrices of cardinal numbers, $\Gamma(f) : A \to B$ is the matrix with $\Gamma(f)(f(a),a) = 1$ for $a \in A$ and all other entries $0$.
+nlab_link: null
+
+tags:
+  - set theory
+
+related: []
+
+satisfied_properties:
+  - property: essentially surjective
+    proof: This functor is the identity on objects.
+
+  - property: full on isomorphisms
+    proof: 'Every isomorphism $A \to B$ in $\Span(\Set)$ is a permutation matrix with some bijection $f : A \to B$ (<a href="/category/Span(Set)?proof=isomorphism" data-allow-deduced>proof</a>), i.e. it is $\Gamma(f)$, and $f$ is an isomorphism in $\Set$.'
+
+  - property: conservative
+    proof: 'Let $f : A \to B$ be a map such that $\Gamma(f)$ is an isomorphism. Then $\Gamma(f)$ is a permutation matrix with some bijection $g : A \to B$ (<a href="/category/Span(Set)?proof=isomorphism" data-allow-deduced>proof</a>). Since the non-zero entries of $\Gamma(f)$ are at the positions $(f(a),a)$, and those of the permutation matrix are at the positions $(g(a),a)$, we have $f = g$, so that $f$ is bijective.'
+
+  - property: cocontinuous
+    proof: >-
+      First, we show that $\Gamma$ preserves coproducts. Let $(A_i)_{i \in I}$ be a family of sets with disjoint union $A$ and inclusions $\iota_i : A_i \to A$. Then $\Gamma(\iota_i)$ is the matrix with entries $\Gamma(\iota_i)(a',a) = 1$ for $a' = a$ and $\Gamma(\iota_i)(a',a) = 0$ for $a' \neq a$, where $a' \in A$ and $a \in A_i$. These are exactly the inclusions of the coproduct $A$ of the $A_i$ in $\Span(\Set)$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). Thus, cocontinuity follows from the following claim.
+
+      <strong>Claim.</strong> Every functor $F : \Set \to \D$ that preserves coproducts is cocontinuous.
+
+      To see this, let $(\lambda_i : A_i \to A)_{i \in I}$ be a colimit cocone in $\Set$. The cocone $(F(\lambda_i) : F(A_i) \to F(A))_{i \in I}$ is a colimit cocone in $\D$ if and only if for every $T \in \D$ the map
+      $$\textstyle \Hom_\D(F(A),T) \to \lim_{i \in I} \Hom_\D(F(A_i),T), \quad \mu \mapsto (\mu \circ F(\lambda_i))_{i \in I}$$
+      is bijective. Thus, it suffices to show that for every $T \in \D$ the functor $\Hom_\D(F({-}),T) : \Set^{\op} \to \Set^+$ maps colimits in $\Set$ to limits.
+
+      Let $T \in \D$, and let $M_T \coloneqq \Hom_\D(F(\{\ast\}),T)$, which is a collection. Since every set $A$ is the coproduct of $A$ copies of $\{\ast\}$, and $F$ preserves coproducts, we have isomorphisms
+      $$\begin{align*}
+      \textstyle \Hom_\D(F(A),T) & \textstyle \cong \Hom_\D\bigl(\coprod_{a \in A} F(\{\ast\}),T\bigr) \\
+      & \textstyle \cong \prod_{a \in A} \Hom_\D(F(\{\ast\}),T) \\
+      & = \Hom_{\Set^+}(A,M_T),
+      \end{align*}$$
+      which are natural in $A$. Hence, $\Hom(F({-}),T) \cong \Hom_{\Set^+}({-},M_T)$.
+
+      Finally, $\Hom_{\Set^+}({-},M_T)$ maps colimits in $\Set$ to limits, since every colimit cocone in $\Set$ is also a colimit cocone in $\Set^+$: every cocone into a collection factors through the union of the images of the $A_i$, which is a set.
+
+  - property: preserves coreflexive equalizers
+    proof: >-
+      Let $f,g : A \rightrightarrows B$ be maps with a common retraction $r : B \to A$, i.e. $r \circ f = r \circ g = \id_A$. Their equalizer in $\Set$ is the inclusion $i : E \hookrightarrow A$ of $E \coloneqq \{a \in A : f(a) = g(a)\}$. The morphism $\Gamma(i)$ is a monomorphism, since for every $e \in E$ the entry $\Gamma(i)(e,e) = 1$ is the only non-zero entry in the row with index $e$ (<a href="/category/Span(Set)?proof=monomorphism" data-allow-deduced>proof</a>), and $\Gamma(f) \circ \Gamma(i) = \Gamma(g) \circ \Gamma(i)$ by functoriality. By <a href="/content/span-regular-monomorphisms#lemma_1">Lemma 1 on regular monomorphisms of spans</a>, it suffices to show that every $w : \{\ast\} \to A$ with $\Gamma(f) \circ w = \Gamma(g) \circ w$ factors through $\Gamma(i)$.
+
+      For every $b \in B$ we have
+      $$\textstyle (\Gamma(f) \circ w)(b) = \sum_{a \in A} \Gamma(f)(b,a) \cdot w(a) = \sum_{a \in A,\, f(a) = b} w(a).$$
+      Since $f$ is injective, this is $w(a)$ if $b = f(a)$, and $0$ if $b \notin f(A)$. The same holds for $g$. Now let $a \in A$ with $w(a) \neq 0$. Then $(\Gamma(g) \circ w)(f(a)) = (\Gamma(f) \circ w)(f(a)) = w(a) \neq 0$, so that $f(a) = g(a')$ for some $a' \in A$. Applying $r$ gives $a = r(f(a)) = r(g(a')) = a'$. Hence, $f(a) = g(a)$, i.e. $a \in E$. So $w$ vanishes outside of $E$. Then $w = \Gamma(i) \circ u$ for the restriction $u : \{\ast\} \to E$ of $w$, since $(\Gamma(i) \circ u)(a) = u(a)$ for $a \in E$ and $(\Gamma(i) \circ u)(a) = 0$ for $a \in A \setminus E$.
+
+unsatisfied_properties:
+  - property: left adjoint
+    proof: >-
+      Assume that $\Gamma$ has a right adjoint $R : \Span(\Set) \to \Set$. Then
+      $$\begin{align*}
+      \Card & \cong \Hom_{\Span(\Set)}(\{\ast\},\{\ast\}) = \Hom_{\Span(\Set)}(\Gamma(\{\ast\}),\{\ast\}) \\
+      & \cong \Hom_{\Set}(\{\ast\},R(\{\ast\})).
+      \end{align*}$$
+      would be essentially small, a contradiction.
+
+  - property: left-invertible
+    proof: 'Assume that $G : \Span(\Set) \to \Set$ satisfies $G \circ \Gamma \cong \id_{\Set}$. Then $G(\varnothing) \cong \varnothing$ and $G(\{\ast\}) \cong \{\ast\}$. The zero morphism $\{\ast\} \to \varnothing$ in $\Span(\Set)$ induces a map $G(\{\ast\}) \to G(\varnothing)$ from a non-empty set to the empty set, which is impossible.'
+
+  - property: right-invertible
+    proof: 'Assume that $G : \Span(\Set) \to \Set$ satisfies $\Gamma \circ G \cong \id_{\Span(\Set)}$. Since $\Gamma$ is the identity on objects and every isomorphism in $\Span(\Set)$ is a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism" data-allow-deduced>proof</a>), the set $G(\varnothing)$ is empty and $G(\{\ast\})$ has a single element. The zero morphism $\{\ast\} \to \varnothing$ in $\Span(\Set)$ induces a map $G(\{\ast\}) \to G(\varnothing)$ from a non-empty set to the empty set, which is impossible.'
+
+  - property: preserves terminal objects
+    proof: 'The set $\{\ast\}$ is terminal in $\Set$, but $\Gamma(\{\ast\}) = \{\ast\}$ is not terminal in $\Span(\Set)$, since $\Hom_{\Span(\Set)}(\{\ast\},\{\ast\}) = \Card$ has more than one element.'
+
+  - property: preserves equalizers
+    proof: >-
+      Let $s : \{0,1\} \to \{0,1\}$ be the swap map. The equalizer of $\id,s : \{0,1\} \rightrightarrows \{0,1\}$ in $\Set$ is the empty map $i : \varnothing \to \{0,1\}$. The morphism $v : \{\ast\} \to \{0,1\}$ in $\Span(\Set)$ with $v(0) = v(1) = 1$ satisfies $\Gamma(s) \circ v = v = \Gamma(\id) \circ v$. Indeed, for every $x \in \{0,1\}$, we compute
+      $$\textstyle (\Gamma(s) \circ v)(x) = \sum_{y \in \{0,1\}} \Gamma(s)(x,y) \cdot v(y) = v(s(x)) = 1.$$
+      But $v$ does not factor through $\Gamma(i)$, since every morphism $\{\ast\} \to \{0,1\}$ in $\Span(\Set)$ that factors through the zero object $\varnothing$ is zero. Hence, $\Gamma(i)$ is not an equalizer of $\Gamma(\id),\Gamma(s)$.
+
+  - property: cofinitary
+    proof: >-
+      Consider the sequential diagram
+      $$\cdots \to \{0,1\}^2 \to \{0,1\}^1 \to \{0,1\}^0$$
+      in $\Set$ with the transition maps $p_n : \{0,1\}^{n+1} \to \{0,1\}^n$, $(x_0,\dotsc,x_n) \mapsto (x_0,\dotsc,x_{n-1})$. Its limit is the set $\{0,1\}^{\IN}$ of all sequences with the projections $\pi_n : \{0,1\}^{\IN} \to \{0,1\}^n$, $x \mapsto (x_0,\dotsc,x_{n-1})$. Let $D \subseteq \{0,1\}^{\IN}$ be the set of sequences that are eventually $0$, and $D' \subseteq \{0,1\}^{\IN}$ the set of sequences that are eventually $1$. Let $w,w' : \{\ast\} \rightrightarrows \{0,1\}^{\IN}$ be the morphisms in $\Span(\Set)$ given by $w(x) = 1$ for $x \in D$, $w'(x) = 1$ for $x \in D'$, and all other entries $0$. Since every finite sequence $y \in \{0,1\}^n$ has infinitely many extensions in $D$, we have
+      $$\begin{align*}
+      \textstyle (\Gamma(\pi_n) \circ w)(y) & \textstyle = \sum_{x \in \{0,1\}^{\IN}} \Gamma(\pi_n)(y,x) \cdot w(x) \\
+      & \textstyle = \sum_{x \in D,\, \pi_n(x) = y} 1 \\
+      & = \card(\{x \in D : \pi_n(x) = y\}) = \aleph_0
+      \end{align*}$$
+      for every $n \in \IN$ and $y \in \{0,1\}^n$. Since $y$ also has infinitely many extensions in $D'$, we similarly get $(\Gamma(\pi_n) \circ w')(y) = \aleph_0$. Hence, $\Gamma(\pi_n) \circ w = \Gamma(\pi_n) \circ w'$ for all $n \in \IN$, but $w \neq w'$ since $D \neq D'$. So the morphisms $\Gamma(\pi_n)$ are not jointly monomorphic, and $\Gamma(\{0,1\}^{\IN})$ with the morphisms $\Gamma(\pi_n)$ is not a limit of the image of the diagram under $\Gamma$.
