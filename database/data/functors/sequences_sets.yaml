@@ -20,9 +20,6 @@ related:
   - squaring_sets
 
 satisfied_properties:
-  - property: preserves epimorphisms
-    proof: This is obvious.
-
   - property: preserves initial objects
     proof: This is obvious.
 
