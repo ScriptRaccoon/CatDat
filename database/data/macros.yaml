@@ -136,6 +136,7 @@
 \FinGrp: \mathbf{FinGrp}
 \FreeAb: \mathbf{FreeAb}
 \FreeCMon: \mathbf{FreeCMon}
+\CompCMon: \mathbf{CompCMon}
 \Free: \mathbf{Free}
 \TorsFreeAb: \mathbf{TorsFreeAb}
 \TorsAb: \mathbf{TorsAb}
