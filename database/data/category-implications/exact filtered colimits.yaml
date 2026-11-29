@@ -49,7 +49,7 @@
     - filtered colimits
   conclusions:
     - cartesian filtered colimits
-  proof: If $I$ is a finite set, the product functor $\C^I \to \C$ is isomorphic to the coproduct functor $\C^I \to \C$, hence preserves <i>all</i> colimits that exist in $\C$.
+  proof: If $I$ is a finite set, the product functor $\C^I \to \C$ is isomorphic to the coproduct functor $\C^I \to \C$, hence preserves <i>all</i> colimits.
 
 - id: extensive_cocartesian_cofiltered_limits
   assumptions:
