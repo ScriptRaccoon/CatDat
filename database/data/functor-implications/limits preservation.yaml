@@ -134,6 +134,15 @@
     - preserves monomorphisms
   proof: This is trivial.
 
+- id: split_mono-preserving_criterion
+  assumptions: []
+  associated_assumptions:
+    domain:
+      - all monomorphisms split
+  conclusions:
+    - preserves monomorphisms
+  proof: Every functor preserves split monomorphisms.
+
 - id: regular-mono-preserving_criterion
   assumptions:
     - preserves monomorphisms
