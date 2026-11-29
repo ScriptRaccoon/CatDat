@@ -21,6 +21,7 @@ related:
   - FinSet_odd
   - FinSet_power_3
   - Z-FinSet
+  - Span(FinSet)
 
 satisfied_properties:
   - property: locally small
