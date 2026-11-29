@@ -51,7 +51,7 @@ satisfied_properties:
     check_redundancy: false
 
   - property: quotients of congruences
-    proof: The <a href="/category/Span(Set)?proof=quotients_of_congruences">proof</a> for $\Span(\Set)$ works verbatim with $\Hom(\{\ast\},A) = \IN^A$ in place of $\Card^A$, since all sums there are finite for finite sets, and the five facts listed there hold for $\IN^A$ as well. For the fifth fact, we use that every finite set $A$ is the coproduct of $A$ copies of $\{\ast\}$ in $\Span(\FinSet)$ (<a href="/category/Span(FinSet)?proof=biproducts">proof</a>). In particular, Claim 3 there shows that every congruence in $\Span(\FinSet)$ has a split coequalizer.
+    proof: 'The <a href="/category/Span(Set)?proof=quotients_of_congruences">proof</a> for $\Span(\Set)$ works verbatim with the commutative monoid $\Hom(\{\ast\},A) = \IN^A$ in place of the complete commutative monoid $\Card^A$, since all sums and multiples there are finite for finite sets, and the five facts listed there hold for $\IN^A$ as well. For the first fact, we use that $\kappa \circ {-} : \IN^A \to \IN^B$ is a homomorphism of commutative monoids for every morphism $\kappa : A \to B$. For the fifth fact, we use that every finite set $A$ is the coproduct of $A$ copies of $\{\ast\}$ in $\Span(\FinSet)$ (<a href="/category/Span(FinSet)?proof=biproducts">proof</a>). In particular, Claim 3 there shows that every congruence in $\Span(\FinSet)$ has a split coequalizer.'
 
   - property: effective congruences
     proof: 'Every congruence in $\Span(\FinSet)$ has a split coequalizer (<a href="/category/Span(FinSet)?proof=quotients_of_congruences">proof</a>). By <a href="/content/effective-congruence-quotients">this lemma</a>, the congruence is the kernel pair of this coequalizer.'

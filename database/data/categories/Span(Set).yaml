@@ -11,7 +11,7 @@ description: >-
   $$\textstyle (\lambda \circ \kappa)(c,a) = \sum_{b \in B} \lambda(c,b) \cdot \kappa(b,a)$$
   The identity of $A$ has the entries $\id_A(a,a) = 1$ and $\id_A(a,a') = 0$ for $a \neq a'$. The isomorphism is the identity on objects and maps the isomorphism class of a span $A \leftarrow S \rightarrow B$ to the matrix of the cardinalities $\kappa(b,a)$ of the fibers of $S \to A \times B$ over $(a,b)$. We will use this category in most of the proofs. For a morphism $v : \{\ast\} \to A$, we abbreviate $v(a,\ast)$ to $v(a)$, except when morphisms with codomain $\{\ast\}$ occur as well. In particular, we have $\Hom(\{\ast\},A) = \Card^A$.
 
-  More generally, the same construction works for every semiring $R$ with infinite sums that are associative and distributive (a <i>complete semiring</i>), and the category above is the case $R = \Card$. However, the proofs of properties use specific properties of $\Card$, for example that the multiplication is commutative, that a sum is $0$ only if all summands are $0$, that a product is $0$ only if one of the factors is $0$, that $1$ is not a sum of two non-zero elements, and that $\lambda + \mu = \max(\lambda,\mu)$ if $\lambda$ or $\mu$ is infinite.
+  A <i>complete commutative monoid</i> is a collection $M$ with a sum $\sum_{i \in I} m_i \in M$ for every family $(m_i)_{i \in I}$ of elements of $M$ indexed by a set $I$, such that every family with one element $m$ has the sum $m$, and such that $\sum_{i \in I} m_i = \sum_{j \in J} \sum_{i \in I_j} m_i$ for every partition $I = \coprod_{j \in J} I_j$. Let $\CompCMon$ denote the category of complete commutative monoids. The functor $\Span(\Set) \to \CompCMon$ that maps $A$ to $\Hom(\{\ast\},A) = \Card^A$ with pointwise sums, and $\kappa : A \to B$ to the homomorphism $v \mapsto \kappa \circ v$, is fully faithful. Its essential image consists of the free complete commutative monoids on sets: $\Card^A$ is free on the elements $\delta_a$ for $a \in A$ given by $\delta_a(a) = 1$ and $\delta_a(a') = 0$ for $a' \neq a$. These monoids are collections, but in general not sets.
 nlab_link: https://ncatlab.org/nlab/show/span#the_1category_of_spans
 keywords:
   - correspondences
@@ -43,26 +43,7 @@ satisfied_properties:
       Moreover, $\pi_j \circ \iota_i$ is the restriction of $\pi_j$ to $A_j \times A_i$. For $i = j$ this is $\id_{A_i}$, and for $i \neq j$ it is $0$ since $A_i$ and $A_j$ are disjoint subsets of $A$. Hence, the canonical morphism from the coproduct to the product is the identity.
 
   - property: extremal generator
-    proof: >-
-      We claim that $\{\ast\}$ is an extremal generator. Every set $A$ is the disjoint union of its one-element subsets. Hence, $A$ is the coproduct of $A$ copies of $\{\ast\}$ in $\Span(\Set)$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). The inclusion morphism $\delta_a : \{\ast\} \to A$ with index $a \in A$ is given by $\delta_a(a) = 1$ and $\delta_a(a') = 0$ for $a' \neq a$. In particular, $\{\ast\}$ is a generator.
-
-      For every morphism $\kappa : A \to B$, $b \in B$, and $a \in A$ we have
-      $$\textstyle (\kappa \circ \delta_a)(b) = \sum_{a' \in A} \kappa(b,a') \cdot \delta_a(a') = \kappa(b,a),$$
-      i.e. $\kappa \circ \delta_a$ is the column of $\kappa$ with index $a$. Hence, $\kappa$ is a permutation matrix with bijection $f : A \to B$, i.e. $\kappa(f(a),a) = 1$ and $\kappa(b,a) = 0$ for $b \neq f(a)$, if and only if $\kappa \circ \delta_a = \delta_{f(a)}$ for all $a \in A$.
-
-      <strong>Claim 1.</strong> Every permutation matrix $\kappa : A \to B$ is an isomorphism.
-
-      To see this, let $f : A \to B$ be its bijection. By the universal property of the coproduct $B$, there is a morphism $\lambda : B \to A$ with $\lambda \circ \delta_b = \delta_{f^{-1}(b)}$ for all $b \in B$. Then we have
-      $$\kappa \circ \lambda \circ \delta_b = \kappa \circ \delta_{f^{-1}(b)} = \delta_b, \quad \lambda \circ \kappa \circ \delta_a = \lambda \circ \delta_{f(a)} = \delta_a$$
-      for all $b \in B$ and $a \in A$. By the universal properties of the coproducts $B$ and $A$, this implies $\kappa \circ \lambda = \id_B$ and $\lambda \circ \kappa = \id_A$. This proves Claim 1.
-
-      <strong>Claim 2.</strong> Every morphism $\kappa : A \to B$ such that
-      $$\kappa \circ {-} : \Hom(\{\ast\},A) \to \Hom(\{\ast\},B)$$
-      is bijective is a permutation matrix.
-
-      To see this, note that the collection $\Hom(\{\ast\},A) = \Card^A$ is a commutative monoid with respect to pointwise addition, and that $\kappa \circ {-}$ is an isomorphism of commutative monoids. An <i>atom</i> of a commutative monoid is a non-zero element $v$ such that $v = v_1 + v_2$ implies $v_1 = 0$ or $v_2 = 0$. The atoms of $\Card^A$ are precisely the $\delta_a$ for $a \in A$. Since isomorphisms preserve atoms, there is a bijection $f : A \to B$ with $\kappa \circ \delta_a = \delta_{f(a)}$ for all $a \in A$. This proves Claim 2.
-
-      By Claims 1 and 2, $\{\ast\}$ is an extremal generator.
+    proof: 'The functor $\Hom(\{\ast\},{-}) : \Span(\Set) \to \Set^+$ is the composite of the fully faithful functor $\Span(\Set) \to \CompCMon$, $A \mapsto \Card^A$ and the forgetful functor $\CompCMon \to \Set^+$. Both are faithful and conservative, hence so is $\Hom(\{\ast\},{-})$.'
 
   - property: kernels
     proof: >-
@@ -78,13 +59,13 @@ satisfied_properties:
     proof: >-
       We will show that every congruence on a set $X$ has a split coequalizer of the form $p : X \to Y$ for a subset $Y \subseteq X$. In particular, every congruence has a coequalizer.
 
-      The elements $v$ of $\Hom(\{\ast\},A) = \Card^A$ can be added pointwise, even for infinitely many summands, and multiplied pointwise with a cardinal number $\mu$, i.e. $(\mu \cdot v)(a) \coloneqq \mu \cdot v(a)$. The latter is the sum of $\mu$ copies of $v$. For $a \in A$ let $\delta_a : \{\ast\} \to A$ be given by $\delta_a(a) = 1$ and $\delta_a(a') = 0$ for $a' \neq a$. We use the following facts:
+      For $v \in \Hom(\{\ast\},A) = \Card^A$ and a cardinal number $\mu$ let $(\mu \cdot v)(a) \coloneqq \mu \cdot v(a)$, which is the sum of $\mu$ copies of $v$ in the complete commutative monoid $\Card^A$. We use the following facts:
       <ol>
-        <li>Every morphism $\kappa : A \to B$ preserves sums and multiples, i.e. $\kappa \circ \sum_{i \in I} v_i = \sum_{i \in I} \kappa \circ v_i$ and $\kappa \circ (\mu \cdot v) = \mu \cdot (\kappa \circ v)$.</li>
+        <li>For every morphism $\kappa : A \to B$, the map $\kappa \circ {-}$ is a morphism in $\CompCMon$, so that it preserves sums and multiples, i.e. $\kappa \circ \sum_{i \in I} v_i = \sum_{i \in I} \kappa \circ v_i$ and $\kappa \circ (\mu \cdot v) = \mu \cdot (\kappa \circ v)$.</li>
         <li>A sum $\sum_{i \in I} v_i$ is $0$ only if $v_i = 0$ for all $i \in I$, and $\mu \cdot v = 0$ only if $\mu = 0$ or $v = 0$.</li>
         <li>Every $v : \{\ast\} \to A$ satisfies $v = \sum_{a \in A} v(a) \cdot \delta_a$, and hence $\kappa \circ v = \sum_{a \in A} v(a) \cdot (\kappa \circ \delta_a)$ for every morphism $\kappa : A \to B$ by the first fact.</li>
         <li>If $\delta_a = \sum_{i \in I} v_i$, then there is exactly one $i \in I$ with $v_i \neq 0$, and it satisfies $v_i = \delta_a$.</li>
-        <li>The set $A$ is the coproduct of $A$ copies of $\{\ast\}$, with inclusions $\delta_a$ (<a href="/category/Span(Set)?proof=extremal_generator">proof</a>). Thus, a morphism $\kappa : A \to B$ is uniquely determined by the composites $\kappa \circ \delta_a$, which can be prescribed arbitrarily.</li>
+        <li>The set $A$ is the coproduct of $A$ copies of $\{\ast\}$, with inclusions $\delta_a$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). Thus, a morphism $\kappa : A \to B$ is uniquely determined by the composites $\kappa \circ \delta_a$, which can be prescribed arbitrarily.</li>
       </ol>
 
       Let $q_1,q_2 : E \rightrightarrows X$ be a congruence. By reflexivity and symmetry, there are morphisms $r : X \to E$ and $s : E \to E$ with
@@ -177,7 +158,16 @@ special_morphisms:
     description: >-
       permutation matrices, i.e. matrices of cardinal numbers $\kappa : A \to B$ such that there is a bijection $f : A \to B$ with $\kappa(f(a),a) = 1$ and $\kappa(b,a) = 0$ for $b \neq f(a)$
     proof: >-
-      Every permutation matrix is an isomorphism by Claim 1 in the <a href="/category/Span(Set)?proof=extremal_generator">proof</a> that $\{\ast\}$ is an extremal generator. Conversely, for every isomorphism $\kappa : A \to B$, the map $\kappa \circ {-}$ on $\Hom(\{\ast\},A)$ is bijective, so that $\kappa$ is a permutation matrix by Claim 2 in the same proof.
+      Since the functor $\Span(\Set) \to \CompCMon$, $A \mapsto \Card^A$ is fully faithful, a morphism $\kappa : A \to B$ is an isomorphism if and only if the homomorphism $\kappa \circ {-} : \Card^A \to \Card^B$ is an isomorphism in $\CompCMon$, i.e. bijective. For every $a \in A$, the element $\kappa \circ \delta_a$ is the column of $\kappa$ with index $a$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>).
+
+      Assume that $\kappa \circ {-}$ is bijective. An <i>atom</i> of a commutative monoid is a non-zero element $v$ such that $v = v_1 + v_2$ implies $v_1 = 0$ or $v_2 = 0$. The atoms of $\Card^A$ are precisely the $\delta_a$ for $a \in A$. Since bijective homomorphisms preserve atoms, there is a bijection $f : A \to B$ with $\kappa \circ \delta_a = \delta_{f(a)}$ for all $a \in A$, i.e. $\kappa$ is a permutation matrix with bijection $f$.
+
+      Conversely, let $\kappa$ be a permutation matrix with bijection $f$, and let $\lambda : B \to A$ be the permutation matrix with bijection $f^{-1}$. Since the columns of $\kappa$ and $\lambda$ are $\kappa \circ \delta_a = \delta_{f(a)}$ and $\lambda \circ \delta_b = \delta_{f^{-1}(b)}$, we have
+      $$\begin{align*}
+      \lambda \circ \kappa \circ \delta_a & = \lambda \circ \delta_{f(a)} = \delta_a, \\
+      \kappa \circ \lambda \circ \delta_b & = \kappa \circ \delta_{f^{-1}(b)} = \delta_b
+      \end{align*}$$
+      for all $a \in A$ and $b \in B$. Since a morphism is determined by its columns, this implies $\lambda \circ \kappa = \id_A$ and $\kappa \circ \lambda = \id_B$.
   monomorphism:
     description: >-
       matrices of cardinal numbers $\kappa : A \to B$ such that for every $a \in A$ there is some $b \in B$ such that $\kappa(b,a)$ is finite and non-zero, and $\kappa(b,a') = 0$ for all $a' \neq a$
@@ -195,3 +185,7 @@ special_morphisms:
     description: >-
       matrices of cardinal numbers $\kappa : A \to B$ such that for every $b \in B$ there is some $a \in A$ such that $\kappa(b,a)$ is finite and non-zero, and $\kappa(b',a) = 0$ for all $b' \neq b$
     proof: This follows from the classification of monomorphisms (<a href="/category/Span(Set)?proof=monomorphism">proof</a>), since the isomorphism $\Span(\Set) \cong \Span(\Set)^{\op}$ transposes the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>).
+
+comments:
+  - >-
+    The cardinal numbers form a <i>complete semiring</i>, i.e. a complete commutative monoid $R$ with an associative multiplication with a unit that distributes over all sums. For every complete semiring $R$, the sets and the matrices with entries in $R$ form a category in the same way, with composition given by matrix multiplication, and $\Span(\Set)$ is the case $R = \Card$. However, the proofs of properties use specific properties of $\Card$, for example that the multiplication is commutative, that a sum is $0$ only if all summands are $0$, that a product is $0$ only if one of the factors is $0$, that $1$ is not a sum of two non-zero elements, and that $\lambda + \mu = \max(\lambda,\mu)$ if $\lambda$ or $\mu$ is infinite.
