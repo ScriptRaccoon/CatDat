@@ -8,10 +8,8 @@ invariant_under_equivalences: true
 keywords:
   - Grothendieck category
 
-requires:
-  - abelian
-
 related:
+  - abelian
   - cocomplete
   - generator
   - exact filtered colimits

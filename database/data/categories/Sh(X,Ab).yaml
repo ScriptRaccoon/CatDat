@@ -25,11 +25,8 @@ satisfied_properties:
   - property: locally small
     proof: The collection of morphisms $F \to G$ is a subcollection of $\prod_{U} \Hom(F(U),G(U))$, where $U$ runs through the set of open subsets of $X$, and this is a set since $\Ab$ is locally small (<a href="/category/Ab?proof=locally_small" data-allow-deduced>proof</a>).
 
-  - property: abelian
-    proof: This is standard; see for example <a href="https://ncatlab.org/nlab/show/Categories+and+Sheaves">Kashiwara–Schapira</a>, Theorem 18.1.6.
-
   - property: Grothendieck abelian
-    proof: The reference for being abelian (<a href="/category/Sh(X,Ab)?proof=abelian">proof</a>) shows that it is even Grothendieck abelian.
+    proof: This is standard; see for example <a href="https://ncatlab.org/nlab/show/Categories+and+Sheaves">Kashiwara–Schapira</a>, Theorem 18.1.6.
 
 unsatisfied_properties:
   - property: skeletal
