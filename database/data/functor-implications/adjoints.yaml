@@ -63,6 +63,8 @@
       - trivial
   conclusions:
     - right adjoint
+    # we explicitly state 'right adjoint' since this is
+    # merely a requirement for a coreflector, cf. #511.
     - coreflector
   proof: 'Let $F : \C \to \1$ be the unique functor into the trivial category, and assume that $\C$ has an initial object $X$. Then the constant functor $X : \1 \to \C$ is fully faithful and left adjoint to $F$ because $\Hom(X(*),Y) \cong * \cong \Hom(*,F(Y))$.'
   check_redundancy: false

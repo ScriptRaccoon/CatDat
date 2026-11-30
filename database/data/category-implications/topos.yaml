@@ -4,8 +4,11 @@
   assumptions:
     - elementary topos
   conclusions:
-    - cartesian closed
+    # we explicitly state 'finitely complete' since this is
+    # merely a requirement for a subobject classifier,
+    # thus not deduced from it, cf. #511
     - finitely complete
+    - cartesian closed
     - subobject classifier
   proof: This holds by definition.
   is_equivalence: true
@@ -185,14 +188,21 @@
     - pretopos
   conclusions:
     - Barr-exact
+    # we need 'finite coproducts' as well since this is
+    # a requirement for 'extensive', thus not deduced, cf. #511
+    - finite coproducts
     - extensive
   proof: This is true by definition.
   is_equivalence: true
+  check_redundancy: false
 
 - id: quasitopos_definition
   assumptions:
     - quasitopos
   conclusions:
+    # we explicitly state 'finitely complete' since this is
+    # merely a requirement for a regular subobject classifier,
+    # thus not deduced from it, cf. #511
     - finitely complete
     - finitely cocomplete
     - locally cartesian closed
