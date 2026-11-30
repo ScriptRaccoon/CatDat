@@ -198,6 +198,7 @@ ORDER BY p.type;`}
 	code={`SELECT type, COUNT(*) AS count
 FROM implications
 WHERE is_deduced = FALSE AND is_undecidable = FALSE
+AND is_requirement = FALSE
 GROUP BY type;`}
 />
 

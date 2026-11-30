@@ -128,7 +128,7 @@ export type ImplicationDisplay = Replace<
 export type ImplicationShort = Pick<
 	ImplicationDisplay,
 	'id' | 'assumptions' | 'conclusions' | 'is_equivalence' | 'associated_assumptions'
->
+> & { is_requirement?: boolean }
 
 export type SearchResults = {
 	contradiction: ImplicationShort[] | null

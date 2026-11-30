@@ -1,7 +1,11 @@
 import type { PropertyMeta } from './properties'
 import type { StructureMeta, StructureRef } from './structures'
 import { type StructureType } from '#shared/config.ts'
-import { get_proof_link, get_property_label } from '#shared/property.utils.ts'
+import {
+	get_proof_link,
+	get_property_label,
+	get_property_url
+} from '#shared/property.utils.ts'
 import { type NormalizedImplication } from '#shared/implications.ts'
 import { remove_underscores } from '#shared/utils.ts'
 
@@ -94,9 +98,15 @@ function get_assumption_clauses(
 
 /**
  * Returns the reference to an implication, such as
- * "by <a href="...">this result</a>".
+ * "by <a href="...">this result</a>". A requirement is
+ * referenced by the property page of its only assumption.
  */
 function get_reference(implication: NormalizedImplication, type: StructureType) {
+	if (implication.is_requirement) {
+		const [assumption] = implication.assumptions
+		return `by <a href="${get_property_url(assumption, type)}">definition</a>`
+	}
+
 	return `by <a href="/${type}-implication/${implication.id}">this result</a>`
 }
 

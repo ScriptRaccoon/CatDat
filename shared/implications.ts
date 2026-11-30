@@ -7,6 +7,7 @@ export type NormalizedImplication = {
 	assumptions: Set<string>
 	conclusion: string
 	associated_assumptions?: Partial<Record<string, Set<string>>>
+	is_requirement?: true
 }
 
 /**
@@ -45,6 +46,7 @@ function normalize_implications(
 			{
 				id: string
 				is_equivalence: 0 | 1
+				is_requirement: 0 | 1
 				assumptions: string
 				conclusions: string
 				associated_assumptions: string
@@ -53,6 +55,7 @@ function normalize_implications(
 			`SELECT
 				id,
 				is_equivalence,
+				is_requirement,
 				assumptions,
 				conclusions,
 				associated_assumptions
@@ -82,6 +85,8 @@ function normalize_implications(
 			if (has_associated_assumptions) {
 				implication.associated_assumptions = associated_assumptions
 			}
+
+			if (impl.is_requirement) implication.is_requirement = true
 
 			implications.push(implication)
 		}

@@ -43,7 +43,7 @@ export function fetch_implication_list(
 				conclusions,
 				associated_assumptions
 			FROM implications_view
-			WHERE type = ? AND is_undecidable = ?
+			WHERE type = ? AND is_undecidable = ? AND is_requirement = FALSE
 			AND (
 				? IS NULL
 				OR EXISTS (SELECT 1 FROM json_each(conclusions) WHERE value = ?)
