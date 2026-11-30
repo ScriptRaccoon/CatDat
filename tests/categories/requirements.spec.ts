@@ -67,3 +67,27 @@ test('a requirement in an inconsistency proof links to the property page', async
 		'/category-property/CIP'
 	)
 })
+
+test('user can see the requirements of a category property', async ({ page }) => {
+	const requirements = page
+		.locator('strong:has-text("Requires") + span')
+		.getByRole('link')
+
+	await page.goto('/category-property/CIP')
+	await expect(requirements).toHaveText(['coproducts', 'products', 'zero morphisms'])
+
+	await page.goto('/category-property/CSP')
+	await expect(requirements).toHaveText(['coproducts', 'products', 'zero morphisms'])
+
+	await page.goto('/category-property/equalizers_of_cokernel_pairs')
+	await expect(requirements).toHaveText(['cokernel pairs'])
+
+	await page.goto('/category-property/coequalizers_of_kernel_pairs')
+	await expect(requirements).toHaveText(['kernel pairs'])
+
+	await page.goto('/category-property/complete')
+	await expect(requirements).toHaveCount(0)
+
+	await page.goto('/category-property/regular')
+	await expect(requirements).toHaveCount(0)
+})

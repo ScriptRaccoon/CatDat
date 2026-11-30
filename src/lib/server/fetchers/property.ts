@@ -50,6 +50,18 @@ export function fetch_property(type: StructureType, id: string) {
 
 	const subcategory_inheritance = fetch_subcategory_inheritance(type, id)
 
+	const requirements = db
+		.prepare<[StructureType, string], string>(
+			`SELECT DISTINCT c.property_id
+			FROM implications i
+			INNER JOIN assumptions a ON a.implication_id = i.id
+			INNER JOIN conclusions c ON c.implication_id = i.id
+			WHERE i.type = ? AND i.is_requirement = TRUE AND a.property_id = ?
+			ORDER BY lower(c.property_id)`
+		)
+		.pluck()
+		.all(type, id)
+
 	const relevant_implications = fetch_implication_list(type, {
 		is_undecidable: false,
 		property_id: id
@@ -105,6 +117,7 @@ export function fetch_property(type: StructureType, id: string) {
 		type,
 		property,
 		related_properties,
+		requirements,
 		tags,
 		subcategory_inheritance,
 		examples,
