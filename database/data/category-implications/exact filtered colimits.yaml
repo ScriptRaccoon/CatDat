@@ -7,8 +7,7 @@
   conclusions:
     - filtered colimits
     - finitely complete
-  proof: This holds by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: exact_filtered_colimits_monos
   assumptions:
@@ -26,7 +25,7 @@
   conclusions:
     - filtered colimits
     - finite products
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: exact_includes_cartesian_filtered_colimits
   assumptions:
@@ -65,7 +64,7 @@
     - filtered-colimit-stable monomorphisms
   conclusions:
     - filtered colimits
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: filtered_monos_trivial
   assumptions:
@@ -100,8 +99,7 @@
     - coproducts
     - products
     - zero morphisms
-  proof: This is true by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: CIP_binary_CIP
   assumptions:
@@ -117,8 +115,7 @@
     - binary coproducts
     - binary products
     - zero morphisms
-  proof: This is true by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: binary_CIP_finite-coproduct-stable_monos
   assumptions:
@@ -156,14 +153,14 @@
     - coproduct-stable monomorphisms
   conclusions:
     - coproducts
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: finite-coproduct-stable_monos_assumption
   assumptions:
     - finite-coproduct-stable monomorphisms
   conclusions:
     - finite coproducts
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: finite-coproduct-stable_monos_trivial
   assumptions:

@@ -99,7 +99,7 @@
     - coequalizers of kernel pairs
   conclusions:
     - kernel pairs
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: kernel_pairs_coequalizers_implies_Cauchy-complete
   assumptions:

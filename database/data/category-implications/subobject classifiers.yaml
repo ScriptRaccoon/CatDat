@@ -5,8 +5,7 @@
     - subobject classifier
   conclusions:
     - finitely complete
-  proof: This holds by definition of a subobject classifier. We assume that finite limits exist.
-  check_redundancy: false
+  is_requirement: true
 
 - id: subobject_classifier_consequence
   assumptions:
@@ -51,7 +50,7 @@
     - regular subobject classifier
   conclusions:
     - finitely complete
-  proof: This holds by definition of a regular subobject classifier. We assume that finite limits exist.
+  is_requirement: true
 
 - id: regular_subobjects_suffice
   assumptions:

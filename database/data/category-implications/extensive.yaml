@@ -1,5 +1,26 @@
 # results on extensive categories
 
+- id: extensive_assumption
+  assumptions:
+    - extensive
+  conclusions:
+    - finite coproducts
+  is_requirement: true
+
+- id: countably_extensive_assumption
+  assumptions:
+    - countably extensive
+  conclusions:
+    - countable coproducts
+  is_requirement: true
+
+- id: infinitary_extensive_assumption
+  assumptions:
+    - infinitary extensive
+  conclusions:
+    - coproducts
+  is_requirement: true
+
 - id: extensive_characterization
   assumptions:
     - extensive
@@ -15,7 +36,7 @@
   conclusions:
     - pullback-stable countable coproducts
     - disjoint finite coproducts
-  proof: This follows from <a href="/content/extensive-characterization">this proposition</a>, applied to $\kappa = \aleph_1$. Here, we use that disjointness of binary coproducts implies disjointness of countable coproducts, by the argument in the proof of <a href="/category-implication/disjoint_coproducts_equivalence">this result</a>, which works verbatim for countable families.
+  proof: This follows from <a href="/content/extensive-characterization">this proposition</a>, applied to $\kappa = \aleph_1$. Here, we use that disjointness of binary coproducts implies disjointness of countable coproducts, by the argument in the proof of <a href="/category-implication/disjoint_coproducts_criterion">this result</a>, which works verbatim for countable families.
   is_equivalence: true
 
 - id: infinitary_extensive_characterization

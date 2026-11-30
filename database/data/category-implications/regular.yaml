@@ -15,7 +15,7 @@
     - pullback-stable regular epimorphisms
   conclusions:
     - pullbacks
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: stable_regular_epis_finite_products
   assumptions:

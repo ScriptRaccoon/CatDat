@@ -5,8 +5,7 @@
     - cartesian closed
   conclusions:
     - finite products
-  proof: This holds by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: lcc_consequence
   assumptions:

@@ -1,5 +1,12 @@
 # results on products and powers
 
+- id: epic_product_projections_assumption
+  assumptions:
+    - epic product projections
+  conclusions:
+    - binary products
+  is_requirement: true
+
 - id: products_include_powers
   assumptions:
     - products

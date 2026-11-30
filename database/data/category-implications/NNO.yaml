@@ -5,14 +5,14 @@
     - parametrized natural numbers object
   conclusions:
     - finite products
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: nno_assumption
   assumptions:
     - natural numbers object
   conclusions:
     - terminal object
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: parametrized_nno_implies_nno
   assumptions:
