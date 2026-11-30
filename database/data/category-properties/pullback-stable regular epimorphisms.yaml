@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/stability+under+pullback
 dual: pushout-stable regular monomorphisms
 invariant_under_equivalences: true
 
+requires:
+  - pullbacks
+
 related:
   - regular
   - finite-product-stable epimorphisms

@@ -5,6 +5,10 @@ nlab_link: null
 dual: unital
 invariant_under_equivalences: true
 
+requires:
+  - finitely cocomplete
+  - pointed
+
 related:
   - co-Malcev
   - binary CIP

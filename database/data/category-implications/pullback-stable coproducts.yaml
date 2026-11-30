@@ -1,33 +1,5 @@
 # results on pullback-stable coproducts
 
-- id: pullback-stable_coproducts_assumption
-  assumptions:
-    - pullback-stable coproducts
-  conclusions:
-    - coproducts
-  is_requirement: true
-
-- id: pullback-stable_countable_coproducts_assumption
-  assumptions:
-    - pullback-stable countable coproducts
-  conclusions:
-    - countable coproducts
-  is_requirement: true
-
-- id: pullback-stable_finite_coproducts_assumption
-  assumptions:
-    - pullback-stable finite coproducts
-  conclusions:
-    - finite coproducts
-  is_requirement: true
-
-- id: pullback-stable_binary_coproducts_assumption
-  assumptions:
-    - pullback-stable binary coproducts
-  conclusions:
-    - binary coproducts
-  is_requirement: true
-
 - id: pullback-stable_coproducts_countable
   assumptions:
     - pullback-stable coproducts

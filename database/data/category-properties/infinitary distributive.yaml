@@ -5,6 +5,10 @@ nlab_link: https://ncatlab.org/nlab/show/distributive+category
 dual: infinitary codistributive
 invariant_under_equivalences: true
 
+requires:
+  - coproducts
+  - finite products
+
 related:
   - distributive
   - countably distributive

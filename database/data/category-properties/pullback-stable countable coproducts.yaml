@@ -8,6 +8,9 @@ invariant_under_equivalences: true
 keywords:
   - universal countable coproducts
 
+requires:
+  - countable coproducts
+
 related:
   - pullback-stable finite coproducts
   - pullback-stable coproducts

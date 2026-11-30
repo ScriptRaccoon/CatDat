@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/image#AsEqualizer
 dual: coequalizers of kernel pairs
 invariant_under_equivalences: true
 
+requires:
+  - cokernel pairs
+
 related:
   - coquotients of cocongruences
   - coreflexive equalizers

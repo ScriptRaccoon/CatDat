@@ -1,12 +1,5 @@
 # results on Malcev and unital categories
 
-- id: malcev_condition
-  assumptions:
-    - Malcev
-  conclusions:
-    - finitely complete
-  is_requirement: true
-
 - id: malcev_thin_condition
   assumptions:
     - finitely complete
@@ -96,11 +89,3 @@
     where $u_i^*(M)$ denotes the pullback of $M$ along $u_i$.
 
     Now let $X$ be an object. The morphisms $(\id_X,0), (0,\id_X) : X \rightrightarrows X \times X$ are jointly epimorphic. The diagonal $\Delta : X \to X \times X$ is a regular monomorphism, namely the equalizer of the two projections $X \times X \rightrightarrows X$, and $0 \to X \times X$ is a regular monomorphism, namely the equalizer of $\id_{X \times X}$ and $0$. We claim that both have the same pullback $0 \to X$ along $(\id_X,0)$. Indeed, for morphisms $s,t : T \rightrightarrows X$ we have $(\id_X,0) \circ t = \Delta \circ s$ if and only if $(t,0) = (s,s)$, which means $s = t = 0$. And $(\id_X,0) \circ t = (t,0)$ factors through $0$ if and only if $t = 0$. By symmetry, both also have the pullback $0 \to X$ along $(0,\id_X)$. Hence, they represent the same regular subobject of $X \times X$, and in particular $X \cong 0$.
-
-- id: unital_assumptions
-  assumptions:
-    - unital
-  conclusions:
-    - finitely complete
-    - pointed
-  is_requirement: true

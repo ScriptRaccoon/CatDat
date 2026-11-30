@@ -1,12 +1,5 @@
 # results on total categories
 
-- id: total_loc_ess_small
-  assumptions:
-    - total
-  conclusions:
-    - locally essentially small
-  is_requirement: true
-
 - id: total_cocomplete
   assumptions:
     - total

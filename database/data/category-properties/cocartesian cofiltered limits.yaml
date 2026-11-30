@@ -10,6 +10,10 @@ nlab_link: null
 dual: cartesian filtered colimits
 invariant_under_equivalences: true
 
+requires:
+  - cofiltered limits
+  - finite coproducts
+
 related:
   - exact cofiltered limits
 

@@ -5,6 +5,10 @@ nlab_link: null
 dual: countably codistributive
 invariant_under_equivalences: true
 
+requires:
+  - countable coproducts
+  - finite products
+
 related:
   - distributive
   - infinitary distributive

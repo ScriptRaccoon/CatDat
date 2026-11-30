@@ -9,6 +9,9 @@ nlab_link: https://ncatlab.org/nlab/show/subobject+classifier
 dual: regular quotient object classifier
 invariant_under_equivalences: true
 
+requires:
+  - finitely complete
+
 related:
   - subobject classifier
   - quasitopos

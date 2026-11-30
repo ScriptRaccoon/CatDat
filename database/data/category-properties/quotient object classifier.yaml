@@ -9,6 +9,9 @@ nlab_link: https://ncatlab.org/nlab/show/quotient+object+coclassifier
 dual: subobject classifier
 invariant_under_equivalences: true
 
+requires:
+  - finitely cocomplete
+
 related:
   - regular quotient object classifier
   - elementary cotopos

@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/cocartesian+coclosed+category
 dual: cartesian closed
 invariant_under_equivalences: true
 
+requires:
+  - finite coproducts
+
 related:
   - locally cocartesian coclosed
   - elementary cotopos

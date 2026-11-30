@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/stability+under+pushout
 dual: pullback-stable regular epimorphisms
 invariant_under_equivalences: true
 
+requires:
+  - pushouts
+
 related:
   - coregular
   - finite-coproduct-stable monomorphisms

@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/normal+monomorphism
 dual: conormal
 invariant_under_equivalences: true
 
+requires:
+  - zero morphisms
+
 related:
   - mono-regular
   - kernels

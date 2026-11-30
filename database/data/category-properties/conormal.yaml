@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/normal+epimorphism
 dual: normal
 invariant_under_equivalences: true
 
+requires:
+  - zero morphisms
+
 related:
   - epi-regular
   - cokernels

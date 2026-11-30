@@ -8,6 +8,9 @@ nlab_link: null
 dual: filtered-colimit-stable monomorphisms
 invariant_under_equivalences: true
 
+requires:
+  - cofiltered limits
+
 related:
   - exact cofiltered limits
   - product-stable epimorphisms

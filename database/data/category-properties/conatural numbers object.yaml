@@ -10,6 +10,9 @@ nlab_link: null
 dual: natural numbers object
 invariant_under_equivalences: true
 
+requires:
+  - initial object
+
 related:
   - coparametrized conatural numbers object
   - elementary cotopos

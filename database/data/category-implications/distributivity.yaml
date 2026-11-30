@@ -1,29 +1,5 @@
 # results on distributive categories
 
-- id: infinitary_distributive_assumption
-  assumptions:
-    - infinitary distributive
-  conclusions:
-    - coproducts
-    - finite products
-  is_requirement: true
-
-- id: countably_distributive_assumption
-  assumptions:
-    - countably distributive
-  conclusions:
-    - countable coproducts
-    - finite products
-  is_requirement: true
-
-- id: distributive_assumption
-  assumptions:
-    - distributive
-  conclusions:
-    - finite coproducts
-    - finite products
-  is_requirement: true
-
 - id: infinitary_distributive_trivial
   assumptions:
     - infinitary distributive

@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 
 test('a requirement has no implication page', async ({ page }) => {
-	const response = await page.goto('/category-implication/ccc_condition')
+	const response = await page.goto(
+		'/category-implication/requirements_category_cartesian_closed'
+	)
 
 	expect(response?.status()).toBe(404)
 })

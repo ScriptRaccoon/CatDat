@@ -13,6 +13,9 @@ invariant_under_equivalences: true
 keywords:
   - co-Maltsev
 
+requires:
+  - finitely cocomplete
+
 related:
   - counital
 

@@ -8,6 +8,9 @@ nlab_link: null
 dual: disjoint coproducts
 invariant_under_equivalences: true
 
+requires:
+  - products
+
 related:
   - epic product projections
   - disjoint finite products

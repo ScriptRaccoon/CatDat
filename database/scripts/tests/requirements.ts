@@ -1,36 +1,64 @@
 import { db } from './db'
 import { type StructureType } from '#shared/config.ts'
-import { capitalize, devlog, remove_underscores } from '#shared/utils.ts'
+import {
+	are_equal_sets,
+	capitalize,
+	devlog,
+	parse_json_set,
+	remove_underscores
+} from '#shared/utils.ts'
 
 /**
- * Tests that no property lists one of its requirements, including the dualized
- * ones, as a related property, since the property page shows them already.
+ * Tests that the requirements of the dual of a property
+ * are the duals of the requirements of the property.
  */
-export function test_requirements_not_related(type: StructureType) {
-	const overlaps = db
-		.prepare<[StructureType], { property_id: string; requirement: string }>(
-			`SELECT DISTINCT r.property_id, r.related_property_id AS requirement
-			FROM related_properties r
-			INNER JOIN assumptions a
-			ON a.property_id = r.property_id AND a.type = r.type
-			INNER JOIN implications i
-			ON i.id = a.implication_id AND i.is_requirement = TRUE
-			INNER JOIN conclusions c
-			ON c.implication_id = i.id AND c.property_id = r.related_property_id
-			WHERE r.type = ?
-			ORDER BY lower(r.property_id), lower(r.related_property_id)`
+export function test_dual_requirements(type: StructureType) {
+	const properties = db
+		.prepare<
+			[StructureType],
+			{ id: string; dual: string | null; requirements: string }
+		>(
+			`SELECT
+				p.id,
+				p.dual_property_id AS dual,
+				(
+					SELECT json_group_array(c.property_id)
+					FROM implications i
+					INNER JOIN assumptions a ON a.implication_id = i.id
+					INNER JOIN conclusions c ON c.implication_id = i.id
+					WHERE
+						i.is_requirement = TRUE
+						AND a.property_id = p.id
+						AND i.type = p.type
+				) AS requirements
+			FROM properties p
+			WHERE p.type = ?`
 		)
 		.all(type)
 
-	if (overlaps.length) {
-		const lines = overlaps.map(
-			({ property_id, requirement }) =>
-				`❌ Property ${property_id} lists its requirement ${requirement} as related`
-		)
-		throw new Error(lines.join('\n'))
+	const duals: Record<string, string | null> = {}
+	const requirements: Record<string, Set<string>> = {}
+
+	for (const property of properties) {
+		duals[property.id] = property.dual
+		requirements[property.id] = parse_json_set(property.requirements)
 	}
 
-	devlog(
-		`✅ ${capitalize(remove_underscores(type))} properties do not list their requirements as related`
-	)
+	const errors: string[] = []
+
+	for (const { id, dual } of properties) {
+		if (!dual) continue
+
+		const expected = new Set([...requirements[id]].map((q) => duals[q]))
+
+		if (!are_equal_sets(expected, requirements[dual])) {
+			errors.push(
+				`❌ The requirements of ${dual} are not the duals of the requirements of ${id}`
+			)
+		}
+	}
+
+	if (errors.length) throw new Error(errors.join('\n'))
+
+	devlog(`✅ ${capitalize(remove_underscores(type))} properties have dual requirements`)
 }

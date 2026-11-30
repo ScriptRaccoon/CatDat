@@ -12,6 +12,9 @@ nlab_link: null
 dual: countably coextensive
 invariant_under_equivalences: true
 
+requires:
+  - countable coproducts
+
 related:
   - disjoint finite coproducts
   - pullback-stable countable coproducts

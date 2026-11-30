@@ -8,6 +8,9 @@ invariant_under_equivalences: true
 keywords:
   - couniversal products
 
+requires:
+  - products
+
 related:
   - pushout-stable finite products
   - pushout-stable countable products

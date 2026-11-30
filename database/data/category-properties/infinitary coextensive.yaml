@@ -12,6 +12,9 @@ nlab_link: null
 dual: infinitary extensive
 invariant_under_equivalences: true
 
+requires:
+  - products
+
 related:
   - coextensive
   - disjoint products

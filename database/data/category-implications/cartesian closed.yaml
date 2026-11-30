@@ -1,12 +1,5 @@
 # results on cartesian closed categories and locally cartesian closed categories
 
-- id: ccc_condition
-  assumptions:
-    - cartesian closed
-  conclusions:
-    - finite products
-  is_requirement: true
-
 - id: lcc_consequence
   assumptions:
     - locally cartesian closed

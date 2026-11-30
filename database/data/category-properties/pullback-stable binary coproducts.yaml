@@ -7,6 +7,9 @@ invariant_under_equivalences: true
 keywords:
   - universal binary coproducts
 
+requires:
+  - binary coproducts
+
 related:
   - pullback-stable finite coproducts
   - pullback-stable coproducts

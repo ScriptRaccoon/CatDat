@@ -14,6 +14,9 @@ nlab_link: null
 dual: finite-coproduct-stable monomorphisms
 invariant_under_equivalences: true
 
+requires:
+  - finite products
+
 related:
   - product-stable epimorphisms
   - pullback-stable regular epimorphisms

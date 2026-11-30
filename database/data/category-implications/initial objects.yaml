@@ -11,13 +11,6 @@
   is_equivalence: true
   check_redundancy: false
 
-- id: strict_initial_consequence
-  assumptions:
-    - strict initial object
-  conclusions:
-    - initial object
-  is_requirement: true
-
 - id: strict_initial_trivial
   assumptions:
     - pointed
@@ -25,14 +18,6 @@
   conclusions:
     - trivial
   proof: If $0$ is the zero object, then for every object $A$ the unique morphism $A \to 0$ is an isomorphism by assumption.
-
-- id: quasi_pointed_consequence
-  assumptions:
-    - quasi-pointed
-  conclusions:
-    - initial object
-    - terminal object
-  is_requirement: true
 
 - id: pointed_quasi_pointed
   assumptions:

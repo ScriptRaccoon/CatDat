@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/cartesian+closed+category
 dual: cocartesian coclosed
 invariant_under_equivalences: true
 
+requires:
+  - finite products
+
 related:
   - locally cartesian closed
   - elementary topos

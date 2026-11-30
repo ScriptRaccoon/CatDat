@@ -5,6 +5,10 @@ nlab_link: https://ncatlab.org/nlab/show/unital+category
 dual: counital
 invariant_under_equivalences: true
 
+requires:
+  - finitely complete
+  - pointed
+
 related:
   - Malcev
   - binary CSP
