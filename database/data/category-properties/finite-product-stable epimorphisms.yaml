@@ -16,7 +16,6 @@ invariant_under_equivalences: true
 
 related:
   - product-stable epimorphisms
-  - finite products
   - pullback-stable regular epimorphisms
 
 tags:

@@ -5,7 +5,6 @@ nlab_link: https://ncatlab.org/nlab/show/coreflective+subcategory
 invariant_under_equivalences: true
 dual: reflector
 related:
-  - right adjoint
   - right-invertible
 
 tags:

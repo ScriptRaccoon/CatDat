@@ -13,8 +13,6 @@ invariant_under_equivalences: true
 
 related:
   - cocartesian cofiltered limits
-  - cofiltered limits
-  - finitely cocomplete
   - cofiltered-limit-stable epimorphisms
   - product-stable epimorphisms
 

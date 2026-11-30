@@ -16,7 +16,6 @@ invariant_under_equivalences: true
 related:
   - conatural numbers object
   - elementary cotopos
-  - finite coproducts
 
 tags:
   - topos theory

@@ -15,7 +15,6 @@ invariant_under_equivalences: true
 related:
   - disjoint finite products
   - pushout-stable countable products
-  - countable products
   - countably codistributive
   - coextensive
   - infinitary coextensive

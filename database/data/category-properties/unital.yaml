@@ -7,8 +7,6 @@ invariant_under_equivalences: true
 
 related:
   - Malcev
-  - finitely complete
-  - pointed
   - binary CSP
 
 tags:

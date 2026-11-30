@@ -8,8 +8,6 @@ invariant_under_equivalences: true
 related:
   - codistributive
   - infinitary codistributive
-  - finite coproducts
-  - countable products
 
 tags:
   - limit–colimit interaction

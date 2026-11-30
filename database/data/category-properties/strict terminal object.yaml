@@ -6,7 +6,6 @@ dual: strict initial object
 invariant_under_equivalences: true
 
 related:
-  - terminal object
   - co-quasi-pointed
   - codistributive
   - pushout-stable finite products

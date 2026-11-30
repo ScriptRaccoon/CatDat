@@ -13,7 +13,6 @@ invariant_under_equivalences: true
 related:
   - coparametrized conatural numbers object
   - elementary cotopos
-  - initial object
 
 tags:
   - topos theory

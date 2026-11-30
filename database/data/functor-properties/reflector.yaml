@@ -5,7 +5,6 @@ nlab_link: https://ncatlab.org/nlab/show/reflective+subcategory
 invariant_under_equivalences: true
 dual: coreflector
 related:
-  - left adjoint
   - right-invertible
 
 tags:

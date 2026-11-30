@@ -13,9 +13,6 @@ keywords:
   - coproducts inject into products
 
 related:
-  - coproducts
-  - products
-  - zero morphisms
   - binary CIP
   - infinitary biproducts
   - filtered-colimit-stable monomorphisms
