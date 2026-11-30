@@ -10,6 +10,9 @@ nlab_link: null
 dual: extensive
 invariant_under_equivalences: true
 
+requires:
+  - finite products
+
 related:
   - disjoint finite products
   - pushout-stable finite products

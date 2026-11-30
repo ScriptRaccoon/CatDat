@@ -11,6 +11,10 @@ nlab_link: https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits
 dual: exact cofiltered limits
 invariant_under_equivalences: true
 
+requires:
+  - filtered colimits
+  - finitely complete
+
 related:
   - cartesian filtered colimits
   - filtered-colimit-stable monomorphisms

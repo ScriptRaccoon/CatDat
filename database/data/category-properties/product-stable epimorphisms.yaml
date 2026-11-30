@@ -10,6 +10,9 @@ invariant_under_equivalences: true
 keywords:
   - AB4*
 
+requires:
+  - products
+
 related:
   - finite-product-stable epimorphisms
   - exact cofiltered limits

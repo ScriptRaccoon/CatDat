@@ -16,6 +16,9 @@ nlab_link: https://ncatlab.org/nlab/show/cototal+category
 dual: total
 invariant_under_equivalences: true
 
+requires:
+  - locally essentially small
+
 related:
   - cocomplete
   - complete

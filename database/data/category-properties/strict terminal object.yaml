@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/strict+terminal+object
 dual: strict initial object
 invariant_under_equivalences: true
 
+requires:
+  - terminal object
+
 related:
   - co-quasi-pointed
   - codistributive

@@ -13,6 +13,9 @@ invariant_under_equivalences: true
 keywords:
   - NNO
 
+requires:
+  - terminal object
+
 related:
   - parametrized natural numbers object
   - elementary topos

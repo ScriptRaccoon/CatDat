@@ -8,6 +8,9 @@ nlab_link: null
 dual: monic coproduct inclusions
 invariant_under_equivalences: true
 
+requires:
+  - binary products
+
 related:
   - disjoint finite products
   - disjoint products

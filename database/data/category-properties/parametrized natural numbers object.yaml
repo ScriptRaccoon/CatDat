@@ -19,6 +19,9 @@ invariant_under_equivalences: true
 keywords:
   - parametrized NNO
 
+requires:
+  - finite products
+
 related:
   - natural numbers object
   - elementary topos

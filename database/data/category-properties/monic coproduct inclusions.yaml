@@ -10,6 +10,9 @@ invariant_under_equivalences: true
 keywords:
   - monic coproduct injections
 
+requires:
+  - binary coproducts
+
 related:
   - disjoint finite coproducts
   - disjoint coproducts

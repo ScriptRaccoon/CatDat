@@ -7,6 +7,9 @@ invariant_under_equivalences: true
 keywords:
   - couniversal binary products
 
+requires:
+  - binary products
+
 related:
   - pushout-stable finite products
   - pushout-stable products

@@ -12,6 +12,9 @@ nlab_link: https://ncatlab.org/nlab/show/extensive+category
 dual: coextensive
 invariant_under_equivalences: true
 
+requires:
+  - finite coproducts
+
 related:
   - disjoint finite coproducts
   - pullback-stable finite coproducts

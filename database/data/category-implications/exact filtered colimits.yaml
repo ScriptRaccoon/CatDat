@@ -1,14 +1,6 @@
 # results on exact filtered colimits, cartesian filtered colimits,
 # filtered-colimit-stable monomorphisms, and the dual notions
 
-- id: exact_filtered_colimits_condition
-  assumptions:
-    - exact filtered colimits
-  conclusions:
-    - filtered colimits
-    - finitely complete
-  is_requirement: true
-
 - id: exact_filtered_colimits_monos
   assumptions:
     - exact filtered colimits
@@ -18,14 +10,6 @@
     This is because $f : X \longrightarrow Y$ is a monomorphism iff the diagram
     $$\begin{CD} X @>{\id}>> X \\ @V{\id}VV @VV{f}V \\ X @>>{f}> Y \end{CD}$$
     is a pullback, and if a functor preserves finite limits, it preserves pullbacks in particular.
-
-- id: cartesian_filtered_colimits_condition
-  assumptions:
-    - cartesian filtered colimits
-  conclusions:
-    - filtered colimits
-    - finite products
-  is_requirement: true
 
 - id: exact_includes_cartesian_filtered_colimits
   assumptions:
@@ -59,13 +43,6 @@
     - cocartesian cofiltered limits
   proof: 'Let $\C$ be an extensive category with cofiltered limits and a terminal object. Then the coproduct functor $\C \times \C \cong \C/1 \times \C/1 \to \C/(1+1)$ is an equivalence. The forgetful functor $\C/A \to \C$ creates connected limits, and hence preserves cofiltered limits. For every $X \in \C$ the functor $(X,-) : \C \to \C \times \C$ also preserves cofiltered limits. The composition of these functors is $X \sqcup - : \C \to \C$ and therefore also preserves cofiltered limits.'
 
-- id: filtered_monos_assumption
-  assumptions:
-    - filtered-colimit-stable monomorphisms
-  conclusions:
-    - filtered colimits
-  is_requirement: true
-
 - id: filtered_monos_trivial
   assumptions:
     - filtered colimits
@@ -92,30 +69,12 @@
 
     Choose $i_0, i_1 \in \I$ such that $D$ is constant after $i_0$ and $E$ is constant after $i_1$. Then $u_{i_0}$ and $v_{i_1}$ are isomorphisms. Since $\I$ is sifted, there are morphisms $a : i_0 \to i$ and $b : i_1 \to i$ in $\I$. Then $u_i = u_{i_0} \circ D(a)^{-1}$ and $v_i = v_{i_1} \circ E(b)^{-1}$ are isomorphisms. Since $\colim(\alpha) \circ u_i = v_i \circ \alpha_i$, we conclude that $\colim(\alpha) = v_i \circ \alpha_i \circ u_i^{-1}$ is a monomorphism.
 
-- id: CIP_assumption
-  assumptions:
-    - CIP
-  conclusions:
-    - coproducts
-    - products
-    - zero morphisms
-  is_requirement: true
-
 - id: CIP_binary_CIP
   assumptions:
     - CIP
   conclusions:
     - binary CIP
   proof: For all objects $X,Y$ the canonical morphism $X \sqcup Y \to X \times Y$ is the canonical morphism from the definition of CIP for the family $(X,Y)$, hence a monomorphism.
-
-- id: binary_CIP_assumption
-  assumptions:
-    - binary CIP
-  conclusions:
-    - binary coproducts
-    - binary products
-    - zero morphisms
-  is_requirement: true
 
 - id: binary_CIP_finite-coproduct-stable_monos
   assumptions:
@@ -147,20 +106,6 @@
     Let $(f_i : X_i \to Y_i)_{i \in I}$ be a family of monomorphisms. Consider the commutative diagram
     $$\begin{CD} {\textstyle \coprod_{i \in I} X_i} @>{\alpha_X}>> {\textstyle \prod_{i \in I} X_i} \\ @V{\coprod_{i \in I} f_i}VV @VV{\prod_{i \in I} f_i}V \\ {\textstyle \coprod_{i \in I} Y_i} @>>{\alpha_Y}> {\textstyle \prod_{i \in I} Y_i,} \end{CD}$$
     where $\alpha_X$ and $\alpha_Y$ are the canonical morphisms. The composite along the top and right is a monomorphism, since $\alpha_X$ is a monomorphism by assumption and products of monomorphisms are monomorphisms. Hence, $\coprod_{i \in I} f_i$ is a monomorphism.
-
-- id: coproduct-stable_monos_assumption
-  assumptions:
-    - coproduct-stable monomorphisms
-  conclusions:
-    - coproducts
-  is_requirement: true
-
-- id: finite-coproduct-stable_monos_assumption
-  assumptions:
-    - finite-coproduct-stable monomorphisms
-  conclusions:
-    - finite coproducts
-  is_requirement: true
 
 - id: finite-coproduct-stable_monos_trivial
   assumptions:

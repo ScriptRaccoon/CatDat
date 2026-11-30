@@ -5,6 +5,10 @@ nlab_link: null
 dual: quasi-pointed
 invariant_under_equivalences: true
 
+requires:
+  - initial object
+  - terminal object
+
 related:
   - pointed
   - strict terminal object

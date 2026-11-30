@@ -1,19 +1,5 @@
 # results on (parametrized) natural numbers objects
 
-- id: parametrized_nno_assumption
-  assumptions:
-    - parametrized natural numbers object
-  conclusions:
-    - finite products
-  is_requirement: true
-
-- id: nno_assumption
-  assumptions:
-    - natural numbers object
-  conclusions:
-    - terminal object
-  is_requirement: true
-
 - id: parametrized_nno_implies_nno
   assumptions:
     - parametrized natural numbers object

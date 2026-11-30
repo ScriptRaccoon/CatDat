@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/cokernel
 dual: kernels
 invariant_under_equivalences: true
 
+requires:
+  - zero morphisms
+
 related:
   - coequalizers
   - conormal

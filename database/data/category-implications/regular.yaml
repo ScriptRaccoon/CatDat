@@ -10,13 +10,6 @@
   proof: This is the definition of a regular category.
   is_equivalence: true
 
-- id: pullback-stable-requires-pullbacks
-  assumptions:
-    - pullback-stable regular epimorphisms
-  conclusions:
-    - pullbacks
-  is_requirement: true
-
 - id: stable_regular_epis_finite_products
   assumptions:
     - pullback-stable regular epimorphisms

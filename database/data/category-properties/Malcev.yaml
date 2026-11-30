@@ -11,6 +11,9 @@ invariant_under_equivalences: true
 keywords:
   - Maltsev
 
+requires:
+  - finitely complete
+
 related:
   - unital
 

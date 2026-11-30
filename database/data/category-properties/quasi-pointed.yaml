@@ -5,6 +5,10 @@ nlab_link: https://ncatlab.org/nlab/show/quasi-pointed+category
 dual: co-quasi-pointed
 invariant_under_equivalences: true
 
+requires:
+  - initial object
+  - terminal object
+
 related:
   - pointed
   - strict initial object

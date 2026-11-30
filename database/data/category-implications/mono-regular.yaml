@@ -7,13 +7,6 @@
     - balanced
   proof: Any regular monomorphism that is an epimorphism must be an isomorphism.
 
-- id: normal_condition
-  assumptions:
-    - normal
-  conclusions:
-    - zero morphisms
-  is_requirement: true
-
 - id: mono_regular_via_kernels
   assumptions:
     - normal

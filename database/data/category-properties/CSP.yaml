@@ -12,6 +12,11 @@ invariant_under_equivalences: true
 keywords:
   - coproducts surject onto products
 
+requires:
+  - coproducts
+  - products
+  - zero morphisms
+
 related:
   - binary CSP
   - infinitary biproducts

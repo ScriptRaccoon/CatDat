@@ -10,6 +10,9 @@ nlab_link: https://ncatlab.org/nlab/show/extensive+category
 dual: infinitary coextensive
 invariant_under_equivalences: true
 
+requires:
+  - coproducts
+
 related:
   - disjoint coproducts
   - pullback-stable coproducts

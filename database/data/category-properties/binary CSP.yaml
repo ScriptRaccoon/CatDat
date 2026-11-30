@@ -16,6 +16,11 @@ invariant_under_equivalences: true
 keywords:
   - binary coproducts surject onto products
 
+requires:
+  - binary coproducts
+  - binary products
+  - zero morphisms
+
 related:
   - CSP
   - unital

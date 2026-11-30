@@ -1,12 +1,5 @@
 # results on subobject classifiers and regular subobject classifiers
 
-- id: subobject_classifier_assumption
-  assumptions:
-    - subobject classifier
-  conclusions:
-    - finitely complete
-  is_requirement: true
-
 - id: subobject_classifier_consequence
   assumptions:
     - subobject classifier
@@ -44,13 +37,6 @@
   conclusions:
     - regular subobject classifier
   proof: This is obvious.
-
-- id: regular_subobject_classifier_assumption
-  assumptions:
-    - regular subobject classifier
-  conclusions:
-    - finitely complete
-  is_requirement: true
 
 - id: regular_subobjects_suffice
   assumptions:

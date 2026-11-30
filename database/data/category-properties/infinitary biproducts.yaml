@@ -15,6 +15,11 @@ keywords:
   - small biproducts
   - infinite direct sums
 
+requires:
+  - products
+  - coproducts
+  - zero morphisms
+
 related:
   - biproducts
   - CIP

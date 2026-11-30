@@ -1,26 +1,5 @@
 # results on extensive categories
 
-- id: extensive_assumption
-  assumptions:
-    - extensive
-  conclusions:
-    - finite coproducts
-  is_requirement: true
-
-- id: countably_extensive_assumption
-  assumptions:
-    - countably extensive
-  conclusions:
-    - countable coproducts
-  is_requirement: true
-
-- id: infinitary_extensive_assumption
-  assumptions:
-    - infinitary extensive
-  conclusions:
-    - coproducts
-  is_requirement: true
-
 - id: extensive_characterization
   assumptions:
     - extensive

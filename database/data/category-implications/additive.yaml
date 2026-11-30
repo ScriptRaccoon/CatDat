@@ -53,13 +53,6 @@
     - pullback-stable regular epimorphisms
   proof: In an abelian category, every epimorphism is regular, and epimorphisms are stable under pullbacks, see <a href="https://ncatlab.org/nlab/show/Categories+for+the+Working+Mathematician">Mac Lane</a>, Ch. VIII.
 
-- id: grothendieck_abelian_requirement
-  assumptions:
-    - Grothendieck abelian
-  conclusions:
-    - abelian
-  is_requirement: true
-
 - id: grothendieck_abelian_consequences
   assumptions:
     - Grothendieck abelian
@@ -104,13 +97,6 @@
 
     Remark: This result strengthens the well-known theorem (and is inspired by it) stating that the dual of a Grothendieck abelian category can only be Grothendieck abelian when it is trivial, which appears as exercise B on p. 116 in Freyd's book <i>Abelian categories</i>. Indeed, a Grothendieck abelian category is additive, balanced, and satisfies CIP (by <a href="/category-implication/CIP_criterion">this result</a>). If its dual is also Grothendieck abelian, it satisfies CSP as well, and hence has infinitary biproducts (by <a href="/category-implication/CIP_CSP_infinitary_biproducts">this result</a>).
 
-- id: split_abelian_requirement
-  assumptions:
-    - split abelian
-  conclusions:
-    - abelian
-  is_requirement: true
-
 - id: split_abelian_epis
   assumptions:
     - split abelian
@@ -125,24 +111,6 @@
   conclusions:
     - split abelian
   proof: 'Let $0 \to A \to B \xrightarrow{p} C \to 0$ be a short exact sequence. Since $p$ is a split epimorphism, the sequence splits by the splitting lemma.'
-
-- id: biproducts_definition_consequences
-  assumptions:
-    - biproducts
-  conclusions:
-    - finite coproducts
-    - finite products
-    - zero morphisms
-  is_requirement: true
-
-- id: infinitary_biproducts_assumption
-  assumptions:
-    - infinitary biproducts
-  conclusions:
-    - coproducts
-    - products
-    - zero morphisms
-  is_requirement: true
 
 - id: biproducts_binary_CIP
   assumptions:

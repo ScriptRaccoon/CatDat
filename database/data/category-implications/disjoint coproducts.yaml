@@ -1,19 +1,5 @@
 # results on disjoint coproducts and disjoint products
 
-- id: disjoint_coproducts_requirement
-  assumptions:
-    - disjoint coproducts
-  conclusions:
-    - coproducts
-  is_requirement: true
-
-- id: disjoint_coproducts_consequence
-  assumptions:
-    - disjoint finite coproducts
-  conclusions:
-    - finite coproducts
-  is_requirement: true
-
 - id: disjoint_coproducts_finite
   assumptions:
     - disjoint coproducts
@@ -40,13 +26,6 @@
   conclusions:
     - monic coproduct inclusions
   proof: This holds by definition.
-
-- id: monic_coproduct_inclusions_assumption
-  assumptions:
-    - monic coproduct inclusions
-  conclusions:
-    - binary coproducts
-  is_requirement: true
 
 - id: strongly_connected_monic_coproduct_inclusions
   assumptions:

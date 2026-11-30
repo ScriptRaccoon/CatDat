@@ -12,6 +12,9 @@ nlab_link: null
 dual: countably extensive
 invariant_under_equivalences: true
 
+requires:
+  - countable products
+
 related:
   - disjoint finite products
   - pushout-stable countable products

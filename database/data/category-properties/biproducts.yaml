@@ -16,6 +16,11 @@ invariant_under_equivalences: true
 keywords:
   - direct sums
 
+requires:
+  - finite coproducts
+  - finite products
+  - zero morphisms
+
 related:
   - infinitary biproducts
   - additive

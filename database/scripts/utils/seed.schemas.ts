@@ -106,17 +106,29 @@ export const category_yaml_schema = v.object({
 	)
 })
 
-export const property_yaml_schema = v.strictObject({
-	id: v.string(),
-	relation: v.string(),
-	description: v.string(),
-	nlab_link: v.nullable(v.string()),
-	dual: v.nullable(v.string()),
-	invariant_under_equivalences: v.boolean(),
-	keywords: v.optional(distinct_strings_schema),
-	related: distinct_strings_schema,
-	tags: v.pipe(distinct_strings_schema, v.minLength(1))
-})
+export const property_yaml_schema = v.pipe(
+	v.strictObject({
+		id: v.string(),
+		relation: v.string(),
+		description: v.string(),
+		nlab_link: v.nullable(v.string()),
+		dual: v.nullable(v.string()),
+		invariant_under_equivalences: v.boolean(),
+		keywords: v.optional(distinct_strings_schema),
+		requires: v.optional(v.pipe(distinct_strings_schema, v.minLength(1))),
+		related: distinct_strings_schema,
+		tags: v.pipe(distinct_strings_schema, v.minLength(1))
+	}),
+	v.check(
+		(property) => !property.requires?.includes(property.id),
+		'A property must not require itself.'
+	),
+	v.check(
+		(property) =>
+			are_disjoint([property.requires ?? [], property.related], (id) => id),
+		'Requirements must not be listed as related properties.'
+	)
+)
 
 export const implications_yaml_schema = v.array(
 	v.pipe(
@@ -127,11 +139,10 @@ export const implications_yaml_schema = v.array(
 			associated_assumptions: v.optional(
 				v.record(v.string(), distinct_strings_schema)
 			),
-			proof: v.optional(v.string()),
+			proof: v.string(),
 			is_equivalence: v.optional(v.literal(true)),
 			check_redundancy: v.optional(v.literal(false)),
-			is_undecidable: v.optional(v.literal(true)),
-			is_requirement: v.optional(v.literal(true))
+			is_undecidable: v.optional(v.literal(true))
 		}),
 		v.check(
 			(impl) =>
@@ -149,18 +160,6 @@ export const implications_yaml_schema = v.array(
 					impl.check_redundancy === undefined &&
 					impl.associated_assumptions === undefined),
 			`Undecidable implication must have exactly one assumption and one conclusion, and no further fields.`
-		),
-		v.check(
-			(impl) =>
-				impl.is_requirement
-					? impl.assumptions.length === 1 &&
-						impl.proof === undefined &&
-						!impl.is_equivalence &&
-						impl.check_redundancy === undefined &&
-						!impl.is_undecidable &&
-						impl.associated_assumptions === undefined
-					: impl.proof !== undefined,
-			`Requirement must have exactly one assumption and no further fields. Every other implication must have a proof.`
 		)
 	)
 )

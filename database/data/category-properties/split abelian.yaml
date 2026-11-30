@@ -13,6 +13,9 @@ nlab_link: https://ncatlab.org/nlab/show/split+exact+sequence
 dual: split abelian
 invariant_under_equivalences: true
 
+requires:
+  - abelian
+
 related:
   - all epimorphisms split
   - all monomorphisms split

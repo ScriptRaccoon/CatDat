@@ -14,6 +14,9 @@ nlab_link: null
 dual: finite-product-stable epimorphisms
 invariant_under_equivalences: true
 
+requires:
+  - finite coproducts
+
 related:
   - coproduct-stable monomorphisms
   - pushout-stable regular monomorphisms

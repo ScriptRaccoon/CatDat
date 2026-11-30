@@ -13,6 +13,9 @@ nlab_link: null
 dual: parametrized natural numbers object
 invariant_under_equivalences: true
 
+requires:
+  - finite coproducts
+
 related:
   - conatural numbers object
   - elementary cotopos

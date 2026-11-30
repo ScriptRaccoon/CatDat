@@ -20,13 +20,6 @@
     - right adjoint
   proof: This is the Special Adjoint Functor Theorem. The proof can be found, for example, at the <a href="https://ncatlab.org/nlab/show/adjoint+functor+theorem">nLab</a>, or in <a href="https://ncatlab.org/nlab/show/Categories+for+the+Working+Mathematician">Mac Lane</a>, Ch. V, Theorem 8.2.
 
-- id: reflector_requirement
-  assumptions:
-    - reflector
-  conclusions:
-    - left adjoint
-  is_requirement: true
-
 - id: reflector_consequences
   assumptions:
     - reflector

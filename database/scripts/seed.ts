@@ -17,6 +17,7 @@ import { check_schema } from './utils/schema'
 import { DATA_FOLDER, get_data_folders } from './utils/folders'
 import { REQUIREMENT_PROOF } from './utils/implications'
 import { record_addition, save_history } from '#shared/history.ts'
+import { encode_property_ID } from '#shared/property.utils.ts'
 
 const db = get_client({ readonly: false })
 
@@ -380,6 +381,24 @@ function seed_properties(type: StructureType) {
 		VALUES (?, ?, ?)`
 	)
 
+	const requirement_insert = db.prepare(
+		`INSERT INTO implications
+			(id, type, proof, is_requirement, check_redundancy)
+		VALUES (?, ?, ?, TRUE, FALSE)`
+	)
+
+	const assumption_insert = db.prepare(
+		`INSERT INTO assumptions
+			(implication_id, property_id, type)
+		VALUES (?, ?, ?)`
+	)
+
+	const conclusion_insert = db.prepare(
+		`INSERT INTO conclusions
+			(implication_id, property_id, type)
+		VALUES (?, ?, ?)`
+	)
+
 	function insert_property(property: v.InferOutput<typeof property_yaml_schema>) {
 		property_insert.run(
 			property.id,
@@ -403,6 +422,16 @@ function seed_properties(type: StructureType) {
 
 		for (const keyword of property.keywords ?? []) {
 			keyword_insert.run(property.id, type, keyword)
+		}
+
+		if (property.requires) {
+			const impl_id = `requirements_${type}_${encode_property_ID(property.id)}`
+			requirement_insert.run(impl_id, type, REQUIREMENT_PROOF)
+			assumption_insert.run(impl_id, property.id, type)
+
+			for (const requirement of property.requires) {
+				conclusion_insert.run(impl_id, requirement, type)
+			}
 		}
 	}
 
@@ -428,9 +457,8 @@ function seed_implications(type: StructureType) {
 
 	const implication_insert = db.prepare(
 		`INSERT INTO implications (
-	        id, type, proof, is_equivalence, check_redundancy, is_undecidable,
-			is_requirement
-		) VALUES (?, ?, ?, ?, ?, ?, ?)`
+	        id, type, proof, is_equivalence, check_redundancy, is_undecidable
+		) VALUES (?, ?, ?, ?, ?, ?)`
 	)
 
 	const assumption_insert = db.prepare(
@@ -458,11 +486,10 @@ function seed_implications(type: StructureType) {
 			implication_insert.run(
 				impl.id,
 				type,
-				impl.proof ?? REQUIREMENT_PROOF,
+				impl.proof,
 				impl.is_equivalence ? 1 : 0,
-				impl.check_redundancy === false || impl.is_requirement ? 0 : 1,
-				impl.is_undecidable ? 1 : 0,
-				impl.is_requirement ? 1 : 0
+				impl.check_redundancy === false ? 0 : 1,
+				impl.is_undecidable ? 1 : 0
 			)
 
 			for (const assumption of impl.assumptions) {

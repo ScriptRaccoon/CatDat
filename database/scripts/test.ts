@@ -19,7 +19,7 @@ import {
 } from './tests/properties'
 import { test_undecidable_implications } from './tests/undecidable-implications'
 import { test_adjoint_functor_relationships } from './tests/adjoint-functors'
-import { test_requirements_not_related } from './tests/requirements'
+import { test_dual_requirements } from './tests/requirements'
 
 /**
  * Test configuration for a structure type, see database/test-data/config.json.
@@ -63,7 +63,7 @@ function execute_tests() {
 			}
 
 			test_property_duals(type, config.properties_without_dual)
-			test_requirements_not_related(type)
+			test_dual_requirements(type)
 			test_decided_structures(type, config.decided_structures)
 			test_properties_of_selected_structures(type)
 			test_undecidable_implications(type)
