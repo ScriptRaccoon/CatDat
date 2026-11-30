@@ -24,7 +24,6 @@ satisfied_properties:
 
   - property: pointed
     proof: The trivial group is a zero object.
-    check_redundancy: false
 
   - property: essentially countable
     proof: The underlying set of a finite structure can be chosen to be a subset of $\IN$.

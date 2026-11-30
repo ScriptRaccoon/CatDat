@@ -27,6 +27,9 @@ satisfied_properties:
   - property: preadditive
     proof: This is vacuously true.
 
+  - property: binary products
+    proof: This is vacuously true.
+
   - property: binary CIP
     proof: This is vacuously true.
 

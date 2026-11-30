@@ -40,6 +40,11 @@ export function test_no_redundant_assignments() {
 function get_redundant_assignment_errors(type: StructureType): string[] {
 	const implications = get_normalized_implications(db, type)
 
+	// like the deduction, satisfied properties are not deduced from requirements
+	const implications_without_requirements = implications.filter(
+		(impl) => !impl.is_requirement
+	)
+
 	const structures = get_structures(db, type)
 
 	const assignments = get_property_assignments_by_deduction(db, structures, type)
@@ -56,7 +61,7 @@ function get_redundant_assignment_errors(type: StructureType): string[] {
 	for (const structure of structures) {
 		const redundant_satisfied_property = get_redundant_satisfied_property(
 			assignments[structure.id].satisfied.non_deduced,
-			implications,
+			implications_without_requirements,
 			ignore_dict[structure.id],
 			inherited_dict[structure.id]?.satisfied,
 			structure.associated_satisfied_properties

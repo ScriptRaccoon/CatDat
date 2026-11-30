@@ -27,11 +27,14 @@ satisfied_properties:
   - property: semi-strongly connected
     proof: This property is inherited from $\FinSet$, which is semi-strongly connected (<a href="/category/FinSet?proof=semi-strongly_connected" data-allow-deduced>proof</a>).
 
+  - property: finite coproducts
+    proof: A finite disjoint union of finite sets of even cardinality is again finite and has even cardinality, since a finite sum of even natural numbers is even.
+
   - property: disjoint finite coproducts
-    proof: A finite disjoint union of finite sets of even cardinality is again finite and has even cardinality, since a finite sum of even natural numbers is even. Moreover, coproducts are disjoint just as in $\FinSet$ (<a href="/category/FinSet?proof=disjoint_finite_coproducts" data-allow-deduced>proof</a>).
+    proof: Finite coproducts exist (<a href="/category/FinSet_even?proof=finite_coproducts">proof</a>) and are disjoint just as in $\FinSet$ (<a href="/category/FinSet?proof=disjoint_finite_coproducts" data-allow-deduced>proof</a>).
 
   - property: finite-coproduct-stable monomorphisms
-    proof: The inclusion functor $\FinSet_{\even} \to \Set$ is faithful and preserves finite coproducts (<a href="/category/FinSet_even?proof=disjoint_finite_coproducts">proof</a>) and monomorphisms (<a href="/category/FinSet_even?proof=monomorphism">proof</a>). Since $\Set$ has coproduct-stable monomorphisms (<a href="/category/Set?proof=coproduct-stable_monomorphisms" data-allow-deduced>proof</a>), it follows that $\FinSet_{\even}$ has finite-coproduct-stable monomorphisms.
+    proof: The inclusion functor $\FinSet_{\even} \to \Set$ is faithful and preserves finite coproducts (<a href="/category/FinSet_even?proof=finite_coproducts">proof</a>) and monomorphisms (<a href="/category/FinSet_even?proof=monomorphism">proof</a>). Since $\Set$ has coproduct-stable monomorphisms (<a href="/category/Set?proof=coproduct-stable_monomorphisms" data-allow-deduced>proof</a>), it follows that $\FinSet_{\even}$ has finite-coproduct-stable monomorphisms.
 
   - property: binary products
     proof: This follows from the fact that the product of two even natural numbers is again even.

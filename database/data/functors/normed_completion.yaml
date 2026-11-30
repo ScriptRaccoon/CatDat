@@ -18,8 +18,11 @@ related:
   - stone-cech-compactification
 
 satisfied_properties:
+  - property: left adjoint
+    proof: 'This functor is left adjoint to the inclusion $J : \Ban \hookrightarrow \NormVect$ (<a href="/functor/forget_complete?proof=right_adjoint">proof</a>).'
+
   - property: reflector
-    proof: 'This functor is left adjoint to the inclusion $J : \Ban \hookrightarrow \NormVect$ (<a href="/functor/forget_complete?proof=right_adjoint">proof</a>), which is fully faithful.'
+    proof: 'The inclusion $J : \Ban \hookrightarrow \NormVect$ is right adjoint to this functor (<a href="/functor/normed_completion?proof=left_adjoint">proof</a>) and fully faithful.'
 
   - property: faithful
     proof: The unit of the adjunction is the inclusion $V \hookrightarrow \widehat{V}$, which is injective, hence a monomorphism. Since all components of the unit are monomorphisms, the left adjoint is faithful (Prop. 3.4 at the <a href="https://ncatlab.org/nlab/show/adjoint+functor#FullyFaithfulAndInvertibleAdjoints">nLab</a>).

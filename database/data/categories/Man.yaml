@@ -22,7 +22,6 @@ satisfied_properties:
   - property: finite products
     # TODO: give a reference or explain this in more detail
     proof: In short, this follows from the corresponding statement for topological spaces and $\IR^n \times \IR^m \cong \IR^{n+m}$.
-    check_redundancy: false
 
   - property: finite-product-stable epimorphisms
     proof: The forgetful functor $\Man \to \Haus$ is faithful and preserves finite products (<a href="/category/Man?proof=finite_products">proof</a>) and epimorphisms (<a href="/category/Man?proof=epimorphism">proof</a>). Since $\Haus$ has product-stable epimorphisms (<a href="/category/Haus?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), it follows that $\Man$ has finite-product-stable epimorphisms.
@@ -35,7 +34,6 @@ satisfied_properties:
 
   - property: countable coproducts
     proof: Take the usual disjoint union of spaces, which is clearly locally Euclidean and Hausdorff, and it is second-countable since we are using only countably many spaces. (Without that condition, all coproducts would exist.)
-    check_redundancy: false
 
   - property: disjoint finite coproducts
     proof: We already know that countable coproducts exist, and these are preserved by the forgetful functor $\Man \to \Top$ (<a href="/category/Man?proof=countable_coproducts">proof</a>). Since open embeddings pull back to open embeddings, and an open subset of a manifold carries a canonical manifold structure, it follows that $\Man$ has pullbacks along coproduct inclusions, and that the forgetful functor preserves them. Moreover, the forgetful functor is faithful, and the empty space has a unique manifold structure. Since $\Top$ has disjoint coproducts (<a href="/category/Top?proof=disjoint_coproducts" data-allow-deduced>proof</a>), it follows that $\Man$ has disjoint finite coproducts.

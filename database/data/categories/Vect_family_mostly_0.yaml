@@ -20,7 +20,6 @@ related:
 satisfied_properties:
   - property: cocomplete
     proof: Since $\Vect_K$ is cocomplete (<a href="/category/Vect?proof=cocomplete" data-allow-deduced>proof</a>), the product category $\Vect_K^I$ is cocomplete with pointwise colimits. (The size of the index collection does not matter.) Since our colimits are small by convention, it is easy to check that its full subcategory $\Vect^{(I)}_K$ is closed under colimits.
-    check_redundancy: false
 
   - property: complete
     proof: Since $\Vect_K$ is complete (<a href="/category/Vect?proof=complete" data-allow-deduced>proof</a>), the product category $\Vect_K^I$ is complete with pointwise limits. (The size of the index collection does not matter.) Since our limits are small by convention, it is easy to check that its full subcategory $\Vect^{(I)}_K$ is closed under limits.

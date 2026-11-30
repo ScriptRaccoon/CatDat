@@ -30,9 +30,15 @@ satisfied_properties:
   - property: self-dual
     proof: The isomorphism $\Span(\Set) \to \Span(\Set)^{\op}$ that transposes matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>) restricts to an isomorphism $\Span(\FinSet) \to \Span(\FinSet)^{\op}$.
 
-  - property: biproducts
+  - property: pointed
+    proof: The empty set is a zero object of $\Span(\Set)$ (<a href="/category/Span(Set)?proof=pointed">proof</a>), and it belongs to $\Span(\FinSet)$, which is a full subcategory.
+
+  - property: finite coproducts
     proof: >-
-      Let $A_1,\dotsc,A_n$ be finite sets, and let $A$ be their disjoint union. In $\Span(\Set)$, $A$ is a biproduct of the $A_i$, whose inclusions $\iota_i$ and projections $\pi_i$ have entries $0$ and $1$, and for every morphism $\kappa : A \to B$ the composite $\kappa \circ \iota_i$ is the restriction of the matrix $\kappa$ to $B \times A_i$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>). Hence, $\iota_i$ and $\pi_i$ belong to $\Span(\FinSet)$. If $B$ is finite and the morphisms $\kappa_i : A_i \to B$ belong to $\Span(\FinSet)$, then so does the induced morphism $\kappa : A \to B$, since its entries are those of the $\kappa_i$. Since the inclusion functor is faithful, $A$ is a coproduct of the $A_i$ in $\Span(\FinSet)$. By self-duality, it is also a product with projections $\pi_i$, and the canonical morphism from the coproduct to the product is the identity, as in $\Span(\Set)$.
+      Let $A_1,\dotsc,A_n$ be finite sets, and let $A$ be their disjoint union. In $\Span(\Set)$, $A$ is a coproduct of the $A_i$, whose inclusions $\iota_i$ have entries $0$ and $1$, and for every morphism $\kappa : A \to B$ the composite $\kappa \circ \iota_i$ is the restriction of the matrix $\kappa$ to $B \times A_i$ (<a href="/category/Span(Set)?proof=coproducts">proof</a>). Hence, the $\iota_i$ belong to $\Span(\FinSet)$, and if $B$ is finite and the morphisms $\kappa_i : A_i \to B$ belong to $\Span(\FinSet)$, then so does the induced morphism $\kappa : A \to B$, since its entries are those of the $\kappa_i$. Since the inclusion functor is faithful, $A$ is a coproduct of the $A_i$ in $\Span(\FinSet)$.
+
+  - property: biproducts
+    proof: For finite sets $A_1,\dotsc,A_n$, their disjoint union $A$ is a coproduct with the same inclusions $\iota_i$ as in $\Span(\Set)$ (<a href="/category/Span(FinSet)?proof=finite_coproducts">proof</a>). By self-duality, it is also a product with projections $\pi_i$, and the canonical morphism from the coproduct to the product is the identity, as in $\Span(\Set)$ (<a href="/category/Span(Set)?proof=infinitary_biproducts">proof</a>).
 
   - property: extremal generator
     proof: 'The functor $\Hom(\{\ast\},{-}) : \Span(\FinSet) \to \Set$ is the composite of the fully faithful functor $\Span(\FinSet) \to \CMon$, $A \mapsto \IN^A$ and the forgetful functor $\CMon \to \Set$. Both are faithful and conservative, hence so is $\Hom(\{\ast\},{-})$.'

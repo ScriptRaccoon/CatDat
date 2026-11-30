@@ -30,19 +30,15 @@ satisfied_properties:
 
   - property: coproducts
     proof: The hypercategory $\Vect_K$ has large coproducts given by direct sums. The sub-hypercategory $\Vect^s_K$ is closed under coproducts because for a family of sets $(X_i)_{i \in I}$ also their disjoint union $S \coloneqq \coprod_{i \in I} X_i$ is a set and $\bigoplus_{i \in I} K^{\oplus X_i} \cong K^{\oplus S}$.
-    check_redundancy: false
 
   - property: coequalizers
     proof: Since the hypercategory $\Vect_K$ has coequalizers constructed just like in the small case, it suffices to prove that if $V \to W$ is a surjective linear map in $\Vect_K$ and $V \in \Vect^s_K$, then also $W \in \Vect^s_K$. Choose a set $X$ with $V \cong K^{\oplus X}$ and a collection $Y$ with $W \cong K^{\oplus Y}$. By standard infinite-dimensional linear algebra (developed in the ZFC-model of collections), there is a surjective map $X \to Y$. Hence, there is a subcollection $X' \subseteq X$ with $X' \cong Y$. Since $X$ is a set, $X'$ is also a set. Hence, $W \cong K^{\oplus X'}$ lies in $\Vect^s_K$.
-    check_redundancy: false
 
   - property: equalizers
     proof: Since the hypercategory $\Vect_K$ has equalizers constructed just like in the small case, it suffices to prove that if $V \to W$ is an injective linear map in $\Vect_K$ and $W \in \Vect^s_K$, then also $V \in \Vect^s_K$. Choose a collection $X$ with $V \cong K^{\oplus X}$ and a set $Y$ with $W \cong K^{\oplus Y}$. By standard infinite-dimensional linear algebra (developed in the ZFC-model of collections), there is an injective map $X \to Y$. Hence, there is a subcollection $Y' \subseteq Y$ with $X \cong Y'$. Since $Y$ is a set, $Y'$ is also a set. Hence, $V \cong K^{\oplus Y'}$ lies in $\Vect^s_K$.
-    check_redundancy: false
 
   - property: normal
     proof: 'A monomorphism $f : V \to W$ in $\Vect^s_K$ is an injective linear map, hence a kernel of $W \to W/\im(f)$ in $\Vect_K$. Since $W$ belongs to $\Vect^s_K$, also $W/\im(f)$ belongs to $\Vect^s_K$ (see our <a href="/category/Vect_large?proof=coequalizers">proof</a> for coequalizers).'
-    check_redundancy: false
 
   - property: conormal
     proof: 'An epimorphism $f : V \to W$ in $\Vect^s_K$ is a surjective linear map, hence a cokernel of $\ker(f) \hookrightarrow V$ in $\Vect_K$. Since $V$ belongs to $\Vect^s_K$, also its subspace $\ker(f)$ belongs to $\Vect^s_K$ (see our <a href="/category/Vect_large?proof=equalizers">proof</a> for equalizers).'

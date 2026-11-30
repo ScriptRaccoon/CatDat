@@ -33,8 +33,11 @@ satisfied_properties:
   - property: all monomorphisms split
     proof: The inclusion $\FinSet_{3^\bullet} \hookrightarrow \Setne$ is fully faithful and preserves monomorphisms, since these are injective in $\FinSet_{3^\bullet}$ (<a href="/category/FinSet_power_3?proof=monomorphism">proof</a>) and in $\Setne$ (<a href="/category/Setne?proof=monomorphism">proof</a>). Since $\Setne$ has all monomorphisms split (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{3^\bullet}$.
 
+  - property: finite products
+    proof: 'The full subcategory $\FinSet_{3^\bullet} \subseteq \FinSet$ is closed under finite products, since $\{3^n : n \geq 0\}$ is closed under finite products: we have $3^0=1$ and $3^n 3^m = 3^{n+m}$.'
+
   - property: cartesian closed
-    proof: 'We use that $\FinSet$ is cartesian closed (<a href="/category/FinSet?proof=cartesian_closed" data-allow-deduced>proof</a>). Since $\{3^n : n \geq 0\}$ is closed under finite products (we have $3^0=1$ and $3^n 3^m = 3^{n+m}$) and thus under exponentiation, it follows that $\FinSet_{3^\bullet}$ is closed under finite cartesian products and exponential objects in $\FinSet$.'
+    proof: 'We use that $\FinSet$ is cartesian closed (<a href="/category/FinSet?proof=cartesian_closed" data-allow-deduced>proof</a>). Since $\{3^n : n \geq 0\}$ is closed under finite products (<a href="/category/FinSet_power_3?proof=finite_products">proof</a>), it is also closed under exponentiation. Hence, $\FinSet_{3^\bullet}$ is closed under exponential objects in $\FinSet$.'
 
   - property: extremal generator
     proof: The set $\{0,1,2\}$ is an extremal generator even in <a href="/category/Set">$\Set$</a>, as is every non-empty set, hence also in the full subcategory $\FinSet_{3^\bullet}$.

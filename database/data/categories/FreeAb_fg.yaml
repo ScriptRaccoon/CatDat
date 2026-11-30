@@ -32,7 +32,6 @@ satisfied_properties:
 
   - property: equalizers
     proof: This follows from the standard fact that every subgroup of a finitely generated free abelian group is again finitely generated and free abelian.
-    check_redundancy: false
 
   - property: extremal generator
     proof: The group $\IZ$ is an extremal generator, even in $\Ab$.

@@ -37,7 +37,6 @@ satisfied_properties:
       Hence, $d_Z(h(c),h(c')) \leq \rho(c,c')$ for all $c,c' \in C$. Since $d_Z$ is an extended metric, this shows that $h$ maps equivalent elements to the same element, so that $h = k \circ q$ for a unique map $k : C' \to Z$. The inequality also shows that $k : (C',d') \to (Z,d_Z)$ is non-expansive, and it satisfies $k \circ q \circ u_i = g_i$ for all $i \in \I$. It is unique: if $k' : C' \to Z$ is another such map, then $k' \circ q \circ u_i = g_i$ for all $i \in \I$, so $k' \circ q = h$ by the universal property of $C$, and hence $k' = k$ since $q$ is surjective.
 
       Conceptually, this proof shows that the category of extended pseudo-metric spaces is cocomplete, the colimit of $D$ being $(C,\rho)$, and that $\Met_\infty$ is a reflective subcategory of it, the reflection of an extended pseudo-metric space being its quotient by the relation of having distance zero. A reflective subcategory of a cocomplete category is cocomplete.
-    check_redundancy: false
 
   # TODO: perhaps add the category PMet_oo of extended pseudo-metric spaces,
   # and simplify this proof accordingly

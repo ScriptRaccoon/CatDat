@@ -16,8 +16,11 @@ tags:
 related: []
 
 satisfied_properties:
+  - property: left adjoint
+    proof: 'This functor is left adjoint to the forgetful functor $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$.'
+
   - property: reflector
-    proof: 'This functor is left adjoint to the forgetful functor $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$, which is fully faithful.'
+    proof: 'The forgetful functor $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$ is right adjoint to this functor (<a href="/functor/abelianization?proof=left_adjoint">proof</a>) and fully faithful.'
 
   - property: preserves finite products
     proof: See <a href="https://mathoverflow.net/questions/386144">MO/386144</a>.

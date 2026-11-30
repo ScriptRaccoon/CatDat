@@ -26,8 +26,11 @@ satisfied_properties:
   - property: semi-strongly connected
     proof: Every non-empty ordered set is weakly terminal (by using constant maps).
 
+  - property: initial object
+    proof: The empty ordered set is initial.
+
   - property: strict initial object
-    proof: The empty ordered set is initial, and every map into the empty set is bijective.
+    proof: A morphism into the empty ordered set has an empty domain, hence it is an isomorphism.
 
   - property: terminal object
     proof: Take the singleton set with the unique order.

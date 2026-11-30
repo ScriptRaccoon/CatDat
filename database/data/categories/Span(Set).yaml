@@ -30,17 +30,22 @@ satisfied_properties:
   - property: self-dual
     proof: 'There is an isomorphism $\Span(\Set) \to \Span(\Set)^{\op}$ that is the identity on objects and maps a morphism $\kappa : A \to B$ to the transposed morphism $\kappa^{\top} : B \to A$ defined by $\kappa^{\top}(a,b) \coloneqq \kappa(b,a)$. In terms of spans, it maps $A \leftarrow S \rightarrow B$ to $B \leftarrow S \rightarrow A$.'
 
-  - property: infinitary biproducts
+  - property: pointed
+    proof: The empty set is a zero object, since for every set $A$ there is exactly one matrix indexed by $\varnothing \times A$ and exactly one indexed by $A \times \varnothing$. Composites through $\varnothing$ are empty sums, so the zero morphisms are the matrices with all entries equal to $0$.
+
+  - property: coproducts
     proof: >-
-      The zero morphisms are the matrices with all entries equal to $0$. Let $(A_i)_{i \in I}$ be a family of sets, and let $A \coloneqq \coprod_{i \in I} A_i$ be their disjoint union. As usual, we identify each $A_i$ with a subset of $A$. Define the morphisms $\iota_i : A_i \to A$ by
+      Let $(A_i)_{i \in I}$ be a family of sets, and let $A \coloneqq \coprod_{i \in I} A_i$ be their disjoint union. As usual, we identify each $A_i$ with a subset of $A$. Define the morphisms $\iota_i : A_i \to A$ by
       $$\iota_i(a',a) \coloneqq \begin{cases} 1 & a' = a \\ 0 & a' \neq a \end{cases}$$
       for $a' \in A$ and $a \in A_i$. For every morphism $\kappa : A \to B$, $b \in B$, and $a \in A_i$ we have
       $$\textstyle (\kappa \circ \iota_i)(b,a) = \sum_{a' \in A} \kappa(b,a') \cdot \iota_i(a',a) = \kappa(b,a),$$
       which means that $\kappa \circ \iota_i$ is the restriction of the matrix $\kappa$ to $B \times A_i$. Since $B \times A$ is the disjoint union of the sets $B \times A_i$, for every family of morphisms $(\kappa_i : A_i \to B)_{i \in I}$ there is exactly one morphism $\kappa : A \to B$ with $\kappa \circ \iota_i = \kappa_i$ for all $i \in I$. Hence, $A$ is a coproduct of the $A_i$ with inclusions $\iota_i$.
 
-      Since $\Span(\Set)$ is self-dual by transposing the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>), $A$ is also a product of the $A_i$ with projections
+  - property: infinitary biproducts
+    proof: >-
+      Let $(A_i)_{i \in I}$ be a family of sets. Their disjoint union $A \coloneqq \coprod_{i \in I} A_i$ is a coproduct with inclusions $\iota_i : A_i \to A$ whose entries are $0$ and $1$, and for every morphism $\kappa : A \to B$ the composite $\kappa \circ \iota_i$ is the restriction of the matrix $\kappa$ to $B \times A_i$ (<a href="/category/Span(Set)?proof=coproducts">proof</a>). Since $\Span(\Set)$ is self-dual by transposing the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>), $A$ is also a product of the $A_i$ with projections
       $$\pi_i \coloneqq \iota_i^{\top} : A \to A_i.$$
-      Moreover, $\pi_j \circ \iota_i$ is the restriction of $\pi_j$ to $A_j \times A_i$. For $i = j$ this is $\id_{A_i}$, and for $i \neq j$ it is $0$ since $A_i$ and $A_j$ are disjoint subsets of $A$. Hence, the canonical morphism from the coproduct to the product is the identity.
+      Moreover, $\pi_j \circ \iota_i$ is the restriction of $\pi_j$ to $A_j \times A_i$. For $i = j$ this is $\id_{A_i}$, and for $i \neq j$ it is the zero morphism (<a href="/category/Span(Set)?proof=pointed">proof</a>) since $A_i$ and $A_j$ are disjoint subsets of $A$. Hence, the canonical morphism from the coproduct to the product is the identity.
 
   - property: extremal generator
     proof: 'The functor $\Hom(\{\ast\},{-}) : \Span(\Set) \to \Set^+$ is the composite of the fully faithful functor $\Span(\Set) \to \CompCMon$, $A \mapsto \Card^A$ and the forgetful functor $\CompCMon \to \Set^+$. Both are faithful and conservative, hence so is $\Hom(\{\ast\},{-})$.'

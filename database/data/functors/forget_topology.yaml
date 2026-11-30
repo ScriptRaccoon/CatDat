@@ -25,8 +25,11 @@ satisfied_properties:
   - property: faithful
     proof: This is trivial.
 
+  - property: left adjoint
+    proof: 'The indiscrete topology defines a functor $I : \Set \to \Top$ which is right adjoint to $U_{\Top}$.'
+
   - property: reflector
-    proof: 'The indiscrete topology defines a fully faithful functor $I : \Set \to \Top$ which is right adjoint to $U_{\Top}$.'
+    proof: 'The indiscrete topology defines a functor $I : \Set \to \Top$ which is right adjoint to $U_{\Top}$ (<a href="/functor/forget_topology?proof=left_adjoint">proof</a>) and fully faithful.'
 
   - property: coreflector
     proof: 'The discrete topology defines a fully faithful functor $D : \Set \to \Top$ which is left adjoint to $U_{\Top}$.'

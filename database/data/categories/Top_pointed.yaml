@@ -19,7 +19,6 @@ satisfied_properties:
 
   - property: pointed
     proof: The singleton space $\{0\}$ with base point $0$ is a zero object.
-    check_redundancy: false
 
   - property: complete
     proof: This follows from $\Top_* \cong 1 / \Top$ and the fact that $\Top$ is complete (<a href="/category/Top?proof=complete" data-allow-deduced>proof</a>). Concretely, the limit of pointed spaces $(X_i,x_i)$ is the limit of the underlying spaces $X_i$ equipped with the base point that projects down to each $x_i$.

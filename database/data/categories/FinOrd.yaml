@@ -30,8 +30,11 @@ satisfied_properties:
   - property: essentially countable
     proof: Every finite ordered set is isomorphic to $\{0 < \cdots < n-1 \}$ for some $n \in \IN$.
 
+  - property: initial object
+    proof: The empty ordered set is initial.
+
   - property: strict initial object
-    proof: The empty ordered set is initial and is clearly strict.
+    proof: A morphism into the empty ordered set has an empty domain, hence it is an isomorphism.
 
   - property: terminal object
     proof: Take the singleton set with the unique ordering.

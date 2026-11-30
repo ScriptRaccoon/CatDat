@@ -19,6 +19,9 @@ satisfied_properties:
   - property: locally small
     proof: There is a forgetful functor to $\Vect_{\IC}$, and $\Vect_{\IC}$ is locally small (<a href="/category/Vect?proof=locally_small" data-allow-deduced>proof</a>).
 
+  - property: pointed
+    proof: The zero space is a zero object.
+
   - property: complete
     proof: >-
       We already know that $\SemiNormVect$ is complete (<a href="/category/SemiNormVect?proof=complete" data-allow-deduced>proof</a>). By the <a href="/category/SemiNormVect?proof=products">construction</a> of products and the <a href="/category/SemiNormVect?proof=equalizers">construction</a> of equalizers, the limit in $\SemiNormVect$ of a diagram of normed vector spaces $(V_i)$ is a subspace of $\prod_i V_i$ with the semi-norm $|v| \coloneqq \sup_i |v_i|$. This is a norm, since $\sup_i |v_i| = 0$ implies $|v_i| = 0$ for all $i$, hence $v_i = 0$ for all $i$. Since the inclusion $I : \NormVect \hookrightarrow \SemiNormVect$ is fully faithful, it reflects limits, so this is also the limit in $\NormVect$.
@@ -36,11 +39,11 @@ satisfied_properties:
 
   - property: CIP
     proof: >-
-      Products (<a href="/category/NormVect?proof=complete">proof</a>) and coproducts (<a href="/category/NormVect?proof=coproducts">proof</a>) in $\NormVect$ are constructed as in $\SemiNormVect$, and so are the zero morphisms, namely the zero linear maps. Hence, the <a href="/category/SemiNormVect?proof=CIP">proof</a> for $\SemiNormVect$ works verbatim.
+      Products (<a href="/category/NormVect?proof=complete">proof</a>) and coproducts (<a href="/category/NormVect?proof=coproducts">proof</a>) in $\NormVect$ are constructed as in $\SemiNormVect$. Hence, the <a href="/category/SemiNormVect?proof=CIP">proof</a> for $\SemiNormVect$ works verbatim.
 
   - property: binary CSP
     proof: >-
-      Products (<a href="/category/NormVect?proof=complete">proof</a>) and coproducts (<a href="/category/NormVect?proof=coproducts">proof</a>) in $\NormVect$ are constructed as in $\SemiNormVect$, and so are the zero morphisms, namely the zero linear maps. Hence, the <a href="/category/SemiNormVect?proof=binary_CSP">proof</a> for $\SemiNormVect$ works verbatim.
+      Products (<a href="/category/NormVect?proof=complete">proof</a>) and coproducts (<a href="/category/NormVect?proof=coproducts">proof</a>) in $\NormVect$ are constructed as in $\SemiNormVect$. Hence, the <a href="/category/SemiNormVect?proof=binary_CSP">proof</a> for $\SemiNormVect$ works verbatim.
 
   - property: cartesian filtered colimits
     proof: >-

@@ -28,7 +28,6 @@ satisfied_properties:
 
   - property: finitely complete
     proof: The embedding $\Set_\c \hookrightarrow \Set$ is closed under finite products and equalizers, hence under finite limits.
-    check_redundancy: false
 
   - property: finitely cocomplete
     proof: The embedding $\Set_\c \hookrightarrow \Set$ is closed under finite coproducts and coequalizers, hence under finite colimits.
@@ -46,8 +45,11 @@ satisfied_properties:
   - property: semi-strongly connected
     proof: This is because the larger category $\Set$ has this property (<a href="/category/Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>).
 
+  - property: countable coproducts
+    proof: The full subcategory $\Set_\c \subseteq \Set$ is closed under countable coproducts, since a countable disjoint union of countable sets is countable.
+
   - property: countably extensive
-    proof: $\Set$ is countably extensive, even infinitary extensive (<a href="/category/Set?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Set_\c$, since it is closed under pullbacks and countable coproducts in $\Set$.
+    proof: $\Set$ is countably extensive, even infinitary extensive (<a href="/category/Set?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Set_\c$, since it is closed under pullbacks and countable coproducts (<a href="/category/Set_c?proof=countable_coproducts">proof</a>) in $\Set$.
 
   - property: effective congruences
     proof: 'Let $R \rightrightarrows X$ be a congruence in $\Set_\c$. Then using $\{\ast\}$ as a test object, we see that this induces an equivalence relation on $X$. We already know that $\Set$ has effective congruences, as does every topos (<a href="/category/Set?proof=effective_congruences" data-allow-deduced>proof</a>). Using <a href="/content/effective-congruence-quotients">this result</a>, we see that $R$ is the kernel pair of $X \to (X/R)_{\Set}$ in $\Set$. Also, the quotient $(X/R)_{\Set}$ is countable; and the forgetful functor $\Set_\c \to \Set$ is fully faithful <a href="https://ncatlab.org/nlab/show/reflected+limit#FullSubcategoryInclusionReflectCoLimits">and therefore reflects limits</a>. Thus, we conclude that $R$ is the kernel pair of $X \to (X/R)_{\Set}$ in $\Set_\c$ as well.'

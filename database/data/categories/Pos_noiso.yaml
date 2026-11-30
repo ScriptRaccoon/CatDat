@@ -22,8 +22,11 @@ satisfied_properties:
   - property: binary products
     proof: Let $P,Q$ be two posets without isolated points. Then $P \times Q$ has no isolated points, because if a point $(p,q) \in P \times Q$ is isolated, it is easy to check that $p$ is isolated as well.
 
+  - property: coproducts
+    proof: 'The full subcategory $\Pos_{\noiso} \subseteq \Pos$ is closed under coproducts: in the coproduct of a family of posets in $\Pos$, which is their disjoint union with the summands being incomparable, every element is comparable to the same elements as in its summand.'
+
   - property: infinitary extensive
-    proof: 'It is easy to check that $\Pos_{\noiso} \hookrightarrow \Pos$ is closed under coproducts. If $f : X \to P + Q$ is an order-preserving map, where $X,P,Q$ have no isolated points, then the preimage $f^*(P)$ also has no isolated points. In fact, if $x \in f^*(P)$, then there is some $y \neq x$ in $X$ that is comparable to $x$, since $X$ has no isolated points. Then $f(x) \in P$ and $f(y)$ is comparable to $f(x)$. It follows that $f(y) \in P$, and hence $y \in f^*(P)$. Therefore, $\Pos_{\noiso} \subseteq \Pos$ is also closed under pullbacks along coproduct inclusions. Since $\Pos$ is infinitary extensive (<a href="/category/Pos?proof=infinitary_extensive" data-allow-deduced>proof</a>), so is its full subcategory $\Pos_{\noiso}$.'
+    proof: 'We already know that $\Pos_{\noiso} \subseteq \Pos$ is closed under coproducts (<a href="/category/Pos_noiso?proof=coproducts">proof</a>). If $f : X \to P + Q$ is an order-preserving map, where $X,P,Q$ have no isolated points, then the preimage $f^*(P)$ also has no isolated points. In fact, if $x \in f^*(P)$, then there is some $y \neq x$ in $X$ that is comparable to $x$, since $X$ has no isolated points. Then $f(x) \in P$ and $f(y)$ is comparable to $f(x)$. It follows that $f(y) \in P$, and hence $y \in f^*(P)$. Therefore, $\Pos_{\noiso} \subseteq \Pos$ is also closed under pullbacks along coproduct inclusions. Since $\Pos$ is infinitary extensive (<a href="/category/Pos?proof=infinitary_extensive" data-allow-deduced>proof</a>), so is its full subcategory $\Pos_{\noiso}$.'
 
   - property: semi-strongly connected
     proof: This property is inherited from $\Pos$, which is semi-strongly connected (<a href="/category/Pos?proof=semi-strongly_connected" data-allow-deduced>proof</a>).

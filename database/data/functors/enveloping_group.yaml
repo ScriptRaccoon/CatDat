@@ -20,8 +20,11 @@ related:
   - free_group
 
 satisfied_properties:
+  - property: left adjoint
+    proof: 'By definition, this functor is left adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$.'
+
   - property: reflector
-    proof: 'By definition, this functor is left adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$, which is fully faithful.'
+    proof: 'The forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$ is right adjoint to this functor (<a href="/functor/enveloping_group?proof=left_adjoint">proof</a>) and fully faithful.'
 
   - property: preserves finite products
     proof: >-

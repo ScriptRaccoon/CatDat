@@ -39,7 +39,6 @@ satisfied_properties:
     proof: This holds for the free cocompletion of every locally small category. See <a href="/content/free-cocompletion#lemma_1">Lemma 1 on the free cocompletion</a>.
 
   - property: cocomplete
-    check_redundancy: false
     proof: Colimits in every free cocompletion can be constructed objectwise by <a href="/content/free-cocompletion#lemma_3">Lemma 3 on the free cocompletion</a>. Alternatively, the claim follows easily from the <a href="/content/nice-and-small-presheaves#lemma_1">description of small presheaves</a>.
 
   - property: terminal object

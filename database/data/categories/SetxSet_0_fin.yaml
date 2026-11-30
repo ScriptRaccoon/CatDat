@@ -20,11 +20,9 @@ satisfied_properties:
 
   - property: finite products
     proof: We show that the category is closed under finite products in <a href="/category/SetxSet">$\Set \times \Set$</a>. Let $(A_i,B_i)_{i \in I}$ be a finite family in $(\Set \times \Set)_{\varnothing,\fin}$. The product in $\Set \times \Set$ is $(\prod_{i \in I} A_i, \prod_{i \in I} B_i)$. If $\prod_{i \in I} A_i$ is non-empty, every $A_i$ is non-empty. Hence, every $B_i$ is finite, and therefore $\prod_{i \in I} B_i$ is finite.
-    check_redundancy: false
 
   - property: equalizers
     proof: In fact, $(\Set \times \Set)_{\varnothing,\fin}$ is closed under subobjects in $\Set \times \Set$, which has equalizers (<a href="/category/SetxSet?proof=equalizers" data-allow-deduced>proof</a>). Let $(C,D) \hookrightarrow (A,B)$ be a monomorphism in $\Set \times \Set$ with $(A,B) \in (\Set \times \Set)_{\varnothing,\fin}$. If $C$ is non-empty, then $A$ is non-empty, so $B$ is finite, and hence $D$, which injects into $B$, is finite.
-    check_redundancy: false
 
   - property: coequalizers
     proof: In fact, $(\Set \times \Set)_{\varnothing,\fin}$ is closed under quotients in $\Set \times \Set$, which has coequalizers (<a href="/category/SetxSet?proof=coequalizers" data-allow-deduced>proof</a>). Let $(A,B) \twoheadrightarrow (C,D)$ be an epimorphism in $\Set \times \Set$ with $(A,B) \in (\Set \times \Set)_{\varnothing,\fin}$. If $C$ is non-empty, then $A$ is non-empty since $A \to C$ is surjective. Thus, $B$ is finite. Since $B \to D$ is surjective, it follows that $D$ is finite.
