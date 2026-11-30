@@ -325,6 +325,10 @@ label {
 	display: grid;
 	grid-template-columns: auto 1fr;
 	gap: 0.2rem 0.75rem;
+
+	&:not(:has(*)) {
+		display: none;
+	}
 }
 
 .no-break {

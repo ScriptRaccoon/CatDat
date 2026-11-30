@@ -2,6 +2,7 @@
 	import StructureList from '#components/StructureList.svelte'
 	import HelpMessage from '#components/HelpMessage.svelte'
 	import ImplicationList from '#components/ImplicationList.svelte'
+	import InlinePropertyList from '#components/InlinePropertyList.svelte'
 	import MetaData from '#components/MetaData.svelte'
 	import SuggestionForm from '#components/SuggestionForm.svelte'
 	import { pluralize, remove_underscores } from '#shared/utils.ts'
@@ -22,6 +23,7 @@
 		type: StructureType
 		property: PropertyDisplay
 		related_properties: string[]
+		requirements: string[]
 		tags: string[]
 		subcategory_inheritance: string | null
 		examples: StructureShort[]
@@ -39,6 +41,7 @@
 		type,
 		property,
 		related_properties,
+		requirements,
 		tags,
 		subcategory_inheritance,
 		examples,
@@ -76,44 +79,39 @@
 	{/if}
 </div>
 
-{#if property.dual_property_id || related_properties.length || property.nlab_link || subcategory_inheritance}
-	<div class="information-table">
-		{#if property.dual_property_id}
-			<strong><a href="/content/dual-properties">Dual</a></strong>
-			<span>
-				<a href={get_property_url(property.dual_property_id, type)}
-					>{property.dual_property_id}
-				</a>
-				{#if property.dual_property_id === property.id}
-					(self-dual)
-				{/if}
-			</span>
-		{/if}
+<div class="information-table">
+	{#if property.dual_property_id}
+		<strong><a href="/content/dual-properties">Dual</a></strong>
+		<span>
+			<a href={get_property_url(property.dual_property_id, type)}
+				>{property.dual_property_id}
+			</a>
+			{#if property.dual_property_id === property.id}
+				(self-dual)
+			{/if}
+		</span>
+	{/if}
 
-		{#if related_properties.length}
-			<strong>Related</strong>
-			<span>
-				{#each related_properties as related_property, i}
-					<a href={get_property_url(related_property, type)}>
-						{related_property}
-					</a>{#if i < related_properties.length - 1}
-						,&nbsp;
-					{/if}
-				{/each}
-			</span>
-		{/if}
+	{#if requirements.length}
+		<strong>Requires</strong>
+		<InlinePropertyList properties={requirements} {type} />
+	{/if}
 
-		{#if subcategory_inheritance}
-			<strong>Inheritance</strong>
-			<span>is inherited by {subcategory_inheritance}</span>
-		{/if}
+	{#if related_properties.length}
+		<strong>Related</strong>
+		<InlinePropertyList properties={related_properties} {type} />
+	{/if}
 
-		{#if property.nlab_link}
-			<strong>External</strong>
-			<span><a href={property.nlab_link} target="_blank">nLab link</a></span>
-		{/if}
-	</div>
-{/if}
+	{#if subcategory_inheritance}
+		<strong>Inheritance</strong>
+		<span>is inherited by {subcategory_inheritance}</span>
+	{/if}
+
+	{#if property.nlab_link}
+		<strong>External</strong>
+		<span><a href={property.nlab_link} target="_blank">nLab link</a></span>
+	{/if}
+</div>
 
 <HelpMessage id="implication-link">
 	New here? Click any <Fa icon={faInfoCircle} /> icon to view the proof for that implication.

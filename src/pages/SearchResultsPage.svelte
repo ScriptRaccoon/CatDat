@@ -2,6 +2,7 @@
 	import { browser } from '$app/env'
 	import ImplicationList from '#components/ImplicationList.svelte'
 	import StructureList from '#components/StructureList.svelte'
+	import InlinePropertyList from '#components/InlinePropertyList.svelte'
 	import { encode_property_ID, get_property_url } from '#shared/property.utils.ts'
 	import MetaData from '#components/MetaData.svelte'
 	import { SEARCH_SEPARATOR } from '#lib/commons/search.config.ts'
@@ -68,12 +69,7 @@
 	<div>
 		<span>Satisfied properties:</span>
 
-		{#each satisfied_properties as property, index}
-			<a href={get_property_url(property, type)}>{property}</a
-			>{#if index < satisfied_properties.length - 1}
-				,&nbsp;
-			{/if}
-		{/each}
+		<InlinePropertyList properties={satisfied_properties} {type} />
 	</div>
 {/if}
 
@@ -81,12 +77,7 @@
 	<div>
 		<span>Unsatisfied properties:</span>
 
-		{#each unsatisfied_properties as property, index}
-			<a href={get_property_url(property, type)}>{property}</a
-			>{#if index < unsatisfied_properties.length - 1}
-				,&nbsp;
-			{/if}
-		{/each}
+		<InlinePropertyList properties={unsatisfied_properties} {type} />
 	</div>
 {/if}
 
