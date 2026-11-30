@@ -15,14 +15,10 @@ import {
 import * as v from 'valibot'
 import { check_schema } from './utils/schema'
 import { DATA_FOLDER, get_data_folders } from './utils/folders'
+import { REQUIREMENT_PROOF } from './utils/implications'
 import { record_addition, save_history } from '#shared/history.ts'
 
 const db = get_client({ readonly: false })
-
-/**
- * The proof of a requirement, which is not written in the YAML files.
- */
-const REQUIREMENT_PROOF = 'This holds by definition.'
 
 seed()
 

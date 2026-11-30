@@ -7,6 +7,7 @@ import {
 	remove_underscores
 } from '#shared/utils.ts'
 import { get_client } from '#shared/db.ts'
+import { REQUIREMENT_PROOF } from './utils/implications'
 
 const db = get_client({ readonly: false })
 
@@ -22,7 +23,8 @@ export function clear_deduced_implications(type: StructureType) {
  * Dualizes all implications by dualizing the involved properties
  * (in case they have a dual). For example, if P ===> Q holds,
  * then P^op ===> Q^op holds as well. Likewise, the dual of an
- * undecidable implication is undecidable.
+ * undecidable implication is undecidable, and the dual of a
+ * requirement is a requirement.
  */
 export function create_dualized_implications(type: StructureType) {
 	const structure_associations = db
@@ -38,6 +40,7 @@ export function create_dualized_implications(type: StructureType) {
 			id: string
 			is_equivalence: 0 | 1
 			is_undecidable: 0 | 1
+			is_requirement: 0 | 1
 			assumptions: string
 			conclusions: string
 			dual_assumptions: string
@@ -49,6 +52,7 @@ export function create_dualized_implications(type: StructureType) {
 			i.id,
 			i.is_equivalence,
 			i.is_undecidable,
+			i.is_requirement,
 			i.assumptions,
 			i.conclusions,
 			(
@@ -86,8 +90,11 @@ export function create_dualized_implications(type: StructureType) {
 
 	const implication_insert = db.prepare(`
 		INSERT INTO implications
-			(id, type, is_equivalence, is_undecidable, proof, is_deduced, dual_implication_id)
-		VALUES (?, ?, ?, ?, ?, TRUE, ?)	
+			(
+				id, type, is_equivalence, is_undecidable, is_requirement,
+				proof, is_deduced, check_redundancy, dual_implication_id
+			)
+		VALUES (?, ?, ?, ?, ?, ?, TRUE, ?, ?)	
 	`)
 
 	const dual_update = db.prepare(`
@@ -144,14 +151,20 @@ export function create_dualized_implications(type: StructureType) {
 
 			const dual_link = `<a href="/${type}-implication/${impl.id}">dual implication</a>`
 
+			const proof = impl.is_requirement
+				? REQUIREMENT_PROOF
+				: impl.is_undecidable
+					? `This follows from the undecidability of the ${dual_link}.`
+					: `This follows from the ${dual_link}.`
+
 			implication_insert.run(
 				dual_id,
 				type,
 				impl.is_equivalence,
 				impl.is_undecidable,
-				impl.is_undecidable
-					? `This follows from the undecidability of the ${dual_link}.`
-					: `This follows from the ${dual_link}.`,
+				impl.is_requirement,
+				proof,
+				impl.is_requirement ? 0 : 1,
 				impl.id
 			)
 

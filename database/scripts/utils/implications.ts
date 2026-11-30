@@ -6,6 +6,12 @@ import { type NormalizedImplication } from '#shared/implications.ts'
 import { remove_underscores } from '#shared/utils.ts'
 
 /**
+ * The proof of a requirement and of its dual,
+ * which is not written in the YAML files.
+ */
+export const REQUIREMENT_PROOF = 'This holds by definition.'
+
+/**
  * Joins a list of clauses, e.g. ["a", "b", "c"] to "a, b, and c".
  * Since clauses may contain "and" themselves, two clauses are
  * separated by a comma as well, e.g. "a, and b".
