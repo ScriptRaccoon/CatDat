@@ -56,7 +56,7 @@ jobs:
 
       - name: Deploy to Netlify
         run: |
-          pnpm --package=netlify-cli dlx netlify deploy --no-build \
+          pnpm --package=netlify-cli@27.20.1 dlx netlify deploy --no-build \
             --dir build \
             --site ${{ secrets.NETLIFY_SITE_ID }} \
             --auth ${{ secrets.NETLIFY_ACCESS_TOKEN }} \
