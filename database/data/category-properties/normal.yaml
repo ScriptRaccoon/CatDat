@@ -7,7 +7,6 @@ invariant_under_equivalences: true
 
 related:
   - mono-regular
-  - zero morphisms
   - kernels
   - effective congruences
 

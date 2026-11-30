@@ -12,8 +12,6 @@ invariant_under_equivalences: true
 
 related:
   - exact filtered colimits
-  - filtered colimits
-  - finite products
 
 tags:
   - limit–colimit interaction

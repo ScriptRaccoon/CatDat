@@ -10,7 +10,6 @@ invariant_under_equivalences: true
 
 related:
   - exact cofiltered limits
-  - cofiltered limits
   - product-stable epimorphisms
 
 tags:

@@ -9,7 +9,6 @@ dual: monic coproduct inclusions
 invariant_under_equivalences: true
 
 related:
-  - binary products
   - disjoint finite products
   - disjoint products
   - codistributive

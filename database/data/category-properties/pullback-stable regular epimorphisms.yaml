@@ -6,7 +6,6 @@ dual: pushout-stable regular monomorphisms
 invariant_under_equivalences: true
 
 related:
-  - pullbacks
   - regular
   - finite-product-stable epimorphisms
 

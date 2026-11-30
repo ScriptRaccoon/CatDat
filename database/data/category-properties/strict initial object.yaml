@@ -6,7 +6,6 @@ dual: strict terminal object
 invariant_under_equivalences: true
 
 related:
-  - initial object
   - quasi-pointed
   - distributive
   - pullback-stable finite coproducts

@@ -12,7 +12,6 @@ invariant_under_equivalences: true
 related:
   - regular subobject classifier
   - elementary topos
-  - finitely complete
 
 tags:
   - topos theory

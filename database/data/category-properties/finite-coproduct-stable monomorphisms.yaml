@@ -16,7 +16,6 @@ invariant_under_equivalences: true
 
 related:
   - coproduct-stable monomorphisms
-  - finite coproducts
   - pushout-stable regular monomorphisms
 
 tags:

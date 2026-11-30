@@ -7,7 +7,6 @@ invariant_under_equivalences: true
 
 related:
   - epi-regular
-  - zero morphisms
   - cokernels
   - effective cocongruences
 

@@ -6,8 +6,6 @@ dual: quasi-pointed
 invariant_under_equivalences: true
 
 related:
-  - initial object
-  - terminal object
   - pointed
   - strict terminal object
 

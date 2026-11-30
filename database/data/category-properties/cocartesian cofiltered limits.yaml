@@ -12,8 +12,6 @@ invariant_under_equivalences: true
 
 related:
   - exact cofiltered limits
-  - cofiltered limits
-  - finite coproducts
 
 tags:
   - limit–colimit interaction

@@ -7,8 +7,6 @@ invariant_under_equivalences: true
 
 related:
   - co-Malcev
-  - finitely cocomplete
-  - pointed
   - binary CIP
 
 tags:

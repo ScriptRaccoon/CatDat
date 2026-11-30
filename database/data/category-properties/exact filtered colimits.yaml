@@ -13,8 +13,6 @@ invariant_under_equivalences: true
 
 related:
   - cartesian filtered colimits
-  - filtered colimits
-  - finitely complete
   - filtered-colimit-stable monomorphisms
   - coproduct-stable monomorphisms
 

@@ -12,7 +12,6 @@ invariant_under_equivalences: true
 related:
   - regular quotient object classifier
   - elementary cotopos
-  - finitely cocomplete
 
 tags:
   - topos theory
