@@ -22,7 +22,7 @@ test('user can navigate to a category implication', async ({ page }) => {
 
 	await expect(page).toHaveURL('/category-implications')
 
-	const item = page.locator('li', { hasText: /cartesian closed.+finite products/ })
+	const item = page.locator('li', { hasText: /locally cartesian closed.+pullbacks/ })
 
 	await expect(item).toBeVisible()
 
@@ -35,11 +35,11 @@ test('user can navigate to a category implication', async ({ page }) => {
 		})
 	).toBeVisible()
 
-	await expect(page).toHaveURL('/category-implication/ccc_condition')
+	await expect(page).toHaveURL('/category-implication/pullbacks_are_local_products')
 })
 
 test('user can see the details of an implication', async ({ page }) => {
-	await page.goto('/category-implication/ccc_condition')
+	await page.goto('/category-implication/pullbacks_are_local_products')
 
 	await expect(
 		page.getByRole('heading', {
@@ -49,24 +49,26 @@ test('user can see the details of an implication', async ({ page }) => {
 	).toBeVisible()
 
 	await expect(page.locator('body')).toContainText(
-		'If a category is cartesian closed, then it has finite products.'
+		'If a category is locally cartesian closed, then it has pullbacks.'
 	)
 
 	await expect(
 		page.getByRole('link', {
-			name: 'cartesian closed',
+			name: 'locally cartesian closed',
 			exact: true
 		})
 	).toBeVisible()
 
 	await expect(
 		page.getByRole('link', {
-			name: 'finite products',
+			name: 'pullbacks',
 			exact: true
 		})
 	).toBeVisible()
 
-	await expect(page.locator('body')).toContainText('Proof. This holds by definition')
+	await expect(page.locator('body')).toContainText(
+		'Proof. Pullbacks are binary products in slice categories.'
+	)
 })
 
 test('user can view an undecidable category implication', async ({ page }) => {

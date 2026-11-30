@@ -28,7 +28,9 @@ export const load = () => {
 	}
 
 	const implication_number = db
-		.prepare<never[], number>('SELECT COUNT(*) FROM implications')
+		.prepare<never[], number>(
+			'SELECT COUNT(*) FROM implications WHERE is_requirement = FALSE'
+		)
 		.pluck()
 		.get()!
 

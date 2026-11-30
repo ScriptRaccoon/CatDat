@@ -25,7 +25,7 @@ export function fetch_implication(type: StructureType, id: string) {
                 conclusions,
                 associated_assumptions
             FROM implications_view
-            WHERE id = ?`
+            WHERE id = ? AND is_requirement = FALSE`
 		)
 		.get(id)
 

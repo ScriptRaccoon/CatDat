@@ -28,7 +28,8 @@ const get_entry = {
 		`SELECT id FROM properties WHERE id = ? AND type = ?`
 	),
 	implications: db.prepare<[string, string], string>(
-		`SELECT id FROM implications WHERE id = ? AND type = ?`
+		`SELECT id FROM implications
+		WHERE id = ? AND type = ? AND is_requirement = FALSE`
 	)
 }
 
