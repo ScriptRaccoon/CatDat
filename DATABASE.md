@@ -111,7 +111,7 @@ to list the satisfied, unsatisfied, unknown, and undecidable properties of a str
 
 ## Diagram
 
-This is the database schema as of 26.11.2026; changes may occur.
+This is the database schema as of 30.11.2026; changes may occur.
 
-<img alt="database diagram" src="https://github.com/user-attachments/assets/b9ffab59-a536-45dc-a605-d3f1c8ba3bd0" />
+<img alt="database diagram" src="https://github.com/user-attachments/assets/bd977f56-be1d-4562-9ba1-967b61e1c246" />
 <!-- Reminder: Keep URL in sync with the download page. -->

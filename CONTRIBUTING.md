@@ -89,7 +89,8 @@ The `pnpm db:test` command runs several tests to ensure the data behaves as expe
 7. All links in the data (including the deduced proofs) and in the content pages point to existing structures, properties, implications, and content pages.
 8. No undecidable implication can be deduced from the implications or is refuted by a structure.
 9. Every entry of the history file [history.json](/shared/history.json) exists. When you rename a structure or property, rename it in the history file as well (new entries are added automatically by `pnpm db:seed`).
-10. There are no redundant property assignments (see [below](#redundant-assignments)) and no redundant implications (see [below](#redundant-implications)).
+10. The requirements of dual properties are dual to each other, and every structure that satisfies a property also satisfies its requirements (see the guidelines below).
+11. There are no redundant property assignments (see [below](#redundant-assignments)) and no redundant implications (see [below](#redundant-implications)).
 
 When you add a property to the JSON files in these two folders, you can insert it anywhere: `pnpm db:update` sorts them alphabetically.
 
@@ -113,7 +114,7 @@ When contributing new data (categories, functors, properties, implications, etc.
 
 - **Avoid redundant assignments**: Only assign properties (satisfied or not) to a category or any other categorical structure if they cannot be deduced from other assignments or inherited from a parent structure. For example, if a category is complete by a direct proof, record that it is complete, but do not also record that it has a terminal object; the application infers this automatically. Redundant assignments are reported by `pnpm db:test`, see below.
 
-- **Links to proofs**: If a proof refers to another assigned proof, link to it, e.g. `<a href="/category/Ab?proof=all_epimorphisms_split">proof</a>`. The linked proof must be assigned, not deduced. If a proof uses a property of a structure (the same one or another one), or a classification of its special morphisms, cite the statement with a link that has `data-allow-deduced`, e.g. `$\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>)`; the linked proof may then also be deduced. This link replaces a plain link to the structure. This also applies to well-known facts such as "$\Set$ is locally small" or "the isomorphisms in $\Grp$ are the bijective homomorphisms"; only results outside the database, such as the Yoneda lemma, need no link. The same rules and the same syntax apply to content pages. When you change a proof, check the proofs and content pages that link to it.
+- **Links to proofs**: If a proof refers to another assigned proof, link to it, e.g. `<a href="/category/Ab?proof=all_epimorphisms_split">proof</a>`. The linked proof must be assigned, not deduced. If a proof uses a property of a structure (the same one or another one), or a classification of its special morphisms, cite the statement with a link that has `data-allow-deduced`, e.g. `$\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>)`; the linked proof may then also be deduced. This link replaces a plain link to the structure. This also applies to well-known facts such as "Set is locally small" or "the isomorphisms in Grp are the bijective homomorphisms"; only results outside the database, such as the Yoneda lemma, need no link. The same rules and the same syntax apply to content pages. When you change a proof, check the proofs and content pages that link to it.
 
 - **No dual categories**: Instead of adding the dual of a category already in the database, consider adding properties to the original category (use the corresponding dual properties).
 
@@ -139,6 +140,8 @@ When contributing new data (categories, functors, properties, implications, etc.
 
 - **Undecidable implications**: Implications "P => Q" that can neither be proven nor refuted in ZFC are marked with `is_undecidable: true`, have one assumption and one conclusion, and come with a proof of the independence. For categories, they go into [undecidable.yaml](/database/data/category-implications/undecidable.yaml). They are not used for deductions, and they are dualized automatically like all other implications.
 
+- **Requirements**: The definition of a property often presupposes another one. For example, a category with pullback-stable coproducts must have coproducts in the first place. Such a property is listed under `requires` in the property file, see [pullback-stable coproducts.yaml](/database/data/category-properties/pullback-stable%20coproducts.yaml). A property P requires Q if Q asserts the existence of data that is unique up to isomorphism (such as limits, colimits, special objects, zero morphisms, or adjoint functors), and the definition of P is "Q, and R", where R refers to this data. A mere conjunction of conditions is not a requirement: a Grothendieck abelian category is abelian, but abelian is not a requirement. List the dual requirements in the file of the dual property as well, and do not list a requirement as a related property. CatDat uses requirements to deduce unsatisfied properties (a category without coproducts does not have pullback-stable coproducts), but never to deduce satisfied properties. Therefore, every categorical structure satisfying P must satisfy Q by an assignment or by another deduction, and a proof of P refers to the proof of Q instead of establishing Q along the way. Likewise, an implication concluding P must also yield the requirements of P, if necessary by listing them as conclusions (see `pretopos_definition` in [topos.yaml](/database/data/category-implications/topos.yaml)).
+
 - **Relevant implications**: When adding a new property, include implications involving this property and existing properties. For example, when adding the property of categories of having "countable products", also add the implication "countable products => finite products". Refactor existing implications if necessary. Ensure that for most categorical structures, it will be inferred whether the property holds or not.
 
 - **Simplify implications**: When adding a new implication, check if it simplifies existing implications and if it deduces some previously non-deduced properties.
@@ -161,7 +164,7 @@ In particular, it often makes sense to **keep** a redundant assignment of a sati
 - Removing the assignment would lead to an overly complex deduction generated by CatDat.
 - The proof establishes an intermediate result that is used as an assumption in a later argument.
 
-For example, you may first prove that a category has zero morphisms, and then prove that it is normal. Although the database contains the implication "normal => zero morphisms", in practice the latter is used as a prerequisite. Similarly, when proving that a category is extensive, it is often clearer to first show that finite coproducts exist, rather than relying on the implication "extensive => finite coproducts". Also, an explicit description of finite coproducts is useful for deciding other properties involving coproducts.
+Assignments of requirements are not redundant in this sense, since CatDat does not deduce them from the properties that require them. For example, a normal category needs an assignment of zero morphisms (unless they can be deduced in another way), and its proof of normality refers to it.
 
 Every redundant assignment that is intentionally kept must be explicitly marked to skip the redundancy check. See [`Man.yaml`](/database/data/categories/Man.yaml) for an example.
 
@@ -172,6 +175,7 @@ As noted above, implications should be atomic. `pnpm db:test` reports an implica
 Redundant implications must be removed, or, if they are deliberately kept, marked with `check_redundancy: false`. Usually, removal is the right choice, since CatDat combines implications automatically. It makes sense to **keep** a redundant implication in the following cases:
 
 - It states a definition or a standard characterization from the literature, even if one of its conclusions follows from the others.
+- It lists a requirement of one of its conclusions, which CatDat does not deduce from that conclusion (see the guideline on requirements above).
 - Removing it would lead to an overly complex deduction, typically when the deduction needs a long chain or a detour through unrelated notions, while the implication has a short direct proof.
 
 For example, the implication "cartesian closed + strict terminal object => thin" can be deduced via natural numbers objects, one-way categories, and core-thin categories. Its direct proof takes three lines, and it is used for many deductions, such as that **Set** has no strict terminal object. Without it, these deductions would go through the long chain.
