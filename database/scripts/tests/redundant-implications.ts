@@ -39,6 +39,7 @@ export function test_no_redundant_implications() {
  * An implication is redundant if one of its normalized implications
  * P_1 + ... + P_n ===> Q can be deduced from all other normalized implications,
  * except the dual one. Implications marked with check_redundancy: false are skipped.
+ * Requirements are used for the deduction, but are not checked themselves.
  */
 function get_redundant_implication_errors(type: StructureType): string[] {
 	const implications = get_normalized_implications(db, type)
@@ -50,7 +51,8 @@ function get_redundant_implication_errors(type: StructureType): string[] {
 		>(
 			`SELECT id, dual_implication_id, check_redundancy
 			FROM implications
-			WHERE type = ? AND is_deduced = FALSE AND is_undecidable = FALSE`
+			WHERE type = ? AND is_deduced = FALSE AND is_undecidable = FALSE
+			AND is_requirement = FALSE`
 		)
 		.all(type)
 

@@ -44,9 +44,12 @@ satisfied_properties:
       Let $f,g : W \rightrightarrows X$ be linear contractions between Banach spaces. By the <a href="/category/NormVect?proof=coequalizers">construction</a> of coequalizers in $\NormVect$, their coequalizer there is the projection $q : X \to X/\overline{U}$ with $U \coloneqq \im(f - g)$ and the quotient norm $|q(x)| = \inf_{u \in \overline{U}} |x + u|$. As the quotient of a Banach space by a closed subspace, $X/\overline{U}$ is a Banach space (see <a href="https://arxiv.org/abs/2112.11166v8">van Neerven</a>, Section 1.1.b). Since the inclusion $J : \Ban \hookrightarrow \NormVect$ is fully faithful, it reflects colimits, so $q$ is also the coequalizer in $\Ban$.
     check_redundancy: false
 
+  - property: pointed
+    proof: The zero space is a zero object.
+
   - property: CIP
     proof: >-
-      Zero morphisms are given by the zero maps. By the <a href="/category/Ban?proof=coproducts">construction</a> of coproducts and the <a href="/category/Ban?proof=complete">construction</a> of products, for a family $(X_i)_{i \in I}$ of Banach spaces the canonical morphism from the coproduct to the product is the inclusion of $\bigl\{x \in \prod_{i \in I} X_i : \sum_{i \in I} |x_i| < \infty\bigr\}$ into $\bigl\{x \in \prod_{i \in I} X_i : \sup_{i \in I} |x_i| < \infty\bigr\}$. It is injective, hence a monomorphism.
+      By the <a href="/category/Ban?proof=coproducts">construction</a> of coproducts and the <a href="/category/Ban?proof=complete">construction</a> of products, for a family $(X_i)_{i \in I}$ of Banach spaces the canonical morphism from the coproduct to the product is the inclusion of $\bigl\{x \in \prod_{i \in I} X_i : \sum_{i \in I} |x_i| < \infty\bigr\}$ into $\bigl\{x \in \prod_{i \in I} X_i : \sup_{i \in I} |x_i| < \infty\bigr\}$. It is injective, hence a monomorphism.
 
   - property: binary CSP
     proof: >-

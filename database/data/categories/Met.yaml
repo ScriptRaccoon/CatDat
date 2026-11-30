@@ -28,8 +28,11 @@ satisfied_properties:
   - property: locally small
     proof: There is a forgetful functor $\Met \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
+  - property: initial object
+    proof: The empty set $\varnothing$ with its unique metric is initial.
+
   - property: strict initial object
-    proof: The empty set $\varnothing$ with its unique metric is initial and clearly strict.
+    proof: A morphism into the initial object $\varnothing$ has an empty domain, hence it is an isomorphism.
 
   - property: semi-strongly connected
     proof: Every non-empty metric space is weakly terminal (by using constant maps).
@@ -39,11 +42,9 @@ satisfied_properties:
 
   - property: binary products
     proof: The product of two metric spaces $(X,d_X)$, $(Y,d_Y)$ is $(X \times Y,d)$ with $d((x_1,y_1),(x_2,y_2)) \coloneqq \sup(d_X(x_1,x_2),d_Y(y_1,y_2))$.
-    check_redundancy: false
 
   - property: terminal object
     proof: The one-point set $\{\ast\}$ with its unique metric is terminal. We denote this metric space by $\{\ast\}$ as well.
-    check_redundancy: false
 
   - property: discretely filtered colimits
     proof: This is because $\PMet$ has discretely filtered colimits (<a href="/category/PMet?proof=discretely_filtered_colimits" data-allow-deduced>proof</a>) and the inclusion $\Met \hookrightarrow \PMet$ has the left adjoint $L$ that identifies points with zero distance. Concretely, we take the colimit in $\PMet$ and then apply $L$.

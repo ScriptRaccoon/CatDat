@@ -335,6 +335,12 @@ export function deduce_properties_for_structures(type: StructureType) {
 	inherit_properties_from_parents(db, type)
 
 	const implications = get_normalized_implications(db, type)
+
+	// a requirement of a property is part of its definition, so every proof
+	// of the property establishes it first; it is only used to deduce unsatisfied properties
+	const implications_without_requirements = implications.filter(
+		(impl) => !impl.is_requirement
+	)
 	const structures = get_structures(db, type)
 	const properties_dict = get_properties_dict(db, type)
 	const associated_dicts = get_associated_properties_dicts(db, type)
@@ -347,7 +353,7 @@ export function deduce_properties_for_structures(type: StructureType) {
 			deduce_satisfied_properties(
 				db,
 				structure,
-				implications,
+				implications_without_requirements,
 				assigned.satisfied,
 				assigned.unsatisfied,
 				properties_dict,
@@ -395,7 +401,7 @@ export function deduce_properties_for_structures(type: StructureType) {
 			deduce_satisfied_properties(
 				db,
 				structure,
-				implications,
+				implications_without_requirements,
 				assigned.satisfied,
 				assigned.unsatisfied,
 				properties_dict,

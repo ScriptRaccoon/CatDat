@@ -33,8 +33,11 @@ satisfied_properties:
   - property: strongly connected
     proof: Use constant maps.
 
+  - property: finite products
+    proof: The full subcategory $\FinSet_{\odd} \subseteq \FinSet$ is closed under finite products, since the product of finitely many odd natural numbers is odd.
+
   - property: cartesian closed
-    proof: This follows from the fact that the product of finitely many odd natural numbers is again odd. Hence, powers of odd numbers are also odd.
+    proof: We use that $\FinSet$ is cartesian closed (<a href="/category/FinSet?proof=cartesian_closed" data-allow-deduced>proof</a>). Since $\FinSet_{\odd}$ is closed under finite products in $\FinSet$ (<a href="/category/FinSet_odd?proof=finite_products">proof</a>), powers of odd numbers are odd as well. Hence, $\FinSet_{\odd}$ is also closed under exponential objects in $\FinSet$.
 
   - property: kernel pairs
     proof: >-

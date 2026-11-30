@@ -37,7 +37,6 @@ satisfied_properties:
   - property: coproducts
     proof: >-
       The coproduct of a family of metric spaces $(X_i,d_i)_{i \in I}$, where w.l.o.g. $d_i \leq 1$, is given by $(\coprod_{i \in I} X_i,d)$, where $d(x,y) \coloneqq d_i(x,y)$ if $x,y \in X_i$ for some $i \in I$, and $d(x,y) \coloneqq 1$ if $x \in X_i$ and $y \in X_j$ with $i \neq j$. See <a href="https://www.heldermann.de/SSPM/SSPM06/sspm06.htm">Engelking</a>, Theorem 4.2.1, for the proof that $d$ is a metric that induces the coproduct topology.
-    check_redundancy: false
 
   - property: infinitary extensive
     proof: $\Top$ is infinitary extensive (<a href="/category/Top?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Met_\c$ of metrizable topological spaces, since it is closed under pullbacks and coproducts in $\Top$.

@@ -41,7 +41,6 @@ satisfied_properties:
 
   - property: terminal object
     proof: 'The $\omega$-set $\nabla \{\ast\} = (\{\ast\}, \IN \times \{\ast\})$ is terminal, since $\nabla : \Set \to \omegaSet$ is a right adjoint and therefore preserves terminal objects.'
-    check_redundancy: false
 
   - property: binary products
     proof: >-
@@ -57,14 +56,12 @@ satisfied_properties:
 
   - property: initial object
     proof: 'The $\omega$-set $(\varnothing, \varnothing)$ is initial. Namely, for any object $(X, R_X)$, the unique function $! : \varnothing \to X$ is a morphism $(\varnothing, \varnothing) \to (X, R_X)$. In fact, any partial recursive function $\IN \dashrightarrow \IN$ is vacuously a compatible realizer tracker.'
-    check_redundancy: false
 
   - property: binary coproducts
     proof: >-
       We claim that for $\omega$-sets $(X, R_X)$ and $(Y, R_Y)$, $(X \sqcup Y, R_{X\sqcup Y})$ is a binary coproduct where
       $$R_{X\sqcup Y} \coloneqq \{ (2n, x) \mid (n, x) \in R_X \} \cup \{ (2n+1, y) \mid (n, y) \in R_Y \}$$
       and the two coprojections are the standard set-level coprojections $\iota_1 : X \hookrightarrow X \sqcup Y$ and $\iota_2 : Y \hookrightarrow X \sqcup Y$. First, those coprojections are indeed morphisms of $\omega$-sets, since the functions $n \mapsto 2n$ and $n \mapsto 2n+1$ are total recursive functions $\IN \to \IN$. Also, for any two morphisms $f : (X, R_X) \to (Z, R_Z)$ and $g : (Y, R_Y) \to (Z, R_Z)$, let $\code{f}, \code{g} : \IN \dashrightarrow \IN$ be realizer trackers compatible with $f$ and $g$, respectively. Then there is a unique partial recursive function which sends $2n \mapsto \code{f}(n)$ (if the latter exists) and $2n+1 \mapsto \code{g}(n)$ (if the latter exists), and it forms a realizer tracker compatible with $(f; g) : X\sqcup Y \to Z$. Therefore, $(f; g)$ induces a morphism $(X\sqcup Y, R_{X\sqcup Y}) \to (Z, R_Z)$.
-    check_redundancy: false
 
   - property: coequalizers
     proof: >-

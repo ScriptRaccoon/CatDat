@@ -18,8 +18,11 @@ tags:
 related: []
 
 satisfied_properties:
+  - property: right adjoint
+    proof: 'This functor is right adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$.'
+
   - property: coreflector
-    proof: 'This functor is right adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$, which is fully faithful.'
+    proof: 'The forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$ is left adjoint to this functor (<a href="/functor/group_units?proof=right_adjoint">proof</a>) and fully faithful.'
 
   - property: finitary
     proof: 'There is a direct way to prove this, but here is an abstract argument: Since the forgetful functor $\Grp \to \Set$ is conservative and finitary, it suffices to prove that the composition $\Mon \to \Set$, which maps a monoid to its set of units, is finitary. This functor is represented by the monoid $\langle x,y : xy = yx = 1 \rangle \cong \IZ$. It has a finite presentation and hence is finitely presentable in the categorical sense (<a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Corollary 3.13).'

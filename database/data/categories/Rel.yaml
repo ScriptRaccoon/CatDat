@@ -29,7 +29,6 @@ satisfied_properties:
 
   - property: pointed
     proof: The empty set is clearly both initial and terminal. The zero morphisms are the empty relations.
-    check_redundancy: false
 
   - property: generator
     proof: >-
@@ -37,13 +36,16 @@ satisfied_properties:
 
       Alternatively, the functor $\Rel \to \SupLat$, $A \mapsto (P(A),\subseteq)$ is fully faithful and hence reflects generators, and it maps $\{\ast\}$ to $(P(\{\ast\}),\subseteq) \cong \{0 < 1\}$, which is a generator of $\SupLat$ (<a href="/category/SupLat?proof=generator">proof</a>).
 
-  - property: infinitary biproducts
+  - property: coproducts
     proof: >-
       Let $(A_i)_{i \in I}$ be a family of sets, and let $A \coloneqq \coprod_{i \in I} A_i$ be their disjoint union. As usual, we identify each $A_i$ with a subset of $A$. Let $\iota_i : A_i \to A$ be the relation given by the graph of the inclusion map, and let $\pi_i \coloneqq \iota_i^{\op} : A \to A_i$. Thus, for all $S \subseteq A_i$ and $T \subseteq A$ we have
       $$(\iota_i)_*(S) = S, \quad (\pi_i)_*(T) = T \cap A_i.$$
       The map
       $$\textstyle (P(A),\subseteq) \to \prod_{i \in I} (P(A_i),\subseteq),\, T \mapsto (T \cap A_i)_{i \in I}$$
-      is an isomorphism of suplattices. Its components are the maps $(\pi_i)_*$, and its composite with $(\iota_j)_*$ maps $S \subseteq A_j$ to the family with $S$ at the index $j$ and $\varnothing$ elsewhere. Hence, $(P(A),\subseteq)$ is a product of the suplattices $(P(A_i),\subseteq)$ with projections $(\pi_i)_*$ and a coproduct with inclusions $(\iota_i)_*$ (<a href="/category/SupLat?proof=infinitary_biproducts">proof</a>). Since the functor $\Rel \to \SupLat$, $A \mapsto (P(A),\subseteq)$ is fully faithful and hence reflects limits and colimits, $A$ is a product of the $A_i$ in $\Rel$ with projections $\pi_i$ and a coproduct with inclusions $\iota_i$. Since $\pi_i \circ \iota_i = \id_{A_i}$ and $\pi_j \circ \iota_i = 0$ for $i \neq j$, the canonical morphism from the coproduct to the product is the identity.
+      is an isomorphism of suplattices. Its components are the maps $(\pi_i)_*$, and its composite with $(\iota_j)_*$ maps $S \subseteq A_j$ to the family with $S$ at the index $j$ and $\varnothing$ elsewhere. Hence, $(P(A),\subseteq)$ is a product of the suplattices $(P(A_i),\subseteq)$ with projections $(\pi_i)_*$ and a coproduct with inclusions $(\iota_i)_*$ (<a href="/category/SupLat?proof=infinitary_biproducts">proof</a>). Since the functor $\Rel \to \SupLat$, $A \mapsto (P(A),\subseteq)$ is fully faithful and hence reflects limits and colimits, $A$ is a product of the $A_i$ in $\Rel$ with projections $\pi_i$ and a coproduct with inclusions $\iota_i$.
+
+  - property: infinitary biproducts
+    proof: 'For a family of sets $(A_i)_{i \in I}$, the disjoint union $A \coloneqq \coprod_{i \in I} A_i$ is a coproduct with inclusions $\iota_i : A_i \to A$ and a product with projections $\pi_i \coloneqq \iota_i^{\op} : A \to A_i$ (<a href="/category/Rel?proof=coproducts">proof</a>). Since $\pi_i \circ \iota_i = \id_{A_i}$ and $\pi_j \circ \iota_i = 0$ for $i \neq j$, the canonical morphism from the coproduct to the product is the identity.'
 
   - property: kernels
     proof: >-

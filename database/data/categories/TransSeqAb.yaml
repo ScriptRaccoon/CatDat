@@ -27,7 +27,6 @@ satisfied_properties:
 
   - property: complete
     proof: This property is immediately inherited from $\Ab$, which is complete (<a href="/category/Ab?proof=complete" data-allow-deduced>proof</a>). Limits are defined pointwise.
-    check_redundancy: false
 
   - property: exact filtered colimits
     proof: This property is immediately inherited from $\Ab$, which has exact filtered colimits (<a href="/category/Ab?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).

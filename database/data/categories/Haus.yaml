@@ -41,7 +41,6 @@ satisfied_properties:
 
   - property: cocomplete
     proof: This follows since $\Haus$ is a reflective subcategory of $\Top$, which is cocomplete (<a href="/category/Top?proof=cocomplete" data-allow-deduced>proof</a>). For the reflector, see e.g. the <a href="https://ncatlab.org/nlab/show/Hausdorff+space#HausdorffReflection">nLab</a>. Explicitly, we construct the colimit of Hausdorff spaces by applying the reflector to the colimit of the underlying topological spaces.
-    check_redundancy: false
 
   - property: infinitary extensive
     proof: $\Top$ is infinitary extensive (<a href="/category/Top?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Haus$, since it is closed under pullbacks and coproducts in $\Top$.

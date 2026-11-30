@@ -21,6 +21,9 @@ satisfied_properties:
   - property: locally small
     proof: There is a forgetful functor to $\Vect_{\IC}$, and $\Vect_{\IC}$ is locally small (<a href="/category/Vect?proof=locally_small" data-allow-deduced>proof</a>).
 
+  - property: pointed
+    proof: The zero space is a zero object.
+
   - property: equalizers
     proof: Take the equalizer of the underlying linear maps and restrict the semi-norm. This has the required universal property.
     check_redundancy: false
@@ -47,7 +50,7 @@ satisfied_properties:
 
   - property: CIP
     proof: >-
-      We already know how products (<a href="/category/SemiNormVect?proof=products">proof</a>) and coproducts (<a href="/category/SemiNormVect?proof=coproducts">proof</a>) in $\SemiNormVect$ are constructed. It also has zero morphisms, namely the zero linear maps.
+      We already know how products (<a href="/category/SemiNormVect?proof=products">proof</a>) and coproducts (<a href="/category/SemiNormVect?proof=coproducts">proof</a>) in $\SemiNormVect$ are constructed.
       Hence, for a family $(V_i)_{i \in I}$ the canonical morphism from the coproduct to the product is the inclusion of $\bigoplus_{i \in I} V_i$ into $\bigl\{v \in \prod_{i \in I} V_i : \sup_{i \in I} |v_i| < \infty\bigr\}$. It is injective, hence a monomorphism.
 
   - property: binary CSP

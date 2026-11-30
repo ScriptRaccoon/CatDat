@@ -33,7 +33,6 @@ satisfied_properties:
       The category is the functor category $[B\IZ,\FinSet]$, so this follows from the fact that $\FinSet$ is finitely complete (<a href="/category/FinSet?proof=finitely_complete" data-allow-deduced>proof</a>). Concretely, a finite limit of finite $\IZ$-sets $(X_i,\sigma_i)$ is constructed using the finite limit of the underlying finite sets $X_i$, equipped with the obvious permutation induced by the $\sigma_i$.
 
       Remark: The same works with finite colimits.
-    check_redundancy: false
 
   - property: cartesian closed
     proof: 'We already know that finite products exist (<a href="/category/Z-FinSet?proof=finite_products" data-allow-deduced>proof</a>). Exponentials exist because $\IZ{-}\Set$ is cartesian closed (<a href="/category/Z-Set?proof=cartesian_closed" data-allow-deduced>proof</a>), and the full subcategory $\IZ{-}\FinSet$ is closed under exponentials. Concretely, the exponential of two $\IZ$-sets $(X,\sigma)$ and $(Y,\tau)$ is $(\Hom(X,Y),\rho)$, where $\Hom(X,Y)$ is the set of maps $f : X \to Y$ and $\rho(f) = \tau \circ f \circ \sigma^{-1}$. If $X,Y$ are finite, then $\Hom(X,Y)$ is finite as well.'

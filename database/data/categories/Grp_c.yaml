@@ -25,7 +25,6 @@ satisfied_properties:
 
   - property: pointed
     proof: The trivial group is countable and is a zero object.
-    check_redundancy: false
 
   - property: extremal generator
     proof: The countable group $\IZ$ is an extremal generator even in $\Grp$ (<a href="/category/Grp?proof=extremal_generator">proof</a>), hence also in the full subcategory $\Grp_\c$.

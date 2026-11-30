@@ -17,8 +17,11 @@ related:
   - normed_completion
 
 satisfied_properties:
+  - property: left adjoint
+    proof: 'This functor is left adjoint to the inclusion $I : \NormVect \hookrightarrow \SemiNormVect$ (<a href="/functor/forget_normed?proof=right_adjoint">proof</a>).'
+
   - property: reflector
-    proof: 'This functor is left adjoint to the inclusion $I : \NormVect \hookrightarrow \SemiNormVect$ (<a href="/functor/forget_normed?proof=right_adjoint">proof</a>), which is fully faithful.'
+    proof: 'The inclusion $I : \NormVect \hookrightarrow \SemiNormVect$ is right adjoint to this functor (<a href="/functor/normed_quotient?proof=left_adjoint">proof</a>) and fully faithful.'
 
   - property: full
     proof: >-

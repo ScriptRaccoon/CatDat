@@ -24,23 +24,23 @@ satisfied_properties:
   - property: locally small
     proof: There is a forgetful functor $\PMet \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
+  - property: initial object
+    proof: The empty set $\varnothing$ with its unique pseudo-metric is initial.
+
   - property: strict initial object
-    proof: The empty set $\varnothing$ with its unique pseudo-metric is initial and clearly strict.
+    proof: A morphism into the initial object $\varnothing$ has an empty domain, hence it is an isomorphism.
 
   - property: semi-strongly connected
     proof: Every non-empty pseudo-metric space is weakly terminal (by using constant maps).
 
   - property: equalizers
     proof: Just restrict the pseudo-metric to the equalizer built from the sets.
-    check_redundancy: false
 
   - property: binary products
     proof: The product of two pseudo-metric spaces $(X,d_X)$, $(Y,d_Y)$ is $(X \times Y,d)$ with $d((x_1,y_1),(x_2,y_2)) \coloneqq \sup(d_X(x_1,x_2),d_Y(y_1,y_2))$.
-    check_redundancy: false
 
   - property: terminal object
     proof: The one-point set $\{\ast\}$ with its unique pseudo-metric is terminal. We denote this pseudo-metric space by $\{\ast\}$ as well.
-    check_redundancy: false
 
   - property: coequalizers
     proof: >-

@@ -36,8 +36,8 @@ satisfied_properties:
   - property: one-way
     proof: We already know that every non-identity morphism strictly increases the rank (<a href="/category/forked_commutative_square?proof=skeletal">proof</a>). In particular, it is not an endomorphism.
 
-  - property: strict initial object
-    proof: Clearly, $A$ is an initial object. Since $\id_A$ is the only morphism with codomain $A$, it is strict.
+  - property: initial object
+    proof: Clearly, $A$ is an initial object.
 
   - property: discretely filtered
     proof: Every object admits a morphism to $E$. Hence, every finite family of objects admits a cocone with tip $E$.

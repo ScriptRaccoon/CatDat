@@ -24,7 +24,6 @@ satisfied_properties:
 
   - property: pointed
     proof: The trivial group is a zero object.
-    check_redundancy: false
 
   - property: one-sorted finitary algebraic
     proof: Take the one-sorted algebraic theory of a group.
