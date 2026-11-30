@@ -10,7 +10,11 @@ CREATE TABLE implications (
     -- undecidable in ZFC; such implications are not used for deductions
     is_undecidable INTEGER NOT NULL DEFAULT FALSE
         CHECK (is_undecidable IN (TRUE, FALSE)),
+    -- the definition of the assumption presupposes the conclusion
+    is_requirement INTEGER NOT NULL DEFAULT FALSE
+        CHECK (is_requirement IN (TRUE, FALSE)),
     dual_implication_id TEXT,
+    CHECK (NOT is_requirement OR (NOT is_equivalence AND NOT is_undecidable)),
     UNIQUE (id, type),
     FOREIGN KEY (type) REFERENCES structure_types (type) ON DELETE RESTRICT,
     FOREIGN KEY (dual_implication_id, type) REFERENCES implications (id, type)
@@ -71,6 +75,7 @@ CREATE VIEW implications_view AS
         i.is_equivalence,
         i.is_deduced,
         i.is_undecidable,
+        i.is_requirement,
         i.proof,
         i.dual_implication_id,
         (

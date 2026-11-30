@@ -19,6 +19,11 @@ import { record_addition, save_history } from '#shared/history.ts'
 
 const db = get_client({ readonly: false })
 
+/**
+ * The proof of a requirement, which is not written in the YAML files.
+ */
+const REQUIREMENT_PROOF = 'This holds by definition.'
+
 seed()
 
 /**
@@ -427,8 +432,9 @@ function seed_implications(type: StructureType) {
 
 	const implication_insert = db.prepare(
 		`INSERT INTO implications (
-	        id, type, proof, is_equivalence, check_redundancy, is_undecidable
-		) VALUES (?, ?, ?, ?, ?, ?)`
+	        id, type, proof, is_equivalence, check_redundancy, is_undecidable,
+			is_requirement
+		) VALUES (?, ?, ?, ?, ?, ?, ?)`
 	)
 
 	const assumption_insert = db.prepare(
@@ -456,10 +462,11 @@ function seed_implications(type: StructureType) {
 			implication_insert.run(
 				impl.id,
 				type,
-				impl.proof,
+				impl.proof ?? REQUIREMENT_PROOF,
 				impl.is_equivalence ? 1 : 0,
-				impl.check_redundancy === false ? 0 : 1,
-				impl.is_undecidable ? 1 : 0
+				impl.check_redundancy === false || impl.is_requirement ? 0 : 1,
+				impl.is_undecidable ? 1 : 0,
+				impl.is_requirement ? 1 : 0
 			)
 
 			for (const assumption of impl.assumptions) {

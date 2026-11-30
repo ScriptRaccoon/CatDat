@@ -10,6 +10,7 @@ import {
 	structure_yaml_schema
 } from './utils/seed.schemas'
 import { get_data_folders } from './utils/folders'
+import { REQUIREMENT_PROOF } from './utils/implications'
 import { are_equal_lists } from '#shared/utils.ts'
 
 const db = get_client({ readonly: false })
@@ -360,9 +361,11 @@ function update_implication(
 			`Implication ${implication.id} is derived; run pnpm db:update first.`
 		)
 
-	if (existing.proof !== implication.proof) {
+	const proof = implication.proof ?? REQUIREMENT_PROOF
+
+	if (existing.proof !== proof) {
 		db.prepare(`UPDATE implications SET proof = ? WHERE id = ?`).run(
-			implication.proof,
+			proof,
 			implication.id
 		)
 		record('implication proofs')

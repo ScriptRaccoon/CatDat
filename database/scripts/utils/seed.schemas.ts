@@ -127,10 +127,11 @@ export const implications_yaml_schema = v.array(
 			associated_assumptions: v.optional(
 				v.record(v.string(), distinct_strings_schema)
 			),
-			proof: v.string(),
+			proof: v.optional(v.string()),
 			is_equivalence: v.optional(v.literal(true)),
 			check_redundancy: v.optional(v.literal(false)),
-			is_undecidable: v.optional(v.literal(true))
+			is_undecidable: v.optional(v.literal(true)),
+			is_requirement: v.optional(v.literal(true))
 		}),
 		v.check(
 			(impl) =>
@@ -148,6 +149,18 @@ export const implications_yaml_schema = v.array(
 					impl.check_redundancy === undefined &&
 					impl.associated_assumptions === undefined),
 			`Undecidable implication must have exactly one assumption and one conclusion, and no further fields.`
+		),
+		v.check(
+			(impl) =>
+				impl.is_requirement
+					? impl.assumptions.length === 1 &&
+						impl.proof === undefined &&
+						!impl.is_equivalence &&
+						impl.check_redundancy === undefined &&
+						!impl.is_undecidable &&
+						impl.associated_assumptions === undefined
+					: impl.proof !== undefined,
+			`Requirement must have exactly one assumption and no further fields. Every other implication must have a proof.`
 		)
 	)
 )
