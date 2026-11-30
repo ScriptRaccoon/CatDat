@@ -9,7 +9,6 @@
     - finitely accessible
   proof: This follows from one of the equivalent formulations of locally finitely presentable categories.
   is_equivalence: true
-  check_redundancy: false
 
 - id: locally_presentable_definition_countable
   assumptions:
@@ -19,7 +18,6 @@
     - ℵ₁-accessible
   proof: This follows from one of the equivalent formulations of locally ℵ₁-presentable categories.
   is_equivalence: true
-  check_redundancy: false
 
 - id: locally_presentable_definition
   assumptions:
