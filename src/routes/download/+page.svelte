@@ -25,7 +25,7 @@
 	snapshot of it below and inspect the data in your terminal or with any database tool
 	of your choice. A
 	<a
-		href="https://github.com/user-attachments/assets/b9ffab59-a536-45dc-a605-d3f1c8ba3bd0"
+		href="https://github.com/user-attachments/assets/bd977f56-be1d-4562-9ba1-967b61e1c246"
 	>
 		database diagram
 	</a>
