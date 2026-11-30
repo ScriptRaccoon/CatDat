@@ -1,7 +1,7 @@
 id: split abelian
 relation: is
 description: >-
-  An abelian category is <i>split abelian</i> if it satisfies the following equivalent conditions:
+  An category is <i>split abelian</i> if it is abelian and satisfies the following equivalent conditions:
   <ol>
   <li>Every short exact sequence splits.</li>
   <li>Every object is projective.</li>
@@ -13,10 +13,8 @@ nlab_link: https://ncatlab.org/nlab/show/split+exact+sequence
 dual: split abelian
 invariant_under_equivalences: true
 
-requires:
-  - abelian
-
 related:
+  - abelian
   - all epimorphisms split
   - all monomorphisms split
 
