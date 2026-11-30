@@ -1,25 +1,38 @@
 # results on disjoint coproducts and disjoint products
 
-- id: disjoint_coproducts_equivalence
+- id: disjoint_coproducts_requirement
   assumptions:
     - disjoint coproducts
   conclusions:
     - coproducts
-    - disjoint finite coproducts
-  proof: >-
-    For the non-trivial direction, assume that $\C$ has coproducts and disjoint finite coproducts, and let $(A_k)_{k \in I}$ be a family of objects. We only use that binary coproducts are disjoint. Let $i \neq j$, let $R$ be the coproduct of the $A_k$ with $k \notin \{i,j\}$, and let $B \coloneqq A_j + R$, so that $X \coloneqq \coprod_{k \in I} A_k \cong A_i + B$. Then the inclusion $A_i \to X$ is a monomorphism, and $A_i \times_X B \cong 0$. Since the inclusion $A_j \to B$ is a monomorphism, we have $A_j \times_B A_j \cong A_j$. Therefore,
-    $$\begin{align*}
-    A_i \times_X A_j & \cong (A_i \times_X B) \times_B A_j \cong 0 \times_B A_j \\
-    & \cong 0 \times_{A_j} (A_j \times_B A_j) \cong 0 \times_{A_j} A_j \cong 0.
-    \end{align*}$$
-  is_equivalence: true
+  is_requirement: true
 
 - id: disjoint_coproducts_consequence
   assumptions:
     - disjoint finite coproducts
   conclusions:
     - finite coproducts
-  proof: This holds by definition.
+  is_requirement: true
+
+- id: disjoint_coproducts_finite
+  assumptions:
+    - disjoint coproducts
+  conclusions:
+    - disjoint finite coproducts
+  proof: Finite families are special cases of arbitrary families.
+
+- id: disjoint_coproducts_criterion
+  assumptions:
+    - coproducts
+    - disjoint finite coproducts
+  conclusions:
+    - disjoint coproducts
+  proof: >-
+    Let $(A_k)_{k \in I}$ be a family of objects. We only use that binary coproducts are disjoint. Let $i \neq j$, let $R$ be the coproduct of the $A_k$ with $k \notin \{i,j\}$, and let $B \coloneqq A_j + R$, so that $X \coloneqq \coprod_{k \in I} A_k \cong A_i + B$. Then the inclusion $A_i \to X$ is a monomorphism, and $A_i \times_X B \cong 0$. Since the inclusion $A_j \to B$ is a monomorphism, we have $A_j \times_B A_j \cong A_j$. Therefore,
+    $$\begin{align*}
+    A_i \times_X A_j & \cong (A_i \times_X B) \times_B A_j \cong 0 \times_B A_j \\
+    & \cong 0 \times_{A_j} (A_j \times_B A_j) \cong 0 \times_{A_j} A_j \cong 0.
+    \end{align*}$$
 
 - id: disjoint_coproducts_monic_inclusions
   assumptions:
@@ -33,7 +46,7 @@
     - monic coproduct inclusions
   conclusions:
     - binary coproducts
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: strongly_connected_monic_coproduct_inclusions
   assumptions:

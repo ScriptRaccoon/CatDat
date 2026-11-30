@@ -5,7 +5,7 @@
     - Malcev
   conclusions:
     - finitely complete
-  proof: This holds by definition.
+  is_requirement: true
 
 - id: malcev_thin_condition
   assumptions:
@@ -103,4 +103,4 @@
   conclusions:
     - finitely complete
     - pointed
-  proof: This holds by definition.
+  is_requirement: true

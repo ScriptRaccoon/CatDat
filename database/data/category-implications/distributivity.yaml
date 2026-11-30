@@ -6,8 +6,7 @@
   conclusions:
     - coproducts
     - finite products
-  proof: This holds by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: countably_distributive_assumption
   assumptions:
@@ -15,8 +14,7 @@
   conclusions:
     - countable coproducts
     - finite products
-  proof: This holds by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: distributive_assumption
   assumptions:
@@ -24,8 +22,7 @@
   conclusions:
     - finite coproducts
     - finite products
-  proof: This holds by definition.
-  check_redundancy: false
+  is_requirement: true
 
 - id: infinitary_distributive_trivial
   assumptions:

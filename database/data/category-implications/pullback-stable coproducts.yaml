@@ -1,18 +1,32 @@
 # results on pullback-stable coproducts
 
-- id: pullback-stable_binary_coproducts_assumption
-  assumptions:
-    - pullback-stable binary coproducts
-  conclusions:
-    - binary coproducts
-  proof: This holds by definition.
-
 - id: pullback-stable_coproducts_assumption
   assumptions:
     - pullback-stable coproducts
   conclusions:
     - coproducts
-  proof: This holds by definition.
+  is_requirement: true
+
+- id: pullback-stable_countable_coproducts_assumption
+  assumptions:
+    - pullback-stable countable coproducts
+  conclusions:
+    - countable coproducts
+  is_requirement: true
+
+- id: pullback-stable_finite_coproducts_assumption
+  assumptions:
+    - pullback-stable finite coproducts
+  conclusions:
+    - finite coproducts
+  is_requirement: true
+
+- id: pullback-stable_binary_coproducts_assumption
+  assumptions:
+    - pullback-stable binary coproducts
+  conclusions:
+    - binary coproducts
+  is_requirement: true
 
 - id: pullback-stable_coproducts_countable
   assumptions:
@@ -20,13 +34,6 @@
   conclusions:
     - pullback-stable countable coproducts
   proof: Countable families are special cases of arbitrary families.
-
-- id: pullback-stable_countable_coproducts_assumption
-  assumptions:
-    - pullback-stable countable coproducts
-  conclusions:
-    - countable coproducts
-  proof: This holds by definition.
 
 - id: pullback-stable_countable_coproducts_finite
   assumptions:
@@ -75,6 +82,7 @@
     $$\textstyle \coprod_{i \in I} T_i \cong T_j + \coprod_{i \neq j} T_i \to T_j + T_B \to T$$
     of canonical morphisms. By the above, each of them is an isomorphism, hence so is their composite.
   is_equivalence: true
+  check_redundancy: false
 
 - id: lcc_pullback-stable_coproducts
   assumptions:

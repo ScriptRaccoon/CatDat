@@ -12,7 +12,7 @@
     - normal
   conclusions:
     - zero morphisms
-  proof: This is part of our definition of a normal category.
+  is_requirement: true
 
 - id: mono_regular_via_kernels
   assumptions:

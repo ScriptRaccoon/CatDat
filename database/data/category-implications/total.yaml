@@ -5,7 +5,7 @@
     - total
   conclusions:
     - locally essentially small
-  proof: This is trivial.
+  is_requirement: true
 
 - id: total_cocomplete
   assumptions:

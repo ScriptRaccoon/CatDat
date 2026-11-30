@@ -46,7 +46,7 @@
     - kernels
   conclusions:
     - zero morphisms
-  proof: This is part of our definition of having kernels.
+  is_requirement: true
 
 - id: kernels_criterion
   assumptions:
