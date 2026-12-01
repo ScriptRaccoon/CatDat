@@ -42,12 +42,14 @@ satisfied_properties:
     proof: Every epimorphism is surjective (<a href="/category/Set?proof=epimorphism">proof</a>) and therefore has a section by the axiom of choice.
 
   - property: extremal generator
-    proof: The one-point set is an extremal generator since it represents the identity functor $\id_{\Set}$ which is certainly faithful and conservative.
-    check_redundancy: false
+    proof: >-
+      Every non-empty set $G$ is a generator. Namely, if $f,g : X \rightrightarrows Y$ are maps with $f(x) \neq g(x)$ for some $x \in X$, then $f \circ c_x \neq g \circ c_x$ for the constant map $c_x : G \to X$ with value $x$. Since $\Set$ is balanced (<a href="/category/Set?proof=balanced" data-allow-deduced>proof</a>), it follows from the proof of <a href="/category-implication/generator_balanced_consequence">this result</a> that $G$ is also an extremal generator; but a direct argument is also possible.
+    check_redundancy: false # many proofs use that every non-empty set is an extremal generator
 
   - property: extremal cogenerator
-    proof: The two-point set is an extremal cogenerator since it represents the contravariant power set functor $\Set^{\op} \to \Set$ which is faithful (<a href="/functor/power_set_contravariant?proof=faithful" data-allow-deduced>proof</a>) and conservative (<a href="/functor/power_set_contravariant?proof=conservative" data-allow-deduced>proof</a>).
-    check_redundancy: false
+    proof: >-
+      Every set $Q$ with at least two elements is a cogenerator. Namely, if $f,g : X \rightrightarrows Y$ are maps with $f(x) \neq g(x)$ for some $x \in X$, then, since $Q$ has at least two elements, we may choose a map $h : Y \to Q$ with $h(f(x)) \neq h(g(x))$, so that $h \circ f \neq h \circ g$. Since $\Set$ is balanced (<a href="/category/Set?proof=balanced" data-allow-deduced>proof</a>), it follows from the proof of <a href="/category-implication/dual_generator_balanced_consequence">this result</a> that $Q$ is also an extremal cogenerator; but a direct argument is also possible.
+    check_redundancy: false # many proofs use that every set with at least two elements is an extremal cogenerator
 
 unsatisfied_properties:
   - property: skeletal

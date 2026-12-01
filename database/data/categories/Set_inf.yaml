@@ -28,11 +28,11 @@ satisfied_properties:
   - property: strongly connected
     proof: Use constant maps.
 
-  - property: generator
-    proof: 'The object $\IN$ is a generator: Let $f,g : X \rightrightarrows Y$ be maps of infinite sets with $f \neq g$. Choose $x \in X$ with $f(x) \neq g(x)$, and let $c_x : \IN \to X$ be the constant map with value $x$. Then $f \circ c_x \neq g \circ c_x$.'
+  - property: extremal generator
+    proof: The set $\IN$ is an extremal generator even in $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), hence also in the full subcategory $\Set_{\infty}$.
 
-  - property: cogenerator
-    proof: 'The object $\IN$ is a cogenerator: Let $f,g : X \rightrightarrows Y$ be maps of infinite sets with $f \neq g$. Choose $x \in X$ with $f(x) \neq g(x)$, and let $h : Y \to \IN$ be the map with $h(f(x)) \coloneqq 0$ and $h(y) \coloneqq 1$ for $y \neq f(x)$. Then $h(f(x)) = 0 \neq 1 = h(g(x))$, so that $h \circ f \neq h \circ g$.'
+  - property: extremal cogenerator
+    proof: The set $\IN$ is an extremal cogenerator even in $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>), hence also in the full subcategory $\Set_{\infty}$.
 
   - property: binary products
     proof: If $X,Y$ are infinite sets, then so is $X \times Y$. Hence, the product of $X,Y$ in <a href="/category/Set">$\Set$</a> is also a product in the full subcategory $\Set_{\infty}$.

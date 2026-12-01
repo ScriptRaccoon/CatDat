@@ -53,7 +53,7 @@ satisfied_properties:
     proof: The inclusion $\FinSet_{\even} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet_{\even}$ (<a href="/category/FinSet_even?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\even}$.
 
   - property: extremal generator
-    proof: The two-element set is an extremal generator even in <a href="/category/Set">$\Set$</a> because the <a href="/functor/squaring_sets">squaring functor</a> $X \mapsto X^2$ is faithful and conservative, hence also in the full subcategory $\FinSet_{\even}$.
+    proof: The two-element set is an extremal generator even in $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinSet_{\even}$.
 
   - property: extremal cogenerator
     proof: The two-element set is an extremal cogenerator even in $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>), hence also in the full subcategory $\FinSet_{\even}$.
@@ -88,7 +88,7 @@ unsatisfied_properties:
 
   - property: pullback-stable binary coproducts
     proof: >-
-      We will show that pullbacks along binary coproduct inclusions do not exist in general. First, we observe that the inclusion functor $\FinSet_{\even} \hookrightarrow \Set$ is continuous. This follows from the dual of <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a> since $\FinSet_{\even}$ contains the extremal generator $\{0,1\}$ of $\Set$. (For a similar reason the inclusion functor is cocontinuous since $\{0,1\}$ is also an extremal cogenerator of $\Set$.)
+      We will show that pullbacks along binary coproduct inclusions do not exist in general. First, we observe that the inclusion functor $\FinSet_{\even} \hookrightarrow \Set$ is continuous. This follows from the dual of <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a> since $\{0,1\}$ is an extremal generator of $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>) that belongs to $\FinSet_{\even}$. (For a similar reason the inclusion functor is cocontinuous since $\{0,1\}$ is also an extremal cogenerator of $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>).)
 
       Now consider the inclusion map $\{0,2\} \to \{0,1,2,3\} = \{0,1\} \sqcup \{2,3\}$. Assume that the pullback of this map along the coproduct inclusion from $\{0,1\}$ exists in $\FinSet_{\even}$. Since the inclusion functor to $\Set$ preserves pullbacks, we can compute it as the pullback in $\Set$, which is simply the intersection $\{0,2\} \cap \{0,1\} = \{0\}$. But this is not an object of $\FinSet_{\even}$.
 
