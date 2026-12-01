@@ -1,0 +1,89 @@
+id: hausdorff_reflection
+name: Hausdorff reflection functor
+notation: $H$
+associated:
+  domain: Top
+  codomain: Haus
+  left_adjoint: null
+  right_adjoint: forget_hausdorff
+description: >-
+  This is the functor $H : \Top \to \Haus$ that is left adjoint to the inclusion functor $\Haus \hookrightarrow \Top$. It provides an example of a reflector that does not preserve binary products. One construction (see Prop. 4.8 at the <a href="https://ncatlab.org/nlab/show/Hausdorff+space#HausdorffReflectionViaHomsIntoAllHausdorffSpaces">nLab</a>) is the quotient space $H(X) \coloneqq X/{\sim}$, where $x \sim y$ if and only if $f(x) = f(y)$ holds for every continuous map $f : X \to Y$ into a Hausdorff space $Y$. Here, $f$ can be assumed to be surjective. Equivalently, $\sim$ is the intersection of all equivalence relations on $X$ whose quotient space is Hausdorff.
+nlab_link: https://ncatlab.org/nlab/show/Hausdorff+space#HausdorffReflectionViaHomsIntoAllHausdorffSpaces
+
+tags:
+  - topology
+  - free
+
+related:
+  - stone-cech-compactification
+
+satisfied_properties:
+  - property: left adjoint
+    proof: This functor is left adjoint to the inclusion $\Haus \hookrightarrow \Top$, see Prop. 4.8 at the <a href="https://ncatlab.org/nlab/show/Hausdorff+space#HausdorffReflectionViaHomsIntoAllHausdorffSpaces">nLab</a>.
+
+  - property: reflector
+    proof: The <a href="/functor/hausdorff_reflection?proof=left_adjoint">right adjoint</a> $\Haus \hookrightarrow \Top$ is fully faithful.
+
+unsatisfied_properties:
+  - property: faithful
+    proof: Let $X$ be an indiscrete space with at least two points. Every continuous map from $X$ to a Hausdorff space is constant, so $H(X)$ is a point. Hence, the two different constant maps $X \to X$ have the same image under $H$.
+
+  - property: preserves monomorphisms
+    proof: >-
+      Let $L \coloneqq \IR \sqcup_{\IR \setminus \{0\}} \IR$ be the <a href="https://ncatlab.org/nlab/show/line+with+two+origins">line with two origins</a> $0_1,0_2$. Its Hausdorff reflection is $\IR$, with the unit $L \to \IR$ mapping both origins to $0$, since $\IR \setminus \{0\}$ is dense in $\IR$, so that every continuous map from $L$ to a Hausdorff space takes the same value at $0_1$ and $0_2$. The subspace $\{0_1,0_2\} \subseteq L$ is discrete, hence Hausdorff, so the inclusion $\{0_1,0_2\} \hookrightarrow L$ is mapped by $H$ to the constant map $\{0_1,0_2\} \to \IR$ with value $0$. This is not injective, hence not a monomorphism in $\Haus$ (<a href="/category/Haus?proof=monomorphism">proof</a>).
+
+  - property: preserves regular monomorphisms
+    proof: The inclusion $\{0_1,0_2\} \hookrightarrow L$ from the <a href="/functor/hausdorff_reflection?proof=preserves_monomorphisms">proof</a> for monomorphisms is an embedding, hence a regular monomorphism in $\Top$ (<a href="/category/Top?proof=regular_monomorphism">proof</a>).
+
+  - property: cofinitary
+    proof: >-
+      For $n \in \IN$ let $X_n$ be the set $\{k \in \IN : k \geq n\}$ with the indiscrete topology. The limit of the sequence of inclusions $\cdots \hookrightarrow X_2 \hookrightarrow X_1 \hookrightarrow X_0$ in $\Top$ is the empty space, and $H(\varnothing) = \varnothing$. But each $H(X_n)$ is a point (see the <a href="/functor/hausdorff_reflection?proof=faithful">proof</a> for faithfulness), so the limit in $\Haus$ of the sequence $\cdots \to H(X_1) \to H(X_0)$ is a point.
+
+  - property: preserves binary products
+    proof: >-
+      For a topological space $X$ let $\eta_X : X \to H(X)$ denote the unit of the adjunction. By the construction in the description, $\eta_X : X \to X/{\sim}$ is the quotient map, and we may assume $\eta_X = \id_X$ if $X$ is Hausdorff. Let $Y$ be a topological space, and let
+      $$c : H(\IQ \times Y) \to H(\IQ) \times H(Y)$$
+      be the comparison map with components $H(\pi_1)$ and $H(\pi_2)$. By naturality of the unit,
+      $$c \circ \eta_{\IQ \times Y} = \eta_{\IQ} \times \eta_Y = \id_{\IQ} \times \eta_Y.$$
+      If $c$ were a homeomorphism, then $\id_{\IQ} \times \eta_Y$ would be the composite of a quotient map and a homeomorphism, hence a quotient map. We construct a space $Y$ for which $\id_{\IQ} \times \eta_Y$ is not a quotient map.
+
+      Let $Y$ be the set $\IR \cup \{a_n : n \geq 1\}$, where a subset $U \subseteq Y$ is called open if
+      <ol>
+      <li>$U \cap \IR$ is open in $\IR$, and</li>
+      <li>for every $a_n \in U$ there is some $\varepsilon > 0$ with $(n - \varepsilon, n) \cup (n+1, n+1+\varepsilon) \subseteq U$.</li>
+      </ol>
+      This is a topology: $\varnothing$ and $Y$ satisfy both conditions. For a union of open sets, condition 1 holds since $\IR$ is a topological space, and condition 2 holds at $a_n$ with the $\varepsilon$ of any of the sets containing $a_n$. For the intersection of two open sets, condition 1 holds again, and condition 2 holds at $a_n$ with the minimum of the two values of $\varepsilon$. Every open subset of $\IR$ satisfies both conditions, since it contains no $a_n$. Hence, $\IR$ is open in $Y$, and its subspace topology is the usual topology. Also, for $n \geq 1$ and $\varepsilon > 0$ the set
+      $$U_{n,\varepsilon} \coloneqq \{a_n\} \cup (n - \varepsilon, n) \cup (n+1, n+1+\varepsilon)$$
+      is open in $Y$, and by condition 2, every neighborhood of $a_n$ contains some $U_{n,\varepsilon}$. Let $A \coloneqq \IZ_{>0} \cup \{a_n : n \geq 1\}$.
+
+      <strong>Claim 1.</strong> Every continuous map $f : Y \to Z$ into a Hausdorff space $Z$ is constant on $A$.
+
+      Let $n \geq 1$. Assume $f(a_n) \neq f(n)$. Then there are disjoint open subsets $V, V' \subseteq Z$ with $f(a_n) \in V$ and $f(n) \in V'$. The open set $f^*(V)$ contains $a_n$, hence some $U_{n,\varepsilon}$, hence $(n - \varepsilon, n)$. The set $f^*(V') \cap \IR$ is open in $\IR$ and contains $n$, hence some interval $(n - \delta, n + \delta)$. For $x \coloneqq n - \min(\varepsilon,\delta)/2$ we get $f(x) \in V \cap V' = \varnothing$, a contradiction. Thus, $f(a_n) = f(n)$. The same argument with the interval $(n+1, n+1+\varepsilon)$ shows $f(a_n) = f(n+1)$. Hence, $f(n) = f(n+1)$ for all $n \geq 1$, so that $f$ takes the value $f(1)$ on all of $A$. This proves Claim 1.
+
+      Let $\IR / \IZ_{>0}$ be the quotient space of $\IR$ in which all positive integers are identified to one point $\ast$, and let $q : \IR \to \IR / \IZ_{>0}$ be the quotient map.
+
+      <strong>Claim 2.</strong> The space $\IR / \IZ_{>0}$ is Hausdorff.
+
+      The subset $\IR \setminus \IZ_{>0}$ is open and saturated, and $q$ is injective on it, so $q$ restricts to a homeomorphism from $\IR \setminus \IZ_{>0}$ onto the open subset $q(\IR \setminus \IZ_{>0})$, which is therefore Hausdorff. This separates any two points different from $\ast$. Now let $x \in \IR \setminus \IZ_{>0}$. Since $\IR$ is normal and $\IZ_{>0}$ is closed, there are disjoint open subsets $V, V' \subseteq \IR$ with $x \in V$ and $\IZ_{>0} \subseteq V'$. Both are saturated, so $q(V)$ and $q(V')$ are open neighborhoods of $q(x)$ and $\ast$. They are disjoint, since $q$ is injective on $\IR \setminus \IZ_{>0}$ and $q^*(\{\ast\}) = \IZ_{>0} \subseteq V'$. This proves Claim 2.
+
+      Let $p : Y \to \IR / \IZ_{>0}$ be the map with $p(x) = q(x)$ for $x \in \IR$ and $p(a_n) = \ast$ for $n \geq 1$. Then $p$ is surjective, and its fibers are $A$ and the singletons $\{x\}$ for $x \in \IR \setminus \IZ_{>0}$.
+
+      <strong>Claim 3.</strong> The map $p$ is a quotient map.
+
+      For every subset $V \subseteq \IR / \IZ_{>0}$ we have $p^*(V) \cap \IR = q^*(V)$. Let $V$ be open. Then $q^*(V)$ is open in $\IR$, which is condition 1 for $p^*(V)$. If $a_n \in p^*(V)$, then $\ast \in V$, so the open set $q^*(V)$ contains $n$ and $n+1$, hence the intervals $(n - \varepsilon, n + \varepsilon)$ and $(n + 1 - \varepsilon, n + 1 + \varepsilon)$ for some $\varepsilon > 0$. This gives condition 2 for $p^*(V)$. So $p^*(V)$ is open, and $p$ is continuous. Conversely, let $V \subseteq \IR / \IZ_{>0}$ be a subset such that $p^*(V)$ is open in $Y$. Then $q^*(V) = p^*(V) \cap \IR$ is open in $\IR$, so $V$ is open, since $q$ is a quotient map. This proves Claim 3.
+
+      <strong>Claim 4.</strong> The map $p$ is the unit $\eta_Y$, i.e. every continuous map $f : Y \to Z$ into a Hausdorff space $Z$ factors uniquely as $f = g \circ p$ with a continuous map $g : \IR / \IZ_{>0} \to Z$. Here, $\IR / \IZ_{>0}$ is Hausdorff by Claim 2.
+
+      Uniqueness holds since $p$ is surjective. For existence, $f$ is constant on $A$ by Claim 1, and the other fibers of $p$ are singletons. Hence, $f$ is constant on the fibers of $p$, so that $f = g \circ p$ for a map $g$, which is continuous since $p$ is a quotient map (Claim 3). This proves Claim 4.
+
+      <strong>Claim 5.</strong> The map $\id_{\IQ} \times p$ is not a quotient map.
+
+      The map $\id_{\IQ} \times q : \IQ \times \IR \to \IQ \times \IR / \IZ_{>0}$ is not a quotient map (<a href="https://math.stackexchange.com/questions/1907972/">MSE/1907972</a>). Since it is continuous and surjective, there is an open subset $W \subseteq \IQ \times \IR$ which is saturated, i.e. $(r,n) \in W$ for some $r \in \IQ$ and $n \in \IZ_{>0}$ implies $\{r\} \times \IZ_{>0} \subseteq W$, but whose image is not open. Let
+      $$S \coloneqq W \cup \{(r,a_n) : r \in \IQ,\, (r,1) \in W,\, n \geq 1\} \subseteq \IQ \times Y.$$
+      Each point $(r,a_n) \in S$ has the same image $(r,\ast)$ as the point $(r,1) \in W$, so the images of $S$ and $W$ under $\id_{\IQ} \times p$ coincide, and this image is not open. The set $S$ is saturated with respect to $\id_{\IQ} \times p$: the only non-singleton fibers are the sets $\{r\} \times A$ for $r \in \IQ$, and if $S$ meets $\{r\} \times A$, then $(r,1) \in W$: a point $(r,n) \in S$ with $n \in \IZ_{>0}$ lies in $W$, so that $(r,1) \in W$ by the saturation of $W$, and a point $(r,a_n) \in S$ satisfies $(r,1) \in W$ by the definition of $S$. Hence, $\{r\} \times \IZ_{>0} \subseteq W$ and $\{r\} \times A \subseteq S$. It remains to show that $S$ is open in $\IQ \times Y$. The set $W$ is open in $\IQ \times \IR$, hence in $\IQ \times Y$, since $\IR$ is open in $Y$. So we only need to find a neighborhood inside $S$ of each point $(r,a_n) \in S$. Since $(r,1) \in W$ and $W$ is saturated, $(r,n) \in W$ and $(r,n+1) \in W$. Since $W$ is open, there are an open interval $I \subseteq \IQ$ containing $r$ and some $\varepsilon > 0$ with
+      $$I \times (n - \varepsilon, n + \varepsilon) \subseteq W, \quad I \times (n + 1 - \varepsilon, n + 1 + \varepsilon) \subseteq W.$$
+      For $r' \in I$ we have $(r',n) \in W$, hence $(r',1) \in W$ since $W$ is saturated, hence $(r',a_n) \in S$. Therefore, $I \times U_{n,\varepsilon} \subseteq S$, and this is an open neighborhood of $(r,a_n)$ in $\IQ \times Y$. This proves Claim 5.
+
+  - property: full
+    proof: >-
+      Let $Y$ be the space from the <a href="/functor/hausdorff_reflection?proof=preserves_binary_products">proof</a> for binary products, with $H(Y) = \IR / \IZ_{>0}$, unit $p : Y \to \IR / \IZ_{>0}$, and quotient map $q : \IR \to \IR / \IZ_{>0}$. A left adjoint is full if and only if every component of the unit is a split epimorphism (Prop. 3.4 at the <a href="https://ncatlab.org/nlab/show/adjoint+functor#FullyFaithfulAndInvertibleAdjoints">nLab</a>). So it suffices to show that no section of $p$ is continuous. Let $s : \IR / \IZ_{>0} \to Y$ be a map with $p \circ s = \id$. Then $s(q(x)) = x$ for every $x \in \IR \setminus \IZ_{>0}$, and $s(\ast) \in \IZ_{>0} \cup \{a_n : n \geq 1\}$. We show that $s$ is not continuous at $\ast$. The idea is that $s(\ast)$ has a neighborhood whose intersection with $\IR$ is bounded, whereas every neighborhood of $\ast$ contains points near every positive integer. If $s(\ast) = n$, let $U \coloneqq (n - 1, n + 1)$. If $s(\ast) = a_n$, let $U \coloneqq U_{n,1}$ be the open set defined in the proof for binary products. In both cases, $U$ is an open neighborhood of $s(\ast)$ with $U \cap \IR \subseteq (n - 1, n + 2)$. Let $N$ be an open neighborhood of $\ast$ in $\IR / \IZ_{>0}$. Then $q^*(N)$ is an open subset of $\IR$ containing all positive integers, so it contains a non-integer $x > n + 2$. Then $q(x) \in N$ and $s(q(x)) = x \notin U$. Hence, $s$ maps no open neighborhood of $\ast$ into $U$.

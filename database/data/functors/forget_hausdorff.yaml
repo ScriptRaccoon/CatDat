@@ -4,7 +4,7 @@ notation: $U_{\Haus,\Top}$
 associated:
   domain: Haus
   codomain: Top
-  left_adjoint: null # TODO: add the Hausdorff reflection functor
+  left_adjoint: hausdorff_reflection
   right_adjoint: null
 description: This is the inclusion functor $\Haus \hookrightarrow \Top$ that maps a Hausdorff space to itself. It can also be viewed as a forgetful functor, since Hausdorff spaces "forget" that they are Hausdorff.
 nlab_link: https://ncatlab.org/nlab/show/forgetful+functor
@@ -24,7 +24,7 @@ satisfied_properties:
     proof: This is trivial.
 
   - property: right adjoint
-    proof: The Hausdorff reflection (see <a href="https://ncatlab.org/nlab/show/Hausdorff+space#HausdorffReflectionViaHomsIntoAllHausdorffSpaces">nLab</a>) provides a left adjoint $\Top \to \Haus$.
+    proof: The <a href="/functor/hausdorff_reflection">Hausdorff reflection</a> provides a left adjoint $\Top \to \Haus$, see Prop. 4.8 at the <a href="https://ncatlab.org/nlab/show/Hausdorff+space#HausdorffReflectionViaHomsIntoAllHausdorffSpaces">nLab</a>.
 
   - property: preserves coproducts
     proof: This follows easily from the elementary fact that the $\Top$-coproduct of a family of Hausdorff spaces is again Hausdorff.
@@ -40,4 +40,4 @@ unsatisfied_properties:
     proof: A subspace of a Hausdorff space is again Hausdorff, and not every space is Hausdorff.
 
   - property: finitary
-    proof: For $n \geq 1$, let $X_n$ be the Hausdorff space obtained from two copies of $\IR$ by identifying their points $x$ with $|x| \geq 1/n$. The colimit of the sequence $X_1 \to X_2 \to \cdots$ of quotient maps in $\Top$ is the line with the double origin, which is not Hausdorff. The colimit in $\Haus$ is its Hausdorff reflection $\IR$ instead. See also the <a href="/category/Haus?proof=filtered-colimit-stable_monomorphisms">proof</a> that $\Haus$ does not have filtered-colimit-stable monomorphisms.
+    proof: For $n \geq 1$, let $X_n$ be the Hausdorff space obtained from two copies of $\IR$ by identifying their points $x$ with $|x| \geq 1/n$. The colimit of the sequence $X_1 \to X_2 \to \cdots$ of quotient maps in $\Top$ is the line with the double origin, which is not Hausdorff. The colimit in $\Haus$ is its Hausdorff reflection $\IR$ instead (<a href="/functor/hausdorff_reflection?proof=preserves_monomorphisms">proof</a>). See also the <a href="/category/Haus?proof=filtered-colimit-stable_monomorphisms">proof</a> that $\Haus$ does not have filtered-colimit-stable monomorphisms.
