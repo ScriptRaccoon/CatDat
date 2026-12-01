@@ -9,6 +9,7 @@ requires:
   - finite coproducts
 
 related:
+  - coexponentials
   - locally cocartesian coclosed
   - elementary cotopos
 

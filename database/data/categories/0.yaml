@@ -30,6 +30,9 @@ satisfied_properties:
   - property: binary products
     proof: This is vacuously true.
 
+  - property: exponentials
+    proof: This is vacuously true.
+
   - property: binary CIP
     proof: This is vacuously true.
 

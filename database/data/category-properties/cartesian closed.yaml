@@ -9,6 +9,7 @@ requires:
   - finite products
 
 related:
+  - exponentials
   - locally cartesian closed
   - elementary topos
 

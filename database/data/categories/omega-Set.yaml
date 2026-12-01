@@ -41,6 +41,7 @@ satisfied_properties:
 
   - property: terminal object
     proof: 'The $\omega$-set $\nabla \{\ast\} = (\{\ast\}, \IN \times \{\ast\})$ is terminal, since $\nabla : \Set \to \omegaSet$ is a right adjoint and therefore preserves terminal objects.'
+    check_redundancy: false
 
   - property: binary products
     proof: >-

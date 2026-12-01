@@ -3,7 +3,7 @@ name: category of infinite sets
 notation: $\Set_{\infty}$
 objects: infinite sets
 morphisms: maps
-description: This is the full subcategory of the <a href="/category/Set">category of sets</a> consisting of the infinite ones. This entry provides an example of a category with kernel pairs that is neither essentially small nor Cauchy complete.
+description: This is the full subcategory of the <a href="/category/Set">category of sets</a> consisting of the infinite ones. This entry provides an example of a category with kernel pairs that is neither essentially small nor Cauchy complete, and of an inhabited category with exponentials but without a terminal object.
 nlab_link: null
 
 tags:
@@ -39,6 +39,9 @@ satisfied_properties:
 
   - property: binary coproducts
     proof: If $X,Y$ are infinite sets, then so is $X \sqcup Y$. Hence, the coproduct of $X,Y$ in <a href="/category/Set">$\Set$</a> is also a coproduct in the full subcategory $\Set_{\infty}$.
+
+  - property: exponentials
+    proof: 'Let $X,Y$ be infinite sets. The set $[X,Y]$ of maps $X \to Y$ is infinite since the constant maps $X \to Y$ are pairwise different. Since binary products in $\Set_{\infty}$ are computed as in $\Set$ (<a href="/category/Set_inf?proof=binary_products">proof</a>), the exponential $[X,Y]$ in <a href="/category/Set">$\Set$</a> is also an exponential in the full subcategory $\Set_{\infty}$.'
 
   - property: kernel pairs
     proof: >-

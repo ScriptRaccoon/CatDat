@@ -1,0 +1,15 @@
+id: exponentials
+relation: has
+description: A category has <i>exponentials</i> if it has binary products and for all objects $X,Y$ there is an exponential $[X,Y]$, defined by the adjunction $\Hom(T,[X,Y]) \cong \Hom(T \times X,Y)$. In contrast to cartesian closed categories, a terminal object is not required.
+nlab_link: https://ncatlab.org/nlab/show/exponential+object
+dual: coexponentials
+invariant_under_equivalences: true
+
+requires:
+  - binary products
+
+related:
+  - cartesian closed
+
+tags:
+  - topos theory

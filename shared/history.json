@@ -2257,6 +2257,14 @@
 		{
 			"type": "category",
 			"id": "Grothendieck quasitopos"
+		},
+		{
+			"type": "category",
+			"id": "coexponentials"
+		},
+		{
+			"type": "category",
+			"id": "exponentials"
 		}
 	]
 }
