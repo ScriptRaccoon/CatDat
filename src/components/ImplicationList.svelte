@@ -3,7 +3,7 @@
 	import Fa from 'svelte-fa'
 	import type { ImplicationShort, StructureType } from '#lib/commons/types.ts'
 	import ImplicationFormula from './ImplicationFormula.svelte'
-	import { get_property_url } from '#shared/property.utils.ts'
+	import { get_implication_url } from '#shared/implications.ts'
 
 	type Props = {
 		implications: ImplicationShort[]
@@ -17,18 +17,6 @@
 	function has_associated_assumptions(implication: ImplicationShort) {
 		return Object.values(implication.associated_assumptions).some((set) => set?.size)
 	}
-
-	/**
-	 * A requirement has no page of its own; its definition is
-	 * on the property page of its only assumption.
-	 */
-	function get_info_url(implication: ImplicationShort) {
-		if (implication.is_requirement) {
-			const [assumption] = implication.assumptions
-			return get_property_url(assumption, type)
-		}
-		return `/${type}-implication/${implication.id}`
-	}
 </script>
 
 {#if implications.length}
@@ -37,7 +25,7 @@
 			<li>
 				<div class="implication-container">
 					<a
-						href={get_info_url(implication)}
+						href={get_implication_url(implication, type)}
 						class="outset-inline"
 						aria-label="details"
 					>
