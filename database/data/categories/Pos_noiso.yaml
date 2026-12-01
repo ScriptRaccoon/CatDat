@@ -67,13 +67,13 @@ unsatisfied_properties:
 
   - property: kernel pairs
     proof: >-
-      First, we observe that the inclusion functor $\Pos_{\noiso} \hookrightarrow \Pos$ is continuous. This follows from the dual of <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a>, since $\Pos_{\noiso}$ contains the extremal generator $\{0 < 1\}$ of $\Pos$ (<a href="/category/Pos?proof=extremal_generator">proof</a>). Therefore, it suffices to find a morphism in $\Pos_{\noiso}$ whose kernel pair in $\Pos$ has an isolated point.
+      First, we observe that the inclusion functor $\Pos_{\noiso} \hookrightarrow \Pos$ is continuous. This follows from the dual of <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a>, since $\{0 < 1\}$ is an extremal generator of $\Pos$ (<a href="/category/Pos?proof=extremal_generator">proof</a>) that belongs to $\Pos_{\noiso}$. Therefore, it suffices to find a morphism in $\Pos_{\noiso}$ whose kernel pair in $\Pos$ has an isolated point.
       Consider the epimorphism $f : \{0 < 1\} \sqcup \{1' < 2\} \to \{0 < 1 < 2\}$ that identifies $1$ and $1'$. The kernel pair has the elements
       $$(0,0),(1,1),(1',1'),(2,2),(1,1'),(1',1).$$
       It is easy to check that the element $(1,1')$ is isolated.
 
   - property: quotients of congruences
-    proof: The inclusion functor $\Pos_{\noiso} \hookrightarrow \Pos$ is cocontinuous by <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a>, since $\Pos_{\noiso}$ contains the extremal cogenerator $\{0 < 1\}$ of $\Pos$ (<a href="/category/Pos?proof=extremal_cogenerator">proof</a>). Therefore, it suffices to find a congruence whose quotient in $\Pos$ has an isolated point. Take any non-empty poset $X$ without isolated points, such as $\{0 < 1\}$, and consider the maximal congruence $X \times X \rightrightarrows X$. Its quotient in $\Pos$ is just $\{\ast\}$, which therefore has an isolated point.
+    proof: The inclusion functor $\Pos_{\noiso} \hookrightarrow \Pos$ is cocontinuous by <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a>, since $\{0 < 1\}$ is an extremal cogenerator of $\Pos$ (<a href="/category/Pos?proof=extremal_cogenerator">proof</a>) that belongs to $\Pos_{\noiso}$. Therefore, it suffices to find a congruence whose quotient in $\Pos$ has an isolated point. Take any non-empty poset $X$ without isolated points, such as $\{0 < 1\}$, and consider the maximal congruence $X \times X \rightrightarrows X$. Its quotient in $\Pos$ is just $\{\ast\}$, which therefore has an isolated point.
 
   - property: effective cocongruences
     proof: We can reuse the <a href="/category/Pos?proof=effective_cocongruences">proof</a> from $\Pos$, since the posets considered there have no isolated points.

@@ -28,7 +28,7 @@ satisfied_properties:
     proof: In fact, $(\Set \times \Set)_{\varnothing,\fin}$ is closed under quotients in $\Set \times \Set$, which has coequalizers (<a href="/category/SetxSet?proof=coequalizers" data-allow-deduced>proof</a>). Let $(A,B) \twoheadrightarrow (C,D)$ be an epimorphism in $\Set \times \Set$ with $(A,B) \in (\Set \times \Set)_{\varnothing,\fin}$. If $C$ is non-empty, then $A$ is non-empty since $A \to C$ is surjective. Thus, $B$ is finite. Since $B \to D$ is surjective, it follows that $D$ is finite.
 
   - property: strict initial object
-    proof: Since $(\varnothing, \varnothing)$ is clearly a strict initial object of $\Set \times \Set$ (<a href="/category/SetxSet?proof=strict_initial_object" data-allow-deduced>proof</a>) and belongs to $(\Set \times \Set)_{\varnothing,\fin}$, it is also a strict initial object of $(\Set \times \Set)_{\varnothing,\fin}$.
+    proof: Since $(\varnothing, \varnothing)$ is clearly a strict initial object of $\Set \times \Set$ (<a href="/category/SetxSet?proof=strict_initial_object" data-allow-deduced>proof</a>) that belongs to $(\Set \times \Set)_{\varnothing,\fin}$, it is also a strict initial object of $(\Set \times \Set)_{\varnothing,\fin}$.
 
   - property: finite copowers
     proof: In fact, $(\Set \times \Set)_{\varnothing,\fin}$ is closed under finite copowers in <a href="/category/SetxSet">$\Set \times \Set$</a>. That is, if $(A,B) \in (\Set \times \Set)_{\varnothing,\fin}$ and $I$ is a finite set, then $\coprod_{i \in I} (A,B) = (\coprod_{i \in I} A, \coprod_{i \in I} B)$ belongs to $(\Set \times \Set)_{\varnothing,\fin}$. Namely, if $\coprod_{i \in I} A$ is non-empty, then $A$ is non-empty, so $B$ is finite, and hence $\coprod_{i \in I} B$ is finite.

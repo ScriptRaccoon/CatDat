@@ -40,7 +40,7 @@ satisfied_properties:
     proof: Since monomorphisms in $\Set^I$ are families of monomorphisms in $\Set$ (<a href="/category/Set_family?proof=monomorphism">proof</a>) and the set $\{0,1\}$ is a subobject classifier for <a href="/category/Set">$\Set$</a>, the family $(\{0,1\})_{i \in I}$ is a subobject classifier for $\Set^I$.
 
   - property: cogenerator
-    proof: The set $\{0,1\}$ is a cogenerator of $\Set$, which is weakly terminal. Hence, <a href="/content/cogenerators_in_product_categories">this lemma</a> implies that the family $(\{0,1\})_{i \in I}$ is a cogenerator of $\Set^I$.
+    proof: The set $\{0,1\}$ is a cogenerator of $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>), which is weakly terminal. Hence, <a href="/content/cogenerators_in_product_categories">this lemma</a> implies that the family $(\{0,1\})_{i \in I}$ is a cogenerator of $\Set^I$.
 
 unsatisfied_properties:
   - property: skeletal

@@ -29,7 +29,7 @@
     - balanced
   conclusions:
     - extremal generator
-  proof: This is immediate from the <a href="/functor-implication/faithful_with_balanced_domain">fact</a> that any faithful functor out of a balanced category is also conservative.
+  proof: More precisely, if $G$ is a generator in a balanced category, then $G$ is also an extremal generator. In fact, the functor $\Hom(G,-)$ is faithful, hence conservative by <a href="/functor-implication/faithful_with_balanced_domain">this result</a>.
 
 - id: generating_collection_balanced_consequence
   assumptions:
