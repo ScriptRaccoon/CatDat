@@ -24,10 +24,10 @@ satisfied_properties:
     proof: It is a standard fact from group theory that a multiplicative map already preserves inverses.
 
   - property: right adjoint
-    proof: Every forgetful functor between algebraic categories is a right adjoint. This functor is right adjoint to the enveloping group functor $\Mon \to \Grp$.
+    proof: This functor is right adjoint to the enveloping group functor $\Mon \to \Grp$ (<a href="/functor/enveloping_group?proof=left_adjoint">proof</a>).
 
   - property: left adjoint
-    proof: 'This functor is left adjoint to the functor $(-)^{\times} : \Mon \to \Grp$ that sends a monoid $M$ to its group of units $M^{\times} \coloneqq \{(a,b) \in M^2 : ab = ba = 1 \}$. In fact, if $M$ is a monoid and $G$ is a group, there is a bijection $\Hom(U_{\Grp,\Mon}(G),M) \to \Hom(G,M^{\times})$ given by mapping $\varphi$ to $g \mapsto (\varphi(g),\varphi(g^{-1}))$.'
+    proof: 'This functor is left adjoint to the group of units functor $(-)^{\times} : \Mon \to \Grp$ (<a href="/functor/group_units?proof=right_adjoint">proof</a>).'
 
 unsatisfied_properties:
   - property: dominant

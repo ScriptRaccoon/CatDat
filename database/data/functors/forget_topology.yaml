@@ -26,13 +26,17 @@ satisfied_properties:
     proof: This is trivial.
 
   - property: left adjoint
-    proof: 'The indiscrete topology defines a functor $I : \Set \to \Top$ which is right adjoint to $U_{\Top}$.'
+    proof: 'The indiscrete topology defines a functor $I : \Set \to \Top$ which is right adjoint to $U_{\Top}$. Indeed, for a topological space $X$ and a set $Y$, every map $U_{\Top}(X) \to Y$ is continuous as a map $X \to I(Y)$, since the only open subsets of $I(Y)$ are $\varnothing$ and $Y$, whose preimages $\varnothing$ and $X$ are open.'
+
+  - property: right adjoint
+    proof: 'The discrete topology defines a functor $D : \Set \to \Top$ which is left adjoint to $U_{\Top}$. Indeed, for a set $X$ and a topological space $Y$, every map $X \to U_{\Top}(Y)$ is continuous as a map $D(X) \to Y$, since every subset of $D(X)$ is open.'
+    check_redundancy: false
 
   - property: reflector
-    proof: 'The indiscrete topology defines a functor $I : \Set \to \Top$ which is right adjoint to $U_{\Top}$ (<a href="/functor/forget_topology?proof=left_adjoint">proof</a>) and fully faithful.'
+    proof: 'The <a href="/functor/forget_topology?proof=left_adjoint">right adjoint</a> $I : \Set \to \Top$ is fully faithful.'
 
   - property: coreflector
-    proof: 'The discrete topology defines a fully faithful functor $D : \Set \to \Top$ which is left adjoint to $U_{\Top}$.'
+    proof: 'The <a href="/functor/forget_topology?proof=right_adjoint">left adjoint</a> $D : \Set \to \Top$ is fully faithful.'
 
   - property: representable
     proof: This functor is represented by the singleton space.

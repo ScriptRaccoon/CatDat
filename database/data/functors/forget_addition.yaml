@@ -20,7 +20,7 @@ related:
 
 satisfied_properties:
   - property: right adjoint
-    proof: The monoid ring functor $\Mon \to \Ring$, $M \mapsto \IZ[M]$ is left adjoint to $U_{\Ring,\Mon}$.
+    proof: The monoid ring functor $\Mon \to \Ring$, $M \mapsto \IZ[M]$ is left adjoint to $U_{\Ring,\Mon}$ (<a href="/functor/monoid_ring?proof=left_adjoint">proof</a>).
 
   - property: conservative
     proof: 'This is because even the composition $U_{\Mon} \circ U_{\Ring,\Mon} : \Ring \to \Set$, namely the forgetful functor $U_{\Ring} : \Ring \to \Set$, is conservative.'

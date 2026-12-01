@@ -21,7 +21,7 @@ satisfied_properties:
     proof: This is trivial.
 
   - property: left adjoint
-    proof: 'This functor is left adjoint to the forgetful functor $U_{\Top} : \Top \to \Set$.'
+    proof: 'This functor is left adjoint to the forgetful functor $U_{\Top} : \Top \to \Set$ (<a href="/functor/forget_topology?proof=right_adjoint">proof</a>).'
 
   - property: preserves finite products
     proof: It is easy to check that a finite product of discrete spaces is again discrete.

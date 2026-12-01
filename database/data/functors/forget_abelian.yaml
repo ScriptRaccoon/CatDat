@@ -26,7 +26,7 @@ satisfied_properties:
     proof: This is trivial.
 
   - property: right adjoint
-    proof: The abelianization functor $\Grp \to \Ab$, $G \mapsto G^{\ab}$ provides a left adjoint.
+    proof: The abelianization functor $\Grp \to \Ab$, $G \mapsto G^{\ab}$ provides a left adjoint (<a href="/functor/abelianization?proof=left_adjoint">proof</a>).
 
   - property: preserves coequalizers
     proof: >-

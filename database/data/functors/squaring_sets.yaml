@@ -25,7 +25,7 @@ satisfied_properties:
     proof: We have $X^2 \cong \Hom(\{1,2\},X)$.
 
   - property: right adjoint
-    proof: We have $\Hom(X+X,Y) \cong \Hom(X,Y)^2 \cong \Hom(X,Y \times Y)$.
+    proof: This functor is right adjoint to the doubling functor $\Set \to \Set$, $X \mapsto X + X$ (<a href="/functor/doubling_sets?proof=left_adjoint">proof</a>).
     check_redundancy: false
 
   - property: conservative

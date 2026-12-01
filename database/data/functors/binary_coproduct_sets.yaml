@@ -29,9 +29,7 @@ satisfied_properties:
     proof: This is easy to check.
 
   - property: left adjoint
-    proof: >-
-      The coproduct functor is left adjoint to the diagonal functor since
-      $$\Hom(A + B,X) \cong \Hom(A,X) \times \Hom(B,X) \cong \Hom((A,B),(X,X)).$$
+    proof: The coproduct functor is left adjoint to the diagonal functor $X \mapsto (X,X)$ (<a href="/functor/diagonal_sets?proof=right_adjoint">proof</a>).
 
   - property: cofinitary
     proof: We already know that $\Set$ has cocartesian cofiltered limits (<a href="/category/Set?proof=cocartesian_cofiltered_limits" data-allow-deduced>proof</a>); this is a consequence of <a href="/category-implication/extensive_cocartesian_cofiltered_limits">this result</a>.
