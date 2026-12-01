@@ -35,7 +35,7 @@ satisfied_properties:
     proof: 'This is because $\Grp$ has coequalizers (<a href="/category/Grp?proof=coequalizers" data-allow-deduced>proof</a>), and $\Grp_\fg \hookrightarrow \Grp$ is closed under coequalizers: the coequalizer of $f,g : G \rightrightarrows H$ in $\Grp$ is a quotient of $H$, and quotients of finitely generated groups are finitely generated.'
 
   - property: binary CSP
-    proof: By the construction of coproducts and products, the canonical homomorphism $G \sqcup H \to G \times H$ is surjective, hence an epimorphism.
+    proof: By the construction of coproducts (<a href="/category/Grp_fg?proof=finite_coproducts">proof</a>) and products (<a href="/category/Grp_fg?proof=finite_products">proof</a>), the canonical homomorphism $G \sqcup H \to G \times H$ is surjective, hence an epimorphism.
 
   - property: finite-coproduct-stable monomorphisms
     proof: The inclusion functor $\Grp_\fg \to \Grp$ is faithful and preserves finite coproducts (<a href="/category/Grp_fg?proof=finite_coproducts">proof</a>) and monomorphisms (<a href="/category/Grp_fg?proof=monomorphism">proof</a>). Since $\Grp$ has coproduct-stable monomorphisms (<a href="/category/Grp?proof=coproduct-stable_monomorphisms" data-allow-deduced>proof</a>), it follows that $\Grp_\fg$ has finite-coproduct-stable monomorphisms.
