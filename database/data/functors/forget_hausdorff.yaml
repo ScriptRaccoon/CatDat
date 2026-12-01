@@ -18,6 +18,7 @@ tags:
 related:
   - forget_topology
   - forget_normed
+  - forget_compact
 
 satisfied_properties:
   - property: fully faithful

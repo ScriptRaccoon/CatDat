@@ -18,6 +18,7 @@ tags:
 related:
   - id_Set
   - forget_finite_group
+  - forget_compact
 
 satisfied_properties:
   - property: fully faithful
