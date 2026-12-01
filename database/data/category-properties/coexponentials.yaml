@@ -1,0 +1,15 @@
+id: coexponentials
+relation: has
+description: A category has <i>coexponentials</i> if its dual category has exponentials, i.e. if it has binary coproducts and for all objects $X,Y$ there is a coexponential $\Coexp(X,Y)$, defined by the adjunction $\Hom(\Coexp(X,Y),T) \cong \Hom(Y,T \sqcup X)$. In contrast to cocartesian coclosed categories, an initial object is not required.
+nlab_link: null
+dual: exponentials
+invariant_under_equivalences: true
+
+requires:
+  - binary coproducts
+
+related:
+  - cocartesian coclosed
+
+tags:
+  - topos theory

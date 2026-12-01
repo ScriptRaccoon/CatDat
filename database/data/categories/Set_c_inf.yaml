@@ -76,6 +76,12 @@ unsatisfied_properties:
   - property: pushout-stable binary products
     proof: The <a href="/category/Set_inf?proof=pushout-stable_binary_products">proof for $\Set_{\infty}$</a> works verbatim.
 
+  - property: exponentials
+    proof: >-
+      Assume that the exponential $E \coloneqq [\IN,\IN]$ exists, with evaluation morphism $\ev : E \times \IN \to \IN$. Let $\varepsilon : E \to \Hom(\IN,\IN)$ be the map $e \mapsto \ev(e,-)$. By the universal property of $E$ and currying, for every countably infinite set $X$ the map
+      $$\varepsilon \circ {-} : \Hom(X,E) \to \Hom_{\Set}(X,\Hom(\IN,\IN))$$
+      is bijective. Since $X$ is an extremal generator of $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), $\varepsilon$ is bijective. This is a contradiction, since $E$ is countable and $\Hom(\IN,\IN)$ is uncountable.
+
 special_objects:
   coproducts:
     description: '[non-empty, countable case] disjoint union'

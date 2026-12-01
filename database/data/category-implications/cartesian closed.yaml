@@ -1,5 +1,42 @@
 # results on cartesian closed categories and locally cartesian closed categories
 
+- id: ccc_definition
+  assumptions:
+    - cartesian closed
+  conclusions:
+    - exponentials
+    - terminal object
+  proof: This holds by definition, using that a category has finite products if and only if it has binary products and a terminal object.
+  is_equivalence: true
+  check_redundancy: false
+
+- id: exponentials_weakly_terminal
+  assumptions:
+    - exponentials
+    - inhabited
+  conclusions:
+    - weakly terminal object
+  proof: Let $X$ be any object. We claim that $[X,X]$ is a weakly terminal object. For every object $T$, the product projection $T \times X \to X$ corresponds to a morphism $T \to [X,X]$.
+
+- id: exponentials_left_collapsible
+  assumptions:
+    - exponentials
+  conclusions:
+    - left collapsible
+  proof: >-
+    Let $f,g : X \rightrightarrows Y$ be parallel morphisms. Let $h : Y \to [Y,Y]$ be the transpose of the second projection $p_2 : Y \times Y \to Y$. (In $\Set$, $h$ is the constant map with value $\id_Y$; when a terminal object $1$ exists, $h$ is the composite $Y \to 1 \to [Y,Y]$ of the unique morphism and the transpose of $\id_Y$.) The transposes of $h \circ f$ and $h \circ g$ are $p_2 \circ (f \times \id_Y)$ and $p_2 \circ (g \times \id_Y)$, which are both the second projection $X \times Y \to Y$. Hence, $h \circ f = h \circ g$.
+
+- id: exponentials_initial_terminal
+  assumptions:
+    - exponentials
+    - initial object
+  conclusions:
+    - terminal object
+  proof: >-
+    Let $0$ be an initial object. We claim that $[0,0]$ is a terminal object. For every object $X$, the functor ${-} \times X$ is left adjoint to $[X,-]$, hence preserves initial objects, so that $0 \times X \cong 0$. For every object $T$, we therefore get
+    $$\Hom(T,[0,0]) \cong \Hom(T \times 0,0) \cong \Hom(0 \times T,0) \cong \Hom(0,0),$$
+    which has exactly one element.
+
 - id: lcc_consequence
   assumptions:
     - locally cartesian closed
@@ -82,9 +119,9 @@
     - locally cartesian closed
   proof: Each slice is thin, semi-strongly connected, and has a terminal object. Thus, it corresponds to a linear order with a largest element $1$. Every such category is cartesian closed, where the exponential $a \Rightarrow b$ (Heyting implication) is $1$ when $a \leq b$ and otherwise $b$.
 
-- id: cartesian_closed_thin_implies_lcc
+- id: exponentials_thin_implies_lcc
   assumptions:
-    - cartesian closed
+    - exponentials
     - thin
   conclusions:
     - locally cartesian closed

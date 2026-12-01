@@ -38,7 +38,7 @@ It is routine to check that the composite is the natural morphism.
 :::
 
 ::: Lemma 3
-Let $U : \C \to \D$ be a fully faithful functor with a right adjoint $R : \D \to \C$ (i.e. $\C$ is equivalent to a coreflective subcategory of $\D$). Assume that $\C$ has binary products, and that $U$ preserves these binary products. If $\D$ is cartesian closed, then so is $\C$, with exponentials in $\C$ given by
+Let $U : \C \to \D$ be a fully faithful functor with a right adjoint $R : \D \to \C$ (i.e. $\C$ is equivalent to a coreflective subcategory of $\D$). Assume that $\C$ has binary products, and that $U$ preserves these binary products. If $\D$ has exponentials, then so does $\C$, with exponentials in $\C$ given by
 $$[X, Y]_{\C} \cong R([UX, UY]_{\D}).$$
 :::
 
@@ -56,12 +56,12 @@ $$
 :::
 
 ::: Corollary 4
-If $\C$ is a cartesian closed category and $P$ is a [subterminal object](https://ncatlab.org/nlab/show/subterminal+object) of $\C$, then the slice category $\C / P$ is also cartesian closed, with exponentials in $\C / P$ given by
+Let $\C$ be a category with [exponentials](/category-property/exponentials), and let $P$ be a [subterminal object](https://ncatlab.org/nlab/show/subterminal+object) of $\C$, i.e. every object admits at most one morphism to $P$. Then the slice category $\C / P$ is cartesian closed, with exponentials in $\C / P$ given by
 $$[X, Y]_{\C / P} \cong [X, Y]_{\C} \times P.$$
 :::
 
 ::: Proof
-The forgetful functor $\C / P \to \C$ is fully faithful; it has right adjoint ${-} \times P$; and it preserves binary products (in fact all inhabited limits). Hence, [Lemma 3](#lemma_3) applies.
+The forgetful functor $\C / P \to \C$ is fully faithful; it has right adjoint ${-} \times P$; and it preserves binary products (in fact all inhabited limits). Hence, [Lemma 3](#lemma_3) applies. Moreover, $\id_P$ is a terminal object of $\C / P$.
 :::
 
 ::: Lemma 5
