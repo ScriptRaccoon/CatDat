@@ -181,7 +181,7 @@ unsatisfied_properties:
     proof: >-
       First, we prove that the inclusion functor $[(\IN,\leq),\Set]_{\conn} \hookrightarrow [(\IN,\leq),\Set]$ is continuous. By the Yoneda lemma, the Hom-functors $\Hom(n,-)$ for $n \geq 0$ form an extremal generating collection of the functor category $[(\IN,\leq),\Set]$. The corresponding sequence is
       $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
-      where $\{\ast\}$ starts at index $n$, and this sequence is clearly connected. The claim now follows from the dual of <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a>. Alternatively, each projection functor $[(\IN,\leq),\Set]_{\conn} \to \Set$, $X \mapsto X_n$, is representable by the sequence just described and hence continuous.
+      where $\{\ast\}$ starts at index $n$, and this sequence is clearly connected. The claim now follows from the dual of <a href="/content/extremal-cogenerators-colimits">this lemma</a>. Alternatively, each projection functor $[(\IN,\leq),\Set]_{\conn} \to \Set$, $X \mapsto X_n$, is representable by the sequence just described and hence continuous.
 
       Thus, it suffices to prove that connected sequences are not closed under countable powers, which are defined pointwise. Consider the subobject classifier (<a href="/category/SeqSet_conn?proof=subobject_classifier">proof</a>)
       $$\Omega = \bigl(\IN \xrightarrow{s} \IN \xrightarrow{s} \IN \xrightarrow{s} \cdots\bigr)$$
