@@ -26,7 +26,7 @@ satisfied_properties:
     proof: This is obvious.
 
   - property: right adjoint
-    proof: 'This functor is right adjoint to the forgetful functor $U_{\Top} : \Top \to \Set$.'
+    proof: 'This functor is right adjoint to the forgetful functor $U_{\Top} : \Top \to \Set$ (<a href="/functor/forget_topology?proof=left_adjoint">proof</a>).'
 
   - property: preserves coequalizers
     proof: 'This follows easily from the description of coequalizers in $\Set$ and $\Top$, and the fact that if $p : X \to Y$ is a surjective map, then $I(p) : I(X) \to I(Y)$ is a quotient map.'

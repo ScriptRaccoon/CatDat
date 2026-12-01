@@ -20,10 +20,10 @@ related:
 
 satisfied_properties:
   - property: left adjoint
-    proof: See for example Theorem 5.2 at the <a href="https://ncatlab.org/nlab/show/compact+Hausdorff+space">nLab</a>.
+    proof: The Stone-Čech compactification is left adjoint to the inclusion functor $\CompHaus \hookrightarrow \Top$. See for example Theorem 5.2 at the <a href="https://ncatlab.org/nlab/show/compact+Hausdorff+space">nLab</a>.
 
   - property: reflector
-    proof: 'The inclusion $\CompHaus \hookrightarrow \Top$ is right adjoint to this functor (<a href="/functor/stone-cech-compactification?proof=left_adjoint">proof</a>) and fully faithful.'
+    proof: 'The <a href="/functor/stone-cech-compactification?proof=left_adjoint">right adjoint</a> $\CompHaus \hookrightarrow \Top$ is fully faithful.'
 
 unsatisfied_properties:
   - property: faithful

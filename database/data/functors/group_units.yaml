@@ -19,10 +19,10 @@ related: []
 
 satisfied_properties:
   - property: right adjoint
-    proof: 'This functor is right adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$.'
+    proof: 'This functor is right adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$, with counit given by the inclusions $M^{\times} \hookrightarrow M$. Indeed, let $f : G \to M$ be a homomorphism of monoids, where $G$ is a group. For $g \in G$, we have $f(g) \cdot f(g^{-1}) = f(g \cdot g^{-1}) = f(1) = 1$ and likewise $f(g^{-1}) \cdot f(g) = 1$, so $f(g)$ is invertible. Hence, $f$ factors uniquely through the inclusion $M^{\times} \hookrightarrow M$, and the resulting map $G \to M^{\times}$ is a group homomorphism.'
 
   - property: coreflector
-    proof: 'The forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$ is left adjoint to this functor (<a href="/functor/group_units?proof=right_adjoint">proof</a>) and fully faithful.'
+    proof: 'The <a href="/functor/group_units?proof=right_adjoint">left adjoint</a> $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$ is fully faithful.'
 
   - property: finitary
     proof: 'There is a direct way to prove this, but here is an abstract argument: Since the forgetful functor $\Grp \to \Set$ is conservative and finitary, it suffices to prove that the composition $\Mon \to \Set$, which maps a monoid to its set of units, is finitary. This functor is represented by the monoid $\langle x,y : xy = yx = 1 \rangle \cong \IZ$. It has a finite presentation and hence is finitely presentable in the categorical sense (<a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Corollary 3.13).'

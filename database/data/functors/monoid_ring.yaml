@@ -21,7 +21,7 @@ related:
 
 satisfied_properties:
   - property: left adjoint
-    proof: 'This functor is left adjoint to the forgetful functor $U_{\Ring,\Mon} : \Ring \to \Mon$, which maps a ring to its underlying multiplicative monoid.'
+    proof: 'This functor is left adjoint to the forgetful functor $U_{\Ring,\Mon} : \Ring \to \Mon$, which maps a ring to its underlying multiplicative monoid. Indeed, since $\IZ[M]$ is the free abelian group on $M$ with the multiplication extending that of $M$, every monoid homomorphism $M \to U_{\Ring,\Mon}(R)$ extends uniquely to a ring homomorphism $\IZ[M] \to R$.'
 
   - property: conservative
     proof: 'Assume that $f : M \to N$ is a homomorphism of monoids such that the induced ring homomorphism $\IZ[f] : \IZ[M] \to \IZ[N]$ is bijective. Since the natural map $N \to \IZ[N]$ is injective, it follows immediately that $f$ is injective. Now let $n \in N$ and choose a preimage $\sum_m z_m \cdot m$ in $\IZ[M]$. Thus, $n = \sum_m z_m \cdot f(m)$. If $f(m) \neq n$ for all $m$, this would contradict the linear independence of $N$ in $\IZ[N]$. Thus, $n$ lies in the image of $f$.'

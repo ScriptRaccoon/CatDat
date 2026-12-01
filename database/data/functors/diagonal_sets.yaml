@@ -21,13 +21,13 @@ satisfied_properties:
 
   - property: left adjoint
     proof: >-
-      The diagonal functor is left adjoint to the product functor since
+      The diagonal functor is left adjoint to the product functor $(A,B) \mapsto A \times B$ since
       $$\Hom(X, A \times B) \cong \Hom(X,A) \times \Hom(X,B) \cong \Hom((X,X),(A,B)).$$
 
   - property: right adjoint
     proof: >-
-      The diagonal functor is right adjoint to the coproduct functor since
-      $$\Hom(A + B,X) \cong \Hom(A,X) \times \Hom(B,X) \cong \Hom((A,B),(X,X)).$$
+      The diagonal functor is right adjoint to the coproduct functor $(A,B) \mapsto A \sqcup B$ since
+      $$\Hom(A \sqcup B,X) \cong \Hom(A,X) \times \Hom(B,X) \cong \Hom((A,B),(X,X)).$$
 
 unsatisfied_properties:
   - property: full on isomorphisms

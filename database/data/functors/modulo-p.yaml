@@ -19,7 +19,7 @@ related: []
 
 satisfied_properties:
   - property: left adjoint
-    proof: 'This functor is left adjoint to the $p$-torsion functor $T_p : \Ab \to \Ab$.'
+    proof: 'This functor is left adjoint to the $p$-torsion functor $T_p : \Ab \to \Ab$. Indeed, a homomorphism $f : A \to B$ vanishes on $pA$ if and only if $p f(a) = f(pa) = 0$ for all $a \in A$, i.e. if and only if $f$ factors through the subgroup $T_p(B) \subseteq B$. Hence, $\Hom(T^p(A),B) \cong \Hom(A,T_p(B))$, naturally in $A$ and $B$.'
 
   - property: preserves products
     proof: >-

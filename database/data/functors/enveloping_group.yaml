@@ -21,10 +21,10 @@ related:
 
 satisfied_properties:
   - property: left adjoint
-    proof: 'By definition, this functor is left adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$.'
+    proof: 'This functor is left adjoint to the forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$, with unit given by the homomorphisms $i_M : M \to F(M)$. Indeed, by definition of $F(M)$, every homomorphism $f : M \to G$ into a group $G$ factors uniquely as $f = \bar{f} \circ i_M$ with a homomorphism $\bar{f} : F(M) \to G$. For the construction in the description, $\bar{f}$ is the unique homomorphism with $\bar{f}(\underline{m}) = f(m)$, which exists since the elements $f(m)$ satisfy the defining relations.'
 
   - property: reflector
-    proof: 'The forgetful functor $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$ is right adjoint to this functor (<a href="/functor/enveloping_group?proof=left_adjoint">proof</a>) and fully faithful.'
+    proof: 'The <a href="/functor/enveloping_group?proof=left_adjoint">right adjoint</a> $U_{\Grp,\Mon} : \Grp \hookrightarrow \Mon$ is fully faithful.'
 
   - property: preserves finite products
     proof: >-

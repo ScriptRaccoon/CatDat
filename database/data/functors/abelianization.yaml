@@ -17,10 +17,10 @@ related: []
 
 satisfied_properties:
   - property: left adjoint
-    proof: 'This functor is left adjoint to the forgetful functor $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$.'
+    proof: 'This functor is left adjoint to the forgetful functor $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$, with unit given by the projections $p_G : G \to G^{\ab}$. Indeed, every homomorphism $f : G \to A$ into an abelian group $A$ satisfies $f([g,h]) = [f(g),f(h)] = 1$ for all $g,h \in G$, so it vanishes on $[G,G]$. Hence, $f$ factors uniquely as $f = \bar{f} \circ p_G$ with a homomorphism $\bar{f} : G^{\ab} \to A$.'
 
   - property: reflector
-    proof: 'The forgetful functor $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$ is right adjoint to this functor (<a href="/functor/abelianization?proof=left_adjoint">proof</a>) and fully faithful.'
+    proof: 'The <a href="/functor/abelianization?proof=left_adjoint">right adjoint</a> $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$ is fully faithful.'
 
   - property: preserves finite products
     proof: See <a href="https://mathoverflow.net/questions/386144">MO/386144</a>.
