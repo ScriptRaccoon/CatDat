@@ -1,0 +1,108 @@
+id: Set_inf
+name: category of infinite sets
+notation: $\Set_{\infty}$
+objects: infinite sets
+morphisms: maps
+description: This is the full subcategory of the <a href="/category/Set">category of sets</a> consisting of the infinite ones. This entry provides an example of a category with kernel pairs that is neither essentially small nor Cauchy complete.
+nlab_link: null
+
+tags:
+  - set theory
+
+related:
+  - Set
+  - Set_c_inf
+  - Setne
+  - FinSet
+
+satisfied_properties:
+  - property: locally small
+    proof: It is a full subcategory of $\Set$, which is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
+
+  - property: all epimorphisms split
+    proof: The inclusion $\Set_{\infty} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\Set_{\infty}$ (<a href="/category/Set_inf?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\Set_{\infty}$.
+
+  - property: all monomorphisms split
+    proof: The inclusion $\Set_{\infty} \hookrightarrow \Setne$ is fully faithful and preserves monomorphisms, since these are injective in $\Set_{\infty}$ (<a href="/category/Set_inf?proof=monomorphism">proof</a>) and in $\Setne$ (<a href="/category/Setne?proof=monomorphism">proof</a>). Since $\Setne$ has all monomorphisms split (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), so does $\Set_{\infty}$.
+
+  - property: strongly connected
+    proof: Use constant maps.
+
+  - property: generator
+    proof: 'The object $\IN$ is a generator: Let $f,g : X \rightrightarrows Y$ be maps of infinite sets with $f \neq g$. Choose $x \in X$ with $f(x) \neq g(x)$, and let $c_x : \IN \to X$ be the constant map with value $x$. Then $f \circ c_x \neq g \circ c_x$.'
+
+  - property: cogenerator
+    proof: 'The object $\IN$ is a cogenerator: Let $f,g : X \rightrightarrows Y$ be maps of infinite sets with $f \neq g$. Choose $x \in X$ with $f(x) \neq g(x)$, and let $h : Y \to \IN$ be the map with $h(f(x)) \coloneqq 0$ and $h(y) \coloneqq 1$ for $y \neq f(x)$. Then $h(f(x)) = 0 \neq 1 = h(g(x))$, so that $h \circ f \neq h \circ g$.'
+
+  - property: binary products
+    proof: If $X,Y$ are infinite sets, then so is $X \times Y$. Hence, the product of $X,Y$ in <a href="/category/Set">$\Set$</a> is also a product in the full subcategory $\Set_{\infty}$.
+
+  - property: binary coproducts
+    proof: If $X,Y$ are infinite sets, then so is $X \sqcup Y$. Hence, the coproduct of $X,Y$ in <a href="/category/Set">$\Set$</a> is also a coproduct in the full subcategory $\Set_{\infty}$.
+
+  - property: kernel pairs
+    proof: >-
+      Let $f : X \to Y$ be a map of infinite sets. Its kernel pair in <a href="/category/Set">$\Set$</a> is $X \times_Y X = \{(x,x') \in X \times X : f(x) = f(x')\}$. It is infinite since it contains the diagonal. Hence, it is also a kernel pair in the full subcategory $\Set_{\infty}$.
+
+  - property: cokernel pairs
+    proof: 'Let $f : X \to Y$ be a map of infinite sets. Its cokernel pair in <a href="/category/Set">$\Set$</a> is $Y \sqcup_X Y$. It is infinite since the coprojections $Y \rightrightarrows Y \sqcup_X Y$ are injective, having the codiagonal $Y \sqcup_X Y \to Y$ as a left inverse. Hence, it is also a cokernel pair in the full subcategory $\Set_{\infty}$.'
+
+  - property: effective congruences
+    proof: 'Let $q_1,q_2 : R \rightrightarrows X$ be a congruence. Since $q_1,q_2$ are jointly monomorphic, the map $(q_1,q_2) : R \to X \times X$ is a monomorphism, hence injective (<a href="/category/Set_inf?proof=monomorphism">proof</a>). Thus, we may assume that $R \subseteq X \times X$ and that $q_1,q_2$ are the two projections. Using constant maps $\IN \to X$, we see that $R$ is an equivalence relation on $X$. Let $h : X \to (X/R) \sqcup \IN$ be the composite of the projection $X \to X/R$ with the coproduct inclusion (we add $\IN$ since $X/R$ may be finite). Its kernel pair in <a href="/category/Set">$\Set$</a> is $R$, hence also in the full subcategory $\Set_{\infty}$.'
+
+  - property: ℵ₁-filtered
+    proof: 'Every diagram $(X_i)_{i \in I}$ in $\Set_{\infty}$ admits a cocone with vertex $\IN$, given by the constant maps $X_i \to \IN$ with value $0$.'
+
+unsatisfied_properties:
+  - property: skeletal
+    proof: The sets $\IN$ and $\IZ$ are isomorphic, but different.
+
+  - property: locally finite
+    proof: The constant maps $\IN \to \IN$ are pairwise different, so $\Hom(\IN,\IN)$ is infinite.
+
+  - property: terminal object
+    proof: For every object $X$, there are at least two maps $\IN \to X$, for example two different constant maps. Hence, $X$ is not terminal.
+
+  - property: essentially small
+    proof: >-
+      Assume that there is a set $S$ of infinite sets such that every infinite set is isomorphic to some element of $S$. Let $U \coloneqq \bigcup S$. The power set $P(U)$ is infinite since $U$ is infinite (as $S$ is non-empty). Hence, there is a bijection $P(U) \to X$ for some $X \in S$. Since $X \subseteq U$, this gives an injective map $P(U) \to U$, which contradicts Cantor's theorem.
+
+  - property: Cauchy complete
+    proof: 'The constant map $e : \IN \to \IN$, $n \mapsto 0$ is idempotent and does not split in $\Set_{\infty}$, since a splitting $\IN \to X \to \IN$ would also be a splitting in <a href="/category/Set">$\Set$</a>, making $X$ isomorphic to $\im(e) = \{0\}$, which is finite.'
+
+  - property: zero morphisms
+    proof: 'Assume that there is a zero morphism $0 : \IN \to \IN$. For $n \in \IN$, let $c_n : \IN \to \IN$ be the constant map with value $n$. Then $c_0 = c_0 \circ 0 = 0 = c_1 \circ 0 = c_1$, a contradiction.'
+
+  - property: right collapsible
+    proof: 'The constant maps $\IN \rightrightarrows \IN$ with values $0$ and $1$ are equalized by no map $X \to \IN$ in this category.'
+
+  - property: effective cocongruences
+    proof: 'The coproduct inclusions $i_1,i_2 : \IN \rightrightarrows \IN \sqcup \IN$ form a cocongruence. It is not effective, since there is no map $h : Y \to \IN$ in this category with $i_1 \circ h = i_2 \circ h$.'
+
+  - property: pullback-stable binary coproducts
+    proof: The <a href="/category/Setne?proof=pullback-stable_binary_coproducts">proof for $\Setne$</a> works verbatim.
+
+  - property: pushout-stable binary products
+    proof: >-
+      Let $p_1,p_2 : \IN \times \IN \rightrightarrows \IN$ be the product projections. We apply the definition to the morphism $p_1 : \IN \times \IN \to \IN$. Assume that a pushout of $p_2$ along $p_1$ exists, given by a commutative square
+      $$\begin{CD} \IN \times \IN @>{p_2}>> \IN \\ @V{p_1}VV @VV{v}V \\ \IN @>>{u}> P \end{CD}$$
+      in $\Set_{\infty}$. This means $u(a) = v(b)$ for all $a,b \in \IN$, so that $u$ and $v$ are constant with the same value $p \in P$. Since $P$ is infinite, we may choose some $p' \in P$ with $p' \neq p$. Let $e : P \to P$ be the map with $e(p') \coloneqq p$ that fixes all other elements. Then $e \circ u = u$ and $e \circ v = v$, so that the universal property gives $e = \id_P$, which contradicts $e(p') = p \neq p'$.
+
+special_objects:
+  coproducts:
+    description: '[non-empty case] disjoint union'
+  products:
+    description: '[non-empty case] direct products'
+
+special_morphisms:
+  isomorphism:
+    description: bijective maps
+    proof: It is a full subcategory of $\Set$, for which isomorphisms are bijective maps (<a href="/category/Set?proof=isomorphism" data-allow-deduced>proof</a>).
+  monomorphism:
+    description: injective maps
+    proof: >-
+      For the non-trivial direction, let $f : X \to Y$ be a monomorphism and $x,x' \in X$ with $f(x) = f(x')$. Let $c_x, c_{x'} : \IN \rightrightarrows X$ be the constant maps with values $x, x'$. Then $f \circ c_x = f \circ c_{x'}$, hence $c_x = c_{x'}$, i.e. $x = x'$.
+  epimorphism:
+    description: surjective maps
+    proof: >-
+      For the non-trivial direction, let $f : X \to Y$ be an epimorphism and assume that some $y \in Y$ is not in the image of $f$. Since $Y$ is infinite, there is some $y' \in Y$ with $y' \neq y$. Let $g : Y \to Y$ be the map with $g(y) \coloneqq y'$ and $g(z) \coloneqq z$ for $z \neq y$. Then $g \circ f = \id_Y \circ f$, hence $g = \id_Y$, which contradicts $g(y) = y' \neq y$.

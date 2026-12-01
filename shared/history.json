@@ -951,6 +951,10 @@
 		{
 			"type": "functor",
 			"id": "span_support"
+		},
+		{
+			"type": "category",
+			"id": "Set_inf"
 		}
 	],
 	"properties": [
