@@ -1,5 +1,6 @@
-import { type Database } from 'better-sqlite3'
-import { type StructureType } from './config'
+import type { Database } from 'better-sqlite3'
+import type { StructureType } from './config'
+import { get_property_url } from './property.utils'
 import { parse_json_set, parse_nested_json_set } from './utils'
 
 export type NormalizedImplication = {
@@ -135,4 +136,20 @@ export function get_associated_implications(db: Database, type: StructureType) {
 	}
 
 	return result
+}
+
+/**
+ * Returns the URL of the page of an implication. A requirement has
+ * no page of its own; its definition is on the property page of
+ * its only assumption.
+ */
+export function get_implication_url(
+	implication: { id: string; assumptions: Iterable<string>; is_requirement: boolean },
+	type: StructureType
+) {
+	if (implication.is_requirement) {
+		const [assumption] = implication.assumptions
+		return get_property_url(assumption, type)
+	}
+	return `/${type}-implication/${implication.id}`
 }
