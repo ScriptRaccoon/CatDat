@@ -75,7 +75,7 @@ unsatisfied_properties:
 
   - property: binary copowers
     proof: >-
-      First, notice that the inclusion functor $\FinSet_{3^\bullet} \hookrightarrow \Set$ is cocontinuous. This follows from <a href="/content/inclusion-functors#lemma_1">Lemma 1 on inclusion functors</a> since $\{0,1,2\}$ is an extremal cogenerator of $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>) that belongs to $\FinSet_{3^\bullet}$. Therefore, if a binary copower $X+X$ exists in $\FinSet_{3^\bullet}$, and $X$ has $3$ elements, $X+X$ must be the disjoint union, which, however, has $6$ elements, which is not a power of $3$.
+      First, notice that the inclusion functor $\FinSet_{3^\bullet} \hookrightarrow \Set$ is cocontinuous. This follows from <a href="/content/extremal-cogenerators-colimits">this lemma</a> since $\{0,1,2\}$ is an extremal cogenerator of $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>) that belongs to $\FinSet_{3^\bullet}$. Therefore, if a binary copower $X+X$ exists in $\FinSet_{3^\bullet}$, and $X$ has $3$ elements, $X+X$ must be the disjoint union, which, however, has $6$ elements, which is not a power of $3$.
 
       Remark: If we instead consider finite sets of cardinality a power of $2$, then binary copowers do exist, but binary coproducts still do not exist, since $2^0+2^1=3$ is not a power of $2$.
 
