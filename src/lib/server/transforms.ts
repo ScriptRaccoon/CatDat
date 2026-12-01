@@ -38,6 +38,7 @@ export function display_implication(implication: ImplicationDB): ImplicationDisp
 		is_equivalence: Boolean(implication.is_equivalence),
 		is_deduced: Boolean(implication.is_deduced),
 		is_undecidable: Boolean(implication.is_undecidable),
+		is_requirement: Boolean(implication.is_requirement),
 		proof: implication.proof,
 		dual_implication_id: implication.dual_implication_id,
 		assumptions: JSON.parse(implication.assumptions),

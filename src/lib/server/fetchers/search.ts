@@ -183,7 +183,7 @@ function get_contradiction(
 				conclusions: [implication.conclusion],
 				is_equivalence: false,
 				associated_assumptions: {},
-				is_requirement: implication.is_requirement ?? false
+				is_requirement: implication.is_requirement
 			}))
 		: null
 }

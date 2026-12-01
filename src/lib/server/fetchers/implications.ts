@@ -38,6 +38,7 @@ export function fetch_implication_list(
 				id,
 				is_equivalence,
 				is_deduced,
+				is_requirement,
 				proof,
 				assumptions,
 				conclusions,
