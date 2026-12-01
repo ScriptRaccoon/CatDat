@@ -21,7 +21,7 @@ satisfied_properties:
 
 unsatisfied_properties:
   - property: locally finite
-    proof: The hom-set $\Hom(K,K) \cong K$ is infinite by assumption.
+    proof: The Hom-set $\Hom(K,K) \cong K$ is infinite by assumption.
 
 special_objects: {}
 

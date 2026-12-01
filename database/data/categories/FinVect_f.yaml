@@ -19,7 +19,7 @@ satisfied_properties:
     proof: Every object is isomorphic to $K^n$ for some $n \in \IN$, and $\Hom(K^n,K^m) \cong M_{m \times n}(K)$ is finite by assumption, hence a countable set.
 
   - property: locally finite
-    proof: Each hom-set $\Hom(K^n,K^m) \cong M_{m \times n}(K)$ is finite by assumption.
+    proof: Each Hom-set $\Hom(K^n,K^m) \cong M_{m \times n}(K)$ is finite by assumption.
 
 unsatisfied_properties: []
 
