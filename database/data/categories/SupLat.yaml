@@ -37,24 +37,10 @@ satisfied_properties:
       Let $(X_i,\leq)_{i \in I}$ be a family of suplattices. Consider the direct product $X \coloneqq \prod_{i \in I} X_i$ with the pointwise order and the projections $\pi_i : X \to X_i$. For a subset $S \subseteq X$, an element $y \in X$ is an upper bound of $S$ if and only if $y_i$ is an upper bound of $\{x_i : x \in S\}$ for every $i \in I$. Therefore, $S$ has the supremum
       $$\textstyle \bigvee S = \bigl(\bigvee_{x \in S} x_i\bigr)_{i \in I}.$$
       Hence, $(X,\leq)$ is a suplattice, the projections preserve suprema, and a map into $X$ preserves suprema if and only if all its components do. This shows that $(X,\leq)$ is the product of the $(X_i,\leq)$.
-    check_redundancy: false
-
-  - property: coproducts
-    proof: >-
-      Let $(X_i,\leq)_{i \in I}$ be a family of suplattices. Their direct product $X \coloneqq \prod_{i \in I} X_i$ with the pointwise order is a suplattice in which suprema are computed coordinatewise (<a href="/category/SupLat?proof=products">proof</a>). Let $\iota_j : X_j \to X$ be the map with $\iota_j(x)_j = x$ and $\iota_j(x)_i = \bot$ for $i \neq j$. It preserves suprema, since its components are the identity and constant maps with value $\bot$. We claim that $X$ is a coproduct with inclusions $\iota_j$. Let $(f_i : (X_i,\leq) \to (Y,\leq))_{i \in I}$ be a family of morphisms. Since every $x = (x_i)_{i \in I} \in X$ satisfies $x = \bigvee_{i \in I} \iota_i(x_i)$, the only possible morphism $f : (X,\leq) \to (Y,\leq)$ with $f \circ \iota_i = f_i$ for all $i \in I$ is given by $f(x) = \bigvee_{i \in I} f_i(x_i)$. This map preserves suprema since for every subset $S \subseteq X$ we have
-      $$\begin{align*}
-      f(\textstyle\bigvee S) & = \textstyle\bigvee_{i \in I} f_i\bigl(\bigvee_{x \in S} x_i\bigr) \\
-      & = \textstyle\bigvee_{i \in I} \bigvee_{x \in S} f_i(x_i) \\
-      & = \textstyle\bigvee_{x \in S} \bigvee_{i \in I} f_i(x_i) \\
-      & = \textstyle\bigvee_{x \in S} f(x) \\
-      & = \textstyle\bigvee f_*(S),
-      \end{align*}$$
-      and it satisfies
-      $$\textstyle f(\iota_j(x)) = f_j(x) \vee \bigvee_{i \neq j} f_i(\bot) = f_j(x).$$
-    check_redundancy: false
 
   - property: infinitary biproducts
-    proof: For a family of suplattices $(X_i,\leq)_{i \in I}$, their direct product $X$ with the pointwise order is a product with projections $\pi_i$ (<a href="/category/SupLat?proof=products">proof</a>) and a coproduct with inclusions $\iota_j$ (<a href="/category/SupLat?proof=coproducts">proof</a>), where $\iota_j(x)_j = x$ and $\iota_j(x)_i = \bot$ for $i \neq j$. Hence, $\pi_j \circ \iota_j = \id_{X_j}$, and for $i \neq j$ the map $\pi_i \circ \iota_j$ is constant with value $\bot$, i.e. the zero morphism (<a href="/category/SupLat?proof=pointed">proof</a>). Thus, the canonical morphism from the coproduct to the product is the identity.
+    proof: >-
+      Let $(X_i,\leq)_{i \in I}$ be a family of suplattices. Their direct product $X$ with the pointwise order is a product with projections $\pi_i$ (<a href="/category/SupLat?proof=products">proof</a>). For $j \in I$, let $\iota_j : X_j \to X$ be the map with $\iota_j(x)_j = x$ and $\iota_j(x)_i = \bot$ for $i \neq j$. For $x \in X_j$ and $y \in X$, we have $\iota_j(x) \leq y \iff x \leq y_j$, i.e. $\iota_j$ is left adjoint to $\pi_j$. Hence, $\iota_j$ preserves suprema, and the isomorphism $\SupLat \to \SupLat^{\op}$ that maps $(X,\leq)$ to $(X,\geq)$ and $f$ to its right adjoint $f^\dagger$ (<a href="/category/SupLat?proof=self-dual">proof</a>) maps $\iota_j$ to $\pi_j$. Applying the above to the family $(X_i,\geq)_{i \in I}$, we see that $(X,\geq)$ is a product of the $(X_i,\geq)$ with projections $\pi_i$. Since the isomorphism maps coproducts to products, it follows that $(X,\leq)$ is a coproduct of the $(X_i,\leq)$ with inclusions $\iota_i$. (This can also be verified directly, using that every $x \in X$ satisfies $x = \bigvee_{i \in I} \iota_i(x_i)$.) Now, $\pi_j \circ \iota_j = \id_{X_j}$, and for $i \neq j$ the map $\pi_i \circ \iota_j$ is constant with value $\bot$, i.e. the zero morphism (<a href="/category/SupLat?proof=pointed">proof</a>). Thus, the canonical morphism from the coproduct to the product is the identity.
 
   - property: generator
     proof: The suplattice $\{0 < 1\}$ represents the forgetful functor $\SupLat \to \Set$, since a morphism $\{0 < 1\} \to (X,\leq)$ must map $0$ to $\bot$ and may map $1$ to any element of $X$. The forgetful functor is faithful.
