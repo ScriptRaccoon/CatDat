@@ -108,11 +108,11 @@ End with a summary for the user:
 
 - **Counts** before and after (from `pnpm db:structure <ID>`): satisfied, unsatisfied, undecidable, unknown.
 - **Decided in this run**: the properties added directly to the YAML file, grouped into satisfied, unsatisfied, and undecidable, and the number of properties that were deduced from them. For categories, the special objects and special morphisms that were added.
-- **Redundancies**: which assignments were removed and which were kept with `check_redundancy: false` (and why).
+- **Kept redundancies**: each assignment kept with `check_redundancy: false`, with the deduction that would otherwise find it and why the assignment was kept. Do not mention removed assignments.
 - **New lemmas**: the lemmas added to `content/` pages, and the existing proofs in other files (for the property and its dual) that could be shortened with them.
 - **Still unknown**: each remaining unknown property (and unclassified special morphism kind), with a short note on what was tried, why it was hard, or whether the time limit stopped the run. These are left open for further investigation.
 - **Difficulty estimate**: a rough overall rating of how easy the proofs were, and a short list of the proofs that were involved (multi-step constructions, delicate counterexamples), relied on external citations, or used non-trivial theorems from other branches of mathematics (e.g. set theory, general topology, commutative algebra, group theory). Name the theorem in each case.
-- A reminder that all proofs were written by AI and must be checked thoroughly by the contributor before submission, who must understand every argument and verify every claim, link, and citation (CONTRIBUTING.md). Point out claims that most need checking (e.g. citations that could not be verified), and suggest running `/check-proofs` on the file.
+- A reminder that all proofs were written by AI and must be checked thoroughly by the contributor before submission, who must understand every argument and verify every claim, link, and citation (CONTRIBUTING.md).
 
 ## Example: from ad hoc to conceptual
 
