@@ -955,6 +955,10 @@
 		{
 			"type": "category",
 			"id": "Set_inf"
+		},
+		{
+			"type": "functor",
+			"id": "hausdorff_reflection"
 		}
 	],
 	"properties": [

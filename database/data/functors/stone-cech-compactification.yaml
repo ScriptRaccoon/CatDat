@@ -14,8 +14,10 @@ nlab_link: https://ncatlab.org/nlab/show/Stone-%C4%8Cech+compactification
 
 tags:
   - topology
+  - free
 
 related:
+  - hausdorff_reflection
   - normed_completion
 
 satisfied_properties:
