@@ -68,6 +68,7 @@ export function fetch_content_references(content_id: string) {
 				type,
 				is_equivalence,
 				is_deduced,
+				is_requirement,
 				proof,
 				assumptions,
 				conclusions,
