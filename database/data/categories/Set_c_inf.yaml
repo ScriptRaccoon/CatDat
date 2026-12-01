@@ -56,7 +56,7 @@ unsatisfied_properties:
     proof: Even the collection of all sets $\IN \times \{x\}$, where $x$ is a set, is not a set.
 
   - property: essentially countable
-    proof: The hom-set $\Hom(\IN,\IN)$ is uncountable.
+    proof: The Hom-set $\Hom(\IN,\IN)$ is uncountable.
 
   - property: Cauchy complete
     proof: The <a href="/category/Set_inf?proof=Cauchy_complete">proof for $\Set_{\infty}$</a> works verbatim.
