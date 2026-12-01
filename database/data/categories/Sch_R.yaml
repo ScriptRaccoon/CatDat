@@ -39,7 +39,7 @@ satisfied_properties:
     proof: 'The full subcategory $\Sch_R \subseteq \LRS_R$ is closed under coproducts: if $X$ is the coproduct of a family of schemes $(X_i)_{i \in I}$ in $\LRS_R$ (see below for its description), then each $|X_i|$ is an open subset of $|X|$ on which $X$ restricts to $X_i$, so that every point of $|X|$ has an open neighborhood on which $X$ restricts to an affine scheme.'
 
   - property: infinitary extensive
-    proof: $\LRS_R$ is infinitary extensive (<a href="/category/LRS_R?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Sch_R$, since it is closed under pullbacks and coproducts (<a href="/category/Sch_R?proof=coproducts">proof</a>) in $\LRS_R$.
+    proof: $\LRS_R$ is infinitary extensive (<a href="/category/LRS_R?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Sch_R$, since it is closed under pullbacks (<a href="/category/Sch_R?proof=pullbacks">proof</a>) and coproducts (<a href="/category/Sch_R?proof=coproducts">proof</a>) in $\LRS_R$.
 
 unsatisfied_properties:
   - property: skeletal
