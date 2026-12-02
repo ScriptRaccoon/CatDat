@@ -81,21 +81,24 @@ CREATE TABLE structure_associations (
     source_type TEXT NOT NULL,
     target_type TEXT NOT NULL,
     required INTEGER NOT NULL CHECK (required in (TRUE, FALSE)),
+    dual_label TEXT NOT NULL,
     PRIMARY KEY (label, source_type),
     UNIQUE (label, source_type, target_type),
     FOREIGN KEY (source_type) REFERENCES structure_types (type) ON DELETE CASCADE,
-    FOREIGN KEY (target_type) REFERENCES structure_types (type) ON DELETE CASCADE
+    FOREIGN KEY (target_type) REFERENCES structure_types (type) ON DELETE CASCADE,
+    FOREIGN KEY (dual_label, source_type)
+        REFERENCES structure_associations (label, source_type)
 );
 
 INSERT INTO structure_associations
-    (label, source_type, target_type, required)
+    (label, source_type, target_type, required, dual_label)
 VALUES
-    ('domain', 'functor', 'category', TRUE),
-    ('codomain', 'functor', 'category', TRUE),
-    ('category', 'morphism', 'category', TRUE),
-    ('underlying_category', 'symmetric_monoidal_category', 'category', TRUE),
-    ('left_adjoint', 'functor', 'functor', FALSE),
-    ('right_adjoint', 'functor', 'functor', FALSE);
+    ('domain', 'functor', 'category', TRUE, 'domain'),
+    ('codomain', 'functor', 'category', TRUE, 'codomain'),
+    ('category', 'morphism', 'category', TRUE, 'category'),
+    ('underlying_category', 'symmetric_monoidal_category', 'category', TRUE, 'underlying_category'),
+    ('left_adjoint', 'functor', 'functor', FALSE, 'right_adjoint'),
+    ('right_adjoint', 'functor', 'functor', FALSE, 'left_adjoint');
 
 CREATE TABLE associated_structures (
     label TEXT NOT NULL,
