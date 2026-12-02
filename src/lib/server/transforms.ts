@@ -7,7 +7,9 @@ import type {
 	ImplicationDisplay,
 	SpecialMorphismDB,
 	SpecialMorphism,
-	StructureDetails
+	StructureDetails,
+	SpecialObjectDB,
+	SpecialObject
 } from '#lib/commons/types.ts'
 import { add_math, parse_nested_json_set, strip_math } from '#shared/utils.ts'
 
@@ -55,6 +57,15 @@ export function display_special_morphism(morphism: SpecialMorphismDB): SpecialMo
 		description: morphism.description,
 		proof: morphism.proof,
 		is_deduced: Boolean(morphism.is_deduced)
+	}
+}
+
+export function display_special_object(object: SpecialObjectDB): SpecialObject {
+	return {
+		kind: object.kind,
+		description: object.description,
+		proof: object.proof,
+		is_deduced: Boolean(object.is_deduced)
 	}
 }
 

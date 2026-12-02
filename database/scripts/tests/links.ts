@@ -20,6 +20,11 @@ const get_special_morphism_status = db.prepare<[string, string], { is_deduced: n
 	WHERE category_id = ? AND kind = ?`
 )
 
+const get_special_object_status = db.prepare<[string, string], { is_deduced: number }>(
+	`SELECT is_deduced FROM special_object_assignments
+	WHERE category_id = ? AND kind = ?`
+)
+
 const get_entry = {
 	structures: db.prepare<[string, string], string>(
 		`SELECT id FROM structures WHERE id = ? AND type = ?`
@@ -129,7 +134,8 @@ export function check_link_targets_exist() {
  * "?proof=<key>" cites the argument of a proof, so the proof must be
  * assigned (not deduced). A link marked with "data-allow-deduced" cites
  * only the statement, so its target may also be deduced. The key is the
- * ID of a property or, for categories, the kind of a special morphism.
+ * ID of a property or, for categories, the kind of a special morphism
+ * or of a special object.
  */
 function check_proof_link_target(
 	structure_id: string,
@@ -155,7 +161,12 @@ function check_proof_link_target(
 			? get_special_morphism_status.get(structure_id, proof_key)
 			: undefined
 
-	const target = assignment ?? special_morphism
+	const special_object =
+		type === 'category'
+			? get_special_object_status.get(structure_id, proof_key)
+			: undefined
+
+	const target = assignment ?? special_morphism ?? special_object
 
 	if (!target) {
 		throw new Error(

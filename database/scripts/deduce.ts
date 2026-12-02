@@ -1,5 +1,6 @@
 import { deduce_universal_constructions } from './deduce-universal-constructions'
 import { deduce_special_morphisms } from './deduce-special-morphisms'
+import { deduce_special_objects } from './deduce-special-objects'
 import { deduce_properties_for_structures } from './deduce-structure-properties'
 import { restrict_functor_properties } from './restrict-functor-properties'
 import {
@@ -21,6 +22,7 @@ function deduce() {
 	create_self_dual_implications('category')
 	deduce_properties_for_structures('category')
 	deduce_universal_constructions()
+	deduce_special_objects()
 	deduce_special_morphisms()
 
 	// --- functors ---
