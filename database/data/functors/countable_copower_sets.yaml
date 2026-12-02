@@ -20,26 +20,26 @@ related:
 
 satisfied_properties:
   - property: preserves equalizers
-    proof: This is trivial.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
 
   - property: cofinitary
-    proof: This is trivial.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
 
   - property: conservative
-    proof: This is easy to check.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_3">Lemma 3 on products with a fixed object</a>, since $\IN$ is non-empty.
 
   - property: left adjoint
     proof: We have $\Hom(\IN \times X,Y) \cong \Hom(X,Y^{\IN})$.
 
   - property: dominant
-    proof: If $X$ is any set, the map $X \to \IN \times X$, $x \mapsto (0,x)$ is a split monomorphism.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_2">Lemma 2 on products with a fixed object</a>, since $\IN$ is non-empty.
 
 unsatisfied_properties:
   - property: preserves terminal objects
-    proof: We have $\IN \times \{\ast\} \cong \IN \not\cong \{\ast\}$.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $\IN$ is non-empty and not a singleton.
 
   - property: preserves binary products
-    proof: The canonical map $\IN \times (X \times Y) \to (\IN \times X) \times (\IN \times Y)$ is given by $(n,(x,y)) \mapsto ((n,x),(n,y))$. It is clearly not surjective when $X$ and $Y$ are non-empty.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $\IN$ is non-empty and not a singleton.
 
   - property: essentially surjective
     proof: A non-empty finite set is not contained in the essential image.

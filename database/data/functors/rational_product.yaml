@@ -16,35 +16,33 @@ related:
   - countable_copower_sets
 
 satisfied_properties:
-  - property: cofinitary
-    proof: 'In any category $\C$ with binary products, for every object $Q$, the functor $- \times Q : \C \to \C$ preserves cofiltered limits. This is essentially because limits commute with limits.'
-
   - property: preserves equalizers
-    proof: 'In any category $\C$ with equalizers, for every object $Q$, the functor $- \times Q : \C \to \C$ preserves equalizers. This is essentially because limits commute with limits.'
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
 
   - property: preserves monomorphisms
-    proof: 'In any category $\C$, for every object $Q$, the functor $- \times Q : \C \to \C$ preserves monomorphisms. This is straightforward to check.'
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+
+  - property: cofinitary
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+
+  - property: dominant
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_2">Lemma 2 on products with a fixed object</a>, since $\IQ$ is non-empty.
+
+  - property: conservative
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_3">Lemma 3 on products with a fixed object</a>, since $\IQ$ is non-empty.
 
   - property: preserves coproducts
     proof: This is because $\Top$ is infinitary extensive (<a href="/category/Top?proof=infinitary_extensive" data-allow-deduced>proof</a>).
 
-  - property: dominant
-    proof: For every space $X$ there is a split monomorphism $X \hookrightarrow X \times \IQ$, $x \mapsto (x,0)$.
-
   - property: preserves epimorphisms
     proof: 'Since $\Set$ is cartesian closed (<a href="/category/Set?proof=cartesian_closed" data-allow-deduced>proof</a>), the functor $- \times \IQ : \Set \to \Set$ is a left adjoint and therefore preserves epimorphisms (of course, a direct calculation is also possible). Since the forgetful functor $\Top \to \Set$ preserves binary products (<a href="/functor/forget_topology?proof=preserves_binary_products" data-allow-deduced>proof</a>) and preserves and reflects epimorphisms (<a href="/functor/forget_topology?proof=preserves_epimorphisms" data-allow-deduced>proof</a>), it follows that $- \times \IQ : \Top \to \Top$ also preserves epimorphisms.'
 
-  - property: conservative
-    proof: >-
-      Let $f : X \to Y$ be a continuous map such that $f \times \IQ$ is a homeomorphism. It follows immediately that $f$ is injective and surjective. It remains to show that $f^{-1} : Y \to X$ is continuous. This is because it can be written as the composition of continuous maps
-      $$Y \xrightarrow{0} Y \times \IQ \xrightarrow{(f \times \IQ)^{-1}} X \times \IQ \xrightarrow{p_1} X.$$
-
 unsatisfied_properties:
   - property: preserves terminal objects
-    proof: The one-point space is mapped to $\IQ$.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $\IQ$ is non-empty and not a singleton.
 
   - property: preserves binary products
-    proof: The canonical continuous map $(X \times Y) \times \IQ \to (X \times \IQ) \times (Y \times \IQ)$ sends an element $((x,y),q)$ to $((x,q),(y,q))$. It is clearly injective, but not surjective as soon as $X$ and $Y$ are non-empty.
+    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $\IQ$ is non-empty and not a singleton.
 
   - property: essentially surjective
     proof: If $X$ is a non-empty space, then $X \times \IQ$ is infinite. Thus, every non-empty finite space is not in the image.
