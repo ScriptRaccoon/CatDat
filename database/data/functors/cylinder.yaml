@@ -19,26 +19,26 @@ satisfied_properties:
     proof: Since $[0,1]$ is locally compact Hausdorff, the functor $[0,1] \times -$ is left adjoint to the functor that maps a space $Y$ to the space of continuous maps $[0,1] \to Y$ with the compact-open topology. This is the classical exponential law for locally compact Hausdorff spaces, see <a href="https://www.heldermann.de/SSPM/SSPM06/sspm06.htm">Engelking</a>, Theorem 3.4.3.
 
   - property: preserves equalizers
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_1">Lemma 1 on products and exponentials</a>.
 
   - property: preserves monomorphisms
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_1">Lemma 1 on products and exponentials</a>.
 
   - property: cofinitary
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_1">Lemma 1 on products and exponentials</a>.
 
   - property: dominant
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_2">Lemma 2 on products with a fixed object</a>, since $[0,1]$ is non-empty.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_3">Lemma 3 on products and exponentials</a>, since $[0,1]$ is non-empty.
 
   - property: conservative
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_3">Lemma 3 on products with a fixed object</a>, since $[0,1]$ is non-empty.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_3">Lemma 3 on products and exponentials</a>, since $[0,1]$ is non-empty.
 
 unsatisfied_properties:
   - property: preserves terminal objects
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $[0,1]$ is non-empty and not a singleton.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_5">Lemma 5 on products and exponentials</a>, since $[0,1]$ is non-empty and not a singleton.
 
   - property: preserves binary products
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $[0,1]$ is non-empty and not a singleton.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_5">Lemma 5 on products and exponentials</a>, since $[0,1]$ is non-empty and not a singleton.
 
   - property: essentially surjective
     proof: If $X$ is a non-empty space, then $[0,1] \times X$ is infinite. Thus, the one-point space is not in the image.
