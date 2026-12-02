@@ -67,8 +67,9 @@ export const load = () => {
 		'CompHaus',
 		'Delta',
 		'Met_oo',
+		'free_group',
 		'pi_1',
-		'rational_product',
+		'normed_completion',
 		'Ab_tensor'
 	]
 

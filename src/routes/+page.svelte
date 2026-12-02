@@ -27,11 +27,11 @@
 		e.g.
 		{#each data.example_structures as structure, index (structure.id)}
 			{@const last = index === data.example_structures.length - 1}
-			<span>
+			<span class="example">
 				<a href="/{structure.type}/{structure.id}" aria-label={structure.name}>
 					{@html structure.notation}
-				</a>{#if !last}<span>,&nbsp;</span>{/if}
-			</span>
+				</a>{#if !last},{/if}
+			</span>{' '}
 		{/each}
 		...
 	</StatsCard>
@@ -218,5 +218,9 @@
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 		gap: 1rem;
 		margin-block: 2rem;
+	}
+
+	.example {
+		white-space: nowrap;
 	}
 </style>
