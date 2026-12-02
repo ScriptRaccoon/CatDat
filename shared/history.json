@@ -971,6 +971,10 @@
 		{
 			"type": "functor",
 			"id": "alexandroff_topology"
+		},
+		{
+			"type": "functor",
+			"id": "forget_metric"
 		}
 	],
 	"properties": [

@@ -1,0 +1,83 @@
+id: forget_metric
+name: forgetful functor from metric spaces with continuous maps to Hausdorff spaces
+notation: $U_{\Met_\c,\Haus}$
+associated:
+  domain: Met_c
+  codomain: Haus
+  left_adjoint: null
+  right_adjoint: null
+description: This functor maps a metric space $(X,d_X)$ to the Hausdorff space $X$ with the topology induced by $d_X$, and a continuous map to itself. It forgets the metric, but keeps the topology it induces.
+nlab_link: https://ncatlab.org/nlab/show/forgetful+functor
+
+tags:
+  - topology
+  - analysis
+  - forgetful
+
+related:
+  - forget_hausdorff
+  - forget_compact
+
+satisfied_properties:
+  - property: fully faithful
+    proof: The morphisms of $\Met_\c$ are the continuous maps.
+
+  - property: preserves equalizers
+    proof: The equalizer of two continuous maps in $\Met_\c$ is the subset where they agree, with the restricted metric (<a href="/category/Met_c?proof=equalizers">proof</a>), which induces the subspace topology. This is the equalizer in $\Haus$.
+
+  - property: preserves coproducts
+    proof: The coproduct in $\Met_\c$ is the disjoint union with a metric that induces the coproduct topology (<a href="/category/Met_c?proof=coproducts">proof</a>).
+
+  - property: preserves products
+    proof: >-
+      Let $(X_i)_{i \in I}$ be a family of metric spaces with a product $P$ in $\Met_\c$, with projections $p_i : P \to X_i$. We show that the product $\prod_{i \in I} X_i$ in $\Haus$, i.e. the cartesian product with the product topology, is metrizable. Since $U_{\Met_\c,\Haus}$ is fully faithful, $\prod_{i \in I} X_i$ is then also a product in $\Met_\c$, hence isomorphic to $P$ compatibly with the projections, which means that $U_{\Met_\c,\Haus}$ preserves the product $P$.
+
+      If some $X_i$ is empty, then $\prod_{i \in I} X_i = \varnothing$ is metrizable. So assume that all $X_i$ are non-empty, and let $I' \subseteq I$ be the set of indices $i$ for which $X_i$ has at least two points. For $i \in I \setminus I'$, the space $X_i$ is a one-point space, so every space has a unique continuous map to $X_i$. Hence, $P$ with the projections $p_i$ for $i \in I'$ is also a product of the family $(X_i)_{i \in I'}$ in $\Met_\c$. Since each $X_i$ with $i \in I'$ has at least two points, this implies that $I'$ is countable by <a href="https://math.stackexchange.com/questions/139168">MSE/139168</a>. Therefore, $\prod_{i \in I} X_i$ is homeomorphic to $\prod_{i \in I'} X_i$, which is metrizable (<a href="/category/Met_c?proof=countable_products">proof</a>).
+
+  - property: preserves epimorphisms
+    proof: The epimorphisms in $\Met_\c$ are the continuous maps with dense image (<a href="/category/Met_c?proof=epimorphism">proof</a>), and these are epimorphisms in $\Haus$ (<a href="/category/Haus?proof=epimorphism">proof</a>).
+
+unsatisfied_properties:
+  - property: dominant
+    proof: Every retract $Y$ of a metrizable space $X$ is metrizable, since the section $Y \to X$ is a homeomorphism onto its image, with inverse given by the restriction of the retraction. But not every Hausdorff space is metrizable, for example the <a href="https://en.wikipedia.org/wiki/Lower_limit_topology">Sorgenfrey line</a>.
+
+  - property: preserves regular epimorphisms
+    proof: >-
+      Let $K \coloneqq \{1/n : n \geq 1\}$, and let $f : (\IR \setminus K) \sqcup (\IR \setminus \{0\}) \to \IR$ be the map whose restrictions to the two summands are the inclusions. By the <a href="/category/Met_c?proof=pullback-stable_regular_epimorphisms">proof</a> that $\Met_\c$ does not have pullback-stable regular epimorphisms, $f$ is a regular epimorphism in $\Met_\c$, but not a quotient map. The regular epimorphisms in $\Haus$ are the surjective quotient maps (<a href="/category/Haus?proof=regular_epimorphism">proof</a>).
+
+  - property: cofinitary
+    proof: >-
+      Let $\beta(\IN)$ be the <a href="/functor/stone-cech-compactification">Stone-Čech compactification</a> of the discrete space $\IN$, which is compact Hausdorff and contains $\IN$ as a dense subset. Let $I$ be the set of partitions of $\IN$ into finitely many non-empty subsets, ordered by refinement. If $P$ refines $P'$, let $P \to P'$ be the map that sends a block of $P$ to the block of $P'$ containing it. Since any two partitions have a common refinement, this is a cofiltered diagram of finite discrete spaces, which are metrizable. For $P \in I$, let $r_P : \beta(\IN) \to P$ be the continuous extension of the map $\IN \to P$ that sends $n$ to the block containing $n$. By the uniqueness of extensions, the maps $r_P$ form a cone.
+
+      <strong>Claim 1.</strong> The maps $r_P$ form a limit cone in $\Haus$.
+
+      Limits in $\Haus$ are computed as in $\Top$, so the limit is the subspace $M \subseteq \prod_{P \in I} P$ of compatible families, and we need to show that the induced continuous map $r : \beta(\IN) \to M$ is a homeomorphism. Since $\beta(\IN)$ is compact and $M$ is Hausdorff, it suffices to show that $r$ is bijective. For injectivity, let $x,y \in \beta(\IN)$ with $x \neq y$, and choose disjoint open neighborhoods $V$ of $x$ and $W$ of $y$. Let $A \coloneqq V \cap \IN$. Since $\IN$ is dense, $A$ and $\IN \setminus A \supseteq W \cap \IN$ are non-empty, $x$ lies in the closure of $A$, and $y$ lies in the closure of $\IN \setminus A$. For the partition $P \coloneqq \{A, \IN \setminus A\}$, the preimages $r_P^*(\{A\})$ and $r_P^*(\{\IN \setminus A\})$ are closed and contain $A$ and $\IN \setminus A$, respectively. Hence, $r_P(x) = A$ and $r_P(y) = \IN \setminus A$, so $r(x) \neq r(y)$. For surjectivity, the image of $r$ is compact, hence closed, so it suffices to show that it is dense. A basic open subset of $M$ is defined by conditions on finitely many components, which, since $I$ is cofiltered, can be expressed by a single condition $m_P \in S$ for some $P \in I$ and some set $S$ of blocks of $P$. If this basic open subset is non-empty, then $S$ is non-empty, and the basic open subset contains $r(n)$ for every $n$ in a block in $S$. This proves Claim 1. (Claim 1 is also a consequence of Stone duality: $\beta(\IN)$ is the Stone space of the Boolean algebra $P(\IN)$, which is the directed union of its finite Boolean subalgebras, and these correspond to the finite partitions of $\IN$.)
+
+      <strong>Claim 2.</strong> The maps $r_P$, considered as maps from $\beta(\IN)$ with the discrete topology, form a limit cone in $\Met_\c$.
+
+      Let $\beta(\IN)_\delta$ denote the set $\beta(\IN)$ with the discrete topology, which is metrizable. Let $T$ be a metrizable space. By Claim 1, cones from $T$ to the diagram correspond to continuous maps $g : T \to \beta(\IN)$. We show that every such $g$ is also continuous as a map $T \to \beta(\IN)_\delta$. Since $T$ is metrizable, it suffices to show that $g$ maps convergent sequences to eventually constant sequences. If $t_k \to t$ in $T$, then $g(t_k) \to g(t)$ in $\beta(\IN)$, and every convergent sequence in $\beta(\IN)$ is eventually constant (<a href="https://math.stackexchange.com/questions/4437151">MSE/4437151</a>). Conversely, every continuous map $T \to \beta(\IN)_\delta$ is continuous as a map $T \to \beta(\IN)$. Hence, cones from $T$ correspond to continuous maps $T \to \beta(\IN)_\delta$. This proves Claim 2.
+
+      Since $\beta(\IN)$ is not discrete (for example, since it is compact and infinite), $U_{\Met_\c,\Haus}$ does not preserve this cofiltered limit.
+
+  - property: finitary
+    proof: >-
+      For $n \geq 0$ let $A_n \coloneqq \IR \setminus \{1/k : k > n\}$ with the subspace topology. Then $A_n = A_{n+1} \setminus \{1/(n+1)\}$ is open in $A_{n+1}$, and $\bigcup_{n \geq 0} A_n = \IR$.
+
+      <strong>Claim 1.</strong> The inclusions $A_n \hookrightarrow \IR$ form a colimit cocone in $\Met_\c$.
+
+      Let $(X,d_X)$ be a metric space, and let $g_n : A_n \to X$ be compatible continuous maps. They glue to a unique map $g : \IR \to X$ with $g|_{A_n} = g_n$ for all $n$, and we need to show that $g$ is continuous. Since the set $\{1/k : k > n\}$ is closed in $\IR \setminus \{0\}$, the sets $A_n \setminus \{0\}$ form an open cover of $\IR \setminus \{0\}$, and $g$ is continuous on each of them. Hence, the restriction of $g$ to $\IR \setminus \{0\}$ is continuous, and so is its restriction to $A_0 = \IR \setminus \{1/k : k \geq 1\}$. As in the <a href="/category/Met_c?proof=pullback-stable_regular_epimorphisms">proof</a> that $\Met_\c$ does not have pullback-stable regular epimorphisms, this implies that $g$ is continuous. This proves Claim 1.
+
+      <strong>Claim 2.</strong> The colimit in $\Haus$ is not $\IR$.
+
+      The colimit in $\Top$ is the set $\IR$ with the final topology with respect to the inclusions $A_n \hookrightarrow \IR$. Since these inclusions are continuous with respect to the Euclidean topology, the final topology is finer than the Euclidean topology, hence Hausdorff, so this space is also the colimit in $\Haus$. Let $K \coloneqq \{1/k : k \geq 1\}$. For every $n$, the set $K \cap A_n = \{1/k : k \leq n\}$ is finite, hence closed in $A_n$. So $K$ is closed in the final topology, but not in the Euclidean topology, since $0$ lies in its Euclidean closure. Hence, the comparison map from the colimit in $\Haus$ to $\IR$, which is the identity map of $\IR$, is not a homeomorphism. This proves Claim 2.
+
+  - property: left-invertible
+    proof: >-
+      Assume that there is a functor $G : \Haus \to \Met_\c$ with a natural isomorphism $\alpha : G \circ U_{\Met_\c,\Haus} \xrightarrow{\cong} \id_{\Met_\c}$. In particular, $G(\{\ast\}) \cong \{\ast\}$; let $\bullet$ be its unique point. The forgetful functor $U_{\Haus,\Set} : \Haus \to \Set$ is represented by $\{\ast\}$, so by the Yoneda lemma there is a unique natural transformation
+      $$\vartheta : U_{\Haus,\Set} \to U_{\Met_\c,\Set} \circ G$$
+      with $\vartheta_{\{\ast\}}(\ast) = \bullet$. The natural transformations $\vartheta \circ U_{\Met_\c,\Haus}$ and $U_{\Met_\c,\Set} \circ \alpha^{-1}$ from $U_{\Met_\c,\Set}$ to $U_{\Met_\c,\Set} \circ G \circ U_{\Met_\c,\Haus}$ both map $\ast \in \{\ast\}$ to $\bullet$. Since $U_{\Met_\c,\Set}$ is also represented by $\{\ast\}$, the Yoneda lemma gives $\vartheta_X = \alpha_X^{-1}$ for all metrizable spaces $X$. This has two consequences:
+      <ol>
+      <li>If $X$ is metrizable, $H$ is Hausdorff, and $f : X \to H$ is continuous, then $\vartheta_H \circ f = G(f) \circ \vartheta_X = G(f) \circ \alpha_X^{-1}$ is continuous. Applied to the convergent sequences $\{0\} \cup \{1/n : n \geq 1\} \to H$, this shows that $\vartheta_H$ is sequentially continuous.</li>
+      <li>If $H$ is Hausdorff, $Y$ is metrizable, and $g : H \to Y$ is continuous, then $\alpha_Y^{-1} \circ g = \vartheta_Y \circ g = G(g) \circ \vartheta_H$, i.e. $g = \alpha_Y \circ G(g) \circ \vartheta_H$ factors through $\vartheta_H$ via a continuous map.</li>
+      </ol>
+      Now let $H$ be a Hausdorff space which is first countable and Tychonoff, but not metrizable, for example the <a href="https://en.wikipedia.org/wiki/Lower_limit_topology">Sorgenfrey line</a>. By consequence 1, the map $\vartheta_H$ is sequentially continuous, hence continuous, since $H$ is first countable. Since $H$ is Tychonoff, the continuous maps $H \to [0,1]$ separate the points of $H$, and the topology of $H$ is the initial topology with respect to them. By consequence 2, each of them factors through $\vartheta_H$ via a continuous map. Hence, $\vartheta_H$ is injective, and the topology of $H$ is the initial topology with respect to $\vartheta_H$. So $\vartheta_H$ is an embedding of $H$ into the metrizable space $G(H)$, which contradicts the fact that $H$ is not metrizable.
