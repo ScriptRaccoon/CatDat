@@ -67,16 +67,18 @@ export function create_dualized_implications(type: StructureType) {
 				WHERE c.implication_id = i.id
 			) AS dual_conclusions,
 			(
-				SELECT json_group_object(label, properties)
+				SELECT json_group_object(dual_label, dual_properties)
 				FROM (
 					SELECT
-						aa.label,
-						json_group_array(p.dual_property_id) AS properties
+						sa.dual_label,
+						json_group_array(p.dual_property_id) AS dual_properties
 					FROM associated_assumptions aa
 					INNER JOIN properties p
 					ON p.id = aa.property_id AND p.type = aa.property_type
+					INNER JOIN structure_associations sa
+					ON sa.label = aa.label AND sa.source_type = aa.type
 					WHERE aa.implication_id = i.id
-					GROUP BY aa.label
+					GROUP BY sa.dual_label
 				)
 			) AS dual_associated_assumptions
 		FROM implications_view i
