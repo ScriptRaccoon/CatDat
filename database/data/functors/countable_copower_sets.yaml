@@ -20,26 +20,26 @@ related:
 
 satisfied_properties:
   - property: preserves equalizers
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_1">Lemma 1 on products and exponentials</a>.
 
   - property: cofinitary
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_1">Lemma 1 on products with a fixed object</a>.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_1">Lemma 1 on products and exponentials</a>.
 
   - property: conservative
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_3">Lemma 3 on products with a fixed object</a>, since $\IN$ is non-empty.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_3">Lemma 3 on products and exponentials</a>, since $\IN$ is non-empty.
 
   - property: left adjoint
-    proof: We have $\Hom(\IN \times X,Y) \cong \Hom(X,Y^{\IN})$.
+    proof: 'We have a natural bijection $\Hom(\IN \times X,Y) \cong \Hom(X,Y^{\IN})$ mapping $f : \IN \times X \to Y$ to $f_{\text{curried}} : X \to Y^{\IN}$ defined by $f_{\text{curried}}(x)(n) = f(n,x)$.'
 
   - property: dominant
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_2">Lemma 2 on products with a fixed object</a>, since $\IN$ is non-empty.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_3">Lemma 3 on products and exponentials</a>, since $\IN$ is non-empty.
 
 unsatisfied_properties:
   - property: preserves terminal objects
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $\IN$ is non-empty and not a singleton.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_5">Lemma 5 on products and exponentials</a>, since $\IN$ is non-empty and not a singleton.
 
   - property: preserves binary products
-    proof: This follows from <a href="/content/products-with-fixed-object#lemma_4">Lemma 4 on products with a fixed object</a>, since $\IN$ is non-empty and not a singleton.
+    proof: This follows from <a href="/content/products-and-exponentials#lemma_5">Lemma 5 on products and exponentials</a>, since $\IN$ is non-empty and not a singleton.
 
   - property: essentially surjective
     proof: A non-empty finite set is not contained in the essential image.
