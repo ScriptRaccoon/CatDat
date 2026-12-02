@@ -51,6 +51,17 @@ test('user can open a proof of special morphisms via the URL', async ({ page }) 
 	await expect(popup).toHaveAccessibleName(/Epimorphisms in/)
 })
 
+test('user can open a proof of special objects via the URL', async ({ page }) => {
+	await page.goto('/category/Set?proof=projective_objects', {
+		waitUntil: 'networkidle'
+	})
+
+	const popup = page.locator('.popup')
+
+	await expect(popup).toBeVisible()
+	await expect(popup).toHaveAccessibleName(/Projective objects in/)
+})
+
 test('user can follow a link to a proof on another page', async ({ page }) => {
 	// both pages have a proof with the same key, which must not interfere
 	await page.goto('/category/Alg(R)?proof=Malcev', { waitUntil: 'networkidle' })

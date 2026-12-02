@@ -126,3 +126,23 @@ test('user sees no properties from a parent for a category without parent', asyn
 
 	await expect(page.getByText('Properties from parent')).toHaveCount(0)
 })
+
+test('user can view projective and injective objects', async ({ page }) => {
+	await page.goto('/category/Set')
+
+	const body = page.locator('body')
+
+	await expect(body).toContainText('projective objects: every object')
+	await expect(body).toContainText('injective objects: every inhabited set')
+})
+
+test('user can view projective and injective objects of a dual category', async ({
+	page
+}) => {
+	await page.goto('/category/Set_op')
+
+	const body = page.locator('body')
+
+	await expect(body).toContainText('injective objects: every object')
+	await expect(body).toContainText('projective objects: every inhabited set')
+})
