@@ -1,5 +1,6 @@
 {
 	"ignoreWords": [
+		"alexandroff_topology",
 		"Appl",
 		"coloneqq",
 		"comphaus",
@@ -35,6 +36,8 @@
 		"Adámek",
 		"adic",
 		"Alaoglu",
+		"Alexandroff",
+		"Alexandrov",
 		"algebraicity",
 		"algébriques",
 		"anneaux",

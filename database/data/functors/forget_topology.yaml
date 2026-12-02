@@ -17,6 +17,7 @@ tags:
 
 related:
   - pi_0
+  - specialization_preorder
 
 comments:
   - This functor has exactly two right inverses (up to isomorphism), see <a href="https://math.stackexchange.com/questions/4368730">MSE/4368730</a>.

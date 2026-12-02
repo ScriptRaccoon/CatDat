@@ -963,6 +963,14 @@
 		{
 			"type": "functor",
 			"id": "forget_compact"
+		},
+		{
+			"type": "functor",
+			"id": "specialization_preorder"
+		},
+		{
+			"type": "functor",
+			"id": "alexandroff_topology"
 		}
 	],
 	"properties": [
