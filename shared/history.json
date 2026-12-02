@@ -975,6 +975,10 @@
 		{
 			"type": "functor",
 			"id": "forget_metric"
+		},
+		{
+			"type": "functor",
+			"id": "cylinder"
 		}
 	],
 	"properties": [
