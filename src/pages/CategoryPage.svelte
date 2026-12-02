@@ -41,6 +41,31 @@
 		</section>
 
 		<section>
+			<h2 class="sticky-header">Special objects</h2>
+
+			<ul class="with-margins no-bullets underline-formula-links">
+				{#each data.special_objects as object}
+					<li>
+						{#if object.proof}
+							<TextWithProof
+								claim="{capitalize(object.kind)} in {data.structure
+									.notation_with_condition}"
+								proof={object.proof}
+								proof_key={encode_property_ID(object.kind)}
+								is_deduced={object.is_deduced}
+							>
+								{object.kind}: {@html object.description}
+							</TextWithProof>
+						{:else}
+							{object.kind}:
+							<Fa icon={faQuestion} scale={0.825} />
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+
+		<section>
 			<h2 class="sticky-header">Special morphisms</h2>
 
 			<ul class="with-margins no-bullets underline-formula-links">

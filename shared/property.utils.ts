@@ -36,7 +36,7 @@ export function get_property_url(id: string, type: StructureType) {
 
 /**
  * Returns a link to the proof of a property, or of a special morphism
- * classification, on a structure page. The link cites only the statement,
+ * or special object classification, on a structure page. The link cites only the statement,
  * so the proof may be deduced.
  */
 export function get_proof_link(type: StructureType, structure_id: string, key: string) {
