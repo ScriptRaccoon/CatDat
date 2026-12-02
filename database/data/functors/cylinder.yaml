@@ -5,7 +5,7 @@ associated:
   domain: Top
   codomain: Top
   left_adjoint: null
-  right_adjoint: null # TODO: add the path functor P(X) = Hom([0,1],X)
+  right_adjoint: path_space
 description: This functor maps a topological space $X$ to the cylinder $[0,1] \times X$, where $[0,1] \subseteq \IR$ carries the usual topology. It is used in homotopy theory to define homotopies between continuous maps $X \to Y$ as continuous maps $[0,1] \times X \to Y$.
 nlab_link: https://ncatlab.org/nlab/show/cylinder+functor
 tags:
@@ -16,7 +16,7 @@ related:
 
 satisfied_properties:
   - property: left adjoint
-    proof: Since $[0,1]$ is locally compact Hausdorff, the functor $[0,1] \times -$ is left adjoint to the functor that maps a space $Y$ to the space of continuous maps $[0,1] \to Y$ with the compact-open topology. This is the classical exponential law for locally compact Hausdorff spaces, see <a href="https://www.heldermann.de/SSPM/SSPM06/sspm06.htm">Engelking</a>, Theorem 3.4.3.
+    proof: 'Since $[0,1]$ is locally compact Hausdorff, the functor $[0,1] \times -$ is left adjoint to the <a href="/functor/path_space">path space functor</a> $(-)^{[0,1]} : \Top \to \Top$. This is the classical exponential law for locally compact Hausdorff spaces, see <a href="https://www.heldermann.de/SSPM/SSPM06/sspm06.htm">Engelking</a>, Theorem 3.4.3.'
 
   - property: preserves equalizers
     proof: This follows from <a href="/content/products-and-exponentials#lemma_1">Lemma 1 on products and exponentials</a>.

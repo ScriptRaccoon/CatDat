@@ -1,0 +1,54 @@
+id: path_space
+name: path space functor
+notation: $(-)^{[0,1]}$
+alternative_notation: $[[0,1],-]$
+associated:
+  domain: Top
+  codomain: Top
+  left_adjoint: cylinder
+  right_adjoint: null
+description: 'This functor maps a topological space $X$ to its path space $X^{[0,1]}$, the set of continuous maps $[0,1] \to X$ with the compact-open topology, and a continuous map $f : X \to Y$ to the continuous map $f^{[0,1]} : X^{[0,1]} \to Y^{[0,1]}$, $\gamma \mapsto f \circ \gamma$. It is the exponential object of $[0,1]$ and $X$ in $\Top$, also denoted $[[0,1],X]$, with brackets as the notation for internal Homs.'
+nlab_link: https://ncatlab.org/nlab/show/path+space
+
+tags:
+  - topology
+
+related:
+  - sequences_sets
+
+satisfied_properties:
+  - property: right adjoint
+    proof: 'This functor is right adjoint to the cylinder functor $[0,1] \times - : \Top \to \Top$ (<a href="/functor/cylinder?proof=left_adjoint">proof</a>).'
+    check_redundancy: false
+
+  - property: dominant
+    proof: 'Apply <a href="/content/products-and-exponentials#lemma_4">Lemma 4 on products and exponentials</a> to $Q = [0,1]$, which is non-empty and exponentiable (<a href="/functor/cylinder?proof=left_adjoint">proof</a>).'
+
+  - property: preserves coproducts
+    proof: >-
+      Let $(X_i)_{i \in I}$ be a family of spaces with coproduct $X = \coprod_{i \in I} X_i$, in which each $X_i$ is an open subspace. Since $[0,1]$ is connected, every path in $X$ lies in a unique $X_i$. Hence, the canonical map $\coprod_{i \in I} X_i^{[0,1]} \to X^{[0,1]}$ is bijective (also for $I = \varnothing$). The image of $X_i^{[0,1]}$ is the subbasic open subset $\{\gamma : \gamma([0,1]) \subseteq X_i\}$. It remains to show that the compact-open topology of $X_i^{[0,1]}$ is the subspace topology induced by $X^{[0,1]}$. For a compact subset $K \subseteq [0,1]$ and an open subset $U \subseteq X$, the subbasic open subset $\{\gamma : \gamma(K) \subseteq U\}$ of $X^{[0,1]}$ intersects $X_i^{[0,1]}$ in the subbasic open subset $\{\gamma : \gamma(K) \subseteq U \cap X_i\}$ of $X_i^{[0,1]}$. Conversely, every open subset $V \subseteq X_i$ is open in $X$, so every subbasic open subset $\{\gamma : \gamma(K) \subseteq V\}$ of $X_i^{[0,1]}$ is open in $X^{[0,1]}$.
+
+  - property: monadic
+    proof: Apply <a href="/content/products-and-exponentials#theorem_6">Theorem 6 on products and exponentials</a> as in the <a href="/functor/path_space?proof=dominant">proof</a> that this functor is dominant, since $\Top$ is Cauchy complete (<a href="/category/Top?proof=Cauchy_complete" data-allow-deduced>proof</a>).
+
+unsatisfied_properties:
+  - property: essentially injective
+    proof: >-
+      Let $I : \Set \to \Top$ be the <a href="/functor/indiscrete_topology">indiscrete topology functor</a>. For every set $X$, every map $[0,1] \to I(X)$ is continuous, and the compact-open topology on $I(X)^{[0,1]}$ is indiscrete, since each subbasic open subset $\{\gamma : \gamma(K) \subseteq U\}$ with $U \in \{\varnothing,X\}$ is empty or everything. Hence, $I(X)^{[0,1]} \cong I(X^{[0,1]})$, which only depends on the cardinality of the set $X^{[0,1]}$. If $X$ and $Y$ are finite sets with at least two elements, then $X^{[0,1]}$ and $Y^{[0,1]}$ have the same cardinality $2^{\card([0,1])}$, so $I(X)^{[0,1]} \cong I(Y)^{[0,1]}$. But $I(X) \not\cong I(Y)$ when $X$ and $Y$ have different cardinalities.
+
+  - property: essentially surjective
+    proof: >-
+      Let $S = \{a,b\}$ be the Sierpiński space with open subsets $\varnothing$, $\{b\}$, and $S$. Assume that $S \cong X^{[0,1]}$ for some space $X$. By <a href="/content/products-and-exponentials#lemma_4">Lemma 4 on products and exponentials</a>, $X$ is a retract of $X^{[0,1]} \cong S$, hence homeomorphic to a subspace of $S$, i.e. to $\varnothing$, a point, or $S$. In the first two cases, $X^{[0,1]}$ has at most one point. In the last case, $S^{[0,1]}$ is infinite, since continuous maps $[0,1] \to S$ correspond to open subsets of $[0,1]$ via $\gamma \mapsto \gamma^*(\{b\})$. This is a contradiction.
+
+  - property: preserves regular epimorphisms
+    proof: >-
+      Let $q : [0,1] \sqcup [0,1] \to [0,2]$ map $t$ in the first summand to $t$ and $t$ in the second summand to $1 + t$. We will prove that $q$ is a regular epimorphism, but $q^{[0,1]} : ([0,1] \sqcup [0,1])^{[0,1]} \to [0,2]^{[0,1]}$ is not surjective. The map $q$ is a continuous surjection from a compact space to a Hausdorff space, hence a closed map and therefore a quotient map. So $q$ is a regular epimorphism (<a href="/category/Top?proof=regular_epimorphism">proof</a>). Since $[0,1]$ is connected, every path in $[0,1] \sqcup [0,1]$ lies in one of the two summands, so its composite with $q$ lies in $[0,1]$ or in $[1,2]$. Hence, the path $[0,1] \to [0,2]$, $t \mapsto 2t$ is not in the image of $q^{[0,1]}$. So $q^{[0,1]}$ is not surjective, hence not an epimorphism (<a href="/category/Top?proof=epimorphism">proof</a>), and in particular not a regular epimorphism.
+
+  - property: preserves epimorphisms
+    proof: The <a href="/functor/path_space?proof=preserves_regular_epimorphisms">counterexample</a> for regular epimorphisms also works here, since it shows that $q^{[0,1]}$ is not even an epimorphism.
+
+  - property: finitary
+    proof: >-
+      We use the sequence of spaces $X_1 \to X_2 \to \cdots$ with colimit the Sierpiński space $S = \{a,b\}$ from the <a href="/functor/specialization_preorder?proof=finitary">proof</a> that the specialization preorder functor is not finitary, where $q_n : [0,1] \to X_n$ collapses $[1/n,1]$ to a point, and the induced map $q : [0,1] \to S$ maps $0$ to $a$ and every point in $(0,1]$ to $b$. Since the forgetful functor $\Top \to \Set$ is a left adjoint (<a href="/functor/forget_topology?proof=left_adjoint">proof</a>), the underlying set of $\colim_n X_n^{[0,1]}$ is the colimit of the underlying sets, in which a path in $X_n$ and a path in $X_m$ are identified if and only if they agree in some $X_k$ with $k \geq n,m$.
+
+      Consider the paths $q_1$ and $q_1 \circ \sigma$ in $X_1$, where $\sigma : [0,1] \to [0,1]$, $t \mapsto t^2$. Their images in $X_k$ are $q_k$ and $q_k \circ \sigma$, which differ, since for $t \in (0,1/k)$ we have $t^2 \neq t$ in $[0,1/k)$, on which $q_k$ is injective. But their images in $S^{[0,1]}$ are both $q$, since $q \circ \sigma = q$. Hence, the canonical map $\colim_n X_n^{[0,1]} \to S^{[0,1]}$ is not injective.

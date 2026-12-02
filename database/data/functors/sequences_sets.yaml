@@ -18,6 +18,7 @@ related:
   - id_Set
   - binary_product_sets
   - squaring_sets
+  - path_space
 
 satisfied_properties:
   - property: preserves initial objects
