@@ -15,6 +15,7 @@ tags:
 
 related:
   - indiscrete_topology
+  - alexandroff_topology
 
 satisfied_properties:
   - property: fully faithful

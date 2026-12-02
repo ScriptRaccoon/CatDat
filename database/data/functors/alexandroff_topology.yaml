@@ -1,0 +1,52 @@
+id: alexandroff_topology
+name: Alexandroff topology functor
+notation: $A$
+associated:
+  domain: PreOrd
+  codomain: Top
+  left_adjoint: null
+  right_adjoint: specialization_preorder
+description: >-
+  This functor maps a preordered set $(X,\leq)$ to the topological space $A(X,\leq) \coloneqq (X,\T)$, where $\T$ consists of the upward-closed subsets, i.e. the subsets $U \subseteq X$ such that $x \in U$ and $x \leq y$ imply $y \in U$ (this is a topology, since unions and intersections of upward-closed subsets are upward-closed). It maps an order-preserving map $f : (X,\leq) \to (Y,\leq)$ to the map $A(f) : A(X,\leq) \to A(Y,\leq)$ with the same underlying map (which is continuous since preimages of upward-closed subsets under $f$ are upward-closed). The topology $\T$ is called the <i>Alexandroff topology</i> of $(X,\leq)$. The functor $A$ induces an equivalence between $\PreOrd$ and the full subcategory $\Top_A \subseteq \Top$ of <i>Alexandroff spaces</i>, i.e. spaces in which every intersection of open subsets is open.
+nlab_link: https://ncatlab.org/nlab/show/specialization+topology
+keywords:
+  - Alexandrov topology
+  - specialization topology
+
+tags:
+  - topology
+  - order theory
+
+related:
+  - discrete_topology
+
+satisfied_properties:
+  - property: left adjoint
+    proof: >-
+      It is well-known that $A$ is left adjoint to the <a href="/functor/specialization_preorder">specialization preorder functor</a> $S : \Top \to \PreOrd$. See the section on properties at the <a href="https://ncatlab.org/nlab/show/specialization+order#properties">nLab</a>. Here is a direct proof.
+
+      First, the specialization preorder of $A(X,\leq)$ is $\leq$, i.e. $S(A(X,\leq)) = (X,\leq)$: for $x,x' \in X$, the point $x$ lies in the closure of $\{x'\}$ if and only if every upward-closed subset containing $x$ also contains $x'$. This holds when $x \leq x'$, and conversely implies $x \leq x'$ by applying it to the upward-closed subset $\{y \in X : x \leq y\}$.
+
+      Now let $(X,\leq)$ be a preordered set and $(Y,\T)$ be a topological space. We show that a map $f : X \to Y$ is continuous as a map $A(X,\leq) \to (Y,\T)$ if and only if it is order-preserving as a map $(X,\leq) \to S(Y,\T)$. This gives a bijection between the Hom-sets which is natural in both variables, since it does not change the underlying maps. If $f$ is continuous, then $S(f) : S(A(X,\leq)) \to S(Y,\T)$ is order-preserving, and by the first step, this means that $f : (X,\leq) \to S(Y,\T)$ is order-preserving. Conversely, let $f$ be order-preserving, and let $U \in \T$. We show that $f^*(U)$ is upward-closed. Let $x \in f^*(U)$ and $x \leq x'$. Then $f(x)$ lies in the closure of $\{f(x')\}$. Since $U$ is an open neighborhood of $f(x)$, it contains $f(x')$, i.e. $x' \in f^*(U)$.
+
+  - property: fully faithful
+    proof: By the <a href="/functor/alexandroff_topology?proof=left_adjoint">proof</a> that $A$ is left adjoint to $S$, the unit $(X,\leq) \to S(A(X,\leq))$ of the adjunction is the identity map. A left adjoint is fully faithful if and only if its unit is an isomorphism.
+
+  - property: preserves finite products
+    proof: >-
+      The terminal object $\{\ast\}$ is mapped to the one-point space. Let $(X,\leq)$ and $(Y,\leq)$ be preordered sets, with the component-wise preorder on $X \times Y$. The comparison map
+      $$A(X \times Y,\leq) \to A(X,\leq) \times A(Y,\leq)$$
+      is the identity map of $X \times Y$. As a morphism in $\Top$, it is continuous, so it suffices to show that its inverse is continuous. This holds since every upward-closed subset $W \subseteq X \times Y$ is the union of the sets $\{x' \in X : x \leq x'\} \times \{y' \in Y : y \leq y'\}$ for $(x,y) \in W$, so it is open in the product topology.
+
+  - property: preserves equalizers
+    proof: >-
+      Equalizers in $\PreOrd$ and in $\Top$ are subsets of the domain with the restricted preorder and the subspace topology, respectively, and $A$ does not change underlying sets. So it suffices to show that for a subset $E \subseteq X$ of a preordered set $(X,\leq)$ with the restricted preorder, the subspace topology on $E$ induced by $A(X,\leq)$ is the topology of $A(E,\leq)$. The subspace topology consists of the sets $U \cap E$ with $U \subseteq X$ upward-closed, and these are upward-closed in $E$. Conversely, if $V \subseteq E$ is upward-closed in $E$, then $U \coloneqq \{x \in X : \exists v \in V,\, v \leq x\}$ is upward-closed in $X$ with $U \cap E = V$.
+
+unsatisfied_properties:
+  - property: preserves products
+    proof: >-
+      Let $(P,\leq)$ be the product in $\PreOrd$ of countably many copies of $(\{0,1\},\leq)$ with $0 < 1$, i.e. the set of sequences in $\{0,1\}$ with the component-wise order, and let $c \in P$ be the constant sequence with value $1$. Then $\{c\}$ is upward-closed, hence open in $A(P,\leq)$. But in the product topology of the spaces $A(\{0,1\},\leq)$, every open set containing $c$ contains a basic open set which restricts only finitely many coordinates, hence contains sequences other than $c$. Since $A$ does not change underlying sets, the comparison map from $A(P,\leq)$ to the product of the spaces is the identity map, which is not a homeomorphism.
+
+  - property: dominant
+    proof: >-
+      In a space of the form $A(X,\leq)$, every intersection of open subsets is open, since every intersection of upward-closed subsets is upward-closed. Let $(Y,\T)$ be a retract of $A(X,\leq)$ with section $s : (Y,\T) \to A(X,\leq)$ and retraction $r : A(X,\leq) \to (Y,\T)$. Then $s$ is a homeomorphism onto its image $E \coloneqq s(Y)$ with the subspace topology, with inverse $r|_E$. By the <a href="/functor/alexandroff_topology?proof=preserves_equalizers">proof</a> that $A$ preserves equalizers, the subspace topology on $E$ is the topology of $A(E,\leq)$. Hence, also in $(Y,\T)$ every intersection of open subsets is open. This fails for $\IR$, since $\bigcap_{n \geq 1} (-1/n,1/n) = \{0\}$ is not open.

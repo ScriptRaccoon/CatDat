@@ -1,0 +1,48 @@
+id: specialization_preorder
+name: specialization preorder functor
+notation: $S$
+associated:
+  domain: Top
+  codomain: PreOrd
+  left_adjoint: alexandroff_topology
+  right_adjoint: null
+description: >-
+  This functor maps a topological space $(X,\T)$ to the preordered set $S(X,\T) \coloneqq (X,\leq)$, where $x \leq y$ if and only if $x$ lies in the closure of $\{y\}$ (equivalently, every neighborhood of $x$ also contains $y$), and a continuous map $f : (X,\T) \to (Y,\T')$ to the map $S(f) : S(X,\T) \to S(Y,\T')$ with the same underlying map (which is order-preserving since $f$ maps the closure of $\{y\}$ into the closure of $\{f(y)\}$). The preorder $\leq$ is called the <i>specialization preorder</i> of $(X,\T)$.
+nlab_link: https://ncatlab.org/nlab/show/specialization+order
+
+tags:
+  - topology
+  - order theory
+
+related:
+  - forget_topology
+
+satisfied_properties:
+  - property: faithful
+    proof: The functor $S$ does not change underlying maps.
+
+  - property: right adjoint
+    proof: 'This functor is right adjoint to the Alexandroff topology functor $A : \PreOrd \to \Top$ (<a href="/functor/alexandroff_topology?proof=left_adjoint">proof</a>).'
+
+  - property: coreflector
+    proof: 'The left adjoint $A : \PreOrd \to \Top$ is fully faithful (<a href="/functor/alexandroff_topology?proof=fully_faithful">proof</a>).'
+
+  - property: preserves coproducts
+    proof: Let $(X,\T)$ be the coproduct in $\Top$ of a family of spaces $(X_i,\T_i)$, i.e. their disjoint union, in which each $X_i$ is open and closed. For $y \in X_i$, the closure of $\{y\}$ in $X$ is therefore contained in $X_i$, and it coincides with the closure in $X_i$. Hence, the specialization preorder of $(X,\T)$ is the disjoint union of the specialization preorders of the $(X_i,\T_i)$, which is their coproduct in $\PreOrd$.
+
+  - property: preserves epimorphisms
+    proof: The epimorphisms in $\Top$ are the surjective continuous maps (<a href="/category/Top?proof=epimorphism">proof</a>). They are mapped to surjective order-preserving maps, which are epimorphisms in $\PreOrd$ (<a href="/category/PreOrd?proof=epimorphism">proof</a>).
+
+unsatisfied_properties:
+  - property: preserves regular epimorphisms
+    proof: >-
+      Let $Y \coloneqq \{a,b\}$, and let $q : [0,1] \to Y$ be the map with $q(0) = a$ and $q(x) = b$ for $x > 0$. We equip $Y$ with the quotient topology. The saturated open subsets of $[0,1]$ are $\varnothing$, $(0,1]$, and $[0,1]$, since an open set containing $0$ contains some point of $(0,1]$. So $Y$ is the Sierpiński space with the open subsets $\varnothing$, $\{b\}$, and $Y$. Then $a$ lies in the closure $Y$ of $\{b\}$, so $a \leq b$ holds in $S(Y)$, but $b \leq a$ does not.
+
+      The map $q$ is a surjective quotient map, hence a regular epimorphism in $\Top$ (<a href="/category/Top?proof=regular_epimorphism">proof</a>). Since $[0,1]$ is $T_1$, its specialization preorder is discrete, so we can identify $S(q)$ with the order-preserving map $q : ([0,1],=) \to (\{a,b\},\leq)$. It factors through the monomorphism $(\{a,b\},=) \to (\{a,b\},\leq)$, which is not an isomorphism. Hence, $S(q)$ is not an <a href="/morphism-property/extremal_epimorphism">extremal epimorphism</a>, and in particular not a regular epimorphism.
+
+  - property: finitary
+    proof: >-
+      It suffices to find a sequence of $T_1$ spaces whose colimit in $\Top$ is not $T_1$. Indeed, the specialization preorder of a $T_1$ space is discrete, and the colimit in $\PreOrd$ of discrete preorders is discrete, since the functor $\Set \to \PreOrd$ that equips a set with the discrete order is a left adjoint. But the specialization preorder of a space that is not $T_1$ is not discrete, since some point lies in the closure of another point.
+
+      For $n \geq 1$ let $q_n : [0,1] \to X_n$ be the quotient map that collapses $[1/n,1]$ to a point. Each $X_n$ is $T_1$, since $[1/n,1]$ is closed. Since $[1/n,1] \subseteq [1/(n+1),1]$, the identity map of $[0,1]$ induces surjective quotient maps $X_n \to X_{n+1}$. The colimit of the sequence $X_1 \to X_2 \to \cdots$ in $\Top$ is the quotient of $[0,1]$ by the union of the equivalence relations of the $q_n$, which collapses $(0,1]$ to a point, since the maps $q_n$ are surjective quotient maps. This is the Sierpiński space from the <a href="/functor/specialization_preorder?proof=preserves_regular_epimorphisms">proof</a> for regular epimorphisms, which is not $T_1$.
+    # TODO: when the discrete order functor Set -> PreOrd is added, use it in this proof
