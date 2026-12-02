@@ -4,7 +4,8 @@ import { devlog } from '#shared/utils.ts'
 /**
  * Tests for functors that if L is left adjoint to R,
  * then R is right adjoint to L, and vice versa.
- * Also tests dom(L)=cod(R) and cod(L)=dom(R).
+ * Also tests dom(L)=cod(R) and cod(L)=dom(R),
+ * and that L has the property "left adjoint" and R the property "right adjoint".
  */
 export function test_adjoint_functor_relationships() {
 	const checks: Array<{
@@ -101,6 +102,32 @@ export function test_adjoint_functor_relationships() {
 				AND functor_codomain <> left_adjoint_domain`,
 			format: ({ functor, left_adjoint, functor_codomain, left_adjoint_domain }) =>
 				`❌ Domain/codomain mismatch: ${functor} has codomain ${functor_codomain}, but its left adjoint ${left_adjoint} has domain ${left_adjoint_domain}.`
+		},
+		{
+			query: `
+			SELECT
+				ass.source_structure_id AS functor,
+				ass.target_structure_id AS adjoint,
+				CASE ass.label
+					WHEN 'left_adjoint' THEN 'left adjoint'
+					WHEN 'right_adjoint' THEN 'right adjoint'
+				END AS property
+			FROM associated_structures ass
+			WHERE
+				ass.source_type = 'functor'
+				AND ass.label IN ('left_adjoint', 'right_adjoint')
+				AND NOT EXISTS (
+					SELECT 1
+					FROM property_assignments pa
+					WHERE
+						pa.type = 'functor'
+						AND pa.structure_id = ass.target_structure_id
+						AND pa.property_id = property
+						AND pa.is_satisfied = TRUE
+				)
+			`,
+			format: ({ functor, adjoint, property }) =>
+				`❌ Missing property: ${adjoint} is declared as ${property} to ${functor}, but does not have the property "${property}".`
 		}
 	]
 
