@@ -59,6 +59,37 @@ test('user can distinguish manual and generated proofs of special morphisms', as
 	await expect(popup).toContainText('Proof (generated).')
 })
 
+test('user can distinguish manual and generated proofs of special objects', async ({
+	page
+}) => {
+	await page.goto('/category/Set', { waitUntil: 'networkidle' })
+
+	const special_objects = page.locator('section', {
+		has: page.getByRole('heading', { name: 'Special objects', exact: true })
+	})
+
+	const popup = page.locator('.popup')
+
+	await special_objects
+		.getByRole('listitem')
+		.filter({ hasText: 'injective objects:' })
+		.getByRole('button', { name: 'Show proof', exact: true })
+		.click()
+
+	await expect(popup).toHaveAccessibleName(/^Injective objects in/)
+	await expect(popup).toContainText('Proof.')
+	await expect(popup).not.toContainText('Proof (generated).')
+
+	await special_objects
+		.getByRole('listitem')
+		.filter({ hasText: 'projective objects:' })
+		.getByRole('button', { name: 'Show generated proof', exact: true })
+		.click()
+
+	await expect(popup).toHaveAccessibleName(/^Projective objects in/)
+	await expect(popup).toContainText('Proof (generated).')
+})
+
 test('user can see that a proof reached by a proof link is generated', async ({
 	page
 }) => {
