@@ -104,6 +104,8 @@ universal_constructions:
   products:
     description: '[finite case] direct products with the evident order'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective order-preserving maps

@@ -54,6 +54,8 @@ universal_constructions:
   products:
     description: section-wise defined direct product
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms of sheaves that are bijective on every open set

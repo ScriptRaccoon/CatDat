@@ -54,6 +54,8 @@ universal_constructions:
   coproducts:
     description: '[countable case] supremum'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: only the identities

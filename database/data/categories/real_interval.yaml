@@ -50,6 +50,8 @@ universal_constructions:
   products:
     description: infimum
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: only the identity morphisms

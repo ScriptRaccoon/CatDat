@@ -65,6 +65,8 @@ universal_constructions:
   products:
     description: pointwise defined direct products
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: families of bijective maps

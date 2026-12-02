@@ -101,6 +101,8 @@ universal_constructions:
   products:
     description: '[finite case] direct products'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective maps

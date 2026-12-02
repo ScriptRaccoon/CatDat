@@ -118,6 +118,8 @@ universal_constructions:
   products:
     description: '$(\prod_i X_i,d)$ for extended metric spaces $(X_i,d_i)$, where $d(x,y) = \sup_i d_i(x_i,y_i)$'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective isometries

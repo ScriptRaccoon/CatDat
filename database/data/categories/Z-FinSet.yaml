@@ -74,6 +74,8 @@ universal_constructions:
   products:
     description: '[finite case] direct product with the obvious action'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective morphisms

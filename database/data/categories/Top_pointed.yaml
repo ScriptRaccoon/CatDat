@@ -110,6 +110,8 @@ universal_constructions:
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a> and the obvious base point
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: pointed homeomorphisms

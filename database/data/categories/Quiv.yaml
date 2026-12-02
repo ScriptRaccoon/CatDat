@@ -57,6 +57,8 @@ universal_constructions:
   products:
     description: The product of a family of quivers $(V_i,E_i,s_i,t_i)$ is $(\prod_i V_i, \prod_i E_i, \prod_i s_i, \prod_i t_i)$.
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms $f = (f_V, f_E)$ where $f_V$ and $f_E$ are bijective

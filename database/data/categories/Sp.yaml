@@ -68,6 +68,8 @@ universal_constructions:
   products:
     description: '[finite case] pointwise defined direct product'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: natural isomorphisms

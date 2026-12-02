@@ -75,6 +75,8 @@ universal_constructions:
   initial object:
     description: empty set
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective maps

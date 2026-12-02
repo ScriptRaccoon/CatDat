@@ -110,6 +110,8 @@ universal_constructions:
   products:
     description: '[finite case] just as in <a href="/category/Quiv">$\Quiv$</a>'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms $f = (f_V, f_E)$ such that $f_V$ and $f_E$ are bijective

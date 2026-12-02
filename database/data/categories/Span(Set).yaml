@@ -158,6 +158,8 @@ universal_constructions:
   products:
     description: disjoint unions (!)
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: >-

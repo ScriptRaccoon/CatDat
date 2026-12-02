@@ -120,6 +120,8 @@ universal_constructions:
   products:
     description: '[finite case] direct products $X \times Y$ with the product topology and the charts $\IR^{n + m} = \IR^n \times \IR^m \cong U \times V \hookrightarrow X \times Y$ for charts $\IR^n \cong U \hookrightarrow X$ and $\IR^m \cong V \hookrightarrow Y$'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: diffeomorphisms

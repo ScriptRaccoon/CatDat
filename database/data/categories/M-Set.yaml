@@ -50,6 +50,8 @@ universal_constructions:
   products:
     description: direct product with the obvious action
 
+special_objects: {}
+
 special_morphisms:
   epimorphism:
     description: surjective morphisms
