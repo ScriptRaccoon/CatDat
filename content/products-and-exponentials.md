@@ -93,3 +93,114 @@ If $Q$ is terminal, then $Q \times -$ is isomorphic to the identity functor, so 
 $$a = p_1 \circ (a,b) = p_2 \circ (a,b) = b.$$
 Since there is a morphism $1 \to Q$, every object $T$ admits a morphism $T \to 1 \to Q$. Hence, $Q$ is terminal.
 :::
+
+The following theorem generalizes [Métayer](https://arxiv.org/abs/math/0407251), Theorem 2, which assumes that $\C$ is cartesian closed and has (regular epi, mono)-factorizations. Such factorizations imply that $\C$ is Cauchy complete: if $m \circ p$ is idempotent with $p$ epi and $m$ mono, then $m \circ p \circ m \circ p = m \circ p$ gives $p \circ m = \id$. Métayer's proof works verbatim when $Q$ is only exponentiable, which applies to non-cartesian closed categories such as $\Top$, e.g. to the [path space functor](/functor/path_space) $(-)^{[0,1]} : \Top \to \Top$. Métayer constructs an inverse of the comparison functor explicitly. Our proof is much shorter, since Beck's monadicity theorem does the heavy lifting.
+
+::: Theorem 6
+Let $\C$ be a Cauchy complete category with binary products and a terminal object $1$, and let $Q$ be an exponentiable object of $\C$ that admits a morphism $1 \to Q$. Then the functor $(-)^Q : \C \to \C$ is [monadic](/functor-property/monadic).
+:::
+
+::: Proof
+Choose a morphism $q : 1 \to Q$, and let $s_X : X \to X^Q$ and $\ev_{q,X} : X^Q \to X$ be the morphisms from the proof of [Lemma 4](#lemma_4), which are natural in $X$ and satisfy $\ev_{q,X} \circ s_X = \id_X$. Since $(-)^Q$ is right adjoint to $Q \times -$, by Beck's monadicity theorem ([Riehl](https://emilyriehl.github.io/files/context.pdf), Theorem 5.5.1, with Definition 5.4.8) it suffices to show that $(-)^Q$ creates coequalizers of $(-)^Q$-split pairs.
+
+Let $f,g : A \rightrightarrows B$ be a $(-)^Q$-split pair, i.e. there are morphisms
+$$A^Q \mathrel{\begin{array}{c} \xrightarrow{\quad f^Q \quad} \\ \xleftarrow{\quad \tau \quad} \\ \xrightarrow{\quad g^Q \quad} \end{array}} B^Q \mathrel{\begin{array}{c} \xrightarrow{\quad e \quad} \\ \xleftarrow{\quad \sigma \quad} \end{array}} E$$
+with
+
+$$
+\begin{align*}
+e \circ f^Q & = e \circ g^Q, \\
+e \circ \sigma & = \id_E, \\
+g^Q \circ \tau & = \id_{B^Q}, \\
+f^Q \circ \tau & = \sigma \circ e.
+\end{align*}
+$$
+
+Such a split coequalizer diagram exhibits $e$ as a coequalizer of $f^Q,g^Q$, which is preserved by every functor ([Riehl](https://emilyriehl.github.io/files/context.pdf), Lemma 5.4.6). By naturality of $s$ and $\ev_q$, the morphism $e \circ s_B \circ \ev_{q,B}$ also coequalizes $f^Q$ and $g^Q$:
+
+$$
+\begin{align*}
+e \circ s_B \circ \ev_{q,B} \circ f^Q & = e \circ s_B \circ f \circ \ev_{q,A} \\
+& = e \circ f^Q \circ s_A \circ \ev_{q,A} \\
+& = e \circ g^Q \circ s_A \circ \ev_{q,A} \\
+& = e \circ s_B \circ g \circ \ev_{q,A} \\
+& = e \circ s_B \circ \ev_{q,B} \circ g^Q.
+\end{align*}
+$$
+
+Hence, there is a unique morphism $k : E \to E$ with $k \circ e = e \circ s_B \circ \ev_{q,B}$. Using $\ev_{q,B} \circ s_B = \id_B$, we compute
+
+$$
+\begin{align*}
+k \circ k \circ e & = k \circ e \circ s_B \circ \ev_{q,B} \\
+& = e \circ s_B \circ \ev_{q,B} \circ s_B \circ \ev_{q,B} \\
+& = e \circ s_B \circ \ev_{q,B} \\
+& = k \circ e.
+\end{align*}
+$$
+
+Since $e$ is a split epimorphism, this shows $k \circ k = k$. Since $\C$ is Cauchy complete, there are morphisms $r : E \to E'$ and $i : E' \to E$ with $k = i \circ r$ and $r \circ i = \id_{E'}$. We define
+
+$$
+\begin{align*}
+e' & \coloneqq r \circ e \circ s_B : B \to E', \\
+\sigma' & \coloneqq \ev_{q,B} \circ \sigma \circ i : E' \to B, \\
+\tau' & \coloneqq \ev_{q,A} \circ \tau \circ s_B : B \to A.
+\end{align*}
+$$
+
+We show that
+$$A \mathrel{\begin{array}{c} \xrightarrow{\quad f \quad} \\ \xleftarrow{\quad \tau' \quad} \\ \xrightarrow{\quad g \quad} \end{array}} B \mathrel{\begin{array}{c} \xrightarrow{\quad e' \quad} \\ \xleftarrow{\quad \sigma' \quad} \end{array}} E'$$
+is a split coequalizer diagram. By naturality of $s$, we have
+
+$$
+\begin{align*}
+e' \circ f & = r \circ e \circ s_B \circ f \\
+& = r \circ e \circ f^Q \circ s_A \\
+& = r \circ e \circ g^Q \circ s_A \\
+& = r \circ e \circ s_B \circ g \\
+& = e' \circ g.
+\end{align*}
+$$
+
+By the definition of $k$ and $e \circ \sigma = \id_E$, we have
+
+$$
+\begin{align*}
+e' \circ \sigma' & = r \circ e \circ s_B \circ \ev_{q,B} \circ \sigma \circ i \\
+& = r \circ k \circ e \circ \sigma \circ i \\
+& = r \circ k \circ i \\
+& = r \circ i \circ r \circ i \\
+& = \id_{E'}.
+\end{align*}
+$$
+
+By naturality of $\ev_q$ and $g^Q \circ \tau = \id_{B^Q}$, we have
+
+$$
+\begin{align*}
+g \circ \tau' & = g \circ \ev_{q,A} \circ \tau \circ s_B \\
+& = \ev_{q,B} \circ g^Q \circ \tau \circ s_B \\
+& = \ev_{q,B} \circ s_B \\
+& = \id_B.
+\end{align*}
+$$
+
+Finally, by naturality of $\ev_q$, $f^Q \circ \tau = \sigma \circ e$, and the definition of $k$, we have
+
+$$
+\begin{align*}
+f \circ \tau' & = f \circ \ev_{q,A} \circ \tau \circ s_B \\
+& = \ev_{q,B} \circ f^Q \circ \tau \circ s_B \\
+& = \ev_{q,B} \circ \sigma \circ e \circ s_B \\
+& = \ev_{q,B} \circ \sigma \circ e \circ s_B \circ \ev_{q,B} \circ s_B \\
+& = \ev_{q,B} \circ \sigma \circ k \circ e \circ s_B \\
+& = \ev_{q,B} \circ \sigma \circ i \circ r \circ e \circ s_B \\
+& = \sigma' \circ e'.
+\end{align*}
+$$
+
+Hence, $e'$ is a coequalizer of $f,g$ that is preserved by every functor. In particular, $e'^Q$ is a coequalizer of $f^Q,g^Q$.
+
+It remains to show that every morphism $t : B \to T$ with $t \circ f = t \circ g$ such that $t^Q$ is a coequalizer of $f^Q,g^Q$ is a coequalizer of $f,g$. Let $v : E' \to T$ be the morphism with $v \circ e' = t$. Then $v^Q \circ e'^Q = t^Q$, where $e'^Q$ and $t^Q$ are coequalizers of $f^Q,g^Q$, so $v^Q$ is an isomorphism. Since $(-)^Q$ is conservative by [Lemma 4](#lemma_4), $v$ is an isomorphism, and therefore $t$ is a coequalizer of $f,g$.
+:::

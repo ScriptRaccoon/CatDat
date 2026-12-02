@@ -24,7 +24,7 @@ satisfied_properties:
     proof: This is obvious.
 
   - property: monadic
-    proof: This is a special case of <a href="https://arxiv.org/abs/math/0407251">Métayer</a>, Theorem 1.
+    proof: We may apply <a href="/content/products-and-exponentials#theorem_6">Theorem 6 on products and exponentials</a> to $Q = \IN$, since $\Set$ is cartesian closed (<a href="/category/Set?proof=cartesian_closed" data-allow-deduced>proof</a>) and Cauchy complete (<a href="/category/Set?proof=Cauchy_complete" data-allow-deduced>proof</a>).
 
   - property: representable
     proof: We have $X^{\IN} \cong \Hom(\IN,X)$.
