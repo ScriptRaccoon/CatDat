@@ -18,6 +18,7 @@ tags:
 related:
   - forget_hausdorff
   - forget_finite
+  - forget_metric
 
 satisfied_properties:
   - property: fully faithful

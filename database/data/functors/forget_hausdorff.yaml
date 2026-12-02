@@ -19,6 +19,7 @@ related:
   - forget_topology
   - forget_normed
   - forget_compact
+  - forget_metric
 
 satisfied_properties:
   - property: fully faithful
