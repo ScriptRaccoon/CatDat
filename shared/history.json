@@ -979,6 +979,10 @@
 		{
 			"type": "functor",
 			"id": "cylinder"
+		},
+		{
+			"type": "functor",
+			"id": "path_space"
 		}
 	],
 	"properties": [
