@@ -1,6 +1,7 @@
 id: grAb
 name: category of graded abelian groups
 notation: $\grAb$
+alternative_notation: $\Ab^{\IZ}$
 objects: $\IZ$-graded abelian groups
 morphisms: graded linear maps
 description: This is the special case of the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ$ concentrated in degree $0$. It can also be viewed as the product category $\Ab^{\IZ}$. It provides an example of a finitary algebraic Grothendieck abelian category that is, unlike $\Ab$, not one-sorted finitary algebraic.

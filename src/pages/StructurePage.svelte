@@ -48,14 +48,10 @@
 	<strong>Notation</strong>
 	<span>
 		{@html structure.notation}
+		{#if structure.alternative_notation}
+			or {@html structure.alternative_notation}
+		{/if}
 	</span>
-
-	{#if structure.alternative_notation}
-		<strong>Alternative notation</strong>
-		<span>
-			{@html structure.alternative_notation}
-		</span>
-	{/if}
 
 	{@render definition?.()}
 

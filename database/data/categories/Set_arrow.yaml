@@ -1,6 +1,7 @@
 id: Set_arrow
 name: category of set functions and commutative squares
 notation: $\Set^{\rightarrow}$
+alternative_notation: $\Arr(\Set)$
 objects: >-
   triples $(X, Y, f)$ where $X$ and $Y$ are sets, and $f : X \to Y$ is a function
 morphisms: >-
