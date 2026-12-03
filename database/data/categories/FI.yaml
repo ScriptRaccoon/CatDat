@@ -75,7 +75,10 @@ universal_constructions:
   initial object:
     description: empty set
 
-special_objects: {}
+special_objects:
+  injective objects:
+    description: none
+    proof: $\FI$ has a strict initial object (<a href="/category/FI?proof=strict_initial_object" data-allow-deduced>proof</a>), but no weakly terminal object (<a href="/category/FI?proof=weakly_terminal_object">proof</a>). Hence, it has no injective objects by <a href="/content/projective-objects#lemma_4">Lemma 4 on projective objects</a>.
 
 special_morphisms:
   isomorphism:

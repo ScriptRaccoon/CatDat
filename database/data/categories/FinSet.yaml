@@ -73,7 +73,10 @@ universal_constructions:
   products:
     description: '[finite case] direct products'
 
-special_objects: {}
+special_objects:
+  injective objects:
+    description: non-empty finite sets
+    proof: The <a href="/category/Set?proof=injective_objects">proof</a> for $\Set$ works verbatim, since the monomorphisms are the injective maps (<a href="/category/FinSet?proof=monomorphism" data-allow-deduced>proof</a>).
 
 special_morphisms:
   isomorphism:
