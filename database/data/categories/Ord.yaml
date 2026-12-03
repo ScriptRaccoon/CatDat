@@ -143,7 +143,15 @@ universal_constructions:
   terminal object:
     description: singleton ordered set
 
-special_objects: {}
+special_objects:
+  injective objects:
+    description: ordered sets in which every subset has a supremum
+    proof: >-
+      Let $(Q,\leq)$ be an ordered set in which every subset has a supremum. Let $i : (A,\leq) \to (B,\leq)$ be a monomorphism and $f : (A,\leq) \to (Q,\leq)$ an order-preserving map. Since $i$ is injective (<a href="/category/Ord?proof=monomorphism" data-allow-deduced>proof</a>) and $A$ is totally ordered, $i(a) \leq i(a')$ implies $a \leq a'$ for all $a,a' \in A$: otherwise $a' < a$, hence $i(a') < i(a)$. We define $g : B \to Q$ by
+      $$g(b) \coloneqq \sup \{f(a) : a \in A,\, i(a) \leq b\}.$$
+      It is order-preserving, and for $a \in A$ we have $g(i(a)) = \sup \{f(a') : a' \in A,\, a' \leq a\} = f(a)$, since $f$ is order-preserving. Hence, $(Q,\leq)$ is injective.
+
+      Conversely, let $(Q,\leq)$ be an injective ordered set. Let $L$ be the set of down-sets of $(Q,\leq)$. It is totally ordered by inclusion: if $D,D' \in L$ with $D \not\subseteq D'$, choose $q \in D \setminus D'$. Every $q' \in D'$ satisfies $q' < q$, since otherwise $q \leq q'$ and hence $q \in D'$. Thus, $D' \subseteq D$. For $q \in Q$, let ${\downarrow} q \coloneqq \{q' \in Q : q' \leq q\}$. The map $i : (Q,\leq) \to (L,\subseteq)$, $q \mapsto {\downarrow} q$ is injective and order-preserving, hence a monomorphism. Since $(Q,\leq)$ is injective, there is an order-preserving map $r : (L,\subseteq) \to (Q,\leq)$ with $r \circ i = \id_Q$. Now let $S \subseteq Q$, and let $D \coloneqq \bigcup_{s \in S} {\downarrow} s \in L$. For $s \in S$, we have $s = r({\downarrow} s) \leq r(D)$. For every upper bound $u$ of $S$, we have $D \subseteq {\downarrow} u$, hence $r(D) \leq r({\downarrow} u) = u$. Thus, $r(D)$ is the supremum of $S$.
 
 special_morphisms:
   isomorphism:
