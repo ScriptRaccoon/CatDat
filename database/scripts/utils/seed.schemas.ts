@@ -55,6 +55,8 @@ export const special_morphism_rule_yaml_schema = v.array(
 	})
 )
 
+export const special_object_rule_yaml_schema = special_morphism_rule_yaml_schema
+
 export const subcategory_closed_properties_yaml_schema = v.array(
 	v.strictObject({
 		property: v.string(),

@@ -10,6 +10,7 @@ export function deduce_special_objects() {
 
 	const deduction = db.transaction(() => {
 		clear_deduced_special_objects()
+		deduce_special_objects_by_rules()
 		inherit_special_objects_from_parents()
 		deduce_special_objects_of_dual_categories()
 	})
@@ -83,6 +84,58 @@ function inherit_special_objects_from_parents() {
 	}
 
 	devlog(`Inherited ${inherited_count} special objects from parents`)
+}
+
+/**
+ * Deduces special objects from the rules from the special_object_rules
+ * table. The proof states the property with a link to its proof,
+ * followed by the argument of the rule, if any. We ignore duplicate
+ * assignments here because of overlaps with previous deductions.
+ */
+function deduce_special_objects_by_rules() {
+	type Rule = {
+		property_id: string
+		relation: string
+		kind: string
+		description: string
+		proof: string | null
+	}
+
+	const rules = db
+		.prepare<[], Rule>(
+			`SELECT r.property_id, p.relation, r.kind, r.description, r.proof
+			FROM special_object_rules r
+			INNER JOIN properties p ON p.id = r.property_id AND p.type = r.property_type
+			ORDER BY r.id`
+		)
+		.all()
+
+	const get_categories = db.prepare<[string], { id: string }>(
+		`SELECT structure_id AS id
+		FROM property_assignments
+		WHERE type = 'category' AND property_id = ? AND is_satisfied = TRUE`
+	)
+
+	const insert_special_object = db.prepare(
+		`INSERT INTO special_object_assignments (
+			category_id, kind, description, proof, is_deduced
+		) VALUES (?, ?, ?, ?, TRUE)
+		ON CONFLICT (category_id, kind) DO NOTHING`
+	)
+
+	for (const { property_id, relation, kind, description, proof } of rules) {
+		let count = 0
+
+		for (const { id } of get_categories.all(property_id)) {
+			const proof_link = get_proof_link('category', id, property_id)
+			const statement = `The category ${relation} ${property_id} (${proof_link}).`
+			const full_proof = proof ? `${statement} ${proof}` : statement
+			const res = insert_special_object.run(id, kind, description, full_proof)
+			count += res.changes
+		}
+
+		devlog(`Deduced ${count} descriptions of ${kind} in ${property_id} categories`)
+	}
 }
 
 /**
