@@ -74,7 +74,13 @@ universal_constructions:
   products:
     description: '[finite case] direct sums'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: The <a href="/category/FreeAb?proof=projective_objects">proof</a> for $\FreeAb$ works verbatim.
+  injective objects:
+    description: trivial group
+    proof: The <a href="/category/FreeAb?proof=injective_objects">proof</a> for $\FreeAb$ works verbatim.
 
 special_morphisms:
   isomorphism:
