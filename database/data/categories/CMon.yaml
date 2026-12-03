@@ -152,7 +152,13 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: trivial monoid
+    proof: The <a href="/category/Mon?proof=projective_objects">proof</a> for $\Mon$ works verbatim, using the free commutative monoid instead of the free monoid.
+  injective objects:
+    description: trivial monoid
+    proof: The <a href="/category/Mon?proof=injective_objects">proof</a> for $\Mon$ works verbatim, since all monoids used there are commutative.
 
 special_morphisms:
   epimorphism:
