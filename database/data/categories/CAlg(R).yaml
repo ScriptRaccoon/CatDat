@@ -14,6 +14,7 @@ tags:
 related:
   - Alg(R)
   - R-Mod
+  - Sch_R
 
 satisfied_properties:
   - property: locally small
@@ -152,7 +153,19 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: initial object
+    proof: >-
+      The algebra $R$ is initial and hence projective. Conversely, let $P$ be a projective commutative $R$-algebra. Since $\CAlg(R)$ has a strict terminal object (<a href="/category/CAlg(R)?proof=strict_terminal_object" data-allow-deduced>proof</a>), $P$ is weakly initial by <a href="/content/projective-objects#lemma_4">Lemma 4 on projective objects</a>. So it remains to show that any two homomorphisms $f,g : P \rightrightarrows A$ into a commutative $R$-algebra $A$ are equal.
+
+      The homomorphism $A[T] \to A \times A$, $q \mapsto (q(0),q(1))$ is surjective, since it maps $a + (b - a) T$ to $(a,b)$. Hence, it is an epimorphism. Since $P$ is projective, the homomorphism $(f,g) : P \to A \times A$ lifts along it to a homomorphism $h : P \to A[T]$. This means $h(p)(0) = f(p)$ and $h(p)(1) = g(p)$ for all $p \in P$. So it suffices to show that the polynomial $h(p)$ is constant.
+
+      The inclusion $i : A[T] \hookrightarrow A[T,T^{-1}]$ is an epimorphism, since it is a localization. Let $\sigma : A[T,T^{-1}] \to A[T,T^{-1}]$ be the homomorphism with $\sigma(a) = a$ for $a \in A$ and $\sigma(T) = T^{-1}$. Since $P$ is projective, there is a homomorphism $h' : P \to A[T]$ with $i \circ h' = \sigma \circ i \circ h$. For $p \in P$, this means $h'(p) = \sigma(h(p))$. This is a polynomial in $T$ and a polynomial in $T^{-1}$, hence constant. Therefore, $h(p)$ is constant as well.
+  injective objects:
+    description: terminal object
+    proof: >-
+      The trivial algebra is terminal and hence injective. Conversely, let $E$ be an injective commutative $R$-algebra. The inclusion $R[T] \hookrightarrow R[T,T^{-1}]$ is injective, hence a monomorphism. Since $E$ is injective, the homomorphism $R[T] \to E$ with $T \mapsto 0$ extends to a homomorphism $g : R[T,T^{-1}] \to E$. Then $0 = g(T)$ is a unit of $E$, so that $E$ is trivial.
 
 special_morphisms:
   epimorphism:
