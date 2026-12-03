@@ -171,7 +171,16 @@ universal_constructions:
   products:
     description: The product of a family of uniform spaces $(X_i,\Phi_i)_{i \in I}$ is $(\prod_{i \in I} X_i,\Phi)$, where $\Phi$ consists of all subsets that contain $\bigcap_{i \in F} (p_i \times p_i)^*(U_i)$ for some finite subset $F \subseteq I$ and some family of entourages $U_i \in \Phi_i$ for $i \in F$.
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: discrete uniform spaces
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Unif \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Unif$, which equips a set with the discrete uniform structure, is fully faithful. Since $U$ also has a right adjoint, which equips a set with the indiscrete uniform structure, it preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective uniform spaces are those of the form $D(X)$ for a set $X$, that is, the discrete uniform spaces.
+
+  injective objects:
+    description: non-empty indiscrete uniform spaces
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Unif \to \Set$. It is faithful, and its right adjoint $I : \Set \to \Unif$, which equips a set with the indiscrete uniform structure, is fully faithful. Since $U$ also has a left adjoint, which equips a set with the discrete uniform structure, it preserves monomorphisms. Since the injective sets are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), the injective uniform spaces are those of the form $I(E)$ for a non-empty set $E$, that is, the non-empty indiscrete uniform spaces.
 
 special_morphisms:
   isomorphism:

@@ -114,13 +114,23 @@ universal_constructions:
   initial object:
     description: empty manifold
   terminal object:
-    description: singleton manifold of dimension $0$
+    description: singleton manifold
   coproducts:
     description: '[countable case] disjoint union with the disjoint union topology and the obvious charts'
   products:
     description: '[finite case] direct products $X \times Y$ with the product topology and the charts $\IR^{n + m} = \IR^n \times \IR^m \cong U \times V \hookrightarrow X \times Y$ for charts $\IR^n \cong U \hookrightarrow X$ and $\IR^m \cong V \hookrightarrow Y$'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: empty manifold
+    proof: >-
+      The empty manifold is initial and hence projective. The singleton manifold is not projective: The inclusion $i : \IR \setminus \{0\} \hookrightarrow \IR$ has dense image, hence is an epimorphism, but the point $0 : \{\ast\} \to \IR$ does not lift along $i$. Every non-empty manifold has the singleton manifold as a retract and is therefore not projective either.
+  injective objects:
+    description: singleton manifold
+    proof: >-
+      The singleton manifold is terminal and hence injective. The empty manifold is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{\ast\}$. Now let $Q$ be an injective manifold and $a,b \in Q$. We regard $\IN$ as a $0$-dimensional manifold, so that every map out of $\IN$ is smooth. The map $i : \IN \to \IR$ with $i(0) \coloneqq 0$ and $i(n) \coloneqq 1/n$ for $n \geq 1$ is injective, hence a monomorphism. Let $f : \IN \to Q$ be the map with $f(0) \coloneqq a$ and $f(n) \coloneqq b$ for $n \geq 1$. Since $Q$ is injective, there is a smooth map $g : \IR \to Q$ with $g \circ i = f$. Since $g$ is continuous and $Q$ is Hausdorff, we get
+      $$\textstyle a = g(0) = \lim_{n \to \infty} g(1/n) = b.$$
+      Hence, $Q$ is a singleton.
 
 special_morphisms:
   isomorphism:
