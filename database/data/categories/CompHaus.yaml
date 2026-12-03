@@ -104,7 +104,16 @@ universal_constructions:
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a> (which is compact by the Tychonoff product theorem)
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: <a href="https://en.wikipedia.org/wiki/Extremally_disconnected_space">extremally disconnected</a> compact Hausdorff spaces
+    proof: This is Gleason's theorem, see Theorem 2.1 at the <a href="https://ncatlab.org/nlab/show/extremally+disconnected+space#GleasonTheorem">nLab</a>.
+  injective objects:
+    description: retracts of powers of $[0,1]$
+    proof: >-
+      Products and retracts of injective objects are injective, and $[0,1]$ is injective (<a href="/category/CompHaus?proof=pushout-stable_regular_monomorphisms">proof</a>). Hence, every retract of a power of $[0,1]$ is injective. Conversely, let $E$ be an injective compact Hausdorff space, and consider the continuous map
+      $$\textstyle e : E \to \prod_{h \in \Hom(E,[0,1])} [0,1], \quad x \mapsto (h(x))_{h}.$$
+      Since $[0,1]$ is a cogenerator (<a href="/category/CompHaus?proof=cogenerator">proof</a>), $e$ is injective, hence a monomorphism. Since $E$ is injective, there is a continuous map $r : \prod_{h \in \Hom(E,[0,1])} [0,1] \to E$ with $r \circ e = \id_E$. Thus, $E$ is a retract of a power of $[0,1]$.
 
 special_morphisms:
   isomorphism:
