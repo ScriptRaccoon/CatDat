@@ -52,7 +52,7 @@ unsatisfied_properties:
 
 universal_constructions:
   initial object:
-    description: $1$
+    description: $\pm 1$
   terminal object:
     description: $0$
   coproducts:
@@ -60,7 +60,13 @@ universal_constructions:
   products:
     description: greatest common divisor
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: $\pm 1$
+    proof: $(\IZ,\mid)$ is thin (<a href="/category/Z_div?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/Z_div?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: $0$
+    proof: $(\IZ,\mid)$ is thin (<a href="/category/Z_div?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/Z_div?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its injective objects are its terminal objects.
 
 special_morphisms:
   isomorphism:
