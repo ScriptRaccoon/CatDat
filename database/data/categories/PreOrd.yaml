@@ -82,7 +82,15 @@ universal_constructions:
   products:
     description: direct products with the evident preorder
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: discrete preordered sets
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \PreOrd \to \Set$. It is faithful, and its left adjoint $D : \Set \to \PreOrd$, which equips a set with the discrete preorder, is fully faithful. Since $U$ is also a left adjoint, as mentioned in the description, it preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective preordered sets are those of the form $D(X)$ for a set $X$, that is, the discrete preordered sets.
+  injective objects:
+    description: non-empty chaotic preordered sets
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \PreOrd \to \Set$. It is faithful, and its right adjoint $I : \Set \to \PreOrd$, which equips a set with the chaotic preorder, as mentioned in the description, is fully faithful. Since $U$ is also a right adjoint, it preserves monomorphisms. Since the injective sets are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), the injective preordered sets are those of the form $I(E)$ for a non-empty set $E$, that is, the non-empty chaotic preordered sets.
 
 special_morphisms:
   isomorphism:
