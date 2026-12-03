@@ -50,6 +50,12 @@ universal_constructions:
   products:
     description: '[binary case] $1 \times 2 = 0$, $x \times x = x$, $0 \times x = 0$'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: $0$
+    proof: $\Span$ is thin (<a href="/category/walking_span?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_span?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: none
+    proof: $\Span$ is thin (<a href="/category/walking_span?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_span?proof=connected" data-allow-deduced>proof</a>), and it has no terminal object (<a href="/category/walking_span?proof=terminal_object" data-allow-deduced>proof</a>). Hence, it has no injective objects by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>.
 
 special_morphisms: {}

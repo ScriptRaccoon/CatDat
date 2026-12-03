@@ -50,7 +50,13 @@ universal_constructions:
   products:
     description: infimum
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: $0$
+    proof: $([0,1],\leq)$ is thin (<a href="/category/real_interval?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/real_interval?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: $1$
+    proof: $([0,1],\leq)$ is thin (<a href="/category/real_interval?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/real_interval?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its injective objects are its terminal objects.
 
 special_morphisms:
   isomorphism:
