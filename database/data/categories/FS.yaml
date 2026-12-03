@@ -95,7 +95,11 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: empty set
+    proof: >-
+      Every morphism with domain or codomain $\varnothing$ is $\id_\varnothing$, so $\varnothing$ is projective. Now let $P$ be a non-empty finite set. Choose a finite set $X$ with $\card(X) > \card(P)$ and a surjective map $e : X \to P$. In particular, $e$ is an epimorphism. Since there is no surjective map $P \to X$, the identity $\id_P$ does not factor through $e$. Hence, $P$ is not projective.
 
 special_morphisms:
   isomorphism:
