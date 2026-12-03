@@ -59,7 +59,13 @@ universal_constructions:
   coproducts:
     description: supremum
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: $0$
+    proof: $(\OnColl \cup \{\infty\}, \leq)$ is thin (<a href="/category/On_oo?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/On_oo?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: $\infty$
+    proof: $(\OnColl \cup \{\infty\}, \leq)$ is thin (<a href="/category/On_oo?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/On_oo?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its injective objects are its terminal objects.
 
 special_morphisms:
   isomorphism:
