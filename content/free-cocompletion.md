@@ -129,7 +129,7 @@ Let $\C$ be a locally small category. Then $\widehat{\C}$ is epi-regular.
 Notice that this would be easy if $\widehat{\C}$ had pullbacks. In that case, every epimorphism would even be effective since every epimorphism in $\Set$ is regular (<a href="/category/Set?proof=epi-regular" data-allow-deduced>proof</a>) and hence effective. But in general, $\widehat{\C}$ may fail to have pullbacks. This is why the proof is more complicated.
 
 ::: Proof
-First, notice that the Yoneda Lemma and the description of epimorphisms (see [Lemma 5](#lemma_5)) imply that representable functors are [projective objects](https://ncatlab.org/nlab/show/projective+object). Therefore, also coproducts of representable functors are projective.
+First, notice that the Yoneda Lemma and the description of epimorphisms (see [Lemma 5](#lemma_5)) imply that representable functors are [projective objects](/content/projective-objects). Therefore, also coproducts of representable functors are projective.
 
 Now let $\eta : F \to G$ be an epimorphism of small presheaves. Since $F$ is small, there is an epimorphism
 $$F_0 \xrightarrow{~ \pi ~} F,$$
