@@ -78,7 +78,17 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: trivial monoid
+    proof: >-
+      The trivial monoid is initial and hence projective. Conversely, let $P$ be a projective monoid. Let $F$ be the free monoid on the underlying set of $P$, and let $e : F \to P$ be the surjective homomorphism that maps each generator to the corresponding element of $P$. Since $e$ is an epimorphism and $P$ is projective, there is a homomorphism $s : P \to F$ with $e \circ s = \id_P$. Let $\ell : F \to (\IZ,+)$ be the homomorphism that maps every generator to $1$. The inclusion $i : (\IN,+) \hookrightarrow (\IZ,+)$ is an epimorphism, since two homomorphisms out of $(\IZ,+)$ that agree on $1$ also agree on its inverse $-1$. Since $P$ is projective, the homomorphism $P \to (\IZ,+)$, $p \mapsto -\ell(s(p))$ lifts along $i$, so that $\ell(s(p)) \leq 0$ for all $p \in P$. Since $\ell$ maps every non-empty word to its length, $s(p)$ is the empty word, and $p = e(s(p)) = 1$. Thus, $P$ is trivial.
+  injective objects:
+    description: trivial monoid
+    proof: >-
+      The trivial monoid is terminal and hence injective. Conversely, let $Q$ be an injective monoid and $q \in Q$. Consider the monoid $(\IN \cup \{\infty\},+)$ with $n + \infty = \infty + n = \infty$ for all $n \in \IN \cup \{\infty\}$. The inclusions $(\IN,+) \hookrightarrow (\IZ,+)$ and $(\IN,+) \hookrightarrow (\IN \cup \{\infty\},+)$ are injective, hence monomorphisms. Since $Q$ is injective, the homomorphism $(\IN,+) \to Q$, $n \mapsto q^n$ extends along both. The extension $g : (\IZ,+) \to Q$ shows that $q$ is invertible with inverse $g(-1)$. Since $q$ was arbitrary, every element of $Q$ is invertible. The extension $h : (\IN \cup \{\infty\},+) \to Q$ satisfies
+      $$q \cdot h(\infty) = h(1 + \infty) = h(\infty).$$
+      Since $h(\infty)$ is invertible, we get $q = 1$. Thus, $Q$ is trivial.
 
 special_morphisms:
   epimorphism:
