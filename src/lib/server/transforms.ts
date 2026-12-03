@@ -55,4 +55,10 @@ export function adjust_functor_notation(functor: StructureDetails) {
 	functor.structure.notation = add_math(
 		`${strip_math(functor.structure.notation)}: ${strip_math(domain.notation)} \\to ${strip_math(codomain.notation)}`
 	)
+
+	if (functor.structure.alternative_notation) {
+		functor.structure.alternative_notation = add_math(
+			`${strip_math(functor.structure.alternative_notation)}: ${strip_math(domain.notation)} \\to ${strip_math(codomain.notation)}`
+		)
+	}
 }
