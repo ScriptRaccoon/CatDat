@@ -75,7 +75,13 @@ universal_constructions:
   products:
     description: '[finite case] direct sums'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: trivial module
+    proof: The <a href="/category/FreeAb?proof=projective_objects">proof</a> for $\FreeAb$ works verbatim, using the forgetful functor $\Free_{\fg}(\IZ \times \IZ) \to \TorsFreeAb$, which is faithful. It is not full, but this is not needed.
+  injective objects:
+    description: trivial module
+    proof: The category is self-dual (<a href="/category/Free_fg(ZxZ)?proof=self-dual" data-allow-deduced>proof</a>), and the only projective object is the trivial module (<a href="/category/Free_fg(ZxZ)?proof=projective_objects" data-allow-deduced>proof</a>), up to isomorphism. Since the trivial module is a zero object, every equivalence between the category and its dual preserves it. Hence, it is also the only injective object up to isomorphism.
 
 special_morphisms:
   isomorphism:

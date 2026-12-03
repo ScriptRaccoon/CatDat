@@ -74,7 +74,17 @@ universal_constructions:
   products:
     description: direct products
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is initial and hence projective. Conversely, let $P$ be a projective torsion-free abelian group. For every $n \geq 1$, the homomorphism $P \to P$, $x \mapsto n x$ is an epimorphism, since its cokernel $P/nP$ is torsion (<a href="/category/TorsFreeAb?proof=epimorphism">proof</a>). Since $P$ is projective, $\id_P$ lifts along it, so that $P$ is $n$-divisible. Hence, $P$ is divisible and therefore a vector space over $\IQ$. Assume that $P$ is non-trivial. Then there is a non-zero $\IQ$-linear map $\varphi : P \to \IQ$. The inclusion $\IZ \hookrightarrow \IQ$ is an epimorphism, since $\IQ/\IZ$ is torsion. Since $P$ is projective, $\varphi$ lifts to a homomorphism $P \to \IZ$, so that $\IQ = \varphi(P) \subseteq \IZ$, a contradiction. Hence, $P$ is trivial.
+  injective objects:
+    description: divisible torsion-free abelian groups
+    proof: >-
+      Let $Q$ be a divisible torsion-free abelian group. Then $Q$ is injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). Since monomorphisms in $\TorsFreeAb$ are injective (<a href="/category/TorsFreeAb?proof=monomorphism">proof</a>), the fully faithful inclusion $\TorsFreeAb \hookrightarrow \Ab$ preserves monomorphisms and hence reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, every injective torsion-free abelian group is divisible by the same argument as for $\Ab$ (<a href="/category/Ab?proof=injective_objects">proof</a>), which only uses the monomorphisms $\IZ \to \IZ$, $k \mapsto kn$, and $\IZ$ is torsion-free.
 
 special_morphisms:
   isomorphism:
