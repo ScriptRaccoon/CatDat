@@ -87,7 +87,9 @@ unsatisfied_properties:
   - property: natural numbers object
     proof: Any natural numbers object in $\FinOrd \setminus \{\varnothing\}$ would also be a natural numbers object in $\FinOrd$, which does not exist (<a href="/category/FinOrd?proof=natural_numbers_object" data-allow-deduced>proof</a>).
 
-universal_constructions: {}
+universal_constructions:
+  terminal object:
+    description: $[0]$
 
 special_morphisms:
   isomorphism:
