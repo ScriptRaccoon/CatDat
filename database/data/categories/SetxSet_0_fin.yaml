@@ -98,7 +98,13 @@ universal_constructions:
   products:
     description: '[finite case] component-wise direct product'
 
-special_objects: {}
+special_objects:
+  injective objects:
+    description: pairs $(A,B)$ of non-empty sets with $B$ finite
+    proof: >-
+      Every such pair $(A,B)$ is injective in $\Set \times \Set$ (<a href="/category/SetxSet?proof=injective_objects" data-allow-deduced>proof</a>). Since the monomorphisms of $(\Set \times \Set)_{\varnothing,\fin}$ are the pairs of injective maps (<a href="/category/SetxSet_0_fin?proof=monomorphism" data-allow-deduced>proof</a>), the fully faithful inclusion $(\Set \times \Set)_{\varnothing,\fin} \hookrightarrow \Set \times \Set$ preserves monomorphisms and hence reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $(A,B)$ be injective. If $A = \varnothing$, the morphism $(\varnothing,\varnothing) \to (A,B)$ does not extend along the monomorphism $(\varnothing,\varnothing) \to (\{\ast\},\varnothing)$, since there is no map $\{\ast\} \to \varnothing$. Hence, $A$ is non-empty, and similarly $B$ is non-empty.
 
 special_morphisms:
   isomorphism:

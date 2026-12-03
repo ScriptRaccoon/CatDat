@@ -119,7 +119,19 @@ universal_constructions:
   products:
     description: component-wise defined cartesian product
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: pairs $(X,\varnothing)$
+    proof: >-
+      The forgetful functor $U : \Mono \to \Set$, $(X,X') \mapsto X$, has a left adjoint $D : \Set \to \Mono$, $X \mapsto (X,\varnothing)$. Since the epimorphisms are the morphisms whose underlying maps are surjective (<a href="/category/Mono?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $D(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $(P,P')$ be projective. The identity map $p : D(P) \to (P,P')$ is surjective, hence an epimorphism. Since $(P,P')$ is projective, there is a morphism $s : (P,P') \to D(P)$ with $p \circ s = \id_P$. Thus, $s$ is the identity map, which maps $P'$ into $\varnothing$, so that $P' = \varnothing$.
+  injective objects:
+    description: pairs $(X,X)$ with $X$ non-empty
+    proof: >-
+      The forgetful functor $U : \Mono \to \Set$, $(X,X') \mapsto X$, has a right adjoint $I : \Set \to \Mono$, $X \mapsto (X,X)$. Since the monomorphisms are the morphisms whose underlying maps are injective (<a href="/category/Mono?proof=monomorphism">proof</a>), $U$ preserves monomorphisms. Since every non-empty set $X$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), $I(X)$ is injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $(E,E')$ be injective. The morphism $(\varnothing,\varnothing) \to (E,E')$ extends along the monomorphism $(\varnothing,\varnothing) \to I(\{\ast\})$, so $E$ is non-empty. The identity map $i : (E,E') \to I(E)$ is injective, hence a monomorphism. Since $(E,E')$ is injective, there is a morphism $r : I(E) \to (E,E')$ with $r \circ i = \id_E$. Thus, $r$ is the identity map, which maps $E$ into $E'$, so that $E' = E$.
 
 special_morphisms:
   isomorphism:
