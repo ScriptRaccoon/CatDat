@@ -1,0 +1,23 @@
+- property: groupoid
+  kind: projective objects
+  description: every object
+
+- property: groupoid
+  kind: injective objects
+  description: every object
+
+- property: quotient-trivial
+  kind: projective objects
+  description: every object
+
+- property: subobject-trivial
+  kind: injective objects
+  description: every object
+
+- property: all epimorphisms split
+  kind: projective objects
+  description: every object
+
+- property: all monomorphisms split
+  kind: injective objects
+  description: every object

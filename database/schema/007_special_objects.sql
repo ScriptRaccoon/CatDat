@@ -44,3 +44,15 @@ CREATE TABLE special_object_assignments (
 );
 
 CREATE INDEX idx_special_objects_by_category ON special_object_assignments (category_id);
+
+CREATE TABLE special_object_rules (
+    id INTEGER PRIMARY KEY,
+    property_id TEXT NOT NULL,
+    property_type TEXT NOT NULL DEFAULT 'category',
+    kind TEXT NOT NULL,
+    description TEXT NOT NULL,
+    proof TEXT,
+    FOREIGN KEY (property_id, property_type)
+        REFERENCES properties (id, type) ON DELETE CASCADE,
+    FOREIGN KEY (kind) REFERENCES special_objects (kind) ON DELETE RESTRICT
+);
