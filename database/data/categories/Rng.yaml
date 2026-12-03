@@ -3,7 +3,11 @@ name: category of rngs
 notation: $\Rng$
 objects: rngs (pronounced "rungs"), that is, non-unital rings
 morphisms: maps that preserve addition and multiplication
-description: This category is a typical example of a one-sorted finitary algebraic category. It is an "additive version" of the category of semigroups $\SemiGrp$.
+description: >-
+  This category is a typical example of a one-sorted finitary algebraic category. It is an "additive version" of the category of semigroups $\SemiGrp$.
+
+  In the proofs of properties, we use that the forgetful functor $\Ring \to \Rng$ has the left adjoint $\Rng \to \Ring$, $S \mapsto S^+$, where the <i>unitization</i> $S^+$ is the abelian group $\IZ \times S$ with the multiplication $(m,a) \cdot (n,b) \coloneqq (mn, mb + na + ab)$ and the unit $(1,0)$. The unit of the adjunction is the injective homomorphism $S \to S^+$, $a \mapsto (0,a)$.
+# TODO: move this remark to the file for Rng -> Ring once we add this functor
 nlab_link: https://ncatlab.org/nlab/show/Rng
 keywords:
   - non-unital rings
@@ -80,6 +84,16 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: zero object
+    proof: >-
+      The zero rng is initial and hence projective. Conversely, let $P$ be a projective rng. The forgetful functor $\Ring \to \Rng$ preserves epimorphisms (<a href="/category/Rng?proof=product-stable_epimorphisms">proof</a>). By <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, its left adjoint preserves projective objects, so that $P^+$ is projective in $\Ring$. By the <a href="/category/Ring?proof=projective_objects" data-allow-deduced>classification</a> of projective objects in $\Ring$, $P^+$ is initial. Hence, the unique homomorphism $\IZ \to P^+$, $n \mapsto (n,0)$ is an isomorphism, so that $P$ is the zero rng.
+  injective objects:
+    description: zero object
+    proof: >-
+      The zero rng is terminal and hence injective. Conversely, let $Q$ be an injective rng. We first show that $Q$ has a unit. The injective homomorphism $Q \to Q^+$, $a \mapsto (0,a)$ is a monomorphism. Since $Q$ is injective, there is a homomorphism $r : Q^+ \to Q$ with $r(0,a) = a$ for all $a \in Q$. Let $e \coloneqq r(1,0)$. For every $a \in Q$, we have $(1,0) \cdot (0,a) = (0,a) = (0,a) \cdot (1,0)$, hence $e a = a = a e$. Thus, $e$ is a unit of $Q$.
+
+      Next, we show that $Q$ is injective in $\Ring$. Let $i : A \to B$ be a monomorphism and $g : A \to Q$ a homomorphism of rings. Since $i$ is injective (<a href="/category/Ring?proof=monomorphism" data-allow-deduced>proof</a>), it is also a monomorphism of rngs. Since $Q$ is injective in $\Rng$, there is a homomorphism of rngs $h : B \to Q$ with $h \circ i = g$. It is a homomorphism of rings, since $h(1) = h(i(1)) = g(1) = e$. By the <a href="/category/Ring?proof=injective_objects" data-allow-deduced>classification</a> of injective objects in $\Ring$, $Q$ is terminal in $\Ring$, so that $Q$ is the zero rng.
 
 special_morphisms: {}
