@@ -103,6 +103,13 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: initial object
+    proof: >-
+      The <a href="/category/CAlg(R)?proof=projective_objects">proof</a> for $\CAlg(R)$ works verbatim, with the free algebra $R\langle T_p : p \in P \rangle$ in place of the polynomial algebra and the group algebra of the free group on the $T_p$ in place of the Laurent polynomial algebra. Here, $\sigma$ is induced by the automorphism of the free group with $T_p \mapsto T_p^{-1}$, and the reduced words form a basis.
+  injective objects:
+    description: terminal object
+    proof: The <a href="/category/CAlg(R)?proof=injective_objects">proof</a> for $\CAlg(R)$ works verbatim.
 
 special_morphisms: {}
