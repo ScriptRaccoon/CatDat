@@ -20,6 +20,7 @@ related:
   - SetxSet
   - walking_pair
   - Cat
+  - Set_arrow
 
 satisfied_properties:
   - property: locally small
@@ -57,7 +58,16 @@ universal_constructions:
   products:
     description: The product of a family of quivers $(V_i,E_i,s_i,t_i)$ is $(\prod_i V_i, \prod_i E_i, \prod_i s_i, \prod_i t_i)$.
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: quivers without loops in which every vertex is incident to at most one edge
+    proof: >-
+      Since $\Quiv = [\Pair,\Set]$, this follows from <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a>: the only idempotents of <a href="/category/walking_pair">$\Pair$</a> are the identities, and $\Hom(0,-)$ corresponds to the quiver $(\{a,b\},\{\ast\})$ whose edge goes from $a$ to $b$, and $\Hom(1,-)$ corresponds to the quiver $(\{\ast\},\varnothing)$. The coproducts of these are exactly the quivers as described, for example:
+      $$\bullet \longrightarrow \bullet \quad \bullet \quad \bullet \longrightarrow \bullet \quad \bullet \longrightarrow \bullet \quad \bullet$$
+  injective objects:
+    description: quivers with at least one vertex in which for all vertices $v,w$ (not necessarily distinct) there is an edge from $v$ to $w$
+    proof: >-
+      Since $\Quiv = [\Pair,\Set]$, by <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a>, a quiver $(V,E)$ is injective if and only if, for every quotient $B$ of a representable functor and every subquiver $A \subsetneq B$, every morphism $A \to (V,E)$ extends to $B$. The representable functors $\Hom(0,-)$ and $\Hom(1,-)$ correspond to the quiver $(\{a,b\},\{\ast\})$ whose edge goes from $a$ to $b$ and to the quiver $(\{\ast\},\varnothing)$. A quotient can at most identify $a$ and $b$, so that the quotients of the representable functors are, up to isomorphism, these two quivers and the loop $(\{\ast\},\{\ast\})$. We go through the cases. For $B = (\{\ast\},\varnothing)$, the only proper subquiver is $(\varnothing,\varnothing)$, and the extension condition means that $V$ is non-empty. For the loop $B = (\{\ast\},\{\ast\})$, the proper subquivers are $(\varnothing,\varnothing)$ and $(\{\ast\},\varnothing)$, and the extension conditions mean that there is a loop and that every vertex has a loop. For $B = (\{a,b\},\{\ast\})$, the proper subquivers are $(\varnothing,\varnothing)$, $(\{a\},\varnothing)$, $(\{b\},\varnothing)$, and $(\{a,b\},\varnothing)$, and the extension conditions mean that there is an edge, that every vertex is the source of an edge, that every vertex is the target of an edge, and that for all $v,w \in V$ there is an edge from $v$ to $w$. The non-emptiness of $V$ and the last condition imply all the others.
 
 special_morphisms:
   isomorphism:

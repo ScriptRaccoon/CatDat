@@ -50,8 +50,11 @@ universal_constructions:
   products:
     description: direct product with the obvious action
 
-special_objects: {}
-
+special_objects:
+  projective objects:
+    description: 'coproducts of $M$-sets of the form $M e \coloneqq \{m e : m \in M\}$ with the action by left multiplication, where $e \in M$ is idempotent'
+    proof: >-
+      We regard $M$ as a category with one object, so that $M{-}\Set = [M,\Set]$. The only representable functor is $M$ with the action by left multiplication. By the Yoneda lemma, its idempotent endomorphisms are the right multiplications $M \to M$, $m \mapsto m e$ by idempotents $e \in M$, and such an endomorphism splits through its image $M e$. Since splittings of an idempotent are unique up to isomorphism, the retracts of $M$ are, up to isomorphism, the $M$-sets $M e$. Hence, the claim follows from <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a>.
 special_morphisms:
   epimorphism:
     description: surjective morphisms
