@@ -32,6 +32,6 @@ unsatisfied_properties:
   - property: generating collection
     proof: Assume that $S$ is a generating collection. It is essentially small by definition. For every $i \in I$, there is an object $X^i \in (\Set_{\bij})^I$ defined by $X^i_i = \{0,1\}$ and $X^i_j = \varnothing$ for $j \neq i$. It has a non-trivial automorphism. Thus, there must be some object $G^i \in S$ and a morphism $G^i \to X^i$. Since morphisms are families of bijections, $G^i_i$ is a two-element set, while all other sets $G^i_j$ for $j \neq i$ are empty. It follows that the map $I \to S$, $i \mapsto G^i$, is injective. But then $I$ would be essentially small, which contradicts our assumption.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

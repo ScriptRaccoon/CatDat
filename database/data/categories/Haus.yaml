@@ -98,7 +98,7 @@ unsatisfied_properties:
   - property: extremal generating collection
     proof: The argument is the same as in the <a href="/category/Top?proof=extremal_generating_collection">proof</a> for $\Top$; there the test spaces we use are of the form $\kappa \sqcup \{ \kappa \}$ and $\kappa + 1$, which are both Hausdorff spaces.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty space
   terminal object:

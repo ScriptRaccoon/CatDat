@@ -68,7 +68,7 @@ unsatisfied_properties:
       $$C \to M_{2\times 2}(\IZ), \quad p \mapsto \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix},\quad q \mapsto \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix},$$
       we can see that $p \ne q$ in $C$, so the equalizer of the two maps $X \rightrightarrows C$ is the trivial submonoid $\{ 1 \}$. Therefore, if $C$ were effective, it would be isomorphic to the coproduct $X \sqcup X$, whose underlying set consists of words in $p,q$ with $p,q$ strictly alternating. In particular, in this coproduct, $pq \ne q$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial monoid
   terminal object:

@@ -45,7 +45,7 @@ Content:
     - Citing only the statement ("since $\Set$ is extensive"): add `data-allow-deduced` after the href. This includes well-known structures; only results outside the database (Yoneda lemma, standard algebra and topology) get no link.
     - The link text is "proof" (or a specific noun such as "counterexample"), placed in parentheses directly after the statement of the cited fact, e.g. `$\Bin$ is locally cartesian closed (<a href="/category/Bin?proof=locally_cartesian_closed">proof</a>)`, never after phrases like "inherited from $\Ab$" or "the classification for $\Ord$". If the sentence gives its own reason, link the reason. For a classification, state the part used: `every epimorphism is a word in $f,g$ (<a ...>proof</a>)`. Trivial directions (a faithful functor reflects monomorphisms) need no link.
     - One link per fact and per structure: `$\Grp$ is locally small (<a ...>proof</a>) and $\Set$ is locally small (<a ...>proof</a>)`, never `(proof for $\Grp$ and proof for $\Set$)`. A fact used several times is linked at its first use only.
-    - A proof link replaces a plain link to the structure; plain structure links remain for constructions and special objects. When changing or removing a proof, grep its link in `database/data/` and `content/` and check the citing proofs.
+    - A proof link replaces a plain link to the structure; plain structure links remain for constructions and universal constructions. When changing or removing a proof, grep its link in `database/data/` and `content/` and check the citing proofs.
 
 Format:
 

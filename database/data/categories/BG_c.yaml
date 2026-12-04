@@ -22,6 +22,6 @@ unsatisfied_properties:
   - property: locally finite
     proof: This is because $G$ is infinite by assumption.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

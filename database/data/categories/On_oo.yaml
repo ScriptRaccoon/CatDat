@@ -49,7 +49,7 @@ unsatisfied_properties:
   - property: inverse
     proof: Consider the strictly increasing sequence $0 < 1 < 2 < \cdots$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $0$
   terminal object:

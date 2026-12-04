@@ -155,7 +155,7 @@ unsatisfied_properties:
     proof: >-
       We use the <a href="/category/PMet?proof=coaccessible">proof</a> for $\PMet$. The functor $F$ defined there takes values in $\Met$, and the limit of each diagram considered there is the empty space, which is a metric space. Since $\Met$ is a full subcategory of $\PMet$, it is also the limit in $\Met$. The rest of the proof is identical.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set with its unique metric
   terminal object:

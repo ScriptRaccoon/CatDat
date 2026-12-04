@@ -80,7 +80,7 @@ unsatisfied_properties:
   - property: cogenerator
     proof: 'We apply <a href="/content/missing_cogenerator">this lemma</a> to the collection of finite simple groups: Any non-trivial homomorphism from a finite simple group to a finite group must be injective, and for every $n \in \IN$ there is a finite simple group of size $\geq n$ (for example, the alternating group on $n+5$ elements).'
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial group
   terminal object:

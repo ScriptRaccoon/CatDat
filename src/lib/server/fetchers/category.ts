@@ -1,7 +1,7 @@
 import type {
 	CategoryDefinition,
 	SpecialMorphism,
-	SpecialObject,
+	UniversalConstruction,
 	StructureShort
 } from '#lib/commons/types.ts'
 import { db } from '#lib/server/db.ts'
@@ -17,14 +17,14 @@ export function fetch_category(id: string) {
 
 	if (!category) error(404, `Could not find category with ID '${id}'`)
 
-	const special_objects = db
-		.prepare<[string], SpecialObject>(
-			`SELECT soa.kind, soa.description
-			FROM special_object_assignments soa
-			INNER JOIN special_objects so
-			ON so.kind = soa.kind
-			WHERE soa.category_id = ?
-			ORDER BY so.id`
+	const universal_constructions = db
+		.prepare<[string], UniversalConstruction>(
+			`SELECT uca.kind, uca.description
+			FROM universal_construction_assignments uca
+			INNER JOIN universal_constructions uc
+			ON uc.kind = uca.kind
+			WHERE uca.category_id = ?
+			ORDER BY uc.id`
 		)
 		.all(id)
 
@@ -41,7 +41,7 @@ export function fetch_category(id: string) {
 	return {
 		type: 'category' as const,
 		...category,
-		special_objects,
+		universal_constructions,
 		special_morphisms
 	}
 }

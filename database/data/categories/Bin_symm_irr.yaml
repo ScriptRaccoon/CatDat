@@ -103,7 +103,7 @@ unsatisfied_properties:
   - property: cogenerating collection
     proof: We can copy the <a href="/category/Bin_irr?proof=cogenerating_collection">proof</a> for $\Bin_{\irr}$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the undirected graph with no vertices and no edges
   coproducts:

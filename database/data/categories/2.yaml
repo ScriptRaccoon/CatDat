@@ -30,6 +30,6 @@ unsatisfied_properties:
   - property: connected
     proof: The objects $0$, $1$ have no zig-zag path between them.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

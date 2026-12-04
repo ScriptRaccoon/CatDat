@@ -38,7 +38,7 @@ unsatisfied_properties:
       \end{CD}$$
       Since $P[N+1] \neq 0$, it follows that $A$ is not a generator.
 
-special_objects:
+universal_constructions:
   initial object:
     description: the zero sequence $0 \to 0 \to \cdots$
   terminal object:

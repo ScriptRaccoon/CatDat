@@ -64,7 +64,7 @@ unsatisfied_properties:
   - property: balanced
     proof: 'The homomorphism $2 : \IZ \to \IZ$ is a counterexample.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial group
   terminal object:

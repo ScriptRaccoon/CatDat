@@ -168,7 +168,7 @@ unsatisfied_properties:
 
       # Since $\psi \neq 0$, $A$ is a hyperplane, so $i$ is not surjective and hence not an isomorphism. The hyperplane $A$ is not closed, since otherwise $A \in S$ and $\psi$ would vanish on $A$. So its closure is a subspace that properly contains $A$, i.e. $A$ is dense in $B$. Hence, $i$ is an epimorphism (<a href="/category/NormVect?proof=epimorphism" data-allow-deduced>proof</a>), and the map ${-} \circ i$ is injective. For surjectivity, let $\varphi : A \to Q$ be a linear contraction. Since $A$ is dense in $B$ and $\widehat{Q}$ is complete, $\varphi$ extends to a linear contraction $T : B \to \widehat{Q}$. Its kernel $K \coloneqq \ker(T)$ is closed, and $B/K \cong T(B)$ as vector spaces, so $\card(B/K) \leq \card(\widehat{Q}) = \mu$. If $K = B$, then $T = 0$. Otherwise $K \in S$, so by Claim 3 there is some $k \in K$ with $\psi(k) \neq 0$. Since $A = \ker(\psi)$ is a hyperplane, this means $B = A + \langle k \rangle$, hence $T(B) = T(A) + \langle T(k) \rangle = \varphi(A) \subseteq Q$. In both cases, $T$ is a linear contraction $B \to Q$ with $T \circ i = \varphi$. This proves Claim 4.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial normed vector space
   terminal object:

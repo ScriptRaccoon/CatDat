@@ -84,7 +84,7 @@ relations:
     negation: does not preserve
     conditional: would preserve
 
-special_objects:
+universal_constructions:
   - kind: terminal object
     dual: initial object
   - kind: initial object

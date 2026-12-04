@@ -123,7 +123,7 @@ unsatisfied_properties:
   - property: regular subobject classifier
     proof: The <a href="/category/LRS_R?proof=regular_subobject_classifier">proof</a> for $\LRS_R$ translates verbatim to $\Sch_R$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty scheme $X \cong \Spec(0)$, given by $|X| \coloneqq \varnothing$ and $\O_X(\varnothing) \coloneqq 0$
   terminal object:

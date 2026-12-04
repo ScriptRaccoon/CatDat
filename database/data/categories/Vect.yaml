@@ -38,7 +38,7 @@ satisfied_properties:
 
 unsatisfied_properties: []
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial vector space
   terminal object:

@@ -44,7 +44,7 @@ unsatisfied_properties:
   - property: Cauchy complete
     proof: The idempotent $e$ does not split.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms:
   isomorphism:

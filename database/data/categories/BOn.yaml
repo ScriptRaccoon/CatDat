@@ -53,7 +53,7 @@ unsatisfied_properties:
   - property: cofiltered-limit-stable epimorphisms
     proof: The epimorphisms are the finite ordinals (<a href="/category/BOn?proof=epimorphism">proof</a>), but the limit of the sequential diagram $\cdots \xrightarrow{1} * \xrightarrow{1} *$ is the ordinal $\omega$ by <a href="https://math.stackexchange.com/questions/5129138">MSE/5129138</a>.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms:
   isomorphism:

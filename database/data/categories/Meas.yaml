@@ -149,7 +149,7 @@ unsatisfied_properties:
     proof: >-
       Apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $F : \Set \to \Meas$ that equips a set with the discrete $\sigma$-algebra. Here, $F(\{\ast\})$ is not initial. Let $\kappa$ be a regular cardinal. Since $\Meas$ is complete (<a href="/category/Meas?proof=complete" data-allow-deduced>proof</a>) and the forgetful functor $\Meas \to \Set$ preserves limits, the limit of the measurable spaces $F(\kappa_{\geq \alpha})$ has the underlying set $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$. Hence, it is the empty measurable space, which is initial.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set with the unique $\sigma$-algebra
   terminal object:

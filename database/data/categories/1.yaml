@@ -30,7 +30,7 @@ satisfied_properties:
 
 unsatisfied_properties: []
 
-special_objects:
+universal_constructions:
   initial object:
     description: the unique object
   terminal object:

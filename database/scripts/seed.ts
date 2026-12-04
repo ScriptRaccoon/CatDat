@@ -61,8 +61,8 @@ function clear_all_tables() {
 		db.prepare(`DELETE FROM special_morphism_rules`).run()
 		db.prepare(`DELETE FROM special_morphism_assignments`).run()
 		db.prepare(`DELETE FROM special_morphisms`).run()
-		db.prepare(`DELETE FROM special_object_assignments`).run()
-		db.prepare(`DELETE FROM special_objects`).run()
+		db.prepare(`DELETE FROM universal_construction_assignments`).run()
+		db.prepare(`DELETE FROM universal_constructions`).run()
 
 		db.prepare(`DELETE FROM associated_assumptions`).run()
 		db.prepare(`DELETE FROM assumptions`).run()
@@ -111,8 +111,8 @@ function seed_config() {
 		`INSERT INTO relations (relation, negation, conditional) VALUES (?, ?, ?)`
 	)
 
-	const special_object_insert = db.prepare(
-		`INSERT INTO special_objects (kind, dual) VALUES (?, ?)`
+	const universal_construction_insert = db.prepare(
+		`INSERT INTO universal_constructions (kind, dual) VALUES (?, ?)`
 	)
 
 	function insert_config(config: v.InferOutput<typeof config_yaml_schema>) {
@@ -134,8 +134,8 @@ function seed_config() {
 			relation_insert.run(relation, negation, conditional)
 		}
 
-		for (const { kind, dual } of config.special_objects) {
-			special_object_insert.run(kind, dual)
+		for (const { kind, dual } of config.universal_constructions) {
+			universal_construction_insert.run(kind, dual)
 		}
 	}
 
@@ -288,8 +288,8 @@ function seed_special_category_data() {
 		) VALUES (?, ?, ?)`
 	)
 
-	const special_object_insert = db.prepare(
-		`INSERT INTO special_object_assignments (
+	const universal_construction_insert = db.prepare(
+		`INSERT INTO universal_construction_assignments (
 			category_id, kind, description
 		) VALUES (?, ?, ?)`
 	)
@@ -303,8 +303,8 @@ function seed_special_category_data() {
 	function insert_category(category: v.InferOutput<typeof category_yaml_schema>) {
 		category_insert.run(category.id, category.objects, category.morphisms)
 
-		for (const [kind, entry] of Object.entries(category.special_objects)) {
-			special_object_insert.run(category.id, kind, entry.description)
+		for (const [kind, entry] of Object.entries(category.universal_constructions)) {
+			universal_construction_insert.run(category.id, kind, entry.description)
 		}
 
 		for (const [kind, entry] of Object.entries(category.special_morphisms)) {

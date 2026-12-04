@@ -61,7 +61,7 @@ unsatisfied_properties:
   - property: retract-trivial
     proof: By construction, we have $p \circ i = \id_0$, but $i \circ p \neq \id_1$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $0$
   terminal object:

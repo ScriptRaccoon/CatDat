@@ -201,7 +201,7 @@ undecidable_properties:
   - property: product-stable epimorphisms
     proof: This depends on $R$. It fails for $R = \IZ$ by <a href="/content/LRS-product-stable-epis#proposition_1">Proposition 1 on locally ringed spaces</a>. For a field $R$, it holds if and only if $R$ is separably closed by <a href="/content/LRS-product-stable-epis#theorem_2">Theorem 2</a> and <a href="/content/LRS-product-stable-epis#theorem_9">Theorem 9</a> on locally ringed spaces.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty locally ringed space $X$, given by $|X| \coloneqq \varnothing$ and $\O_X(\varnothing) \coloneqq 0$
   terminal object:

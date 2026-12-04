@@ -64,7 +64,7 @@ unsatisfied_properties:
     proof: >-
       For $n \geq 1$ the homomorphism $f_n : \IZ \to \IZ$, $x \mapsto n x$ is an epimorphism, since $\IZ/n\IZ$ is torsion (<a href="/category/TorsFreeAb?proof=epimorphism">proof</a>). Their product is the homomorphism $f : \prod_{n \geq 1} \IZ \to \prod_{n \geq 1} \IZ$, $x \mapsto (n x_n)_{n \geq 1}$ with cokernel $\prod_{n \geq 1} \IZ/n\IZ$ in $\Ab$. This group is not torsion: for every $k \geq 1$, the element $k \cdot ([1],[1],\dotsc)$ has the non-zero component $[k] \in \IZ/(k+1)\IZ$. Hence, $f$ is not an epimorphism.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial group
   terminal object:

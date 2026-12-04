@@ -55,7 +55,7 @@ unsatisfied_properties:
   - property: well-powered
     proof: Let $T$ be the terminal object, given by $T_i = \{\ast\}$ for all $i \in I$. The collection $\Sub(T)$ is isomorphic to the collection $P(I)$ of subcollections of $I$. In fact, if $J \subseteq I$ is a subcollection, we define $X \subseteq T$ by $X_i = \varnothing$ for $i \in J$ and $X_i = \{\ast\}$ for $i \notin J$. Every subobject of $T$ has this form. Since $P(I)$ is not essentially small (there is an injective map $I \hookrightarrow P(I)$), we conclude that $\Sub(T)$ is not essentially small.
 
-special_objects:
+universal_constructions:
   initial object:
     description: family of empty sets
   terminal object:

@@ -24,6 +24,6 @@ unsatisfied_properties:
   - property: locally finite
     proof: The Hom-set $\Hom(K,K) \cong K$ is infinite by assumption.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

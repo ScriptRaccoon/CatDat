@@ -134,7 +134,7 @@ undecidable_properties:
   - property: accessible
     proof: The question whether this category is accessible is undecidable in ZFC. See <a href="https://math.stackexchange.com/questions/720885">MSE/720885</a>.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial group
   terminal object:

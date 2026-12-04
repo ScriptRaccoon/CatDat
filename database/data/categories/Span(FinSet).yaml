@@ -95,7 +95,7 @@ unsatisfied_properties:
       is free. Let $\delta_1,\delta_2 \in \IN^2$ be the standard basis elements. For $i,j \in \{1,2\}$ the element $(\delta_i,\delta_j) \in M$ cannot be written as a sum of two non-zero elements of $M$: if $(\delta_i,\delta_j) = (v,w) + (v',w')$, then $\sigma(v) + \sigma(v') = \sigma(\delta_i) = 1$, so that, say, $\sigma(w) = \sigma(v) = 0$ and hence $v = w = 0$. Thus, it belongs to the basis of $M$. But this contradicts the linear relation
       $$(\delta_1,\delta_1) + (\delta_2,\delta_2) = (\delta_1,\delta_2) + (\delta_2,\delta_1).$$
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
   terminal object:

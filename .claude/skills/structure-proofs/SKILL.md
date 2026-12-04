@@ -1,6 +1,6 @@
 ---
 name: structure-proofs
-description: Decide the unknown properties (and, for categories, the special objects and special morphisms) of an existing CatDat structure YAML file by proving or disproving them one at a time, then clean up redundant assignments and summarize. Use when asked to fill in, decide, or prove the properties of a structure.
+description: Decide the unknown properties (and, for categories, the universal constructions and special morphisms) of an existing CatDat structure YAML file by proving or disproving them one at a time, then clean up redundant assignments and summarize. Use when asked to fill in, decide, or prove the properties of a structure.
 argument-hint: '[structure file or ID] [optional time limit, e.g. 30m or 2h (default 60m)] (defaults to the current file)'
 disable-model-invocation: true
 allowed-tools: Read, Edit, Write, Grep, Glob, Bash(pnpm db:update), Bash(pnpm db:structure *), Bash(pnpm cspell), Bash(date *), Bash(grep *), Bash(sqlite3 database/catdat.db *)
@@ -31,19 +31,19 @@ State the target file, structure type, and time limit at the start.
    with fully faithful functors $G \mapsto (G,\varnothing)$ and $Y \mapsto (1,Y)$, and a less obvious one $S \dashv R$ with $S(G,X) = F(X) \rtimes G$ and $R(K) = (K,K)$, where $K$ acts on itself by conjugation.
 4. Skim [database/data/macros.yaml](../../../database/data/macros.yaml) for available KaTeX macros and the file names in `content/` for reusable lemmas (e.g. `missing_cogenerator`, `subcategories`, `relationships-epis-monos`, `thin_extremal_generator`).
 5. Run `pnpm db:update`, so that the database reflects the current YAML (a new structure only exists in the database after this). If it fails, stop and report the error to the user; do not start editing on a broken database. A failure caused only by redundancies of the target structure (reported by the last test of `db:test`) is not a broken database: continue, and handle them in the redundancy phase.
-6. Run `pnpm db:structure <ID>` to see all groups and counts. For categories, also check which special objects and special morphisms are known, including deduced ones (from rules, parents, and dual categories):
+6. Run `pnpm db:structure <ID>` to see all groups and counts. For categories, also check which universal constructions and special morphisms are known, including deduced ones (from rules, parents, and dual categories):
 
     ```
     sqlite3 database/catdat.db "SELECT kind, is_deduced, description FROM special_morphism_assignments WHERE category_id = '<ID>'"
-    sqlite3 database/catdat.db "SELECT kind, is_deduced, description FROM special_object_assignments WHERE category_id = '<ID>'"
+    sqlite3 database/catdat.db "SELECT kind, is_deduced, description FROM universal_construction_assignments WHERE category_id = '<ID>'"
     ```
 
-## Special objects and morphisms (categories only)
+## Universal constructions and special morphisms (categories only)
 
 Special morphisms and properties depend on each other in both directions. Classifying the monomorphisms may need limits or a suitable functor (e.g. a representable forgetful functor), and conversely properties such as `balanced`, `well-powered`, `mono-regular`, `CSP`, `normal`, or the generators often need the classification of monomorphisms or epimorphisms. Therefore, treat each open special morphism kind as one more candidate in the decision loop, alongside the unknown properties, and attempt it whenever its prerequisites are available. Do not force it early.
 
 - **Special morphisms**: the kinds are the morphism properties `isomorphism`, `monomorphism`, `epimorphism`, `regular monomorphism`, and `regular epimorphism` (the keys in the `special_morphisms` record). A kind is open if it is neither in the YAML nor deduced. Classify the morphisms of that kind, with a proof, in the `special_morphisms` record (fields `description` and `proof`). Follow the style of existing entries (e.g. [Top.yaml](../../../database/data/categories/Top.yaml), [Pos.yaml](../../../database/data/categories/Pos.yaml), [Grp.yaml](../../../database/data/categories/Grp.yaml)): for the trivial direction write "For the non-trivial direction, ...", and use "same as monomorphisms" / "same as isomorphisms" style descriptions where appropriate. A classification proof may use properties assigned earlier in the file, and a property proof may use the classification ("(see below)"). Skip a kind you cannot classify with a complete proof; it stays open.
-- **Special objects**: whenever the category is known to have a terminal object, initial object, products, or coproducts (already at the start or proven along the way), add a short `description` to the `special_objects` record (keys `terminal object`, `initial object`, `products`, `coproducts`). These entries take no proof.
+- **Universal constructions**: whenever the category is known to have a terminal object, initial object, products, or coproducts (already at the start or proven along the way), add a short `description` to the `universal_constructions` record (keys `terminal object`, `initial object`, `products`, `coproducts`). These entries take no proof.
 
 ## Decision loop
 
@@ -85,7 +85,7 @@ Repeat until no unknown properties (and, for categories, no open special morphis
     - If seeding fails, fix the YAML syntax or schema error.
     - If deduction reports a **contradiction**, the new claim conflicts with the existing data. Remove the new entry, re-examine the argument, and re-run `pnpm db:update`. If you remain convinced the new claim is right, leave it out and report the suspected inconsistency (with the conflicting implications or assignments) to the user instead of changing other files.
     - If `db:test` fails because of this structure (other than redundancies), report it; do not edit `database/test-data/expected/`.
-8. Whenever a new (co)limit property is proven, also add the corresponding special object description (see above). Steps 3 to 7 apply in the same way to special morphism classifications.
+8. Whenever a new (co)limit property is proven, also add the corresponding universal construction description (see above). Steps 3 to 7 apply in the same way to special morphism classifications.
 
 Edit only the target structure file, plus new lemmas in `content/` pages (new pages only if really needed) and `.cspell.json` for legitimate new words. Never edit other structures, properties, implications, or `database/test-data/expected/`, and never edit the database directly. Do not commit.
 
@@ -107,7 +107,7 @@ Finally, run `pnpm cspell` and fix spelling issues in the target file (add legit
 End with a summary for the user:
 
 - **Counts** before and after (from `pnpm db:structure <ID>`): satisfied, unsatisfied, undecidable, unknown.
-- **Decided in this run**: the properties added directly to the YAML file, grouped into satisfied, unsatisfied, and undecidable, and the number of properties that were deduced from them. For categories, the special objects and special morphisms that were added.
+- **Decided in this run**: the properties added directly to the YAML file, grouped into satisfied, unsatisfied, and undecidable, and the number of properties that were deduced from them. For categories, the universal constructions and special morphisms that were added.
 - **Kept redundancies**: each assignment kept with `check_redundancy: false`, with the deduction that would otherwise find it and why the assignment was kept. Do not mention removed assignments.
 - **New lemmas**: the lemmas added to `content/` pages, and the existing proofs in other files (for the property and its dual) that could be shortened with them.
 - **Still unknown**: each remaining unknown property (and unclassified special morphism kind), with a short note on what was tried, why it was hard, or whether the time limit stopped the run. These are left open for further investigation.

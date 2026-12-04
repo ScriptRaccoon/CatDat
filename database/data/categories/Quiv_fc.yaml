@@ -100,7 +100,7 @@ unsatisfied_properties:
   - property: quotients of congruences
     proof: Since the category is infinitary extensive (<a href="/category/Quiv_fc?proof=infinitary_extensive" data-allow-deduced>proof</a>) and we have just identified a sequence of monomorphisms without a colimit (<a href="/category/Quiv_fc?proof=sequential_colimits">proof</a>), there is a congruence without a quotient by <a href="/content/monic_sequential_colimits#lemma_1">Lemma 1 on sequential colimits of monomorphisms</a>.
 
-special_objects:
+universal_constructions:
   initial object:
     description: the quiver with no vertices and hence no edges
   terminal object:

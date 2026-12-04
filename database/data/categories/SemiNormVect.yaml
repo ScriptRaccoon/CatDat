@@ -273,7 +273,7 @@ unsatisfied_properties:
       If this cocongruence were effective, then by the dual of <a href="/content/effective-congruence-quotients">this result</a>, it would be the cokernel pair of the equalizer $e$ of $j_1$ and $j_2$.
       The equalizer of $j_1$ and $j_2$ is $e : \{0\} \to X$, and its cokernel pair is the coproduct $X \sqcup X$, i.e. $\IC^2$ with the sum norm and the evident inclusions. The comparison map $X \sqcup X \to E$ is the identity of $\IC^2$, which is not an isomorphism since $|(1,-1)|_E=0\neq 1+1$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial vector space with its unique semi-norm
   terminal object:

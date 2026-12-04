@@ -47,7 +47,7 @@ unsatisfied_properties:
   - property: strongly connected
     proof: There is no morphism $1 \to 0$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $0$
   terminal object:

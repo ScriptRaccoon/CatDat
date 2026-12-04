@@ -27,12 +27,12 @@
 
 	{#snippet specials()}
 		<section>
-			<h2>Special objects</h2>
+			<h2>Universal constructions</h2>
 
-			{#if data.special_objects.length}
+			{#if data.universal_constructions.length}
 				<ul class="with-margins underline-formula-links">
-					{#each data.special_objects as obj}
-						<li>{obj.kind}: {@html obj.description}</li>
+					{#each data.universal_constructions as construction}
+						<li>{construction.kind}: {@html construction.description}</li>
 					{/each}
 				</ul>
 			{:else}

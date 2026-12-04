@@ -70,7 +70,7 @@ unsatisfied_properties:
       $$\IF_p(X) \supseteq \IF_p(X^p) \supseteq \IF_p(X^{p^2}) \supseteq \cdots,$$
       whose intersection is $\IF_p$. Each $\IF_p(X^{p^n}) \hookrightarrow \IF_p(X)$ is purely inseparable, hence an epimorphism, but in the limit we obtain $\IF_p \hookrightarrow \IF_p(X)$, which is not even algebraic.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms:
   isomorphism:

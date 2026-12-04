@@ -56,7 +56,7 @@ undecidable_properties:
   - property: locally finite
     proof: This depends on the finiteness of $K$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: the trivial vector space
   terminal object:

@@ -148,7 +148,7 @@ unsatisfied_properties:
   - property: balanced
     proof: 'The morphism $2 : \{\ast\} \to \{\ast\}$ is a monomorphism since its only entry is finite and non-zero (<a href="/category/Span(Set)?proof=monomorphism">proof</a>), and for the same reason an epimorphism (<a href="/category/Span(Set)?proof=epimorphism">proof</a>). It is not an isomorphism, since every isomorphism is a permutation matrix (<a href="/category/Span(Set)?proof=isomorphism">proof</a>).'
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
   terminal object:

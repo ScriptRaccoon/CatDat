@@ -16,6 +16,7 @@ test('user can view category details', async ({ page }) => {
 	await expect(body).toContainText('Objects commutative rings')
 	await expect(body).toContainText('Morphisms ring homomorphisms')
 	await expect(page.getByRole('link', { name: 'nLab link' })).toBeVisible()
+
 	await expect(
 		get_property_list(page, 'Satisfied properties', 'Deduced properties')
 	).toContainText('is cocomplete')
@@ -28,8 +29,12 @@ test('user can view category details', async ({ page }) => {
 	await expect(
 		get_property_list(page, 'Unsatisfied properties', 'Properties from parent')
 	).toContainText('is not coregular')
-	await expect(body).toContainText('terminal object: zero ring')
-	await expect(body).toContainText('coproducts: tensor products')
+
+	const constructions = page.locator('section', {
+		has: page.getByRole('heading', { name: 'Universal constructions', exact: true })
+	})
+	await expect(constructions).toContainText('terminal object: zero ring')
+	await expect(constructions).toContainText('coproducts: tensor products')
 	await expect(body).toContainText('regular epimorphisms: surjective morphisms')
 })
 

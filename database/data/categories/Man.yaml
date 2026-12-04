@@ -110,7 +110,7 @@ unsatisfied_properties:
   - property: quotients of congruences
     proof: If $\Man$ had quotients of congruences, then by <a href="/content/pushouts-of-monos-via-congruence-quotients">this lemma</a>, it would have a pushout of $\IR \leftarrow \{0\} \rightarrow \IR$. This contradicts <a href="https://mathoverflow.net/questions/19916">MO/19916</a>.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty manifold
   terminal object:

@@ -70,7 +70,7 @@ unsatisfied_properties:
       $$p \mapsto \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad q \mapsto \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}.$$
       From here, the rest of the argument is similar to the <a href="/category/Alg(R)?proof=effective_cocongruences">proof</a> for $\Alg(R)$ with $R = \IZ$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial ring
   terminal object:

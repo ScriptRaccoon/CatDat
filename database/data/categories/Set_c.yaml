@@ -79,7 +79,7 @@ unsatisfied_properties:
       $$\varepsilon(r)_C = \begin{cases} r & r \in C \\ \ast & r \notin C \end{cases}$$
       It is easily checked that this indeed lies in the limit. Moreover, $\varepsilon(r) = \varepsilon(r')$ implies $r=r'$, since evaluating at $C \coloneqq \{r\}$ yields $r = r'$. Hence, $\lim(X)$ is uncountable.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
   terminal object:

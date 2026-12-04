@@ -46,7 +46,7 @@ undecidable_properties:
   - property: all monomorphisms split
     proof: Since the category is abelian (<a href="/category/R-Mod?proof=abelian" data-allow-deduced>proof</a>), this is equivalent to having all epimorphisms split, which is undecidable (<a href="/category/R-Mod?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
-special_objects:
+universal_constructions:
   initial object:
     description: zero module
   terminal object:

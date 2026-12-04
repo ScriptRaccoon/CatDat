@@ -61,7 +61,7 @@ unsatisfied_properties:
     proof: >-
       Since any cogenerator must distinguish $f,g : 1 \rightrightarrows 2$ and the only object which has a morphism from $2$ is $2$, the only cogenerator is $2$. The unique morphism $h : 0 \to 2$ is not an isomorphism, but ${-} \circ h : \Hom(2,2) \to \Hom(0,2)$ is a bijection since both sides are singletons. Thus, $2$ is not an extremal cogenerator.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $0$
 

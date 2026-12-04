@@ -64,7 +64,7 @@ unsatisfied_properties:
   - property: natural numbers object
     proof: We can copy the <a href="/category/FinSet?proof=natural_numbers_object">proof</a> from $\FinSet$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $(\varnothing,\id)$
   terminal object:

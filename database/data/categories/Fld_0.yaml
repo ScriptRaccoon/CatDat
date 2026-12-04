@@ -70,7 +70,7 @@ unsatisfied_properties:
   - property: generator
     proof: Assume that $G$ is a generator of $\Fld_0$. It must distinguish the two homomorphisms $\IQ(\sqrt{2}) \rightrightarrows \IQ(\sqrt{2})$. Since $\IQ(\sqrt{2})$ has only two subfields, we see that $G \cong \IQ(\sqrt{2})$. But $G$ must also distinguish the two homomorphisms $\IQ(\sqrt{3}) \rightrightarrows \IQ(\sqrt{3})$, so we likewise obtain $G \cong \IQ(\sqrt{3})$. This contradicts $\IQ(\sqrt{2}) \not\cong \IQ(\sqrt{3})$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $\IQ$
 

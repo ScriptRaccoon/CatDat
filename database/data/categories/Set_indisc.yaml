@@ -34,6 +34,6 @@ unsatisfied_properties:
   - property: skeletal
     proof: Every object is terminal. In particular, the sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}
