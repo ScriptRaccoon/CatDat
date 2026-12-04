@@ -90,7 +90,10 @@ universal_constructions:
   products:
     description: '[non-empty case] pointwise direct products'
 
-special_objects: {}
+special_objects:
+  injective objects:
+    description: none
+    proof: 'Since $\Set^{(I)}_0$ has a strict initial object (<a href="/category/Set_family_mostly_0?proof=strict_initial_object" data-allow-deduced>proof</a>), every injective object is weakly terminal by <a href="/content/projective-objects#lemma_4">Lemma 4 on projective objects</a>. But there is no weakly terminal object (<a href="/category/Set_family_mostly_0?proof=weakly_terminal_object">proof</a>).'
 
 special_morphisms:
   isomorphism:
