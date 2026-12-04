@@ -12,6 +12,7 @@ tags:
 related:
   - FinAb
   - Grp
+  - Grp_fg
   - Grp_c
   - FinSet
 
@@ -88,7 +89,45 @@ universal_constructions:
   products:
     description: '[finite case] direct products with pointwise operations'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is initial and hence projective. To show the converse, we need some preliminary remarks first.
+
+      Let $n \geq 1$. For a finite group $A$, let $W(A) \coloneqq A^n \rtimes S_n$, where $S_n$ acts on $A^n$ by $\sigma(a)_j \coloneqq a_{\sigma^{-1}(j)}$, so that $(a,\sigma) \cdot (b,\tau) = (a \cdot \sigma(b),\sigma \tau)$. The elements $(a,\sigma)$ with $\sigma(1) = 1$ form a subgroup $W_1(A)$, and $\pi_A : W_1(A) \to A$, $(a,\sigma) \mapsto a_1$ is a homomorphism, since $(a \cdot \sigma(b))_1 = a_1 b_{\sigma^{-1}(1)} = a_1 b_1$. Every homomorphism $f : A \to B$ induces a homomorphism $W(f) : W(A) \to W(B)$, $(a,\sigma) \mapsto ((f(a_j))_j,\sigma)$, which is surjective if $f$ is. It maps $W_1(A)$ into $W_1(B)$, and its restriction $W_1(f) : W_1(A) \to W_1(B)$ satisfies $\pi_B \circ W_1(f) = f \circ \pi_A$.
+
+      <strong>Claim.</strong> Every subgroup of a projective finite group is projective.
+
+      Let $G$ be a projective finite group and $H \subseteq G$ be a subgroup. The idea of the proof is to construct a homomorphism $\varphi : G \to W(H)$ that maps $H$ into $W_1(H)$ such that $\pi_H \circ \varphi$ is the identity on $H$. Then a lifting problem for $H$ along an epimorphism $e$ becomes a lifting problem for $G$ along $W(e)$, which has a solution since $G$ is projective, and $\pi_A$ turns this solution back into a solution of the original problem.
+
+      Let $n = [G:H]$, and choose representatives $t_1 = 1, t_2, \dotsc, t_n$ of the left cosets of $H$ in $G$. We define a map $\varphi : G \to W(H)$ as follows. For $g \in G$, let $\sigma_g \in S_n$ be the permutation with $g t_i H = t_{\sigma_g(i)} H$ for all $i$, and let $\varphi(g) \coloneqq (a_g,\sigma_g)$ with $(a_g)_j \coloneqq t_j^{-1} g t_{\sigma_g^{-1}(j)} \in H$. For $g,g' \in G$, we have $\sigma_{g g'} = \sigma_g \sigma_{g'}$, and the $j$th component of $a_g \cdot \sigma_g(a_{g'})$ is
+      $$\begin{align*}
+      (a_g)_j \, (a_{g'})_{\sigma_g^{-1}(j)} & = t_j^{-1} g t_{\sigma_g^{-1}(j)} \, t_{\sigma_g^{-1}(j)}^{-1} g' t_{\sigma_{g'}^{-1}(\sigma_g^{-1}(j))} \\
+      & = t_j^{-1} g g' t_{\sigma_{g g'}^{-1}(j)} \\
+      & = (a_{g g'})_j.
+      \end{align*}$$
+      Hence, $\varphi$ is a homomorphism. For $h \in H$, we have $h t_1 H = H$, so that $\sigma_h(1) = 1$, and $(a_h)_1 = h$. Thus, $\varphi$ restricts to a homomorphism $\varphi' : H \to W_1(H)$ with $\pi_H \circ \varphi' = \id_H$.
+
+      Now let $e : A \to B$ be an epimorphism and $f : H \to B$ be a homomorphism. Since $e$ is surjective (<a href="/category/FinGrp?proof=epimorphism" data-allow-deduced>proof</a>), so is $W(e)$, and $W(e)$ is an epimorphism. Since $G$ is projective, there is a homomorphism $\psi : G \to W(A)$ such that the diagram
+      $$\begin{CD} G @>{\psi}>> W(A) \\ @V{\varphi}VV @VV{W(e)}V \\ W(H) @>>{W(f)}> W(B) \end{CD}$$
+      commutes. Let $h \in H$, and write $\psi(h) = (b,\tau)$. Comparing the permutations in $W(e)(\psi(h)) = W(f)(\varphi(h))$ gives $\tau = \sigma_h$. Since $\sigma_h(1) = 1$, we get $\psi(h) \in W_1(A)$. Thus, $\psi$ restricts to a homomorphism $\psi' : H \to W_1(A)$, and $W_1(e) \circ \psi' = W_1(f) \circ \varphi'$. The homomorphism $\tilde{f} \coloneqq \pi_A \circ \psi' : H \to A$ satisfies
+      $$\begin{align*}
+      e \circ \tilde{f} & = e \circ \pi_A \circ \psi' \\
+      & = \pi_B \circ W_1(e) \circ \psi' \\
+      & = \pi_B \circ W_1(f) \circ \varphi' \\
+      & = f \circ \pi_H \circ \varphi' \\
+      & = f.
+      \end{align*}$$
+      This proves the claim.
+
+      Now let $P$ be a projective finite group, and assume that $P$ is non-trivial. By Cauchy's theorem, it has a subgroup isomorphic to $C_p$ for some prime $p$. Then $C_p$ is projective by the claim. But it is well-known that the evident epimorphism $C_{p^2} \to C_p$ does not split, since $C_{p^2}$ is not isomorphic to $C_p \times C_p$.
+
+      Alternatively, see <a href="https://math.stackexchange.com/a/3099737">MSE/3094857</a> for a proof using group cohomology.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, let $E$ be an injective finite group. Claim 1 of the <a href="/category/Grp?proof=injective_objects">proof</a> for $\Grp$ holds verbatim, since the group $W$ constructed there is finite. Hence, $E$ is abelian. Since monomorphisms in $\FinAb$ are injective (<a href="/category/FinAb?proof=monomorphism" data-allow-deduced>proof</a>), the fully faithful inclusion $\FinAb \hookrightarrow \FinGrp$ preserves monomorphisms and hence reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, so that $E$ is injective in $\FinAb$. Hence, $E$ is trivial (<a href="/category/FinAb?proof=injective_objects" data-allow-deduced>proof</a>).
 
 special_morphisms:
   isomorphism:
