@@ -143,7 +143,7 @@ special_morphisms:
     proof: For the non-trivial direction, the forgetful functor to $\Set$ is representable (by the finitely generated group $\IZ$), hence preserves monomorphisms.
   epimorphism:
     description: surjective homomorphisms
-    proof: 'This is the same <a href="/category/Grp_c?proof=epimorphism">proof</a> as for $\Grp_\c$. For the non-trivial direction, if $f : G \to H$ is an epimorphism, we may factor it as $G \to f(G) \to H$, where $f(G)$ is finitely generated as a quotient of $G$. Then $f(G) \to H$ is still an epimorphism, but also an inclusion and hence a monomorphism. Since the category is mono-regular (<a href="/category/Grp_fg?proof=mono-regular" data-allow-deduced>proof</a>), $f(G) \to H$ must be an isomorphism.'
+    proof: 'This is the same <a href="/category/Grp_c?proof=epimorphism">proof</a> as for $\Grp_\c$. For the non-trivial direction, if $f : G \to H$ is an epimorphism, we may factor it as $G \to f(G) \to H$, where $f(G)$ is finitely generated as a quotient of $G$. Then $f(G) \to H$ is still an epimorphism, but also an inclusion and hence a monomorphism. Since the category is balanced (<a href="/category/Grp_fg?proof=balanced" data-allow-deduced>proof</a>), $f(G) \to H$ must be an isomorphism.'
   regular epimorphism:
     description: surjective homomorphisms whose kernel is the normal closure of finitely many elements
     proof: >-

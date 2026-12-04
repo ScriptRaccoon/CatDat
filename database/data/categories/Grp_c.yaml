@@ -125,4 +125,4 @@ special_morphisms:
     proof: For the non-trivial direction, the forgetful functor to $\Set$ is representable (by the countable group $\IZ$), hence preserves monomorphisms.
   epimorphism:
     description: surjective homomorphisms
-    proof: 'For the non-trivial direction, if $f : G \to H$ is an epimorphism, we may factor it as $G \to f(G) \to H$, and $f(G) \to H$ is still an epimorphism, but also an inclusion and hence a monomorphism. Since the category is mono-regular (<a href="/category/Grp_c?proof=mono-regular" data-allow-deduced>proof</a>), $f(G) \to H$ must be an isomorphism.'
+    proof: 'For the non-trivial direction, if $f : G \to H$ is an epimorphism, we may factor it as $G \to f(G) \to H$, and $f(G) \to H$ is still an epimorphism, but also an inclusion and hence a monomorphism. Since the category is balanced (<a href="/category/Grp_c?proof=balanced" data-allow-deduced>proof</a>), $f(G) \to H$ must be an isomorphism.'
