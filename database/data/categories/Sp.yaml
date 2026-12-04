@@ -68,7 +68,29 @@ universal_constructions:
   products:
     description: '[finite case] pointwise defined direct product'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: species $X$ such that for every finite set $A$, every non-identity permutation of $A$ acts on $X(A)$ without fixed points
+    proof: >-
+      We use the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$. By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, a species $X$ is projective if and only if each $X([n])$ is projective in $\Sigma_n{-}\FinSet$. Hence, the description follows from the following claim.
+
+      <strong>Claim.</strong> Let $G$ be a finite group. A finite $G$-set $X$ is projective in $G{-}\FinSet$ if and only if $G$ acts freely on $X$, i.e. $g \cdot x \neq x$ for all $x \in X$ and $g \neq 1$.
+
+      The forgetful functor $U : G{-}\FinSet \to \FinSet$ has the left adjoint $S \mapsto G \times S$, where $G$ acts on the first factor, and the right adjoint $S \mapsto \Hom(G,S)$ with $(g \cdot f)(h) \coloneqq f(h g)$. Hence, $U$ preserves epimorphisms. Since every finite set is projective in $\FinSet$ (<a href="/category/FinSet?proof=projective_objects" data-allow-deduced>proof</a>), every finite $G$-set $G \times S$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Now let $G$ act freely on $X$, and choose a set $S \subseteq X$ of representatives of the orbits. The morphism $G \times S \to X$, $(g,s) \mapsto g \cdot s$ is bijective, since $G$ acts freely, hence an isomorphism. Thus, $X$ is projective.
+
+      Conversely, let $X$ be projective. The morphism $p : G \times U(X) \to X$, $(g,x) \mapsto g \cdot x$ is surjective, hence an epimorphism. Since $X$ is projective, $p$ has a section, which is an injective morphism $X \to G \times U(X)$. Since $G$ acts freely on $G \times U(X)$, it also acts freely on $X$. This proves the claim.
+  injective objects:
+    description: species $X$ such that for every finite set $A$, some element of $X(A)$ is fixed by all permutations of $A$
+    proof: >-
+      By the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$, and <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, a species $X$ is injective if and only if each $X([n])$ is injective in $\Sigma_n{-}\FinSet$. Hence, the description follows from the following claim.
+
+      <strong>Claim.</strong> Let $G$ be a finite group. A finite $G$-set $X$ is injective in $G{-}\FinSet$ if and only if it has a fixed point, i.e. some $x \in X$ with $g \cdot x = x$ for all $g \in G$.
+
+      Let $x \in X$ be a fixed point. Let $i : A \to B$ be a monomorphism of finite $G$-sets and $f : A \to X$ a morphism. The forgetful functor $G{-}\FinSet \to \FinSet$ has the left adjoint $S \mapsto G \times S$, where $G$ acts on the first factor. Hence, it preserves monomorphisms, so that $i$ is injective (<a href="/category/FinSet?proof=monomorphism" data-allow-deduced>proof</a>). Since $i(A)$ is $G$-invariant and $G$ acts by bijections, $B \setminus i(A)$ is $G$-invariant as well, so that $B = i(A) \sqcup (B \setminus i(A))$ is a coproduct of $G$-sets. Hence, the morphism $B \to X$ that is $f \circ i^{-1}$ on $i(A)$ and constant with value $x$ on $B \setminus i(A)$ extends $f$ along $i$. Thus, $X$ is injective.
+
+      Conversely, let $X$ be injective. The morphism $\varnothing \to X$ extends along the monomorphism $\varnothing \to \{\ast\}$ to a morphism $\{\ast\} \to X$, whose value is a fixed point. This proves the claim.
 
 special_morphisms:
   isomorphism:

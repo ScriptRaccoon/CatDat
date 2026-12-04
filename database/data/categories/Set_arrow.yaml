@@ -16,6 +16,7 @@ nlab_link: https://ncatlab.org/nlab/show/Sierpiński+topos
 keywords:
   - arrow category
   - morphism category
+  - Sierpinski topos
 
 tags:
   - set theory
@@ -26,6 +27,7 @@ related:
   - Sh(X)
   - Mono
   - SeqSet
+  - Quiv
 
 satisfied_properties:
   - property: locally small
@@ -63,7 +65,21 @@ universal_constructions:
   products:
     description: component-wise defined cartesian product, equipped with the product function
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: triples $(X,Y,f)$ with $f$ injective
+    proof: >-
+      Since $\Set^{\rightarrow} = [I,\Set]$, where $I$ is the <a href="/category/walking_morphism">walking morphism</a>, and the only idempotents of $I$ are the identities, <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a> shows that the projective objects are the coproducts of the representable functors $\Hom(0,-)$ and $\Hom(1,-)$, which correspond to the objects $(\{\ast\},\{\ast\},\id_{\{\ast\}})$ and $(\varnothing,\{\ast\},!)$. These coproducts are exactly the triples $(X,Y,f)$ with $f$ injective: such a triple is the coproduct of copies of $(\{\ast\},\{\ast\},\id_{\{\ast\}})$ indexed by the elements of $X$ and copies of $(\varnothing,\{\ast\},!)$ indexed by the elements of $Y \setminus f(X)$. The converse follows since $\id_{\{\ast\}}$ and $! : \varnothing \to \{\ast\}$ are injective and coproducts of injective maps are injective.
+  injective objects:
+    description: triples $(X,Y,f)$ with $X$ non-empty and $f$ surjective
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a> to $\Set^{\rightarrow} = [I,\Set]$, whose representable functors $\Hom(0,-)$ and $\Hom(1,-)$ correspond to the objects $(\{\ast\},\{\ast\},\id_{\{\ast\}})$ and $(\varnothing,\{\ast\},!)$. Since their components have at most one element, every quotient of a representable functor is isomorphic to it. Hence, a triple $(X,Y,f)$ is injective if and only if every morphism to it extends along the inclusions of the proper subfunctors
+      $$\begin{align*}
+      (\varnothing,\varnothing,\id_\varnothing) & \subseteq (\varnothing,\{\ast\},!), \\
+      (\varnothing,\varnothing,\id_\varnothing) & \subseteq (\{\ast\},\{\ast\},\id_{\{\ast\}}), \\
+      (\varnothing,\{\ast\},!) & \subseteq (\{\ast\},\{\ast\},\id_{\{\ast\}}).
+      \end{align*}$$
+      By the Yoneda lemma, a morphism $(\varnothing,\{\ast\},!) \to (X,Y,f)$ corresponds to an element $y \in Y$, a morphism $(\{\ast\},\{\ast\},\id_{\{\ast\}}) \to (X,Y,f)$ corresponds to an element $x \in X$, and its restriction corresponds to $f(x)$. Thus, the three conditions mean that $Y$ is non-empty, that $X$ is non-empty, and that $f$ is surjective. The first condition follows from the other two.
 
 special_morphisms:
   isomorphism:

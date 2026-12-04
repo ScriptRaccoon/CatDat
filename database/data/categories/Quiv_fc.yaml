@@ -110,7 +110,23 @@ universal_constructions:
   products:
     description: '[finite case] just as in <a href="/category/Quiv">$\Quiv$</a>'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: quivers without loops in which every vertex is incident to at most one edge
+    proof: >-
+      We use that the projective objects of $\Quiv$ are the quivers as described (<a href="/category/Quiv?proof=projective_objects" data-allow-deduced>proof</a>).
+
+      Let $P$ be a quiver as described. Its connected components have at most two vertices and at most one edge, so $P$ belongs to $\Quiv_{\fc}$. Since the epimorphisms of $\Quiv_{\fc}$ have surjective components (<a href="/category/Quiv_fc?proof=epimorphism">proof</a>), they are epimorphisms in $\Quiv$, so the projective object $P$ of $\Quiv$ is projective in $\Quiv_{\fc}$.
+
+      Conversely, let $P = (V,E)$ be projective in $\Quiv_{\fc}$. Let $Q$ be the coproduct of one quiver $\bullet$ for every $v \in V$ and one quiver $\bullet \to \bullet$ for every $e \in E$. It is as described, hence belongs to $\Quiv_{\fc}$ and is projective in $\Quiv$. The morphism $Q \to P$ that maps these summands to $v$ and $e$, respectively, is surjective on vertices and edges, hence an epimorphism, so it has a section. Thus, $P$ is a retract of $Q$, hence projective in $\Quiv$, hence as described.
+  injective objects:
+    description: finite quivers with at least one vertex in which for all vertices $v,w$ (not necessarily distinct) there is an edge from $v$ to $w$
+    proof: >-
+      We use that the injective objects of $\Quiv$ are the quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>).
+
+      Let $Q$ be a quiver as described. Since $Q$ is finite, it belongs to $\Quiv_{\fc}$. Since the monomorphisms of $\Quiv_{\fc}$ have injective components (<a href="/category/Quiv_fc?proof=monomorphism">proof</a>), they are monomorphisms in $\Quiv$, so the injective object $Q$ of $\Quiv$ is injective in $\Quiv_{\fc}$.
+
+      Conversely, let $Q$ be injective in $\Quiv_{\fc}$. The <a href="/category/Quiv?proof=injective_objects">proof</a> for $\Quiv$ only extends morphisms along inclusions of finite quivers, which are monomorphisms in $\Quiv_{\fc}$. Hence, $Q$ has at least one vertex, and for all vertices $v,w$ there is an edge from $v$ to $w$. In particular, $Q$ is connected, and since its connected components are finite, $Q$ is finite.
 
 special_morphisms:
   isomorphism:

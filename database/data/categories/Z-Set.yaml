@@ -15,6 +15,7 @@ tags:
 
 related:
   - Z-FinSet
+  - F(I)-Set
   - Set
   - R-Mod
   - GrpAct
@@ -27,6 +28,29 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: '$\IZ$-sets $(X,\sigma)$ on which $\IZ$ acts freely, i.e. $\sigma^n(x) \neq x$ for all $x \in X$ and $n \neq 0$'
+    proof: >-
+      We prove more generally that, for a group $G$, a $G$-set is projective if and only if $G$ acts freely on it, i.e. $g \cdot x \neq x$ for all elements $x$ and all $g \neq 1$.
+
+      The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $1$ is the only idempotent element of $G$, the projective $G$-sets are the coproducts of copies of $G$, acting on itself by left multiplication. These are exactly the $G$-sets on which $G$ acts freely: such a $G$-set is the coproduct of its orbits, and for every element $x$, the map $G \to G \cdot x$, $g \mapsto g \cdot x$ is an isomorphism of $G$-sets.
+  injective objects:
+    description: '$\IZ$-sets $(X,\sigma)$ with a fixed point, i.e. some $x \in X$ with $\sigma(x) = x$'
+    proof: >-
+      We prove more generally that, for a group $G$, a $G$-set $Q$ is injective if and only if it has a fixed point, i.e. some $q \in Q$ with $g \cdot q = q$ for all $g \in G$.
+
+      Let $Q$ be a $G$-set with a fixed point $q \in Q$. Let $i : A \to B$ be a monomorphism of $G$-sets and let $f : A \to Q$ be a morphism. The forgetful functor $G{-}\Set \to \Set$ is right adjoint to $X \mapsto G \times X$, so it preserves monomorphisms, and $i : A \to B$ is injective. Its image $i(A)$ is $G$-invariant, hence so is its complement $B \setminus i(A)$; this is where we use that $G$ is a group. Define $\tilde{f} : B \to Q$ by $\tilde{f}(i(a)) \coloneqq f(a)$ for $a \in A$ and $\tilde{f}(b) \coloneqq q$ for $b \in B \setminus i(A)$. Then $\tilde{f} \circ i = f$, and $\tilde{f}$ is a morphism of $G$-sets: for $a \in A$ and $g \in G$, we have
+      $$\begin{align*}
+      \tilde{f}(g \cdot i(a)) & = \tilde{f}(i(g \cdot a)) \\
+      & = f(g \cdot a) \\
+      & = g \cdot f(a) \\
+      & = g \cdot \tilde{f}(i(a)),
+      \end{align*}$$
+      and for $b \in B \setminus i(A)$, we have $g \cdot b \in B \setminus i(A)$ and therefore $\tilde{f}(g \cdot b) = q = g \cdot q = g \cdot \tilde{f}(b)$.
+
+      Conversely, let $Q$ be injective. The morphism $\varnothing \to Q$ extends along the monomorphism $\varnothing \to \{\ast\}$, where $\{\ast\}$ carries the trivial action, to a morphism $\{\ast\} \to Q$. Its image is a fixed point.
+
+      <strong>Remark.</strong> Alternatively, one can apply <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a> to $G{-}\Set = [BG,\Set]$, where <a href="/category/BG">$BG$</a> is the one-object category associated with $G$. The quotients of the representable functor are the transitive $G$-sets $G/H$ for subgroups $H \subseteq G$, their only subobjects are $\varnothing$ and $G/H$, and a morphism $G/H \to Q$ corresponds to an element of $Q$ fixed by $H$. Hence, $Q$ is injective if and only if, for every subgroup $H \subseteq G$, some element of $Q$ is fixed by $H$. This condition for $H = G$ implies it for all $H$.
 
 special_morphisms: {}

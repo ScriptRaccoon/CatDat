@@ -86,7 +86,19 @@ universal_constructions:
   products:
     description: direct product with the obvious action
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: initial object
+    proof: >-
+      The initial object is projective. Conversely, let $(P,\sigma)$ be a projective object, and assume for contradiction that $P$ is non-empty. Since $I$ is not essentially small and the permutations of $P$ form a set, there are indices $i \neq j$ in $I$ with $\sigma_i = \sigma_j$. Let $\tau$ be the family of permutations of $\{0,1\}$ with $\tau_i$ the transposition and $\tau_k = \id$ for $k \neq i$. The projection $(P \times \{0,1\},\sigma \times \tau) \to (P,\sigma)$ is surjective, hence an epimorphism. Since $(P,\sigma)$ is projective, it has a section, whose second component is a morphism $\varphi : (P,\sigma) \to (\{0,1\},\tau)$. For $x \in P$ we get
+      $$\begin{align*}
+      \varphi(x) & = \tau_j(\varphi(x)) = \varphi(\sigma_j(x)) \\
+      & = \varphi(\sigma_i(x)) = \tau_i(\varphi(x)) \neq \varphi(x),
+      \end{align*}$$
+      a contradiction.
+  injective objects:
+    description: $F(I)$-sets $(X,\sigma)$ with a fixed point, i.e. some $x \in X$ with $\sigma_i(x) = x$ for all $i \in I$
+    proof: The <a href="/category/Z-Set?proof=injective_objects">proof for $\IZ{-}\Set$</a> works verbatim, since the monomorphisms are the injective morphisms in both categories (<a href="/category/F(I)-Set?proof=monomorphism">proof</a>).
 
 special_morphisms:
   isomorphism:
