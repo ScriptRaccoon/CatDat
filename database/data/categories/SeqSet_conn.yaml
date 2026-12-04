@@ -8,6 +8,10 @@ description: >-
   $$X_0 \to X_1 \to X_2 \to \cdots$$
   whose colimit is a singleton set. Equivalently, the following two conditions are satisfied: (1) There is some $n \geq 0$ such that $X_n \neq \varnothing$. (2) For all $n \geq 0$ and all $x,y \in X_n$, there is some $m \geq n$ such that $x$ and $y$ map to the same element of $X_m$.
 
+  In the proofs of properties, we use the representable functors $H_n \coloneqq \Hom(n,-) : (\IN,\leq) \to \Set$ for $n \geq 0$, i.e. the connected sequences
+  $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
+  where $\{\ast\}$ starts at index $n$. By the Yoneda lemma, we have $\Hom(H_n,X) \cong X_n$ for every sequence $X$.
+
   We have added this category as an example of a category with a subobject classifier but without an initial object.
 nlab_link: null
 tags:
@@ -159,12 +163,10 @@ unsatisfied_properties:
 
   - property: ℵ₁-cofiltered
     proof: >-
-      For every $n \geq 0$ consider the sequence $X^n$ defined by
-      $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
-      where the empty sets occupy the indices $0,1,\dotsc,n$. Clearly, $X^n$ is connected. If there were a connected sequence $Y$ admitting morphisms $Y \to X^n$ for every $n \geq 0$, then $Y_0=\cdots=Y_n=\varnothing$ for every $n \geq 0$. Thus, $Y$ would be the empty sequence, which is not connected. Therefore, the countable family $(X^n)_{n \geq 0}$ has no cone.
+      If there were a connected sequence $Y$ admitting morphisms $Y \to H_n$ for every $n \geq 0$, then $Y_0=\cdots=Y_{n-1}=\varnothing$ for every $n \geq 0$. Thus, $Y$ would be the empty sequence, which is not connected. Therefore, the countable family $(H_n)_{n \geq 0}$ has no cone.
 
   - property: weakly initial object
-    proof: We already know that the countable family of connected sequences $(X^n)_{n \geq 0}$ with $X^n_0 = \cdots = X^n_n = \varnothing$ and $X^n_m = \{\ast\}$ for $m > n$ has no cone (<a href="/category/SeqSet_conn?proof=aleph1-cofiltered">proof</a>). In particular, there is no weakly initial object.
+    proof: We already know that the countable family $(H_n)_{n \geq 0}$ has no cone (<a href="/category/SeqSet_conn?proof=aleph1-cofiltered">proof</a>). In particular, there is no weakly initial object.
 
   - property: binary copowers
     proof: >-
@@ -179,9 +181,7 @@ unsatisfied_properties:
 
   - property: countable powers
     proof: >-
-      First, we prove that the inclusion functor $[(\IN,\leq),\Set]_{\conn} \hookrightarrow [(\IN,\leq),\Set]$ is continuous. By the Yoneda lemma, the Hom-functors $\Hom(n,-)$ for $n \geq 0$ form an extremal generating collection of the functor category $[(\IN,\leq),\Set]$. The corresponding sequence is
-      $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
-      where $\{\ast\}$ starts at index $n$, and this sequence is clearly connected. The claim now follows from the dual of <a href="/content/extremal-cogenerators-colimits">this lemma</a>. Alternatively, each projection functor $[(\IN,\leq),\Set]_{\conn} \to \Set$, $X \mapsto X_n$, is representable by the sequence just described and hence continuous.
+      First, we prove that the inclusion functor $[(\IN,\leq),\Set]_{\conn} \hookrightarrow [(\IN,\leq),\Set]$ is continuous. By the Yoneda lemma, the representable functors $H_n$ for $n \geq 0$ form an extremal generating collection of the functor category $[(\IN,\leq),\Set]$, and they are connected. The claim now follows from the dual of <a href="/content/extremal-cogenerators-colimits">this lemma</a>. Alternatively, each projection functor $[(\IN,\leq),\Set]_{\conn} \to \Set$, $X \mapsto X_n$, is representable by $H_n$ and hence continuous.
 
       Thus, it suffices to prove that connected sequences are not closed under countable powers, which are defined pointwise. Consider the subobject classifier (<a href="/category/SeqSet_conn?proof=subobject_classifier">proof</a>)
       $$\Omega = \bigl(\IN \xrightarrow{s} \IN \xrightarrow{s} \IN \xrightarrow{s} \cdots\bigr)$$
@@ -300,9 +300,7 @@ unsatisfied_properties:
 
       Since the coequalizer of $\Hom(X,f)$ and $\Hom(X,g)$ is a singleton set, all pairs of subsets of $X_1$ are equivalent. Moreover, the subset $\varnothing$ does not have the property discussed above. It follows that no subset of $X_1$ has the property. In particular, if $x \in X_1$, then $\{x\}$ does not have the property for $y=t(x)$, i.e. $\{x\} \cap t^*(\{y\}) = t^*(\{y\})$, so $t^*(\{y\}) = \{x\}$. Therefore, $t$ is injective.
 
-      This finishes the proof that every strongly finitely presentable object $X$ has injective transition maps. Then each $X_n$ embeds into $\colim(X)$, which is a singleton. Thus, each set $X_n$ is subterminal, and it follows easily that $X$ is isomorphic to one of the sequences
-      $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
-      which are the representable functors $(\IN,\leq) \to \Set$. In $\Set$, a connected colimit of subterminal sets is again subterminal. It follows that the strongly finitely presentable objects of $[(\IN,\leq),\Set]_{\conn}$ are closed under connected colimits, and hence also under sifted colimits. Since not every connected sequence is of this form, $[(\IN,\leq),\Set]_{\conn}$ cannot be a generalized variety.
+      This finishes the proof that every strongly finitely presentable object $X$ has injective transition maps. Then each $X_n$ embeds into $\colim(X)$, which is a singleton. Thus, each set $X_n$ is subterminal, and it follows easily that $X$ is isomorphic to some $H_n$. In $\Set$, a connected colimit of subterminal sets is again subterminal. It follows that the strongly finitely presentable objects of $[(\IN,\leq),\Set]_{\conn}$ are closed under connected colimits, and hence also under sifted colimits. Since not every connected sequence is of this form, $[(\IN,\leq),\Set]_{\conn}$ cannot be a generalized variety.
 
 universal_constructions:
   terminal object:
@@ -310,7 +308,31 @@ universal_constructions:
   products:
     description: '[finite case] component-wise defined direct product'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: sequences isomorphic to $\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots$, where $\{\ast\}$ starts at some index $n \geq 0$, i.e., the subterminal objects
+    proof: >-
+      The inclusion functor $[(\IN,\leq),\Set]_{\conn} \hookrightarrow [(\IN,\leq),\Set]$ is fully faithful and preserves epimorphisms, since they are surjective in every degree (<a href="/category/SeqSet_conn?proof=epimorphism" data-allow-deduced>proof</a>). Thus, by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, it reflects projective objects. The sequences of the stated form have injective transition maps, so they are projective in $[(\IN,\leq),\Set]$ (<a href="/category/SeqSet?proof=projective_objects" data-allow-deduced>proof</a>), and hence in $[(\IN,\leq),\Set]_{\conn}$.
+
+      Conversely, let $X$ be a projective object. We first show that every transition map $t : X_k \to X_{k+1}$ is injective. Let $Y$ be the sequence
+      $$X_0 \to \cdots \to X_k \xrightarrow{i} X_k \sqcup X_{k+1} \to X_{k+2} \to X_{k+3} \to \cdots,$$
+      where $i$ is the inclusion, the map $X_k \sqcup X_{k+1} \to X_{k+2}$ is induced by the transition maps of $X$, and all other maps are transition maps of $X$. Since $Y$ agrees with $X$ in the degrees $\geq k+2$, it is connected. Let $e : Y \to X$ be the morphism that is the identity in the degrees $\neq k+1$ and that is induced by $t$ and $\id_{X_{k+1}}$ in degree $k+1$. It is surjective in every degree, hence an epimorphism. Since $X$ is projective, there is a morphism $s : X \to Y$ with $e \circ s = \id_X$. Since $e_k = \id_{X_k}$, we have $s_k = \id_{X_k}$. Thus,
+      $$s_{k+1} \circ t = i \circ s_k = i$$
+      is injective, so that $t$ is injective.
+
+      It follows that each map $X_n \to \colim_{m \geq 0} X_m$ is injective. Since $X$ is connected, the colimit is a singleton, so each $X_n$ has at most one element. Moreover, there is some $n \geq 0$ with $X_n \neq \varnothing$. Choose $n$ minimal. Then $X_m \neq \varnothing$ for all $m \geq n$, so $X \cong H_n$.
+  injective objects:
+    description: connected sequences $X_0 \to X_1 \to \cdots$ of surjective maps
+    proof: >-
+      The inclusion functor $[(\IN,\leq),\Set]_{\conn} \hookrightarrow [(\IN,\leq),\Set]$ is fully faithful and preserves monomorphisms, since they are injective in every degree (<a href="/category/SeqSet_conn?proof=monomorphism" data-allow-deduced>proof</a>). Thus, by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, it reflects injective objects. Let $X$ be a connected sequence of surjective maps. There is some $n \geq 0$ with $X_n \neq \varnothing$. Since $X_0 \to X_n$ is surjective, we have $X_0 \neq \varnothing$. Hence, $X$ is injective in $[(\IN,\leq),\Set]$ (<a href="/category/SeqSet?proof=injective_objects" data-allow-deduced>proof</a>), and therefore in $[(\IN,\leq),\Set]_{\conn}$.
+
+      Conversely, let $X$ be an injective object and $n \geq 0$. By the Yoneda lemma, the diagram
+      $$\begin{CD}
+      \Hom(H_n,X) @>>> \Hom(H_{n+1},X) \\
+      @V{\cong}VV @VV{\cong}V \\
+      X_n @>>> X_{n+1}
+      \end{CD}$$
+      commutes, where the upper map is the restriction along the inclusion $H_{n+1} \hookrightarrow H_n$. Since $X$ is injective, the upper map is surjective. Hence, $X_n \to X_{n+1}$ is surjective.
 
 special_morphisms:
   isomorphism:
