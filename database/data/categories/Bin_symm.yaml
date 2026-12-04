@@ -110,7 +110,7 @@ unsatisfied_properties:
       \end{array}$$
       There are two canonical morphisms $G \rightrightarrows C$. They are jointly epimorphic and have a common retraction $C \to G$ mapping $a,a' \mapsto a$ and $b,b' \mapsto b$. Thus, $G \rightrightarrows C$ is a coreflexive corelation. But it is not cosymmetric, since there is no edge $a' \leftrightarrow b$ in $C$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the undirected loop-graph with no vertices and no edges
   terminal object:

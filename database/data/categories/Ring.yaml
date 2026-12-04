@@ -27,7 +27,7 @@ unsatisfied_properties:
   - property: finite-coproduct-stable monomorphisms
     proof: The same <a href="/category/CRing?proof=finite-coproduct-stable_monomorphisms">counterexample</a> as for $\CRing$ works.
 
-special_objects:
+universal_constructions:
   initial object:
     description: ring of integers
   terminal object:

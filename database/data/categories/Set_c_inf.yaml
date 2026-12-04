@@ -82,7 +82,7 @@ unsatisfied_properties:
       $$\varepsilon \circ {-} : \Hom(X,E) \to \Hom_{\Set}(X,\Hom(\IN,\IN))$$
       is bijective. Since $X$ is an extremal generator of $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), $\varepsilon$ is bijective. This is a contradiction, since $E$ is countable and $\Hom(\IN,\IN)$ is uncountable.
 
-special_objects:
+universal_constructions:
   coproducts:
     description: '[non-empty, countable case] disjoint union'
   products:

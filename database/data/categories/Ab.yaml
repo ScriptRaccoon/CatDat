@@ -33,7 +33,7 @@ unsatisfied_properties:
     proof: The quotient homomorphism $\IZ \to \IZ/2$ does not split, since every homomorphism $\IZ/2 \to \IZ$ is trivial.
     check_redundancy: false
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial group
   terminal object:

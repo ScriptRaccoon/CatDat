@@ -63,7 +63,7 @@ unsatisfied_properties:
   - property: cofiltered-limit-stable epimorphisms
     proof: We already know that $\Set$ does not have this property (<a href="/category/Set?proof=cofiltered-limit-stable_epimorphisms" data-allow-deduced>proof</a>). The functor $\Set \to \Set_*$ that freely adds a base point is faithful, preserves epimorphisms, being a left adjoint, and preserves connected limits, in particular cofiltered limits. Hence, $\Set_*$ does not have the property either.
 
-special_objects:
+universal_constructions:
   initial object:
     description: singleton pointed set
   terminal object:

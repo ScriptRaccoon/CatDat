@@ -113,7 +113,7 @@ unsatisfied_properties:
   - property: regular subobject classifier
     proof: 'Assume that a regular subobject classifier $\Omega$ exists in $\SemiGrp$. The universal regular monomorphism $\top : 1 \to \Omega$ corresponds to an idempotent element $e \in \Omega$. It follows that $e \Omega e$ is a monoid with neutral element $e$. We claim that it is a regular subobject classifier in $\Mon$, which does not exist (<a href="/category/Mon?proof=regular_subobject_classifier" data-allow-deduced>proof</a>). Indeed, let $\iota : A \to B$ be a regular monomorphism of monoids. Since the forgetful functor $\Mon \to \SemiGrp$ preserves limits, we can also see $\iota$ as a regular monomorphism of semigroups. Hence, there is a unique homomorphism of semigroups $f : B \to \Omega$ with $\iota(A) = \{b \in B : f(b) = e\}$. Since $1 \in \iota(A)$, we have $f(1) = e$. Then $f$ corresponds to a unique homomorphism of monoids $f : B \to e \Omega e$ with kernel $\iota$, which proves our claim.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty semigroup
   terminal object:

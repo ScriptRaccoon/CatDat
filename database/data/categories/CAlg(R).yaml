@@ -142,7 +142,7 @@ undecidable_properties:
   - property: finite-coproduct-stable monomorphisms
     proof: This depends on $R$. For $R = \IZ$ it fails, see the <a href="/category/CRing?proof=finite-coproduct-stable_monomorphisms">counterexample</a> for $\CRing$. For a field $R = K$ it holds, since even coproduct-stable monomorphisms hold (<a href="/category/CAlg(R)?proof=coproduct-stable_monomorphisms" data-allow-deduced>proof</a>).
 
-special_objects:
+universal_constructions:
   initial object:
     description: $R$
   terminal object:

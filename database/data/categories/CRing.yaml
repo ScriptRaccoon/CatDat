@@ -38,7 +38,7 @@ unsatisfied_properties:
   - property: finite-coproduct-stable monomorphisms
     proof: 'The ring homomorphisms $\IZ \to \IQ$ and $\id : \IZ/2 \to \IZ/2$ are injective, but their coproduct is a ring homomorphism $\IZ/2 \to \IQ \sqcup \IZ/2 = 0$, which is not injective.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: ring of integers
   terminal object:

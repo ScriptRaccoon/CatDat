@@ -79,7 +79,7 @@ unsatisfied_properties:
       $$(1,\lambda,\lambda^2,\dotsc)$$
       for $\lambda \in K$. Every finite subset of $L$ is linearly independent: for $n$ distinct elements $\lambda_1,\dotsc,\lambda_n$, the truncated sequences $(1,\lambda_i,\dotsc,\lambda_i^{n-1})$ are linearly independent by the Vandermonde determinant. Thus, $L$ is linearly independent. Equivalently, there is a monomorphism $K^{\oplus L} \hookrightarrow K^{\IN} \cong K^{\oplus X}$. Hence there is an injective map $L \hookrightarrow X$. But then $L \cong K$ would be essentially small, contradicting our choice of $K$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial vector space
   terminal object:

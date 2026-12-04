@@ -89,7 +89,7 @@ export type CategoryDefinition = {
 	morphisms: string
 }
 
-export type SpecialObject = {
+export type UniversalConstruction = {
 	kind: string
 	description: string
 }
@@ -174,6 +174,6 @@ export type StructureDetails = {
 export type CategorySpecificDisplay = {
 	objects: string
 	morphisms: string
-	special_objects: SpecialObject[]
+	universal_constructions: UniversalConstruction[]
 	special_morphisms: SpecialMorphism[]
 }

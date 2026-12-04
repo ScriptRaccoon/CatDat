@@ -83,7 +83,7 @@ unsatisfied_properties:
   - property: natural numbers object
     proof: By <a href="/content/natural_numbers_objects#lemma_2">Lemma 2 on natural numbers objects</a>, if $(N,z,s)$ is a natural numbers object, then $N \cong \{\ast\} \sqcup N$. But there is no finite set with this property.
 
-special_objects:
+universal_constructions:
   terminal object:
     description: singleton set
   products:

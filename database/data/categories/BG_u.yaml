@@ -23,6 +23,6 @@ unsatisfied_properties:
   - property: essentially countable
     proof: This is because $G$ is uncountable by assumption.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

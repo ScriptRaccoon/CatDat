@@ -108,7 +108,7 @@ unsatisfied_properties:
   - property: regular subobject classifier
     proof: The same <a href="/category/Met_c?proof=regular_subobject_classifier">proof</a> as for $\Met_\c$ works, since non-expansive maps are continuous and, since the regular monomorphisms are the isometric embeddings with closed image (<a href="/category/Met_oo?proof=regular_monomorphism" data-allow-deduced>proof</a>), the regular subobjects of an extended metric space $(X,d_X)$ correspond to the closed subsets of $X$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set with its unique metric
   terminal object:

@@ -91,7 +91,7 @@ unsatisfied_properties:
       $$\begin{CD} \IN \times \IN @>{p_2}>> \IN \\ @V{p_1}VV @VV{v}V \\ \IN @>>{u}> P \end{CD}$$
       in $\Set_{\infty}$. This means $u(a) = v(b)$ for all $a,b \in \IN$, so that $u$ and $v$ are constant with the same value $p \in P$. Since $P$ is infinite, we may choose some $p' \in P$ with $p' \neq p$. Let $e : P \to P$ be the map with $e(p') \coloneqq p$ that fixes all other elements. Then $e \circ u = u$ and $e \circ v = v$, so that the universal property gives $e = \id_P$, which contradicts $e(p') = p \neq p'$.
 
-special_objects:
+universal_constructions:
   coproducts:
     description: '[non-empty case] disjoint union'
   products:

@@ -174,7 +174,7 @@ unsatisfied_properties:
     proof: >-
       The <a href="/category/NormVect?proof=filtered-colimit-stable_monomorphisms">counterexample</a> for $\NormVect$ works here as well: the spaces $X_n$ there are Banach spaces, and since the completion functor $\NormVect \to \Ban$ is a left adjoint, the colimit in $\Ban$ is the completion of the colimit $0$ in $\NormVect$, which is $0$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial Banach space
   terminal object:

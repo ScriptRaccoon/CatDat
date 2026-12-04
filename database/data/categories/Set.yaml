@@ -58,7 +58,7 @@ unsatisfied_properties:
   - property: strongly connected
     proof: There is no map from $\{0\}$ to $\varnothing$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
   terminal object:

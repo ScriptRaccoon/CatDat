@@ -71,7 +71,7 @@ unsatisfied_properties:
   - property: sequential colimits
     proof: 'Let $X_n \coloneqq \{1,\dotsc,n\}$. Assume the sequence of inclusion maps $X_n \hookrightarrow X_{n+1}$ has a colimit $(f_n : X_n \to X)$ in this category. But $f_n$ must be an injective map, so that $\card(X) \geq n$ for all $n$. Since $X$ is finite, this is a contradiction.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
 

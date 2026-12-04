@@ -102,7 +102,7 @@ unsatisfied_properties:
 
       We have thus fully characterized the equivalence classes of spans $T \leftarrow X \rightarrow T$. For every $i \in I$, there is a family $X^i$ with $V(X^i) = \{i\}$, for example, $X^i_i = \varnothing$ and $X^i_j = \{\ast\}$ for $j \neq i$. For $i \neq i'$, the spans for $X^i$ and $X^{i'}$ are not equivalent since $V(X^i) \neq V(X^{i'})$. We conclude that the collection of equivalence classes is not essentially small.
 
-special_objects:
+universal_constructions:
   terminal object:
     description: family of singleton sets
   products:

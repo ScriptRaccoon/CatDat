@@ -39,6 +39,6 @@ unsatisfied_properties:
   - property: cogenerating collection
     proof: 'This follows from <a href="/content/missing_cogenerating_collections">this result</a>, applied to the forgetful functor $U : \Set_{\bij} \to \Set$ and the collection $\F$ of all sets.'
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

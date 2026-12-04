@@ -35,7 +35,7 @@ unsatisfied_properties:
   - property: all epimorphisms split
     proof: 'Choose a point $x \in X$. The skyscraper sheaf functor $x_* : \Ab \to \Sh(X,\Ab)$ is exact. It is right adjoint to the stalk functor $x^* : \Sh(X,\Ab) \to \Ab$, and the counit $x^* x_* \to \id_{\Ab}$ is an isomorphism, so $x_*$ is fully faithful. Since $\Ab$ does not have all epimorphisms split (<a href="/category/Ab?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $\Sh(X,\Ab)$.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial abelian sheaf
   terminal object:

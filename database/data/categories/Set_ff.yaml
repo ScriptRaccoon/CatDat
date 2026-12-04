@@ -87,7 +87,7 @@ unsatisfied_properties:
   - property: cogenerating collection
     proof: 'Suppose that $S$ is an essentially small collection of objects of $\Set_\ff$, and let $\kappa$ be an uncountable cardinal greater than $\card(Q)$ for each $Q \in S$. Then for each $Q \in S$, $\Hom(\kappa, Q) = \varnothing$ (or else we would have $\kappa = \card(\kappa) \le \aleph_0 \cdot \card(Q) = \max(\aleph_0, \card(Q)) < \kappa$, giving a contradiction). This makes it impossible for any morphisms from $\kappa$ to an object of $S$ to distinguish the two morphisms $0, 1 : \{\ast\} \rightrightarrows \kappa$.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
   coproducts:

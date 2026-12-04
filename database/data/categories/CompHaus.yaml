@@ -94,7 +94,7 @@ unsatisfied_properties:
 
       On the other hand, $\lim X_n \cong [0, 1] \times \{ 0 \}$; $\lim Y_n \cong [0, 1]$; and $\lim f_n = \lim g_n$, $(x, 0) \mapsto x$. Thus, the coequalizer of $\lim f_n$ and $\lim g_n$ is $[0, 1]$, showing that the limit does not preserve this coequalizer.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty space
   terminal object:

@@ -32,7 +32,7 @@ unsatisfied_properties:
   - property: skeletal
     proof: The two objects are isomorphic, but different.
 
-special_objects:
+universal_constructions:
   initial object:
     description: both objects
   terminal object:

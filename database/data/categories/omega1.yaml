@@ -46,7 +46,7 @@ unsatisfied_properties:
   - property: extremal cogenerator
     proof: The poset $(\omega_1,\leq)$ has infinitely many non-maximal elements. Therefore, by <a href="/content/thin_extremal_generator#corollary">this corollary</a>, an extremal cogenerator cannot exist.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $0$
   products:

@@ -44,7 +44,7 @@ unsatisfied_properties:
   - property: extremal generator
     proof: The corresponding poset has two non-minimal elements $1$ and $2$. Therefore, by <a href="/content/thin_extremal_generator#corollary">this corollary</a>, it is impossible for $\Span$ to have an extremal generator.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $0$
   products:

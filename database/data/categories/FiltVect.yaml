@@ -102,7 +102,7 @@ unsatisfied_properties:
   - property: CSP
     proof: The canonical filtered linear map $\bigoplus_{n \geq 0} (K,0) \to \prod_{n \geq 0} (K,0)$ is not an epimorphism, since its underlying linear map is the canonical map $\bigoplus_{n \geq 0} K \to \prod_{n \geq 0} K$, which is not surjective.
 
-special_objects:
+universal_constructions:
   initial object:
     description: the trivial vector space equipped with the unique filtration
   terminal object:

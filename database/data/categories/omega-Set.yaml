@@ -294,7 +294,7 @@ unsatisfied_properties:
       $$\code{h}(m) = \langle g(x), c(g(x)) \rangle,$$
       which realizes $g(x) = h(x)$ in $(T, R_T ')$ by definition of $R_T '$. Furthermore, we certainly have $f \circ h = g$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $(\varnothing, \varnothing)$
   terminal object:

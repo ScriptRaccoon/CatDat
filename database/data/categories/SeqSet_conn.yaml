@@ -304,7 +304,7 @@ unsatisfied_properties:
       $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
       which are the representable functors $(\IN,\leq) \to \Set$. In $\Set$, a connected colimit of subterminal sets is again subterminal. It follows that the strongly finitely presentable objects of $[(\IN,\leq),\Set]_{\conn}$ are closed under connected colimits, and hence also under sifted colimits. Since not every connected sequence is of this form, $[(\IN,\leq),\Set]_{\conn}$ cannot be a generalized variety.
 
-special_objects:
+universal_constructions:
   terminal object:
     description: the constant sequence $\{\ast\} \to \{\ast\} \to \cdots$
   products:

@@ -41,7 +41,7 @@ unsatisfied_properties:
     proof: >-
       Suppose the category of sequences had a generator. Then, by <a href="/content/topos-with-generator">this result</a>, every subterminal object would be either initial or terminal. However, $\varnothing \to \{\ast\} \to \{\ast\} \to \cdots$ is a subterminal object which is isomorphic to neither the initial object $\varnothing \to \varnothing \to \varnothing \to \cdots$ nor the terminal object $\{\ast\} \to \{\ast\} \to \{\ast\} \to \cdots$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: the constant sequence $\varnothing \to \varnothing \to \cdots$
   terminal object:

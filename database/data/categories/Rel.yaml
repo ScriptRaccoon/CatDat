@@ -75,7 +75,7 @@ unsatisfied_properties:
   - property: normal
     proof: 'Every kernel is isomorphic to the graph of the inclusion map of a subset (<a href="/category/Rel?proof=kernels">proof</a>). Since isomorphisms are bijective functions (<a href="/category/Rel?proof=isomorphism" data-allow-deduced>proof</a>), it follows that every kernel is an injective function. The relation $R \coloneqq \{(\ast,0),(\ast,1)\} : \{\ast\} \to \{0,1\}$ is not a function, hence not a kernel. But it is a monomorphism, since the map $R_*$ with $R_*(\varnothing) = \varnothing$ and $R_*(\{\ast\}) = \{0,1\}$ is injective, and this is sufficient (<a href="/category/Rel?proof=monomorphism" data-allow-deduced>proof</a>).'
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set
   terminal object:

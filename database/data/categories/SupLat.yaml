@@ -104,7 +104,7 @@ unsatisfied_properties:
       To verify its assumption, let $\kappa$ be a regular cardinal such that the diagram $(\kappa,\geq) \to \SupLat$, $\alpha \mapsto F(\kappa_{\geq \alpha})$ has a limit. Since the forgetful functor $\SupLat \to \Set$ is representable (<a href="/category/SupLat?proof=generator">proof</a>), it preserves limits. Hence, the underlying set of the limit is $\bigcap_{\alpha < \kappa} P(\kappa_{\geq \alpha}) = \{\varnothing\}$, so that the limit is initial.
       The corollary now implies that $F(\{\ast\}) \cong \{0 < 1\}$ is initial, which is a contradiction.
 
-special_objects:
+universal_constructions:
   initial object:
     description: singleton suplattice
   terminal object:

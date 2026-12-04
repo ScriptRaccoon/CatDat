@@ -88,7 +88,7 @@ unsatisfied_properties:
     proof: >-
       We can take the same <a href="/category/Bin_symm?proof=co-Malcev">counterexample</a> as for $\Bin_{\symm}$ by adding loops to each vertex.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the reflexive undirected graph with no vertices and no edges
   terminal object:

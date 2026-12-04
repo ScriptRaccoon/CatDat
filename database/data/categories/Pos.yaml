@@ -75,7 +75,7 @@ unsatisfied_properties:
 
       On the other hand, if this cocongruence on $(\IR,\leq)$ were effective, i.e. the cokernel pair of some order-preserving map $(P,\leq) \to (\IR,\leq)$, then $P$ must be empty since the two maps $\IR \rightrightarrows C$ agree nowhere. So $(C,\leq)$ would have to be the coproduct $(\IR,\leq) \sqcup (\IR,\leq)$, giving a contradiction.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty poset
   terminal object:

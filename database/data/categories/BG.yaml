@@ -46,6 +46,6 @@ undecidable_properties:
   - property: essentially finite
     proof: This holds if and only if $G$ is finite.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

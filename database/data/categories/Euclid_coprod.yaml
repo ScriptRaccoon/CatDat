@@ -130,7 +130,7 @@ unsatisfied_properties:
   - property: quotients of congruences
     proof: Since the category is extensive (<a href="/category/Euclid_coprod?proof=extensive" data-allow-deduced>proof</a>), if it had quotients of congruences, by <a href="/content/pushouts-of-monos-via-congruence-quotients">this lemma</a> it would have pushouts of monomorphisms. But we have seen before that $\IR \sqcup_{0} \IR$ does not exist (<a href="/category/Euclid_coprod?proof=cokernel_pairs">proof</a>).
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty space
   terminal object:

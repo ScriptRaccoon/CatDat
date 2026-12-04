@@ -40,7 +40,7 @@ unsatisfied_properties:
   - property: inhabited
     proof: This is trivial.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms:
   isomorphism:

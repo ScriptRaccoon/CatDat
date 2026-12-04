@@ -46,7 +46,7 @@ unsatisfied_properties:
     proof: >-
       For $n \geq 1$ consider the surjective homomorphism $f_n : \IZ/2^n \to \IZ/2$. The product of the $f_n$ in $\TorsAb$ is the restriction of $\prod_{n \geq 1} f_n$ to the torsion subgroups. The element $y \coloneqq (1,1,\dotsc) \in \prod_{n \geq 1} \IZ/2$ is torsion, since $2y = 0$. Every preimage $x \in \prod_{n \geq 1} \IZ/2^n$ of $y$ has odd components $x_n \in \IZ/2^n$, which have order $2^n$, so that $x$ is not torsion. Hence, the product morphism is not surjective, hence not an epimorphism (<a href="/category/TorsAb?proof=epimorphism">proof</a>).
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial group
   terminal object:

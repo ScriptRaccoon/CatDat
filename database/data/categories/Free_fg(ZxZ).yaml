@@ -65,7 +65,7 @@ unsatisfied_properties:
   - property: Cauchy complete
     proof: 'The idempotent endomorphism $(1,0) : \IZ \times \IZ \to \IZ \times \IZ$ does not split.'
 
-special_objects:
+universal_constructions:
   initial object:
     description: trivial module
   terminal object:

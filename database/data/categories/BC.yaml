@@ -95,7 +95,7 @@ unsatisfied_properties:
       $$p = c_{m+1} = h x_{m+1} = q (h' x_{m+1}).$$
       Since $p$ is an epimorphism, this implies that $q$ is also an epimorphism, which is a contradiction.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms:
   isomorphism:

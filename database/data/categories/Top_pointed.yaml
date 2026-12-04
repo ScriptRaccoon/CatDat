@@ -100,7 +100,7 @@ unsatisfied_properties:
   - property: extremal generating collection
     proof: 'The argument is similar to the <a href="/category/Top?proof=extremal_generating_collection">proof</a> for $\Top$: if $S$ is a set of pointed topological spaces and $\kappa$ is an infinite regular cardinal greater than $\card(G)$ for every $G\in S$, we show as before that morphisms from $S$ cannot detect the failure of $(\kappa \sqcup \{ \kappa \}, 0) \to (\kappa + 1, 0)$ to be an isomorphism (where as before, we use the standard order topology on both $\kappa$ and $\kappa + 1$).'
 
-special_objects:
+universal_constructions:
   initial object:
     description: singleton space with the unique base point
   terminal object:

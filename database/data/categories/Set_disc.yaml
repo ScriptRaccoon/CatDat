@@ -26,6 +26,6 @@ unsatisfied_properties:
   - property: essentially small
     proof: This is obvious.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

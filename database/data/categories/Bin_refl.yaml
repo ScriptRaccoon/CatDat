@@ -99,7 +99,7 @@ unsatisfied_properties:
   - property: co-Malcev
     proof: We may copy the <a href="/category/Bin?proof=co-Malcev">proof</a> from $\Bin$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the reflexive directed graph with no vertices and no directed edges
   terminal object:

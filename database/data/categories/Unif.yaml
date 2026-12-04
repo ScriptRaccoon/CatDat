@@ -158,7 +158,7 @@ unsatisfied_properties:
       $$\card(X/\ker(f)) = \card(\im(f)) \leq \card(G) < \kappa.$$
       Therefore, $(f \times f)^*(V)$ is an entourage of $X_r$.
 
-special_objects:
+universal_constructions:
   initial object:
     description: empty set with the unique uniform structure
 

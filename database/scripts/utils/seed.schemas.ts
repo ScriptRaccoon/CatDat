@@ -29,7 +29,7 @@ export const config_yaml_schema = v.strictObject({
 		})
 	),
 
-	special_objects: v.array(
+	universal_constructions: v.array(
 		v.strictObject({
 			kind: v.string(),
 			dual: v.string()
@@ -99,7 +99,10 @@ export const category_yaml_schema = v.object({
 	id: v.string(),
 	objects: v.string(),
 	morphisms: v.string(),
-	special_objects: v.record(v.string(), v.strictObject({ description: v.string() })),
+	universal_constructions: v.record(
+		v.string(),
+		v.strictObject({ description: v.string() })
+	),
 	special_morphisms: v.record(
 		v.string(),
 		v.strictObject({ description: v.string(), proof: v.string() })

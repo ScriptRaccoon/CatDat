@@ -21,6 +21,6 @@ unsatisfied_properties:
   - property: all epimorphisms split
     proof: By assumption, $R$ is not semisimple, which means that not every $R$-module is projective; see <a href="https://doi.org/10.1007/978-1-4419-8616-0">Lam</a>, Theorem 2.5. If $M$ is an $R$-module that is not projective, then a surjective linear map from a free $R$-module onto $M$ does not split.
 
-special_objects: {}
+universal_constructions: {}
 
 special_morphisms: {}

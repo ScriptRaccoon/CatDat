@@ -99,7 +99,7 @@ unsatisfied_properties:
       $$\OnColl \to C_0, \quad \kappa \mapsto c_\kappa$$
       is injective. This is impossible since $C_0$ is a set.
 
-special_objects:
+universal_constructions:
   initial object:
     description: sequence of trivial groups
   terminal object:

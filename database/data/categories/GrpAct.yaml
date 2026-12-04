@@ -132,7 +132,7 @@ unsatisfied_properties:
     proof: >-
       Assume that there is a parametrized natural numbers object. Then, by <a href="/content/natural_numbers_objects#lemma_4">Lemma 4 on natural numbers objects</a>, for every object $A$ the canonical morphism $\coprod_{n \in \IN} A \to A \times \coprod_{n \in \IN} 1$ is an isomorphism, where $1 = (1,\{\ast\})$ is the terminal object. For $A \coloneqq (\IZ,\varnothing)$, we have $\coprod_{n \in \IN} A = (F,\varnothing)$, where $F$ is the free group on countably many generators, since the functor $L : \Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$ is a left adjoint. Similarly, $\coprod_{n \in \IN} 1 = (1,\IN)$, since the functor $I : \Set \to \GrpAct$, $Y \mapsto (1,Y)$ is a left adjoint. Hence, $A \times \coprod_{n \in \IN} 1 = (\IZ,\varnothing) \times (1,\IN) = (\IZ,\varnothing)$. But $F$ is not isomorphic to $\IZ$, since it is not even abelian.
 
-special_objects:
+universal_constructions:
   terminal object:
     description: the trivial group acting on a singleton set $(1,\{\ast\})$
   initial object:
