@@ -983,6 +983,10 @@
 		{
 			"type": "functor",
 			"id": "path_space"
+		},
+		{
+			"type": "category",
+			"id": "Eff"
 		}
 	],
 	"properties": [
