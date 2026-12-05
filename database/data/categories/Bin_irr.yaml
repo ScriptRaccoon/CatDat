@@ -115,7 +115,15 @@ universal_constructions:
   products:
     description: '[non-empty case] The product of a <i>non-empty</i> family $(X_i,R_i)_{i \in I}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: objects $(X,\varnothing)$
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Bin_{\irr} \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Bin_{\irr}$, $X \mapsto (X,\varnothing)$, is fully faithful. Since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_irr?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective objects are those of the form $D(X)$ for a set $X$, that is, the objects $(X,\varnothing)$.
+  injective objects:
+    description: none
+    proof: >-
+      The empty object $(\varnothing,\varnothing)$ is not injective, since its identity does not extend along the monomorphism $(\varnothing,\varnothing) \to (\{\ast\},\varnothing)$. Now let $(X,R)$ be an object with an element $x \in X$. The identity map $i : (\{0,1\},\varnothing) \to (\{0,1\},\{(0,1)\})$ is injective, hence a monomorphism. The constant map $f : (\{0,1\},\varnothing) \to (X,R)$ with value $x$ is relation-preserving. If $g : (\{0,1\},\{(0,1)\}) \to (X,R)$ were a morphism with $g \circ i = f$, then $(x,x) = (g(0),g(1)) \in R$, contradicting the irreflexivity of $R$. Hence, $(X,R)$ is not injective.
 
 special_morphisms:
   isomorphism:
