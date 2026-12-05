@@ -8,6 +8,10 @@ description: >-
 
   The effective topos can also be described as the <a href="https://ncatlab.org/nlab/show/regular+and+exact+completion#the_exreg_completion">ex/reg completion</a> of <a href="/category/omega-Set">$\omegaSet$</a>.
 
+  By a result <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>, the global sections functor $\Gamma \coloneqq \Hom(1, {-}) : \Eff \to \Set$ is isomorphic to the functor sending $(X, E_X)$ to the quotient of $X$ by the partial equivalence relation $(p_{2,3})_*(E_X)$ on $X$. This has a right adjoint $\nabla : \Set \to \Eff$ which sends a set $X$ to $(X, \mathbb{N} \times \Delta_X)$ where $\Delta_X \subseteq X \times X$ is the diagonal. (Given a function $f : \Gamma X \to Y$, the corresponding morphism $X \to \nabla Y$ is induced by the effective functional relation $\{ (n, x, f([x])) \mid n \Vdash x \equiv x \}$.) This right adjoint is in fact fully faithful, making $\Set$ into a reflective subcategory of $\Eff$.
+
+  In fact, these functors factor canonically through $\omegaSet$. Namely, given an object $(X, E_X)$ of $\Eff$, we can equip $\Gamma(X, E_X)$ with the realization relation that $n$ realizes an equivalence class $S$ if and only if there exists $x\in S$ such that $(n, x, x) \in E_X$. For its right adjoint, we can define $\nabla_{\omegaSet}^{\Eff} : \omegaSet \to \Eff$ to send $(X, R_X)$ to $X$ equipped with the effective PER $\{ (n, x, x) \mid (n, x) \in R_X \}$. Again, $\nabla_{\omegaSet}^{\Eff}$ is fully faithful, making $\omegaSet$ also into a reflective subcategory of $\Eff$.
+
 nlab_link: https://ncatlab.org/nlab/show/effective+topos
 
 tags:
@@ -67,6 +71,13 @@ unsatisfied_properties:
 
   - property: locally finite
     proof: For example, $\Hom(1, N)$ is countably infinite where $N$ is the natural numbers object.
+
+  # TODO: This would become redundant if we add "boolean" category property, implication "effective topos + all epimorphisms split -> boolean", and then show that the effective topos is not boolean
+  - property: all epimorphisms split
+    proof: Suppose to the contrary that $\Eff$ had all epimorphisms split. Then since $\omegaSet$ is a reflective subcategory of $\Eff$, all epimorphisms would also be split in $\omegaSet$. However, we know this is not the case (<a href="/category/omega-Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+
+  - property: ℵ₁-filtered colimits
+    proof: Suppose to the contrary that $\Eff$ had ℵ₁-filtered colimits. Then since <a href="/category/omega-Set">$\omegaSet$</a> is a reflective subcategory of $\Eff$, we would have that $\omegaSet$ also has ℵ₁-filtered colimits, contradicting the proof <a href="/category/omega-Set?proof=aleph1-filtered_colimits">here</a>.
 
 universal_constructions:
   initial object:
