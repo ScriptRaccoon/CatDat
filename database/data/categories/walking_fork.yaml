@@ -65,7 +65,15 @@ universal_constructions:
   initial object:
     description: $0$
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: $0$
+    proof: >-
+      The initial object $0$ is projective. The morphism $f : 1 \to 2$ is an epimorphism (<a href="/category/walking_fork?proof=epimorphism" data-allow-deduced>proof</a>). The object $1$ is not projective, since $g$ does not lift along $f$: the only morphism $1 \to 1$ is $\id_1$, and $f \neq g$. The object $2$ is not projective, since $\id_2$ does not lift along $f$, as there is no morphism $2 \to 1$.
+  injective objects:
+    description: none
+    proof: >-
+      Every morphism is a monomorphism (<a href="/category/walking_fork?proof=monomorphism" data-allow-deduced>proof</a>). The objects $0$ and $1$ are not injective, since $\id_0$ does not extend along $i : 0 \to 1$ and $\id_1$ does not extend along $f : 1 \to 2$, as there are no morphisms $1 \to 0$ and $2 \to 1$. The object $2$ is not injective, since $g$ does not extend along $f$: the only morphism $2 \to 2$ is $\id_2$, and $f \neq g$.
 
 special_morphisms:
   epimorphism:

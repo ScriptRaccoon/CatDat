@@ -14,7 +14,7 @@ description: >-
   \xrightarrow{\hspace{1em} v \hspace{1em}}
   \end{array} & E
   \end{array}$$
-  and the evident relations: the square commutes, and the parallel pair $u,v$ is equalized by both $g$ and $m$. We have added this category to the database solely as an example of an extremal monomorphism (namely $m$) that is not a strong monomorphism. There is probably no common name for this category, but "forked commutative square" seems like a good fit.
+  and the evident relations: the square commutes, and the parallel pair $u,v$ is equalized by both $g$ and $m$. We have added this category to the database solely as an example of an extremal monomorphism (namely <a href="/morphism/extremal-not-strong-example">$m$</a>) that is not a strong monomorphism. There is probably no common name for this category, but "forked commutative square" seems like a good fit.
 nlab_link: null
 tags:
   - category theory
@@ -74,7 +74,15 @@ universal_constructions:
   initial object:
     description: $A$
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: $A$
+    proof: >-
+      The initial object $A$ is projective. The morphisms $e : A \to B$, $f : A \to C$, and $u : D \to E$ are epimorphisms (<a href="/category/forked_commutative_square?proof=epimorphism">proof</a>). The objects $B$, $C$, and $E$ are not projective, since their identities do not lift along $e$, $f$, and $u$, respectively, as there are no morphisms $B \to A$, $C \to A$, and $E \to D$. The object $D$ is not projective, since $v$ does not lift along $u$: the only morphism $D \to D$ is $\id_D$, and $u \neq v$.
+  injective objects:
+    description: none
+    proof: >-
+      Every morphism is a monomorphism (<a href="/category/forked_commutative_square?proof=monomorphism" data-allow-deduced>proof</a>). The objects $A$, $B$, $C$, and $D$ are not injective, since their identities do not extend along $e$, $g$, $m$, and $u$, respectively, as there are no morphisms $B \to A$, $D \to B$, $D \to C$, and $E \to D$. The object $E$ is not injective, since $v$ does not extend along $u$: the only morphism $E \to E$ is $\id_E$, and $u \neq v$.
 
 special_morphisms:
   epimorphism:
