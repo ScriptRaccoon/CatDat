@@ -1,6 +1,7 @@
 import { normalize_text } from '#shared/utils.ts'
 import type {
 	AssignmentStatus,
+	PropertyAssignmentDisplay,
 	PropertyLookupItem,
 	PropertyShort,
 	StructureLookupItem,
@@ -45,13 +46,15 @@ export function rank_by_score<T>(
 }
 
 export function to_property_lookup_item(
-	property: PropertyShort & { proof?: string },
+	property: PropertyAssignmentDisplay | PropertyShort,
 	status: AssignmentStatus
 ): PropertyLookupItem {
+	const has_proof = 'proof' in property
 	return {
 		id: property.id,
 		relation: property.relation,
-		proof: property.proof ?? null,
+		proof: has_proof ? property.proof : null,
+		is_deduced: has_proof ? property.is_deduced : false,
 		status
 	}
 }

@@ -53,6 +53,7 @@
 								)} in {data.structure.notation}"
 								proof={morphism.proof}
 								proof_key={encode_property_ID(morphism.kind)}
+								is_deduced={morphism.is_deduced}
 							>
 								<a href={get_property_url(morphism.kind, 'morphism')}>
 									{get_special_morphism_plural(morphism.kind)}

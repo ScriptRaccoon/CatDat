@@ -12,7 +12,7 @@ test('opening and closing a proof updates the URL', async ({ page }) => {
 		.getByRole('listitem')
 		.filter({ hasText: 'is mono-regular' })
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show proof', exact: true }).click()
 
 	await expect(page).toHaveURL('/category/Grp?proof=mono-regular')
 
@@ -87,7 +87,7 @@ for (const via of ['back button', 'browser']) {
 		await get_property_list(page, 'Satisfied properties', 'Assigned properties')
 			.getByRole('listitem')
 			.filter({ hasText: 'has effective cocongruences' })
-			.locator('button')
+			.getByRole('button', { name: 'Show proof', exact: true })
 			.click()
 
 		const popup = page.locator('.popup')

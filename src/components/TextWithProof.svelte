@@ -14,10 +14,18 @@
 		claim: string
 		proof: string
 		proof_key: string
+		is_deduced: boolean
 		is_duplicate?: boolean
 	}
 
-	let { children, claim, proof, proof_key, is_duplicate = false }: Props = $props()
+	let {
+		children,
+		claim,
+		proof,
+		proof_key,
+		is_deduced,
+		is_duplicate = false
+	}: Props = $props()
 
 	const id = $props.id()
 
@@ -26,7 +34,7 @@
 	$effect(() => {
 		if (is_duplicate || !wrapper) return
 		const key = proof_key
-		register_proof(key, { id, claim, proof, element: wrapper })
+		register_proof(key, { id, claim, proof, is_deduced, element: wrapper })
 		return () => unregister_proof(key, id)
 	})
 
@@ -37,7 +45,11 @@
 </script>
 
 <span class="wrapper" class:expanded={popup_state?.id === id} bind:this={wrapper}>
-	<button class="outset-inline" onclick={show_proof} aria-label="Show proof">
+	<button
+		class="outset-inline"
+		onclick={show_proof}
+		aria-label={is_deduced ? 'Show generated proof' : 'Show proof'}
+	>
 		<Fa icon={faInfoCircle} />
 	</button>
 

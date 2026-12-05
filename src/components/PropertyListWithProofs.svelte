@@ -5,11 +5,11 @@
 		get_property_label,
 		get_property_url
 	} from '#shared/property.utils.ts'
-	import type { PropertyShort, StructureType } from '#lib/commons/types.ts'
+	import type { PropertyAssignmentDisplay, StructureType } from '#lib/commons/types.ts'
 	import TextWithProof from './TextWithProof.svelte'
 
 	type Props = {
-		properties: (PropertyShort & { proof: string })[]
+		properties: PropertyAssignmentDisplay[]
 		type: StructureType
 		label: string
 		notation: string
@@ -21,12 +21,13 @@
 
 {#if properties.length}
 	<ul class="no-bullets with-margins" aria-label={label}>
-		{#each properties as { id, relation, proof }}
+		{#each properties as { id, relation, proof, is_deduced }}
 			<li>
 				<TextWithProof
 					claim={get_claim(notation, relation, id, undecidable)}
 					{proof}
 					proof_key={encode_property_ID(id)}
+					{is_deduced}
 				>
 					{relation}
 					<a href={get_property_url(id, type)}>{get_property_label(id)}</a>

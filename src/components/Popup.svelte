@@ -6,6 +6,7 @@
 		open: boolean
 		claim: string
 		text: string
+		is_deduced: boolean
 		expanded: boolean
 	}
 
@@ -14,6 +15,7 @@
 		open: false,
 		claim: '',
 		text: '',
+		is_deduced: false,
 		expanded: false
 	})
 
@@ -22,6 +24,7 @@
 		popup_state.id = data.id
 		popup_state.claim = data.claim
 		popup_state.text = data.text
+		popup_state.is_deduced = data.is_deduced
 		popup_state.expanded = data.expanded
 	}
 
@@ -56,6 +59,7 @@
 		id: string
 		claim: string
 		proof: string
+		is_deduced: boolean
 		element: HTMLElement
 	}
 
@@ -84,6 +88,7 @@
 			id: registered_proof.id,
 			claim: registered_proof.claim,
 			text: registered_proof.proof,
+			is_deduced: registered_proof.is_deduced,
 			expanded: false
 		})
 		set_url_params({ key, expanded: false })
@@ -170,6 +175,7 @@
 			id: registered_proof.id,
 			claim: registered_proof.claim,
 			text: registered_proof.proof,
+			is_deduced: registered_proof.is_deduced,
 			expanded
 		})
 
@@ -261,7 +267,7 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 			</button>
 		</header>
 
-		<strong>Proof.</strong>
+		<strong>Proof{popup_state.is_deduced ? ' (generated)' : ''}.</strong>
 		{@html popup_state.text}
 	</div>
 </div>
