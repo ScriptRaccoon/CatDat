@@ -24,7 +24,7 @@ satisfied_properties:
   - property: elementary topos
     proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
 
-  - property: parameterized natural numbers object
+  - property: parametrized natural numbers object
     proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
 
   - property: semi-strongly connected
