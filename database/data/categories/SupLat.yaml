@@ -114,6 +114,8 @@ universal_constructions:
   products:
     description: direct products with the pointwise order
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective supremum-preserving maps

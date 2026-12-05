@@ -102,6 +102,24 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
+special_objects:
+  projective objects:
+    description: discrete categories
+    proof: >-
+      The functor $\Ob : \Cat \to \Set$ has a left adjoint $D : \Set \to \Cat$, which maps a set to the discrete category on it. Since every epimorphism is surjective on objects (<a href="/category/Cat?proof=epimorphism" data-allow-deduced>proof</a>), $\Ob$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $D(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $\C$ be a projective small category. The argument is similar to the <a href="/category/Mon?proof=projective_objects">proof</a> for $\Mon$. Let $\F$ be the free category on the underlying quiver of $\C$, and let $e : \F \to \C$ be the functor that is the identity on objects and maps each path to the composite of its morphisms. Since $e$ is surjective on objects and morphisms, it is an epimorphism. Since $\C$ is projective, there is a functor $s : \C \to \F$ with $e \circ s = \id_{\C}$. Let $\ell : \F \to B(\IZ,+)$ be the functor that maps every path to its length. The inclusion $i : B(\IN,+) \hookrightarrow B(\IZ,+)$ is an epimorphism, since two functors out of $B(\IZ,+)$ that agree on $1$ also agree on its inverse $-1$. Since $\C$ is projective, the functor $\C \to B(\IZ,+)$, $f \mapsto -\ell(s(f))$ lifts along $i$, so that $\ell(s(f)) \leq 0$ for all morphisms $f$ of $\C$. Hence, $s(f)$ is a path of length $0$, i.e. an identity, and so is $f = e(s(f))$. Thus, $\C$ is discrete.
+  injective objects:
+    description: non-empty indiscrete categories
+    proof: >-
+      The functor $\Ob : \Cat \to \Set$ has a right adjoint $I : \Set \to \Cat$, which maps a set to the indiscrete category on it. Since every monomorphism is injective on objects (<a href="/category/Cat?proof=monomorphism" data-allow-deduced>proof</a>), $\Ob$ preserves monomorphisms. Since every non-empty set $S$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), $I(S)$ is injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $\Q$ be an injective small category. Since $\id_{\0}$ does not extend along the monomorphism $\0 \to \1$, the empty category $\0$ is not injective, so $\Q$ is non-empty. Let $X$ be an object of $\Q$. We show that $\End(X)$ is injective in $\Mon$, whose monomorphisms are the injective homomorphisms (<a href="/category/Mon?proof=monomorphism" data-allow-deduced>proof</a>). Let $j : M \to N$ be an injective homomorphism of monoids. The functor $B(j) : B(M) \to B(N)$ is faithful and injective on objects, hence a monomorphism (<a href="/category/Cat?proof=monomorphism" data-allow-deduced>proof</a>). A homomorphism $M \to \End(X)$ is the same as a functor $B(M) \to \Q$ that maps the object to $X$. Since $\Q$ is injective, it extends along $B(j)$ to a functor $B(N) \to \Q$, which maps the object to $X$ as well, i.e. to a homomorphism $N \to \End(X)$. Hence, $\End(X)$ is injective in $\Mon$, and therefore trivial by the <a href="/category/Mon?proof=injective_objects" data-allow-deduced>classification</a> of injective monoids.
+
+      Now let $X,Y$ be objects of $\Q$. The inclusion of the discrete category $\{0,1\}$ into $\{0 \to 1\}$ is faithful and injective on objects, hence a monomorphism. Since $\Q$ is injective, the functor that maps $0 \mapsto X$ and $1 \mapsto Y$ extends along it, which yields a morphism $X \to Y$. Thus, $\Q$ is <a href="/category-property/strongly_connected">strongly connected</a>.
+
+      A strongly connected category with trivial endomorphism monoids is indiscrete, because for any two morphisms $f,g : X \rightrightarrows Y$ we may choose a morphism $h : Y \to X$, and then $h \circ g = \id_X$ and $f \circ h = \id_Y$, so that $g = f \circ h \circ g = f$.
+
 special_morphisms:
   isomorphism:
     description: functors that are bijective on objects and morphisms

@@ -134,6 +134,14 @@ universal_constructions:
   products:
     description: '[countable case] Given metric spaces $(X_i,d_i)$, in the finite case take $(\prod_i X_i,d)$ with $d(x,y) = \sup_i d_i(x_i,y_i)$, but other metrics such as $d(x,y) = \sum_i d_i(x_i,y_i)$ also work. In the countable case, one can assume $d_i \leq 1$ and then define $d(x,y) = \sum_i d_i(x_i,y_i) / 2^i$.'
 
+special_objects:
+  projective objects:
+    description: empty metric space
+    proof: The <a href="/category/Haus?proof=projective_objects">proof</a> for $\Haus$ works verbatim, since the epimorphisms of $\Met_\c$ are the continuous maps with dense image (<a href="/category/Met_c?proof=epimorphism" data-allow-deduced>proof</a>), and $\IQ$ and $\IR$ are metrizable.
+  injective objects:
+    description: metric spaces with a single point
+    proof: The <a href="/category/Haus?proof=injective_objects">proof</a> for $\Haus$ works verbatim, since the monomorphisms of $\Met_\c$ are the injective continuous maps (<a href="/category/Met_c?proof=monomorphism" data-allow-deduced>proof</a>), metrizable spaces are Hausdorff, and $\IR$ is metrizable with the discrete topology as well as with the usual topology.
+
 special_morphisms:
   isomorphism:
     description: homeomorphisms

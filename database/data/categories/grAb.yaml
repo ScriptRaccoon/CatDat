@@ -27,4 +27,12 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
+special_objects:
+  projective objects:
+    description: graded abelian groups whose components are free abelian
+    proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\grAb = \Ab^{\IZ}$ and the projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>).
+  injective objects:
+    description: graded abelian groups whose components are divisible
+    proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\grAb = \Ab^{\IZ}$ and the injective objects of $\Ab$ are the divisible abelian groups (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>).
+
 special_morphisms: {}

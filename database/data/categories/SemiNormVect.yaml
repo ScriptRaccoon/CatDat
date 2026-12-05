@@ -283,6 +283,18 @@ universal_constructions:
   products:
     description: 'The product of a family of semi-normed vector spaces $(V_i)_{i \in I}$ is the subspace $\bigl\{v \in \prod_{i \in I} V_i : \sup_{i \in I} |v_i| < \infty\bigr\}$ of the product of the underlying vector spaces equipped with the semi-norm $|v| \coloneqq \sup_{i \in I} |v_i|$.'
 
+special_objects:
+  projective objects:
+    description: zero space
+    proof: >-
+      The zero space is initial and hence projective. Now let $P$ be a non-zero semi-normed vector space, and choose a non-zero vector $p \in P$. As in the <a href="/category/PMet?proof=projective_objects">proof</a> for $\PMet$, we use that every linear map into a space with the zero semi-norm is a morphism. Let $\IC_0$ be the vector space $\IC$ with the zero semi-norm. The identity map $e : \IC \to \IC_0$, where $\IC$ carries the usual norm, is a surjective linear contraction, hence an epimorphism. Choose a linear map $\varphi : P \to \IC$ with $\varphi(p) = |p| + 1$. It is a linear contraction $\varphi : P \to \IC_0$. A lift of it along $e$ is a linear contraction $P \to \IC$ that agrees with $\varphi$ as a linear map, since $e$ is the identity map. But $\varphi : P \to \IC$ is not a contraction, since $|\varphi(p)| > |p|$. Hence, $P$ is not projective.
+  injective objects:
+    description: semi-normed vector spaces with the zero semi-norm
+    proof: >-
+      The proof is similar to the <a href="/category/PMet?proof=injective_objects">proof</a> for $\PMet$. The forgetful functor $U : \SemiNormVect \to \Vect_{\IC}$ has a right adjoint $Z : \Vect_{\IC} \to \SemiNormVect$, which equips a vector space with the zero semi-norm. Since the monomorphisms of $\SemiNormVect$ are injective (<a href="/category/SemiNormVect?proof=monomorphism" data-allow-deduced>proof</a>), $U$ preserves monomorphisms. Since every vector space $V$ is injective in $\Vect_{\IC}$ (<a href="/category/Vect?proof=injective_objects" data-allow-deduced>proof</a>), $Z(V)$ is injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $Q$ be a semi-normed vector space with a vector $q \in Q$ with $|q| > 0$. The linear map $\tfrac{1}{2} \id_Q : Q \to Q$ is an injective linear contraction, hence a monomorphism. The only linear map $g : Q \to Q$ with $g \circ \tfrac{1}{2} \id_Q = \id_Q$ is $2 \id_Q$, which is not a contraction, since $|2q| = 2|q| > |q|$. Hence, $Q$ is not injective.
+
 special_morphisms:
   isomorphism:
     description: bijective linear isometries

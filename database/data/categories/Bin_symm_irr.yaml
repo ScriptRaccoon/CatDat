@@ -111,6 +111,15 @@ universal_constructions:
   products:
     description: '[non-empty case] The product of a <i>non-empty</i> family $(X_i,R_i)_{i \in I}$ in $\Bin_{\symm,\irr}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.'
 
+special_objects:
+  projective objects:
+    description: objects $(X,\varnothing)$
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Bin_{\symm,\irr} \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Bin_{\symm,\irr}$, $X \mapsto (X,\varnothing)$, is fully faithful. Since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_symm_irr?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective objects are those of the form $D(X)$ for a set $X$, that is, the objects $(X,\varnothing)$.
+  injective objects:
+    description: none
+    proof: The <a href="/category/Bin_irr?proof=injective_objects">proof</a> for $\Bin_{\irr}$ works verbatim, with the relation $\{(0,1),(1,0)\}$ in place of $\{(0,1)\}$.
+
 special_morphisms:
   isomorphism:
     description: bijective maps that preserve and reflect the relation

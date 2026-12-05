@@ -55,4 +55,13 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
+special_objects:
+  projective objects:
+    description: none
+    proof: >-
+      Let $a,b : 0 \rightrightarrows 1$ be the two non-identity morphisms. They are epimorphisms (<a href="/category/walking_pair?proof=epimorphism" data-allow-deduced>proof</a>). The object $0$ is not projective, since $b$ does not lift along $a$: the only morphism $0 \to 0$ is $\id_0$, and $a \neq b$. The object $1$ is not projective, since $\id_1$ does not lift along $a$, as there is no morphism $1 \to 0$.
+  injective objects:
+    description: none
+    proof: Since $\Pair$ has no projective objects (<a href="/category/walking_pair?proof=projective_objects" data-allow-deduced>proof</a>) and is self-dual (<a href="/category/walking_pair?proof=self-dual" data-allow-deduced>proof</a>), it has no injective objects.
+
 special_morphisms: {}

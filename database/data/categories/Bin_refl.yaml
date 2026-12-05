@@ -109,6 +109,16 @@ universal_constructions:
   products:
     description: The product of a family $(X_i,R_i)_{i \in I}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.
 
+special_objects:
+  projective objects:
+    description: objects $(X,\Delta_X)$
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Bin_{\refl} \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Bin_{\refl}$, $X \mapsto (X,\Delta_X)$, is fully faithful. Since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_refl?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective objects are those of the form $D(X)$ for a set $X$, that is, the objects $(X,\Delta_X)$.
+  injective objects:
+    description: objects $(E,E \times E)$ with $E$ non-empty
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Bin_{\refl} \to \Set$. It is faithful, and its right adjoint $I : \Set \to \Bin_{\refl}$, $X \mapsto (X,X \times X)$, is fully faithful. Since the monomorphisms are the injective relation-preserving maps (<a href="/category/Bin_refl?proof=monomorphism">proof</a>), $U$ preserves monomorphisms. Since the injective sets are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), the injective objects are those of the form $I(E)$ for a non-empty set $E$, that is, the objects $(E,E \times E)$ with $E$ non-empty.
+
 special_morphisms:
   isomorphism:
     description: bijective maps that preserve and reflect the relation

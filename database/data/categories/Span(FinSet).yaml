@@ -105,6 +105,15 @@ universal_constructions:
   products:
     description: '[finite case] disjoint unions (!)'
 
+special_objects:
+  projective objects:
+    description: empty set
+    proof: >-
+      The <a href="/category/Span(Set)?proof=projective_objects">proof</a> for $\Span(\Set)$ works verbatim, since the morphism $e : \{\ast\} \to \{\ast\}$ with $e(\ast,\ast) \coloneqq 2$ is an epimorphism in $\Span(\FinSet)$ as well (<a href="/category/Span(FinSet)?proof=epimorphism" data-allow-deduced>proof</a>).
+  injective objects:
+    description: empty set
+    proof: This follows from the classification of projective objects (<a href="/category/Span(FinSet)?proof=projective_objects">proof</a>), since the isomorphism $\Span(\FinSet) \cong \Span(\FinSet)^{\op}$ is the identity on objects (<a href="/category/Span(FinSet)?proof=self-dual">proof</a>).
+
 special_morphisms:
   isomorphism:
     description: permutation matrices

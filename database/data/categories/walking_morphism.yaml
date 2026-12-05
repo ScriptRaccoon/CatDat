@@ -57,4 +57,12 @@ universal_constructions:
   products:
     description: $0 \times x = 0$, $1 \times x = x$
 
+special_objects:
+  projective objects:
+    description: $0$
+    proof: $I$ is thin (<a href="/category/walking_morphism?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_morphism?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: $1$
+    proof: $I$ is thin (<a href="/category/walking_morphism?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_morphism?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its injective objects are its terminal objects.
+
 special_morphisms: {}

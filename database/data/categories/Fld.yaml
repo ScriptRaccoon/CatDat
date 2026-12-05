@@ -72,6 +72,24 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
+special_objects:
+  projective objects:
+    description: fields of characteristic $0$ and algebraic extensions of $\IF_p$ for primes $p$
+    proof: >-
+      We first show that a field $P$ is projective if and only if every epimorphism $K \to P$ is an isomorphism. If $P$ is projective and $e : K \to P$ is an epimorphism, there is a homomorphism $s : P \to K$ with $e \circ s = \id_P$. Then $e$ is surjective, and it is injective as a field homomorphism, hence an isomorphism. Conversely, assume that every epimorphism $K \to P$ is an isomorphism, and let $e : K \to L$ be an epimorphism and $f : P \to L$ be a homomorphism. Since $e$ is purely inseparable (<a href="/category/Fld?proof=epimorphism" data-allow-deduced>proof</a>), so is the inclusion of the subfield $P' \coloneqq f^*(e(K))$ into $P$: In characteristic $0$, $e$ is bijective, so that $P' = P$. In characteristic $p > 0$, for every $a \in P$ there is some $n \in \IN$ with $f(a^{p^n}) = f(a)^{p^n} \in e(K)$, that is, $a^{p^n} \in P'$. Hence, $P' \hookrightarrow P$ is an epimorphism and therefore an isomorphism, that is, $f(P) \subseteq e(K)$. Since $e$ is injective, there is a unique map $g : P \to K$ with $e \circ g = f$, and it is a homomorphism.
+
+      We now apply this criterion to a field $P$. If $P$ has characteristic $0$, every epimorphism $K \to P$ is purely inseparable and hence an isomorphism. Thus, $P$ is projective.
+
+      If $P$ is algebraic over $\IF_p$, let $e : K \to P$ be an epimorphism. Since $\IF_p$ is perfect, $P$ is separable over $\IF_p$ and hence over the subfield $e(K)$. Since $P$ is also purely inseparable over $e(K)$, we get $e(K) = P$, so that $e$ is an isomorphism. Thus, $P$ is projective.
+
+      If $P$ has characteristic $p > 0$ and is not perfect, the subfield $P^p \coloneqq \{a^p : a \in P\}$ is proper, and $P$ is purely inseparable over it. Thus, $P^p \hookrightarrow P$ is an epimorphism but not an isomorphism, and $P$ is not projective.
+
+      If $P$ has characteristic $p > 0$, is perfect, and is not algebraic over $\IF_p$, choose a transcendence basis $B$ of $P$ over $\IF_p$ and an element $t \in B$. The elements of $P$ that are separable over $\IF_p(B)$ form a subfield $K$, and $P$ is purely inseparable over $K$, since $P$ is algebraic over $\IF_p(B)$. Since $P$ is perfect, there is some $u \in P$ with $u^p = t$. The minimal polynomial of $u$ over $\IF_p(B)$ divides $X^p - t = (X - u)^p$, so it is $(X - u)^k$ for some $1 \leq k \leq p$. Since $t$ is not a $p$th power in $\IF_p(B)$, we have $u \notin \IF_p(B)$, hence $k \geq 2$, and $u$ is not separable over $\IF_p(B)$. Thus, $u \notin K$, so that $K \hookrightarrow P$ is an epimorphism but not an isomorphism, and $P$ is not projective.
+  injective objects:
+    description: none
+    proof: >-
+      Let $Q$ be a field with prime field $Q_0$. Let $S$ be the power set of the underlying set of $Q$, and let $L \coloneqq Q_0(T_s : s \in S)$ be the field of rational functions over $Q_0$ in the variables $T_s$. Every field homomorphism is injective, and $\card(L) \geq \card(S) > \card(Q)$, so that there is no homomorphism $L \to Q$. The inclusion $Q_0 \hookrightarrow L$ is a monomorphism, and the inclusion $Q_0 \hookrightarrow Q$ does not extend along it. Hence, $Q$ is not injective.
+
 special_morphisms:
   isomorphism:
     description: bijective field homomorphisms

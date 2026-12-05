@@ -108,6 +108,15 @@ universal_constructions:
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a>
 
+special_objects:
+  projective objects:
+    description: empty space
+    proof: 'The empty space is initial and hence projective. Now let $P$ be a non-empty Hausdorff space. The inclusion $i : \IQ \hookrightarrow \IR$ has dense image, hence is an epimorphism (<a href="/category/Haus?proof=epimorphism">proof</a>). The constant map $f : P \to \IR$ with value $\sqrt{2}$ does not factor as $f = i \circ s$ with a continuous map $s : P \to \IQ$, since $\sqrt{2} \notin \IQ$. Hence, $P$ is not projective.'
+  injective objects:
+    description: singleton space
+    proof: >-
+      The singleton space is terminal and hence injective. The empty space is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{\ast\}$. Now let $E$ be a Hausdorff space with two distinct points $a,b \in E$. Let $\IR_d$ be the set $\IR$ with the discrete topology. The identity map $i : \IR_d \to \IR$, where $\IR$ carries the usual topology, is an injective continuous map, hence a monomorphism. Since $\IR_d$ is discrete, the map $f : \IR_d \to E$ with $f(x) \coloneqq a$ for $x \in \IQ$ and $f(x) \coloneqq b$ for $x \notin \IQ$ is continuous. Assume that there is a continuous map $g : \IR \to E$ with $g \circ i = f$. Then $g^*(\{a\}) = \IQ$ is closed in $\IR$, since $\{a\}$ is closed in the Hausdorff space $E$. But $\IQ$ is not closed in $\IR$. Hence, $E$ is not injective.
+
 special_morphisms:
   isomorphism:
     description: homeomorphisms

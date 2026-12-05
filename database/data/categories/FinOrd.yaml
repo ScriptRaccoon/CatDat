@@ -104,6 +104,11 @@ universal_constructions:
   products:
     description: '[finite case] direct products with the evident order'
 
+special_objects:
+  injective objects:
+    description: non-empty finite ordered sets
+    proof: The empty ordered set is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{\ast\}$. In a non-empty finite ordered set, every non-empty subset has a supremum, namely its maximum, and the empty subset has a supremum, namely the minimum of the ordered set. Hence, the first part of the <a href="/category/Ord?proof=injective_objects">proof</a> for $\Ord$ works verbatim and shows that every non-empty finite ordered set is injective.
+
 special_morphisms:
   isomorphism:
     description: bijective order-preserving maps

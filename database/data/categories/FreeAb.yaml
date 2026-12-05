@@ -144,6 +144,16 @@ universal_constructions:
   products:
     description: '[finite case] direct sums'
 
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is initial and hence projective. Conversely, let $P$ be a non-trivial free abelian group, and let $\varphi : P \to \IZ$ be the coordinate function of a basis element of $P$. The homomorphism $\IZ \to \IZ$, $k \mapsto 2k$ is an epimorphism in $\TorsFreeAb$, since its cokernel $\IZ/2\IZ$ is torsion (<a href="/category/TorsFreeAb?proof=epimorphism">proof</a>), and hence also in the full subcategory $\FreeAb$. If $P$ were projective, there would be a homomorphism $g : P \to \IZ$ with $2 g = \varphi$, so that $\IZ = \varphi(P) \subseteq 2\IZ$, a contradiction. Hence, $P$ is not projective.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, every injective free abelian group is divisible by the same argument as for $\Ab$ (<a href="/category/Ab?proof=injective_objects">proof</a>), which only uses the monomorphisms $\IZ \to \IZ$, $k \mapsto kn$. Divisible free abelian groups are trivial.
+
 special_morphisms:
   isomorphism:
     description: bijective homomorphisms

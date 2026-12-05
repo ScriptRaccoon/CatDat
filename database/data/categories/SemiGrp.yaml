@@ -123,6 +123,20 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
+special_objects:
+  projective objects:
+    description: empty semigroup
+    proof: >-
+      The empty semigroup is initial and hence projective. For the converse, which is very similar to the <a href="/category/Rng?proof=projective_objects">proof</a> for $\Rng$, we first show that the forgetful functor $\Mon \to \SemiGrp$ preserves epimorphisms. Let $f : M \to N$ be an epimorphism of monoids, and let $u,v : N \rightrightarrows S$ be homomorphisms of semigroups with $u \circ f = v \circ f$. Then $e \coloneqq u(1) = u(f(1)) = v(f(1)) = v(1)$ is idempotent, and $eSe$ is a monoid with neutral element $e$. Since $u(n) = u(1 \cdot n \cdot 1) = e \cdot u(n) \cdot e$ for $n \in N$, and likewise for $v$, both corestrict to homomorphisms of monoids $N \rightrightarrows eSe$, which agree after precomposition with $f$. Hence, $u = v$. The forgetful functor has the left adjoint $\SemiGrp \to \Mon$, $S \mapsto S \sqcup \{1\}$, which adjoins a neutral element. Hence, if $P$ is a projective semigroup, then $P \sqcup \{1\}$ is projective in $\Mon$ by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, hence trivial by the <a href="/category/Mon?proof=projective_objects" data-allow-deduced>classification</a> of projective monoids, so that $P$ is empty.
+  injective objects:
+    description: trivial semigroup
+    proof: >-
+      The trivial semigroup is terminal and hence injective. Conversely, let $Q$ be an injective semigroup. The argument is very similar to the <a href="/category/Rng?proof=injective_objects">proof</a> for $\Rng$. Let $Q \sqcup \{1\}$ be the semigroup obtained by adjoining a neutral element $1$. The inclusion $Q \hookrightarrow Q \sqcup \{1\}$ is injective, hence a monomorphism. Since $Q$ is injective, there is a homomorphism $r : Q \sqcup \{1\} \to Q$ with $r(q) = q$ for all $q \in Q$. Then $u \coloneqq r(1)$ satisfies
+      $$u \cdot q = r(1) \cdot r(q) = r(1 \cdot q) = r(q) = q$$
+      for all $q \in Q$, and likewise $q \cdot u = q$, so that $Q$ is a monoid with neutral element $u$.
+
+      We show that $Q$ is injective in $\Mon$. Let $j : M \to N$ be an injective homomorphism of monoids and $g : M \to Q$ a homomorphism of monoids. Since $j$ is a monomorphism of semigroups and $Q$ is injective, there is a homomorphism of semigroups $\tilde{g} : N \to Q$ with $\tilde{g} \circ j = g$. It is a homomorphism of monoids, since $\tilde{g}(1) = \tilde{g}(j(1)) = g(1) = u$. Since the monomorphisms of $\Mon$ are the injective homomorphisms (<a href="/category/Mon?proof=monomorphism" data-allow-deduced>proof</a>), $Q$ is injective in $\Mon$, hence trivial (<a href="/category/Mon?proof=injective_objects" data-allow-deduced>proof</a>).
+
 special_morphisms:
   epimorphism:
     description: 'A semigroup homomorphism $f : T \to S$ is an epimorphism iff $S$ equals the <i>dominion</i> of $U \coloneqq f(T) \subseteq S$, meaning that for every $s \in S$ we have $s \in U$ or there are $u_1,\dotsc,u_{m+1} \in U$, $v_1,\dotsc,v_m \in U$, $x_1,\dotsc,x_m \in S$ and $y_1,\dotsc,y_m \in S$ such that $s = x_1 u_1$, $u_1 = v_1 y_1$, $x_{i-1} v_{i-1} = x_i u_i$, $u_i y_{i-1} = v_i y_i$, $x_m v_m = u_{m+1}$ and $u_{m+1} y_m = s$.'

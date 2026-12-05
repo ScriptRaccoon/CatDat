@@ -72,6 +72,8 @@ universal_constructions:
   products:
     description: pointwise direct products
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: families of bijective linear maps

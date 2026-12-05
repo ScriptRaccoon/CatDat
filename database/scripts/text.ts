@@ -109,7 +109,9 @@ function run_text_update() {
 			console.info(`Updated text: ${update_txt}.`)
 			mark_database_update()
 		} else {
-			console.info('Text is up to date.')
+			console.info(
+				'Text is up to date. Universal constructions, special objects, and special morphisms are not covered; run pnpm db:update for them.'
+			)
 		}
 	} catch (error) {
 		console.error(error instanceof Error ? error.message : error)

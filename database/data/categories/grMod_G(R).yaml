@@ -60,6 +60,8 @@ universal_constructions:
   products:
     description: degree-wise defined direct products
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms that are bijective in each degree

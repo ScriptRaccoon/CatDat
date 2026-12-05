@@ -94,6 +94,12 @@ universal_constructions:
   - kind: coproducts
     dual: products
 
+special_objects:
+  - kind: projective objects
+    dual: injective objects
+  - kind: injective objects
+    dual: projective objects
+
 # morphism properties; the dual of each one must be listed as well
 special_morphisms:
   - isomorphism

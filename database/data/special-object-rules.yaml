@@ -1,0 +1,25 @@
+- property: groupoid
+  kind: projective objects
+  description: every object
+
+- property: groupoid
+  kind: injective objects
+  description: every object
+
+- property: quotient-trivial
+  kind: projective objects
+  description: every object
+
+- property: subobject-trivial
+  kind: injective objects
+  description: every object
+
+- property: all epimorphisms split
+  kind: projective objects
+  description: every object
+  proof: 'If $e : X \to Y$ is an epimorphism with a section $s : Y \to X$, then every morphism $f : P \to Y$ satisfies $f = e \circ s \circ f$.'
+
+- property: all monomorphisms split
+  kind: injective objects
+  description: every object
+  proof: 'If $i : A \to B$ is a monomorphism with a retraction $r : B \to A$, then every morphism $g : A \to Q$ satisfies $g = g \circ r \circ i$.'

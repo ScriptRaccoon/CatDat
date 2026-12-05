@@ -97,6 +97,34 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
+special_objects:
+  projective objects:
+    description: free groups
+    proof: >-
+      Since the epimorphisms are the surjective homomorphisms (<a href="/category/Grp?proof=epimorphism">proof</a>), the forgetful functor $U : \Grp \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free group $F(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $P$ be a projective group. The surjective homomorphism $p : F(U(P)) \to P$ that maps each generator to the corresponding element of $P$ is an epimorphism. Since $P$ is projective, there is a homomorphism $s : P \to F(U(P))$ with $p \circ s = \id_P$. Thus, $P$ is isomorphic to a subgroup of a free group and therefore free by the Nielsen–Schreier theorem.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, let $E$ be an injective group. We show that $E$ is trivial.
+
+      <strong>Claim 1.</strong> $E$ is abelian.
+
+      Let $W \coloneqq (E \times E) \rtimes C_2$, where the generator $\sigma \in C_2$ acts by swapping the factors. We regard $E \times E$ as a subgroup of $W$, so that $\sigma (a,b) \sigma^{-1} = (b,a)$. The injective homomorphism $E \to W$, $a \mapsto (a,1)$ is a monomorphism. Since $E$ is injective, there is a homomorphism $r : W \to E$ with $r(a,1) = a$ for all $a \in E$. Let $c \coloneqq r(\sigma)$. For $a,b \in E$, the elements $(a,1)$ and $(1,b) = \sigma (b,1) \sigma^{-1}$ commute in $W$, so their images $a$ and $c b c^{-1}$ commute in $E$. Since $b \mapsto c b c^{-1}$ is surjective, $E$ is abelian. This proves Claim 1.
+
+      <strong>Claim 2.</strong> Every $a \in E$ satisfies $a^2 = 1$.
+
+      Since $E$ is abelian (Claim 1), inversion is an automorphism of $E$. Let $V \coloneqq E \rtimes C_2$, where the generator $\tau \in C_2$ acts by inversion. We regard $E$ as a subgroup of $V$, so that $\tau a \tau^{-1} = a^{-1}$. The inclusion $E \hookrightarrow V$ is a monomorphism. Since $E$ is injective, there is a homomorphism $s : V \to E$ with $s(a) = a$ for all $a \in E$. Since $E$ is abelian, we have
+      $$a^{-1} = s(\tau a \tau^{-1}) = s(\tau) \, a \, s(\tau)^{-1} = a.$$
+      This proves Claim 2.
+
+      <strong>Claim 3.</strong> Every element of $E$ is a square.
+
+      The inclusion $U_{\Ab,\Grp} : \Ab \hookrightarrow \Grp$ is a right adjoint (<a href="/functor/forget_abelian?proof=right_adjoint">proof</a>), hence preserves monomorphisms. Being fully faithful, it reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>. Since $E$ is abelian (Claim 1), it follows that $E$ is injective in $\Ab$. Hence, $E$ is divisible (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). This proves Claim 3.
+
+      By Claim 3, every $a \in E$ is of the form $a = b^2$ with $b \in E$, and $b^2 = 1$ by Claim 2. Hence, $E$ is trivial.
+
 special_morphisms:
   epimorphism:
     description: surjective morphisms

@@ -218,6 +218,20 @@ universal_constructions:
   products:
     description: '[finite case] $(\prod_i X_i,d)$ for pseudo-metric spaces $(X_i,d_i)$, where $d(x,y) = \sup_i d_i(x_i,y_i)$'
 
+special_objects:
+  projective objects:
+    description: pseudo-metric spaces with at most one point
+    proof: >-
+      The empty pseudo-metric space is initial and hence projective. For a pseudo-metric space $\{\ast\}$ with a single point, the functor $\Hom(\{\ast\},-)$ is isomorphic to the forgetful functor $\PMet \to \Set$, which preserves epimorphisms, since these are the surjective non-expansive maps (<a href="/category/PMet?proof=epimorphism" data-allow-deduced>proof</a>). Hence, $\{\ast\}$ is projective.
+
+      Now let $(P,d_P)$ be a pseudo-metric space with two distinct points $p,p' \in P$, and let $r \coloneqq d_P(p,p') + 1$. Let $d_r$ be the metric on $\{0,1\}$ with $d_r(0,1) = r$, and let $0$ be the zero pseudo-metric on $\{0,1\}$. The identity map $e : (\{0,1\},d_r) \to (\{0,1\},0)$ is a surjective non-expansive map, hence an epimorphism. The map $f : (P,d_P) \to (\{0,1\},0)$ that maps $p$ to $0$ and every other point to $1$ is non-expansive. A lift of $f$ along $e$ is a non-expansive map $(P,d_P) \to (\{0,1\},d_r)$ that agrees with $f$ as a map, since $e$ is the identity map. But $f$ is not non-expansive for $d_r$, since $d_r(f(p),f(p')) = r > d_P(p,p')$. Hence, $(P,d_P)$ is not projective.
+  injective objects:
+    description: non-empty pseudo-metric spaces with the zero pseudo-metric
+    proof: >-
+      The forgetful functor $U : \PMet \to \Set$ has a right adjoint $Z : \Set \to \PMet$, which equips a set with the zero pseudo-metric, since every map into a set with the zero pseudo-metric is non-expansive. Since the monomorphisms of $\PMet$ are injective (<a href="/category/PMet?proof=monomorphism" data-allow-deduced>proof</a>), $U$ preserves monomorphisms. Since every non-empty set $X$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), $Z(X)$ is injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, the empty pseudo-metric space is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{\ast\}$. Now let $(Q,d_Q)$ be a pseudo-metric space with two points $q,q' \in Q$ such that $r \coloneqq d_Q(q,q') > 0$. For $s > 0$, let $d_s$ be the metric on $\{0,1\}$ with $d_s(0,1) = s$. The identity map $i : (\{0,1\},d_r) \to (\{0,1\},d_{r/2})$ is an injective non-expansive map, hence a monomorphism. The map $f : (\{0,1\},d_r) \to (Q,d_Q)$ with $f(0) \coloneqq q$ and $f(1) \coloneqq q'$ is non-expansive. An extension of $f$ along $i$ is a non-expansive map $(\{0,1\},d_{r/2}) \to (Q,d_Q)$ that agrees with $f$ as a map, since $i$ is the identity map. But $f$ is not non-expansive for $d_{r/2}$, since $d_Q(q,q') = r > r/2$. Hence, $(Q,d_Q)$ is not injective.
+
 special_morphisms:
   isomorphism:
     description: bijective isometries

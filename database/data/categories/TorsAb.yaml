@@ -56,6 +56,20 @@ universal_constructions:
   products:
     description: torsion subgroup of the direct product
 
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is initial and hence projective. Conversely, let $P$ be a projective torsion abelian group, and assume that there is an element $x \in P$ with $x \neq 0$. Let $m \geq 2$ be its order. The homomorphism $\langle x \rangle \to \IQ/\IZ$ with $x \mapsto [1/m]$ is well-defined, since $[1/m]$ has order $m$. Since $\IQ/\IZ$ is divisible, it is injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>), so that this homomorphism extends to a homomorphism $f : P \to \IQ/\IZ$. The homomorphism $\IQ/\IZ \to \IQ/\IZ$, $y \mapsto m y$ is surjective, hence an epimorphism. Since $P$ is projective, there is a homomorphism $g : P \to \IQ/\IZ$ with $m g = f$. Then
+      $$[1/m] = f(x) = m g(x) = g(m x) = g(0) = 0,$$
+      a contradiction. Hence, $P$ is trivial.
+  injective objects:
+    description: divisible torsion abelian groups
+    proof: >-
+      Let $Q$ be a divisible torsion abelian group. Then $Q$ is injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). Since monomorphisms in $\TorsAb$ are injective (<a href="/category/TorsAb?proof=monomorphism">proof</a>), the fully faithful inclusion $\TorsAb \hookrightarrow \Ab$ preserves monomorphisms and hence reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $Q$ be an injective torsion abelian group, $x \in Q$, and $n \geq 1$. Let $m$ be the order of $x$. The homomorphism $\IZ/m \to \IZ/nm$ with $[1] \mapsto [n]$ is injective, hence a monomorphism, and the homomorphism $\IZ/m \to Q$ with $[1] \mapsto x$ is well-defined. Since $Q$ is injective, the latter extends to a homomorphism $g : \IZ/nm \to Q$. Then $y \coloneqq g([1])$ satisfies $n y = g([n]) = x$. Hence, $Q$ is divisible.
+
 special_morphisms:
   isomorphism:
     description: bijective group homomorphisms
