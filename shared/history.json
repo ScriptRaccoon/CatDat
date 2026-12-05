@@ -985,7 +985,7 @@
 			"id": "path_space"
 		},
 		{
-			"type": "functor",
+			"type": "category",
 			"id": "Eff"
 		}
 	],
