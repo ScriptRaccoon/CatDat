@@ -10,7 +10,7 @@ test('user can open and close a proof for a property of a category', async ({ pa
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -34,7 +34,7 @@ test('user can open a proof for a deduced satisfied property of a category and f
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -70,7 +70,7 @@ test('user can follow the proof links of a deduced property through several dedu
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -118,7 +118,7 @@ test('user can open a proof for a deduced unsatisfied property of a category', a
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -143,7 +143,7 @@ test('user can open a proof for an inherited satisfied property of a category', 
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -167,7 +167,7 @@ test('user can open a proof for an inherited unsatisfied property of a category'
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -188,7 +188,7 @@ test('user can open a proof for an undecidable property of a category', async ({
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 

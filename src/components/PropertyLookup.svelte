@@ -93,7 +93,7 @@
 
 		{#if results.length}
 			<ul class="no-bullets with-margins" aria-label="Property lookup results">
-				{#each results as { id, relation, proof, status } (id)}
+				{#each results as { id, relation, proof, is_deduced, status } (id)}
 					<li>
 						{#if proof}
 							<TextWithProof
@@ -105,6 +105,7 @@
 								)}
 								{proof}
 								proof_key={encode_property_ID(id)}
+								{is_deduced}
 								is_duplicate={true}
 							>
 								{relation}

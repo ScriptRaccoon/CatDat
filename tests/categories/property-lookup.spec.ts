@@ -116,7 +116,7 @@ test('user can open a proof from the property lookup', async ({ page }) => {
 	await results
 		.getByRole('listitem')
 		.filter({ hasText: 'is not Malcev' })
-		.getByRole('button', { name: 'Show proof' })
+		.getByRole('button', { name: 'Show generated proof', exact: true })
 		.click()
 
 	await expect(page).toHaveURL('/category/Set?proof=Malcev')
@@ -132,7 +132,7 @@ test('user can open a proof from the property lookup', async ({ page }) => {
 	await get_property_list(page, 'Unsatisfied properties', 'Deduced properties')
 		.getByRole('listitem')
 		.filter({ hasText: 'is not Malcev' })
-		.locator('button')
+		.getByRole('button', { name: 'Show generated proof', exact: true })
 		.click()
 
 	await expect(page).toHaveURL('/category/Set?proof=Malcev')

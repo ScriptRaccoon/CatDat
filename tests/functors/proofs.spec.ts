@@ -10,7 +10,7 @@ test('user can open and close a proof for a property of a functor', async ({ pag
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -34,7 +34,7 @@ test('user can open a proof for a deduced satisfied property of a functor and fo
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 
@@ -62,7 +62,7 @@ test('user can open a proof for a deduced unsatisfied property of a functor', as
 
 	await expect(claim).toBeVisible()
 
-	await claim.locator('button').click()
+	await claim.getByRole('button', { name: 'Show generated proof', exact: true }).click()
 
 	const popup = page.locator('.popup')
 

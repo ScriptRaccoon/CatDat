@@ -59,6 +59,7 @@ export type PropertyShort = Pick<PropertyDB, 'id' | 'relation'>
 
 export type PropertyLookupItem = PropertyShort & {
 	proof: string | null
+	is_deduced: boolean
 	status: AssignmentStatus
 }
 
@@ -94,12 +95,15 @@ export type UniversalConstruction = {
 	description: string
 }
 
-export type SpecialMorphism = {
+export type SpecialMorphismDB = {
 	kind: string
-	// description and proof are null when the morphisms of this type have not been determined
+	// description, proof, and is_deduced are null when the morphisms of this type have not been determined
 	description: string | null
 	proof: string | null
+	is_deduced: 0 | 1 | null
 }
+
+export type SpecialMorphism = Replace<SpecialMorphismDB, { is_deduced: boolean }>
 
 export type ImplicationDB = {
 	id: string

@@ -5,6 +5,8 @@ import type {
 	PropertyAssignmentDisplay,
 	ImplicationDB,
 	ImplicationDisplay,
+	SpecialMorphismDB,
+	SpecialMorphism,
 	StructureDetails
 } from '#lib/commons/types.ts'
 import { add_math, parse_nested_json_set, strip_math } from '#shared/utils.ts'
@@ -44,6 +46,15 @@ export function display_implication(implication: ImplicationDB): ImplicationDisp
 		assumptions: JSON.parse(implication.assumptions),
 		conclusions: JSON.parse(implication.conclusions),
 		associated_assumptions: parse_nested_json_set(implication.associated_assumptions)
+	}
+}
+
+export function display_special_morphism(morphism: SpecialMorphismDB): SpecialMorphism {
+	return {
+		kind: morphism.kind,
+		description: morphism.description,
+		proof: morphism.proof,
+		is_deduced: Boolean(morphism.is_deduced)
 	}
 }
 

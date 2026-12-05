@@ -1,10 +1,11 @@
 import type {
 	CategoryDefinition,
-	SpecialMorphism,
+	SpecialMorphismDB,
 	UniversalConstruction,
 	StructureShort
 } from '#lib/commons/types.ts'
 import { db } from '#lib/server/db.ts'
+import { display_special_morphism } from '#lib/server/transforms.ts'
 import { error } from '@sveltejs/kit'
 
 export function fetch_category(id: string) {
@@ -29,14 +30,15 @@ export function fetch_category(id: string) {
 		.all(id)
 
 	const special_morphisms = db
-		.prepare<[string], SpecialMorphism>(
-			`SELECT sm.kind, sma.description, sma.proof
+		.prepare<[string], SpecialMorphismDB>(
+			`SELECT sm.kind, sma.description, sma.proof, sma.is_deduced
 			FROM special_morphisms sm
 			LEFT JOIN special_morphism_assignments sma
 			ON sma.kind = sm.kind AND sma.category_id = ?
 			ORDER BY sm.id`
 		)
 		.all(id)
+		.map(display_special_morphism)
 
 	return {
 		type: 'category' as const,
