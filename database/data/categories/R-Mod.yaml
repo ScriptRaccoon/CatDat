@@ -56,7 +56,18 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: direct summands of free modules
+    proof: >-
+      This is well-known, see <a href="https://en.wikipedia.org/wiki/Projective_module#Direct_summands_of_free_modules">Wikipedia</a>. Here is a direct proof.
+
+      Since the epimorphisms are the surjective $R$-linear maps (<a href="/category/R-Mod?proof=epimorphism">proof</a>), the forgetful functor $U : R{-}\Mod \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free module $R^{\oplus X}$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>. Hence, every direct summand of a free module is projective.
+
+      Conversely, let $P$ be a projective module. The surjective $R$-linear map $p : R^{\oplus P} \to P$ that maps each basis element to the corresponding element of $P$ is an epimorphism. Since $P$ is projective, there is an $R$-linear map $s : P \to R^{\oplus P}$ with $p \circ s = \id_P$. Thus, $P$ is a direct summand of $R^{\oplus P}$.
+  injective objects:
+    description: modules $Q$ such that every $R$-linear map $I \to Q$ on a left ideal $I \subseteq R$ extends to $R$
+    proof: This is Baer's criterion; see <a href="https://stacks.math.columbia.edu/tag/0AVF">SP/0AVF</a>. It is stated there for commutative rings, but the proof works verbatim for left ideals of an arbitrary ring.
 
 special_morphisms:
   epimorphism:
