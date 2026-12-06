@@ -112,7 +112,15 @@ universal_constructions:
   products:
     description: direct products of the underlying vector spaces equipped with the filtration $F^n(\prod_i V_i) \coloneqq \prod_i F^n(V_i)$
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: filtered vector spaces $(V,F)$ with $F^n(V) = 0$ for all $n \in \IZ$
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \FiltVect_K \to \Vect_K$. It is faithful, and its left adjoint $\Vect_K \to \FiltVect_K$, which equips a vector space $V$ with the filtration $F^n(V) \coloneqq 0$, is fully faithful. Since the epimorphisms are the surjective filtered linear maps (<a href="/category/FiltVect?proof=epimorphism" data-allow-deduced>proof</a>), $U$ preserves epimorphisms. Since every vector space is projective in $\Vect_K$ (<a href="/category/Vect?proof=projective_objects" data-allow-deduced>proof</a>), the projective objects are the filtered vector spaces of the stated form.
+  injective objects:
+    description: filtered vector spaces $(V,F)$ with $F^n(V) = V$ for all $n \in \IZ$
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \FiltVect_K \to \Vect_K$. It is faithful, and its right adjoint $\Vect_K \to \FiltVect_K$, which equips a vector space $V$ with the filtration $F^n(V) \coloneqq V$, is fully faithful. Since the monomorphisms are the injective filtered linear maps (<a href="/category/FiltVect?proof=monomorphism" data-allow-deduced>proof</a>), $U$ preserves monomorphisms. Since every vector space is injective in $\Vect_K$ (<a href="/category/Vect?proof=injective_objects" data-allow-deduced>proof</a>), the injective objects are the filtered vector spaces of the stated form.
 
 special_morphisms:
   isomorphism:
