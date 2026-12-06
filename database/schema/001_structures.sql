@@ -30,6 +30,10 @@ CREATE TABLE structures (
 
 CREATE UNIQUE INDEX structures_lower_id_unique ON structures (lower(id));
 
+CREATE UNIQUE INDEX structures_notation_unique
+ON structures (type, notation_with_condition)
+WHERE type IN ('category', 'symmetric_monoidal_category');
+
 CREATE INDEX idx_structures_by_type ON structures (type);
 
 CREATE INDEX idx_structures_by_parent ON structures (parent_structure_id, type);
