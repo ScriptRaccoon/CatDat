@@ -119,6 +119,8 @@ universal_constructions:
   products:
     description: component-wise defined cartesian product
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: >-

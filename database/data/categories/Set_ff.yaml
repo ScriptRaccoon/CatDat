@@ -93,6 +93,8 @@ universal_constructions:
   coproducts:
     description: '[finite case] disjoint union'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective maps

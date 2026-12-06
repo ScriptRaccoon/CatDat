@@ -104,6 +104,8 @@ universal_constructions:
   products:
     description: '[finite case] disjoint unions (!)'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: permutation matrices

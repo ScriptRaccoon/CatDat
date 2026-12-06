@@ -44,4 +44,6 @@ universal_constructions:
   terminal object:
     description: the zero sequence $0 \to 0 \to \cdots$
 
+special_objects: {}
+
 special_morphisms: {}

@@ -60,6 +60,8 @@ universal_constructions:
   products:
     description: greatest common divisor
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: 'the identities $(a,a) : a \to a$ and the isomorphisms $(a,-a) : a \to -a$ for $a \in \IZ$'

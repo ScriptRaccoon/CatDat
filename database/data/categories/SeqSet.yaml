@@ -51,6 +51,8 @@ universal_constructions:
   products:
     description: component-wise defined direct product
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is bijective

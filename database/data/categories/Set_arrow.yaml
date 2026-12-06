@@ -63,6 +63,8 @@ universal_constructions:
   products:
     description: component-wise defined cartesian product, equipped with the product function
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: pairs $(\ell, r)$ where $\ell$ and $r$ are both bijections

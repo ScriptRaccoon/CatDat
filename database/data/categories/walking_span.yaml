@@ -50,4 +50,6 @@ universal_constructions:
   products:
     description: '[binary case] $1 \times 2 = 0$, $x \times x = x$, $0 \times x = 0$'
 
+special_objects: {}
+
 special_morphisms: {}

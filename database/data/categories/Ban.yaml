@@ -184,6 +184,8 @@ universal_constructions:
   products:
     description: 'The product of a family of Banach spaces $(X_i,|{-}|)_{i \in I}$ is the subspace $\bigl\{x \in \prod_{i \in I} X_i : \sup_{i \in I} |x_i| < \infty\bigr\}$ of their vector space product equipped with the $\sup$-norm $|x|_\infty \coloneqq \sup_{i \in I} |x_i|$.'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective linear isometries

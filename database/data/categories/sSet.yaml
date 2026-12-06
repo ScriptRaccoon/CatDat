@@ -51,6 +51,8 @@ universal_constructions:
   products:
     description: pointwise defined direct product
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: natural isomorphisms

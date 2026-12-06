@@ -116,6 +116,8 @@ universal_constructions:
   products:
     description: '[finite case] direct products with pointwise operations'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective homomorphisms

@@ -107,6 +107,8 @@ universal_constructions:
   products:
     description: pointwise defined direct products
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms that are pointwise bijective

@@ -111,6 +111,8 @@ universal_constructions:
   products:
     description: '[non-empty case] The product of a <i>non-empty</i> family $(X_i,R_i)_{i \in I}$ in $\Bin_{\symm,\irr}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective maps that preserve and reflect the relation

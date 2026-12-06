@@ -140,6 +140,8 @@ universal_constructions:
   products:
     description: '[finite case] direct product'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: homeomorphisms
