@@ -142,6 +142,8 @@ universal_constructions:
   coproducts:
     description: 'For a family $(G_i,X_i)_{i \in I}$, let $G \coloneqq \coprod_{i \in I} G_i$ be the free product. The coproduct is $(G, \coprod_{i \in I} G \times_{G_i} X_i)$, where $G \times_{G_i} X_i$ is the quotient of $G \times X_i$ by the action $h \cdot (g,x) \coloneqq (g h^{-1}, h \cdot x)$ of $G_i$, and $G$ acts by left multiplication on the first component.'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms $(\varphi,f)$ such that $\varphi$ and $f$ are bijective

@@ -59,6 +59,8 @@ universal_constructions:
   coproducts:
     description: supremum
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: only the identities

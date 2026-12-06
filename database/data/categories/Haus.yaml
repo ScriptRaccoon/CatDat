@@ -108,6 +108,8 @@ universal_constructions:
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a>
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: homeomorphisms

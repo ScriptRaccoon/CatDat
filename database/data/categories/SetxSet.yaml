@@ -55,6 +55,8 @@ universal_constructions:
   products:
     description: component-wise direct product
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: pairs of bijective maps

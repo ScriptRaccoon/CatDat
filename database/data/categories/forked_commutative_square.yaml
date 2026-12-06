@@ -74,6 +74,8 @@ universal_constructions:
   initial object:
     description: $A$
 
+special_objects: {}
+
 special_morphisms:
   epimorphism:
     description: all morphisms except for the three non-identity morphisms with codomain $D$, namely $g$, $m$, and the diagonal $g \circ e$

@@ -85,6 +85,8 @@ universal_constructions:
   products:
     description: direct products with the evident partial order
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective functions that are order-preserving and order-reflecting

@@ -310,6 +310,8 @@ universal_constructions:
   products:
     description: '[finite case] component-wise defined direct product'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: morphisms $f = (f_n)_{n \geq 0}$ for which every $f_n$ is bijective

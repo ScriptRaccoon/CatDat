@@ -143,6 +143,8 @@ universal_constructions:
   terminal object:
     description: singleton ordered set
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective order-preserving maps

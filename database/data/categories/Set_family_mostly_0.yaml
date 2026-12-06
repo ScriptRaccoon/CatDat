@@ -90,6 +90,8 @@ universal_constructions:
   products:
     description: '[non-empty case] pointwise direct products'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: families of bijective maps

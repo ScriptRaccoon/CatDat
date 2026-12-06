@@ -71,6 +71,8 @@ universal_constructions:
   terminal object:
     description: $[0]$
 
+special_objects: {}
+
 special_morphisms:
   monomorphism:
     description: the identities and $i$, $j$

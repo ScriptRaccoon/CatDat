@@ -80,4 +80,6 @@ universal_constructions:
   products:
     description: direct products with pointwise operations
 
+special_objects: {}
+
 special_morphisms: {}

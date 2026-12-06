@@ -30,4 +30,6 @@ universal_constructions:
   terminal object:
     description: the zero complex
 
+special_objects: {}
+
 special_morphisms: {}

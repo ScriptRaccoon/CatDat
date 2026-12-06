@@ -75,6 +75,8 @@ universal_constructions:
   products:
     description: the greatest common divisor
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: 'the identities $(a,a) : a \to a$ and the isomorphisms $(a,-a) : a \to -a$ for $a \in \IZ$'

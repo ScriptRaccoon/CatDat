@@ -168,6 +168,8 @@ universal_constructions:
   coproducts:
     description: objectwise defined disjoint union of presheaves
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: natural isomorphisms

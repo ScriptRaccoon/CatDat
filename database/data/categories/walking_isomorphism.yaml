@@ -42,4 +42,6 @@ universal_constructions:
   products:
     description: $0 \times 0 = 0$
 
+special_objects: {}
+
 special_morphisms: {}

@@ -178,6 +178,8 @@ universal_constructions:
   products:
     description: 'The product of a family of normed vector spaces $(V_i)_{i \in I}$ is the subspace $\bigl\{v \in \prod_{i \in I} V_i : \sup_{i \in I} |v_i| < \infty\bigr\}$ of the product of the underlying vector spaces equipped with the norm $|v| \coloneqq \sup_{i \in I} |v_i|$.'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective linear isometries

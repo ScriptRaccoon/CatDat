@@ -85,6 +85,8 @@ universal_constructions:
   products:
     description: disjoint union (!)
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective functions
