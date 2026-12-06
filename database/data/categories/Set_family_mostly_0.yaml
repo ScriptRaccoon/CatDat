@@ -3,7 +3,7 @@ name: category of large families of sets which are mostly empty
 notation: $\Set^{(I)}_0$
 objects: 'families of sets $X = (X_i)_{i \in I}$ such that $\supp(X) \coloneqq \{i \in I : X_i \neq \varnothing\}$ is essentially small (i.e., isomorphic to a set), where $I$ is a fixed collection that is not essentially small'
 morphisms: families of maps
-description: We have added this category solely as an example of a locally cartesian closed category without a generating collection. It is a full subcategory of the product category <a href="/category/Set_family">$\Set^I$</a>. Most properties are immediately inherited from $\Set$, but there is no terminal object. There are also many differences between this category and its variant <a href="/category/Set_family_mostly_1">$\Set^{(I)}_1$</a>.
+description: We have added this category solely as an example of a locally cartesian closed category without a generating collection. It is a full subcategory of the product category <a href="/category/Set_family">$\Set^I$</a>, and it can also be seen as the <a href="https://ncatlab.org/nlab/show/small+presheaf">free cocompletion</a> of the large discrete category $I_{\disc}$. Most properties are immediately inherited from $\Set$, but there is no terminal object. There are also many differences between this category and its variant <a href="/category/Set_family_mostly_1">$\Set^{(I)}_1$</a>.
 nlab_link: null
 
 tags:
@@ -16,6 +16,8 @@ related:
   - Ab_family
   - Vect_family_mostly_0
   - Set_family_mostly_1
+  - Z
+  - cocompletion-discrete-pair-join
 
 satisfied_properties:
   - property: locally essentially small
