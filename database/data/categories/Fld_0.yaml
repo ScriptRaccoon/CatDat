@@ -74,6 +74,8 @@ universal_constructions:
   initial object:
     description: $\IQ$
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective field homomorphisms

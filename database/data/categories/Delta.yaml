@@ -91,6 +91,8 @@ universal_constructions:
   terminal object:
     description: $[0]$
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective order-preserving maps

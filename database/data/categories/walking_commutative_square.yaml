@@ -52,4 +52,6 @@ universal_constructions:
   products:
     description: $b \times c = a$, $x \times x = x$, $a \times x = a$, $d \times x = x$
 
+special_objects: {}
+
 special_morphisms: {}

@@ -73,6 +73,8 @@ universal_constructions:
   products:
     description: direct products
 
+special_objects: {}
+
 special_morphisms:
   epimorphism:
     description: surjective morphisms

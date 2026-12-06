@@ -88,6 +88,8 @@ universal_constructions:
   products:
     description: '[non-empty, finite case] direct products'
 
+special_objects: {}
+
 special_morphisms:
   isomorphism:
     description: bijective maps

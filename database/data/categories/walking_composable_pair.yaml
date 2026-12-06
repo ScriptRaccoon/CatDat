@@ -48,4 +48,6 @@ universal_constructions:
   products:
     description: infimum taken in $\{0 < 1 < 2\}$
 
+special_objects: {}
+
 special_morphisms: {}
