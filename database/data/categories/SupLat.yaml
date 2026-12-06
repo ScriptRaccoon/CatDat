@@ -79,7 +79,9 @@ unsatisfied_properties:
       $$\textstyle p : (P(X),\subseteq) \to (X,\leq),\, S \mapsto \bigvee S$$
       is surjective, hence an epimorphism. Assume that it has a section $s : (X,\leq) \to (P(X),\subseteq)$. The equation $p \circ s = \id_X$ means that $\bigvee s(y) = y$ for all $y \in X$. In particular, every $x \in s(y)$ satisfies $x \leq y$. Since $s$ preserves suprema and $c \leq a \vee b$, we have $s(c) \subseteq s(a \vee b) = s(a) \cup s(b)$. Let $x \in s(c)$. Then $x \leq c$. Since also $x \in s(a)$ or $x \in s(b)$, we have $x \leq a$ or $x \leq b$. It follows that $x = \bot$. This shows $s(c) \subseteq \{\bot\}$. Hence, $c = \bigvee s(c) = \bot$, a contradiction.
 
-      <strong>Remark.</strong> For every suplattice $(X,\leq)$, the morphism $p$ is the canonical epimorphism from the free suplattice on the set $X$, i.e. the structure map of $X$ as an algebra of the power set monad. It splits if and only if $(X,\leq)$ is projective. Thus, the proof shows that the suplattice above is not projective.
+      <strong>Remark.</strong> The <a href="/category/SupLat?proof=projective_objects">classification</a> of projective objects gives another proof: $(X,\leq)$ is not distributive, since
+      $$a \wedge (b \vee c) = a \wedge \top = a \neq \bot = \bot \vee \bot = (a \wedge b) \vee (a \wedge c).$$
+      Hence, $(X,\leq)$ is not completely distributive, hence not projective. If $p$ had a section, then $(X,\leq)$ would be a retract of $(P(X),\subseteq)$, hence projective.
 
   - property: normal
     proof: 'The kernel of a morphism $f : (X,\leq) \to (Y,\leq)$ is the inclusion of the subset $\{x \in X : f(x) = \bot\}$, which is downward closed. But the image of the diagonal monomorphism $\{0 < 1\} \to \{0 < 1\}^2$ is $\{(0,0),(1,1)\}$, which is not downward closed. Hence, it is not a kernel.'
@@ -114,7 +116,46 @@ universal_constructions:
   products:
     description: direct products with the pointwise order
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: completely distributive lattices
+    proof: >-
+      Recall that a complete lattice $(X,\leq)$ is <i>completely distributive</i> if, for every family of elements $x_{i,j} \in X$ indexed by $i \in I$ and $j \in J_i$, we have
+      $$\textstyle \bigwedge_{i \in I} \bigvee_{j \in J_i} x_{i,j} = \bigvee_{f \in \prod_{i \in I} J_i} \bigwedge_{i \in I} x_{i,f(i)},$$
+      and the dual equation holds, with $\bigwedge$ and $\bigvee$ interchanged. By <a href="https://doi.org/10.1090/S0002-9939-1952-0052392-3">Raney</a>, Theorem 1, the first equation for all families already implies the second one. In the first equation, the inequality $\geq$ holds in every complete lattice. Every power set $(P(A),\subseteq)$ is completely distributive.
+
+      We show that the projective suplattices are the retracts of power sets (Claim 1), and that these are the completely distributive suplattices (Claims 2 to 4).
+
+      <strong>Claim 1.</strong> A suplattice is projective if and only if it is a retract of a power set $(P(A),\subseteq)$.
+
+      First, we show that every retract of a power set is projective. The forgetful functor $U : \SupLat \to \Set$ has the left adjoint $\Set \to \SupLat$, $A \mapsto (P(A),\subseteq)$, since a supremum-preserving map $P(A) \to X$ is determined by its values on the singletons, which can be arbitrary. Since the epimorphisms are the surjective supremum-preserving maps (<a href="/category/SupLat?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set $A$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $(P(A),\subseteq)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, and so are its retracts.
+
+      Conversely, let $(X,\leq)$ be a projective suplattice. The morphism $p : (P(X),\subseteq) \to (X,\leq)$, $S \mapsto \bigvee S$ is surjective, hence an epimorphism. Since $(X,\leq)$ is projective, there is a morphism $s : (X,\leq) \to (P(X),\subseteq)$ with $p \circ s = \id_X$. Thus, $(X,\leq)$ is a retract of $(P(X),\subseteq)$. This proves Claim 1.
+
+      For a suplattice $(X,\leq)$, let $D(X) \subseteq P(X)$ be the set of down-sets of $X$. Since $D(X)$ is closed under unions and intersections, $(D(X),\subseteq)$ is a suplattice. The map $\vartheta_X : (D(X),\subseteq) \to (X,\leq)$, $M \mapsto \bigvee M$ preserves suprema.
+
+      <strong>Claim 2.</strong> A suplattice $(X,\leq)$ is completely distributive if and only if $\vartheta_X$ has a left adjoint.
+
+      A map between complete lattices has a left adjoint if and only if it preserves infima. By <a href="https://doi.org/10.1090/S0002-9939-1952-0052392-3">Raney</a>, Lemma 5, $\vartheta_X$ preserves infima if and only if $(X,\leq)$ satisfies the first equation, i.e. if and only if $(X,\leq)$ is completely distributive. This proves Claim 2.
+
+      <strong>Claim 3.</strong> Every retract of a completely distributive suplattice $(Y,\leq)$ is completely distributive.
+
+      Let $s : (X,\leq) \to (Y,\leq)$ and $p : (Y,\leq) \to (X,\leq)$ be morphisms with $p \circ s = \id_X$. By Claim 2, $\vartheta_Y$ has a left adjoint $\lambda_Y : (Y,\leq) \to (D(Y),\subseteq)$. For $x \in X$, let $\lambda_X(x) \in D(X)$ be the down-closure of $p_*(\lambda_Y(s(x))) \subseteq X$. For every $M \in D(X)$, the preimage $p^*(M)$ is a down-set of $Y$, and we have
+      $$\begin{align*}
+      \lambda_X(x) \subseteq M & \iff \lambda_Y(s(x)) \subseteq p^*(M) \\
+      & \iff s(x) \leq \textstyle\bigvee p^*(M).
+      \end{align*}$$
+      If $s(x) \leq \bigvee p^*(M)$, then $x = p(s(x)) \leq \bigvee p_*(p^*(M)) \leq \bigvee M$. Conversely, if $x \leq \bigvee M$, then $s(x) \leq \bigvee s_*(M) \leq \bigvee p^*(M)$, since $s_*(M) \subseteq p^*(M)$ by $p \circ s = \id_X$. Hence, $\lambda_X$ is left adjoint to $\vartheta_X$, and $(X,\leq)$ is completely distributive by Claim 2. This proves Claim 3.
+
+      <strong>Claim 4.</strong> Every completely distributive suplattice $(X,\leq)$ is a retract of $(P(X),\subseteq)$.
+
+      By Claim 2, $\vartheta_X$ has a left adjoint $\lambda_X : (X,\leq) \to (D(X),\subseteq)$, which preserves suprema. Since $\vartheta_X \circ \lambda_X \circ \vartheta_X = \vartheta_X$ holds for every adjunction between partially ordered sets (see <a href="https://en.wikipedia.org/wiki/Galois_connection#Properties">Wikipedia</a>) and $\vartheta_X$ is surjective, we get $\vartheta_X \circ \lambda_X = \id_X$. Thus, $(X,\leq)$ is a retract of $(D(X),\subseteq)$ in $\SupLat$. Moreover, the down-closure $P(X) \to D(X)$ and the inclusion $D(X) \hookrightarrow P(X)$ preserve unions, and their composite $D(X) \to P(X) \to D(X)$ is the identity. Hence, $(X,\leq)$ is a retract of $(P(X),\subseteq)$. This proves Claim 4.
+
+      Finally, since every power set is completely distributive, every retract of a power set is completely distributive by Claim 3. Conversely, every completely distributive suplattice is a retract of a power set by Claim 4. With Claim 1, the projective suplattices are exactly the completely distributive suplattices.
+  injective objects:
+    description: completely distributive lattices
+    proof: >-
+      Consider the isomorphism $\SupLat \to \SupLat^{\op}$ that maps $(X,\leq)$ to $(X,\geq)$ (<a href="/category/SupLat?proof=self-dual">proof</a>). A suplattice $(X,\leq)$ is injective in $\SupLat$ if and only if $(X,\geq)$ is injective in $\SupLat^{\op}$, i.e. projective in $\SupLat$. By the <a href="/category/SupLat?proof=projective_objects">classification</a> of projective objects, this means that $(X,\geq)$ is completely distributive. Since the definition of complete distributivity is self-dual, this means that $(X,\leq)$ is completely distributive.
 
 special_morphisms:
   isomorphism:
