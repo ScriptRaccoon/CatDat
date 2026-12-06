@@ -68,6 +68,7 @@ export const structure_yaml_schema = v.pipe(
 		name: v.string(),
 		notation: v.string(),
 		alternative_notation: v.optional(v.string()),
+		condition: v.optional(v.string()),
 		description: v.string(),
 		nlab_link: v.nullable(v.string()),
 		keywords: v.optional(distinct_strings_schema),

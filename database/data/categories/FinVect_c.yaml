@@ -1,6 +1,7 @@
 id: FinVect_c
 name: category of finite-dimensional vector spaces [countable field]
 notation: $\FinVect_K$
+condition: $K$ countably infinite
 objects: finite-dimensional vector spaces over a countably infinite field $K$
 morphisms: linear maps
 description: This is the special case of <a href="/category/FinVect">$\FinVect_K$</a> where $K$ is a countably infinite field (e.g. $K = \IQ$). We use this assumption in order to determine all properties of this category.

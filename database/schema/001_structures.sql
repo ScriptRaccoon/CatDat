@@ -14,6 +14,10 @@ CREATE TABLE structures (
     name TEXT NOT NULL UNIQUE,
     notation TEXT NOT NULL,
     alternative_notation TEXT,
+    condition TEXT,
+    notation_with_condition TEXT GENERATED ALWAYS AS (
+        notation || coalesce(' (' || condition || ')', '')
+    ) VIRTUAL,
     description TEXT NOT NULL,
     nlab_link TEXT CHECK (nlab_link IS NULL OR nlab_link like 'https://%'),
     dual_structure_id TEXT,

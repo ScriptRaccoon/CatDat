@@ -1,6 +1,7 @@
 id: R-Mod_tensor_naf
 name: symmetric monoidal category of modules over a non-absolutely flat commutative ring
 notation: $(R{-}\Mod,\otimes,R)$
+condition: $R$ not absolutely flat
 associated:
   underlying_category: R-Mod
 description: This is the special case of <a href="/symmetric_monoidal_category/R-Mod_tensor">$(R{-}\Mod,\otimes,R)$</a> where $R$ is a commutative ring that is not <a href="https://en.wikipedia.org/wiki/Von_Neumann_regular_ring">absolutely flat</a>.
