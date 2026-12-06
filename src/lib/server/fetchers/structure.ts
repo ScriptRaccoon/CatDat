@@ -23,14 +23,16 @@ export function fetch_structure(type: StructureType, id: string): StructureDetai
                 s.name,
                 s.notation,
 				s.alternative_notation,
+				s.condition,
+				s.notation_with_condition,
                 s.description,
                 s.nlab_link,
                 s.dual_structure_id,
                 ds.name AS dual_structure_name,
-                ds.notation AS dual_structure_notation,
+                ds.notation_with_condition AS dual_structure_notation,
 				s.parent_structure_id,
 				ps.name AS parent_name,
-				ps.notation AS parent_notation
+				ps.notation_with_condition AS parent_notation
             FROM structures s
             LEFT JOIN structures ds ON ds.id = s.dual_structure_id
 			LEFT JOIN structures ps ON ps.id = s.parent_structure_id
@@ -62,7 +64,7 @@ export function fetch_structure(type: StructureType, id: string): StructureDetai
 			`SELECT
                 s.id,
                 s.name,
-                s.notation
+                s.notation_with_condition AS notation
             FROM related_structures r
             INNER JOIN structures s ON s.id = r.related_structure_id
             WHERE r.structure_id = ?
@@ -95,7 +97,7 @@ export function fetch_structure(type: StructureType, id: string): StructureDetai
 
 	const children = db
 		.prepare<[string], RelatedStructure>(
-			`SELECT s.id, s.name, s.notation
+			`SELECT s.id, s.name, s.notation_with_condition AS notation
 			FROM structures s WHERE s.parent_structure_id = ?`
 		)
 		.all(id)

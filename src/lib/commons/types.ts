@@ -27,6 +27,8 @@ export type StructureDisplay = {
 	name: string
 	notation: string
 	alternative_notation: string | null
+	condition: string | null
+	notation_with_condition: string
 	description: string
 	nlab_link: string | null
 	dual_structure_id: string | null

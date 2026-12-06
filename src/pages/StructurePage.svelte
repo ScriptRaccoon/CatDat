@@ -122,7 +122,7 @@
 
 <PropertyAssignmentList
 	{type}
-	notation={structure.notation}
+	notation={structure.notation_with_condition}
 	parent_id={structure.parent_structure_id}
 	{satisfied_properties}
 	{unsatisfied_properties}

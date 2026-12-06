@@ -67,6 +67,11 @@ export function adjust_functor_notation(functor: StructureDetails) {
 		`${strip_math(functor.structure.notation)}: ${strip_math(domain.notation)} \\to ${strip_math(codomain.notation)}`
 	)
 
+	const { notation, condition } = functor.structure
+	functor.structure.notation_with_condition = condition
+		? `${notation} (${condition})`
+		: notation
+
 	if (functor.structure.alternative_notation) {
 		functor.structure.alternative_notation = add_math(
 			`${strip_math(functor.structure.alternative_notation)}: ${strip_math(domain.notation)} \\to ${strip_math(codomain.notation)}`
