@@ -50,7 +50,7 @@
 							<TextWithProof
 								claim="{capitalize(
 									get_special_morphism_plural(morphism.kind)
-								)} in {data.structure.notation}"
+								)} in {data.structure.notation_with_condition}"
 								proof={morphism.proof}
 								proof_key={encode_property_ID(morphism.kind)}
 								is_deduced={morphism.is_deduced}

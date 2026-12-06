@@ -22,7 +22,7 @@ export function fetch_comparison_result(
 
 	const unsorted_structures = db
 		.prepare<string[], { id: string; name: string; notation: string }>(
-			`SELECT id, name, notation 
+			`SELECT id, name, notation_with_condition AS notation
 			FROM structures
 			WHERE type = ?
 			AND id in ${to_placeholders(compared_ids)}`
