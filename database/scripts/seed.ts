@@ -165,10 +165,10 @@ function seed_structures(type: StructureType) {
 
 	const structure_insert = db.prepare(
 		`INSERT INTO structures (
-			id, type, name, notation, alternative_notation, description,
-			nlab_link, dual_structure_id, parent_structure_id
+			id, type, name, notation, alternative_notation, condition,
+			description, nlab_link, dual_structure_id, parent_structure_id
 		)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 	)
 
 	const tag_insert = db.prepare(
@@ -212,6 +212,7 @@ function seed_structures(type: StructureType) {
 			structure.name,
 			structure.notation,
 			structure.alternative_notation || null,
+			structure.condition || null,
 			structure.description,
 			structure.nlab_link,
 			structure.dual || null,

@@ -21,6 +21,7 @@ const UPDATE_LABELS = [
 	'structure names',
 	'structure notations',
 	'structure alternative notations',
+	'structure conditions',
 	'structure descriptions',
 	'structure nLab links',
 	'structure comments',
@@ -132,11 +133,12 @@ function update_structure(
 				name: string
 				notation: string
 				alternative_notation: string | null
+				condition: string | null
 				description: string
 				nlab_link: string | null
 			}
 		>(
-			`SELECT name, notation, alternative_notation, description, nlab_link
+			`SELECT name, notation, alternative_notation, condition, description, nlab_link
 			FROM structures WHERE id = ?`
 		)
 		.get(structure.id)
@@ -153,6 +155,7 @@ function update_structure(
 			structure.alternative_notation || null,
 			'structure alternative notations'
 		],
+		['condition', structure.condition || null, 'structure conditions'],
 		['description', structure.description, 'structure descriptions'],
 		['nlab_link', structure.nlab_link, 'structure nLab links']
 	]

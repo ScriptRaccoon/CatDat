@@ -1,6 +1,7 @@
 id: BG_c
 name: delooping of an infinite countable group
 notation: $BG$
+condition: $G$ countably infinite
 objects: a single object $*$
 morphisms: the elements of an infinite countable group $G$
 description: This is the special case of <a href="/category/BG">$BG$</a> where $G$ is an infinite countable group (such as $G = \IZ$).
