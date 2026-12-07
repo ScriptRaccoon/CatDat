@@ -9,7 +9,6 @@ dual: all monomorphisms split
 invariant_under_equivalences: true
 
 keywords:
-  - split epimorphism
   - axiom of choice
 
 related:

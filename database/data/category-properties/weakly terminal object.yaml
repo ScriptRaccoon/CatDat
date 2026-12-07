@@ -5,9 +5,6 @@ nlab_link: https://ncatlab.org/nlab/show/weak+limit
 dual: weakly initial object
 invariant_under_equivalences: true
 
-keywords:
-  - weak terminal object
-
 related:
   - terminal object
   - discretely filtered
