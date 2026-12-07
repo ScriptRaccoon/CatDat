@@ -14,6 +14,7 @@ description: >-
 nlab_link: null
 keywords:
   - reflexive directed graphs
+  - digraphs
 
 tags:
   - graph theory
