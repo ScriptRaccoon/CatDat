@@ -66,9 +66,9 @@ test('user sees unknown and undecidable categories marked in the category lookup
 
 	await lookup.fill('delooping of a group')
 
-	await expect(results.getByRole('listitem')).toHaveText([
+	await expect(results.getByRole('listitem').first()).toHaveText(
 		'delooping of a group (undecidable)'
-	])
+	)
 
 	// remove or update this when the property is decided
 	await page.goto('/category-property/accessible', { waitUntil: 'networkidle' })

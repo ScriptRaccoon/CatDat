@@ -42,12 +42,17 @@ test('user can navigate to a functor property', async ({ page }) => {
 test('user can search for a functor property by its keyword', async ({ page }) => {
 	await page.goto('/functor-properties', { waitUntil: 'networkidle' })
 
-	await page.getByRole('searchbox', { name: 'search filter' }).fill('tripleable')
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'properties', exact: true })
 
-	await expect(page.getByRole('link', { name: 'monadic', exact: true })).toBeVisible()
+	await search.fill('tripleable')
 
 	await expect(
-		page.getByRole('link', { name: 'faithful', exact: true })
+		results.getByRole('link', { name: 'monadic', exact: true })
+	).toBeVisible()
+
+	await expect(
+		results.getByRole('link', { name: 'faithful', exact: true })
 	).not.toBeVisible()
 })
 

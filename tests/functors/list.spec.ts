@@ -40,43 +40,49 @@ test('user can navigate to a functor', async ({ page }) => {
 test('user can search for a functor by its name', async ({ page }) => {
 	await page.goto('/functor-list', { waitUntil: 'networkidle' })
 
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'functors', exact: true })
+
 	const irrelevant_names = [
 		'abelianization functor for groups',
 		'fundamental group functor'
 	]
 
 	for (const name of irrelevant_names) {
-		await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
+		await expect(results.getByRole('link', { name, exact: true })).toBeVisible()
 	}
 
-	await page.getByRole('searchbox', { name: 'search filter' }).fill('power set')
+	await search.fill('power set')
 
 	await expect(
-		page.getByRole('link', {
+		results.getByRole('link', {
 			name: 'covariant power set functor',
 			exact: true
 		})
 	).toBeVisible()
 
 	for (const name of irrelevant_names) {
-		await expect(page.getByRole('link', { name, exact: true })).not.toBeVisible()
+		await expect(results.getByRole('link', { name, exact: true })).not.toBeVisible()
 	}
 })
 
 test('user can search for a functor by its keyword', async ({ page }) => {
 	await page.goto('/functor-list', { waitUntil: 'networkidle' })
 
-	await page.getByRole('searchbox', { name: 'search filter' }).fill('group completion')
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'functors', exact: true })
+
+	await search.fill('group completion')
 
 	await expect(
-		page.getByRole('link', {
+		results.getByRole('link', {
 			name: 'enveloping group functor',
 			exact: true
 		})
 	).toBeVisible()
 
 	await expect(
-		page.getByRole('link', {
+		results.getByRole('link', {
 			name: 'abelianization functor for groups',
 			exact: true
 		})

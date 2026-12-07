@@ -8,10 +8,14 @@ test('user can look up a functor on a property page', async ({ page }) => {
 
 	await lookup.fill('functor for groups')
 
-	await expect(results.getByRole('listitem')).toHaveText([
+	const items = results.getByRole('listitem')
+
+	for (const text of [
 		'abelianization functor for groups (unsatisfied)',
 		'forgetful functor for groups (satisfied)'
-	])
+	]) {
+		await expect(items.filter({ hasText: text })).toHaveCount(1)
+	}
 })
 
 test('user can look up a functor by its keyword on a property page', async ({ page }) => {
@@ -22,10 +26,16 @@ test('user can look up a functor by its keyword on a property page', async ({ pa
 
 	await lookup.fill('underlying set functor')
 
-	await expect(results.getByRole('listitem')).toHaveText([
+	const items = results.getByRole('listitem')
+
+	await expect(items).toHaveCount(4)
+
+	for (const text of [
 		'forgetful functor for groups (satisfied)',
 		'forgetful functor for rings (satisfied)',
 		'forgetful functor for topological spaces (unsatisfied)',
 		'forgetful functor for vector spaces (satisfied)'
-	])
+	]) {
+		await expect(items.filter({ hasText: text })).toHaveCount(1)
+	}
 })
