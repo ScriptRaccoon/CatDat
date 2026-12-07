@@ -16,6 +16,7 @@ description: >-
 nlab_link: null
 keywords:
   - loopless directed graphs
+  - digraphs
 
 tags:
   - graph theory
