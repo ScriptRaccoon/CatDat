@@ -42,14 +42,17 @@ test('user can navigate to a category property', async ({ page }) => {
 test('user can search for a category property by its keyword', async ({ page }) => {
 	await page.goto('/category-properties', { waitUntil: 'networkidle' })
 
-	await page.getByRole('searchbox', { name: 'search filter' }).fill('aleph1-accessible')
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'properties', exact: true })
+
+	await search.fill('aleph1-accessible')
 
 	await expect(
-		page.getByRole('link', { name: 'ℵ₁-accessible', exact: true })
+		results.getByRole('link', { name: 'ℵ₁-accessible', exact: true })
 	).toBeVisible()
 
 	await expect(
-		page.getByRole('link', { name: 'accessible', exact: true })
+		results.getByRole('link', { name: 'accessible', exact: true })
 	).not.toBeVisible()
 })
 
@@ -58,19 +61,58 @@ test('user can search for a category property by a keyword of its dual', async (
 }) => {
 	await page.goto('/category-properties', { waitUntil: 'networkidle' })
 
-	await page.getByRole('searchbox', { name: 'search filter' }).fill('inverse limits')
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'properties', exact: true })
+
+	await search.fill('inverse limits')
 
 	await expect(
-		page.getByRole('link', { name: 'directed colimits', exact: true })
+		results.getByRole('link', { name: 'directed colimits', exact: true })
 	).toBeVisible()
 
 	await expect(
-		page.getByRole('link', { name: 'directed limits', exact: true })
+		results.getByRole('link', { name: 'directed limits', exact: true })
 	).toBeVisible()
 
 	await expect(
-		page.getByRole('link', { name: 'inverse', exact: true })
+		results.getByRole('link', { name: 'inverse', exact: true })
 	).not.toBeVisible()
+})
+
+test('user sees the best matching category property first', async ({ page }) => {
+	await page.goto('/category-properties', { waitUntil: 'networkidle' })
+
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'properties', exact: true })
+
+	await search.fill('coproducts')
+
+	const first_item = results.getByRole('listitem').first()
+
+	// the dual "coproducts" matches exactly
+	await expect(first_item.getByRole('link')).toHaveText(['products', 'coproducts'])
+})
+
+test('user can search for a category property with a spelling variant', async ({
+	page
+}) => {
+	await page.goto('/category-properties', { waitUntil: 'networkidle' })
+
+	const search = page.getByRole('searchbox', { name: 'search filter' })
+	const results = page.getByRole('list', { name: 'properties', exact: true })
+
+	// cspell:disable-next-line
+	await search.fill('equalisers')
+
+	await expect(
+		results.getByRole('link', { name: 'equalizers', exact: true })
+	).toBeVisible()
+
+	await search.fill('Barr exact')
+
+	await expect(
+		results.getByRole('link', { name: 'Barr-exact', exact: true })
+	).toBeVisible()
 })
 
 test("user can navigate to properties tagged with 'colimits' from the property list page", async ({

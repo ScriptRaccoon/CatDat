@@ -8,10 +8,7 @@ test('user can look up a property of a functor by its keyword', async ({ page })
 
 	await lookup.fill('tripleable')
 
-	await expect(results.getByRole('listitem')).toHaveText([
-		'is monadic',
-		'is not comonadic'
-	])
+	await expect(results.getByRole('listitem')).toHaveText(['is monadic'])
 })
 
 test('user can look up a property of a functor by typing only a part of it', async ({

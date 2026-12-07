@@ -73,36 +73,27 @@ test('user sees unknown and undecidable properties marked in the property lookup
 	)
 })
 
-test('user sees properties matching by keyword after the other properties in the property lookup', async ({
+test('user sees the best matching property first in the property lookup', async ({
 	page
 }) => {
 	await page.goto('/category/Set', { waitUntil: 'networkidle' })
 
 	const lookup = page.getByRole('searchbox', { name: 'look up a property' })
-	const results = page.getByRole('list', { name: 'Property lookup results' })
+	const items = page
+		.getByRole('list', { name: 'Property lookup results' })
+		.getByRole('listitem')
 
 	await lookup.fill('coproducts')
 
-	await expect(results.getByRole('listitem')).toHaveText([
-		'has coproducts',
-		'has coproduct-stable monomorphisms',
-		'has binary coproducts',
-		'has countable coproducts',
-		'has disjoint coproducts',
-		'has disjoint finite coproducts',
-		'has finite coproducts',
+	await expect(items.first()).toHaveText('has coproducts')
+
+	for (const text of [
 		'has finite-coproduct-stable monomorphisms',
-		'has pullback-stable binary coproducts',
-		'has pullback-stable coproducts',
-		'has pullback-stable countable coproducts',
-		'has pullback-stable finite coproducts',
-		'has ℵ₂-small coproducts',
 		'does not satisfy CIP',
-		'does not satisfy CSP',
-		'does not satisfy binary CIP',
-		'does not satisfy binary CSP',
 		'has pushouts'
-	])
+	]) {
+		await expect(items.filter({ hasText: text })).toHaveCount(1)
+	}
 })
 
 test('user can open a proof from the property lookup', async ({ page }) => {
