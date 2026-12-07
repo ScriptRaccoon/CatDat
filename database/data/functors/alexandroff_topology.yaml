@@ -10,7 +10,6 @@ description: >-
   This functor maps a preordered set $(X,\leq)$ to the topological space $A(X,\leq) \coloneqq (X,\T)$, where $\T$ consists of the upward-closed subsets, i.e. the subsets $U \subseteq X$ such that $x \in U$ and $x \leq y$ imply $y \in U$ (this is a topology, since unions and intersections of upward-closed subsets are upward-closed). It maps an order-preserving map $f : (X,\leq) \to (Y,\leq)$ to the map $A(f) : A(X,\leq) \to A(Y,\leq)$ with the same underlying map (which is continuous since preimages of upward-closed subsets under $f$ are upward-closed). The topology $\T$ is called the <i>Alexandroff topology</i> of $(X,\leq)$. The functor $A$ induces an equivalence between $\PreOrd$ and the full subcategory $\Top_A \subseteq \Top$ of <i>Alexandroff spaces</i>, i.e. spaces in which every intersection of open subsets is open.
 nlab_link: https://ncatlab.org/nlab/show/specialization+topology
 keywords:
-  - Alexandrov topology
   - specialization topology
 
 tags:

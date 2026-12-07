@@ -6,7 +6,6 @@ dual: pullbacks
 invariant_under_equivalences: true
 
 keywords:
-  - fiber coproducts
   - fibered coproducts
   - amalgamated sums
 
