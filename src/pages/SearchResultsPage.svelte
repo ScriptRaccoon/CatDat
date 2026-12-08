@@ -11,6 +11,7 @@
 	import { faWarning } from '@fortawesome/free-solid-svg-icons'
 	import type { SearchResults, StructureType } from '#lib/commons/types.ts'
 	import { PLURALS } from '#shared/config.ts'
+	import { save_selection } from '#lib/client/saved-selections.ts'
 
 	type Props = { type: StructureType } & SearchResults
 
@@ -49,10 +50,8 @@
 	}
 
 	$effect(() => {
-		window.sessionStorage.setItem(
-			`${type}-search`,
-			JSON.stringify({ satisfied_properties, unsatisfied_properties })
-		)
+		save_selection('satisfied-properties-search', type, satisfied_properties)
+		save_selection('unsatisfied-properties-search', type, unsatisfied_properties)
 	})
 </script>
 
