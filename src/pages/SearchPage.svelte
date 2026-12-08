@@ -12,11 +12,12 @@
 
 	type Props = {
 		all_properties: string[]
+		keywords: Record<string, string[]>
 		type: StructureType
 		children: Snippet
 	}
 
-	let { all_properties, type, children }: Props = $props()
+	let { all_properties, keywords, type, children }: Props = $props()
 
 	let satisfied_properties: string[] = $state([])
 	let unsatisfied_properties: string[] = $state([])
@@ -90,6 +91,7 @@
 <Selection
 	bind:selected_items={satisfied_properties}
 	allowed_items={all_properties}
+	{keywords}
 	section_label="Satisfied properties"
 	item_label="Satisfied property"
 	has_shortcut={true}
@@ -100,6 +102,7 @@
 <Selection
 	bind:selected_items={unsatisfied_properties}
 	allowed_items={all_properties}
+	{keywords}
 	section_label="Unsatisfied properties"
 	item_label="Unsatisfied property"
 >

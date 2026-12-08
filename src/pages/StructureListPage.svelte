@@ -3,7 +3,7 @@
 	import SearchFilter from '#components/SearchFilter.svelte'
 	import SuggestionForm from '#components/SuggestionForm.svelte'
 	import { pluralize, remove_underscores } from '#shared/utils.ts'
-	import { search_structures } from '#lib/client/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 	import StructureList from '#components/StructureList.svelte'
 	import type { StructureShort, StructureType } from '#lib/commons/types.ts'
 	import { PLURALS } from '#shared/config.ts'
@@ -20,9 +20,15 @@
 
 	let { type, structures, tags, keywords }: Props = $props()
 
-	let search = $state('')
+	let query = $state('')
 
-	let searched_structures = $derived(search_structures(structures, search, keywords))
+	function get_search_terms(structure: StructureShort) {
+		return { names: [structure.name], keywords: keywords[structure.id] ?? [] }
+	}
+
+	let find_structures = $derived(create_search(structures, get_search_terms))
+
+	let searched_structures = $derived(find_structures(query))
 </script>
 
 <MetaData title="List of {PLURALS[type]}" />
@@ -39,7 +45,7 @@
 		</p>
 	{/if}
 
-	<SearchFilter bind:search />
+	<SearchFilter bind:query />
 
 	<p class="hint">
 		{pluralize(searched_structures.length, {
@@ -48,7 +54,7 @@
 		})}
 	</p>
 
-	<StructureList structures={searched_structures} {type} />
+	<StructureList structures={searched_structures} {type} label={PLURALS[type]} />
 </section>
 
 <section>

@@ -6,23 +6,23 @@
 	import ShortcutHint from './ShortcutHint.svelte'
 
 	type Props = {
-		search: string
+		query: string
 		label?: string
 		placeholder?: string
 		full_width?: boolean
 	}
 
 	let {
-		search = $bindable(),
+		query = $bindable(),
 		label = 'search filter',
 		placeholder = 'Search...',
 		full_width = false
 	}: Props = $props()
 
-	let search_actual = $state('')
+	let input_value = $state('')
 
 	$effect(() => {
-		search = search_actual.trim()
+		query = input_value.trim()
 	})
 </script>
 
@@ -32,15 +32,15 @@
 			type="search"
 			id="search"
 			aria-label={label}
-			bind:value={search_actual}
+			bind:value={input_value}
 			{placeholder}
 			{@attach focus_on_shortcut(close_popup)}
 		/>
 
-		{#if search}
+		{#if query}
 			<button
 				class="clear"
-				onclick={() => (search_actual = '')}
+				onclick={() => (input_value = '')}
 				aria-label="clear search"
 			>
 				<Fa icon={faXmark} color="var(--secondary-text-color)" scale={0.875} />
