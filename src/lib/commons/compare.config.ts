@@ -1,0 +1,1 @@
+export const MAX_STRUCTURES_COMPARE = 10

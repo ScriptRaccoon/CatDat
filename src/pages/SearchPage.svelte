@@ -5,9 +5,9 @@
 	import MetaData from '#components/MetaData.svelte'
 	import { SEARCH_SEPARATOR } from '#lib/commons/search.config.ts'
 	import { navigating } from '$app/state'
-	import { browser } from '$app/env'
 	import type { SelectionItem, StructureType } from '#lib/commons/types.ts'
 	import { PLURALS } from '#shared/config.ts'
+	import { get_saved_selection, save_selection } from '#lib/client/saved-selections.ts'
 	import type { Snippet } from 'svelte'
 
 	type Props = {
@@ -30,26 +30,17 @@
 		preload_search_config()
 	})
 
-	function is_property_id(id: string) {
-		return property_items.some((item) => item.id === id)
-	}
-
 	function preload_search_config() {
-		if (!browser) return
-
-		const saved_search_txt = window.sessionStorage.getItem(`${type}-search`)
-		if (!saved_search_txt) return
-
-		try {
-			const saved_search = JSON.parse(saved_search_txt) as {
-				satisfied_properties: string[]
-				unsatisfied_properties: string[]
-			}
-			satisfied_properties =
-				saved_search.satisfied_properties.filter(is_property_id)
-			unsatisfied_properties =
-				saved_search.unsatisfied_properties.filter(is_property_id)
-		} catch (_) {}
+		satisfied_properties = get_saved_selection(
+			'satisfied-properties-search',
+			type,
+			property_items
+		)
+		unsatisfied_properties = get_saved_selection(
+			'unsatisfied-properties-search',
+			type,
+			property_items
+		)
 	}
 
 	function request_search_results() {
@@ -72,7 +63,8 @@
 	}
 
 	function reset() {
-		if (browser) window.sessionStorage.removeItem(`${type}-search`)
+		save_selection('satisfied-properties-search', type, [])
+		save_selection('unsatisfied-properties-search', type, [])
 		satisfied_properties = []
 		unsatisfied_properties = []
 	}

@@ -3,11 +3,8 @@
 	import { navigating } from '$app/state'
 	import MetaData from '#components/MetaData.svelte'
 	import Selection from '#components/Selection.svelte'
-	import {
-		get_saved_compared_structures,
-		MAX_STRUCTURES_COMPARE,
-		save_compared_structures
-	} from '#lib/commons/compare.utils.ts'
+	import { MAX_STRUCTURES_COMPARE } from '#lib/commons/compare.config.ts'
+	import { get_saved_selection, save_selection } from '#lib/client/saved-selections.ts'
 	import { PLURALS } from '#shared/config.ts'
 	import type { SelectionItem, StructureType } from '#lib/commons/types.ts'
 
@@ -21,13 +18,11 @@
 
 	// svelte-ignore state_referenced_locally
 	let compared_structure_ids: string[] = $state(
-		get_saved_compared_structures(type).filter((id) =>
-			structure_items.some((item) => item.id === id)
-		)
+		get_saved_selection('comparison', type, structure_items)
 	)
 
 	$effect(() => {
-		save_compared_structures(type, compared_structure_ids)
+		save_selection('comparison', type, compared_structure_ids)
 	})
 
 	let is_valid_comparison = $derived(

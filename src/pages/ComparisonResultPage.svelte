@@ -11,10 +11,19 @@
 		type IconDefinition
 	} from '@fortawesome/free-solid-svg-icons'
 	import Fa from 'svelte-fa'
+	import { save_selection } from '#lib/client/saved-selections.ts'
 
 	type Props = { type: StructureType } & ComparisonResult
 
 	let { type, structures, comparison_table }: Props = $props()
+
+	$effect(() => {
+		save_selection(
+			'comparison',
+			type,
+			structures.map((structure) => structure.id)
+		)
+	})
 
 	const icon_config: Record<string, IconDefinition> = {
 		yes: faCheck,
