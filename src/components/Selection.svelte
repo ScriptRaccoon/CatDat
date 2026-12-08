@@ -7,11 +7,12 @@
 	import { focus_on_shortcut } from '#lib/client/shortcut.ts'
 	import ShortcutHint from './ShortcutHint.svelte'
 	import Listbox, { get_option_id } from './Listbox.svelte'
+	import type { SelectionItem } from '#lib/commons/types.ts'
 
 	type Props = {
-		allowed_items: readonly string[]
+		allowed_items: readonly SelectionItem[]
 		keywords: Record<string, string[]>
-		selected_items: string[]
+		selected_ids: string[]
 		section_label: string
 		item_label: string
 		max?: number
@@ -22,7 +23,7 @@
 	let {
 		allowed_items,
 		keywords,
-		selected_items = $bindable(),
+		selected_ids = $bindable(),
 		section_label,
 		item_label,
 		max = Infinity,
@@ -38,40 +39,43 @@
 	const input_id = `${id}-input`
 	const listbox_id = `${id}-listbox`
 
-	function get_search_terms(allowed_item: string) {
-		return { names: [allowed_item], keywords: keywords[allowed_item] ?? [] }
+	function get_search_terms(allowed_item: SelectionItem) {
+		return { names: [allowed_item.label], keywords: keywords[allowed_item.id] ?? [] }
 	}
 
 	let find_items = $derived(create_search(allowed_items, get_search_terms))
 
 	let suggestions = $derived.by(() => {
-		if (selected_items.length >= max) return []
+		if (selected_ids.length >= max) return []
 		const query = item.trim()
 		if (!query) return allowed_items
-		return find_items(query).filter((a) => !selected_items.includes(a))
+		return find_items(query).filter((a) => !selected_ids.includes(a.id))
 	})
 
-	function is_valid(item: string) {
-		return (
-			allowed_items.includes(item.trim()) &&
-			!selected_items.includes(item.trim()) &&
-			selected_items.length < max
-		)
+	let label_by_id = $derived(new Map(allowed_items.map((a) => [a.id, a.label])))
+	let item_by_label = $derived(new Map(allowed_items.map((a) => [a.label, a])))
+
+	function get_valid_item(text: string) {
+		if (selected_ids.length >= max) return undefined
+		const allowed_item = item_by_label.get(text.trim())
+		if (!allowed_item || selected_ids.includes(allowed_item.id)) return undefined
+		return allowed_item
 	}
 
 	function handle_submit(e: SubmitEvent) {
 		e.preventDefault()
-		if (!is_valid(item)) return
-		selected_items.push(item.trim())
+		const valid_item = get_valid_item(item)
+		if (!valid_item) return
+		selected_ids.push(valid_item.id)
 		item = ''
 		active_index = 0
 	}
 
-	function select(allowed_item?: string) {
-		if (!allowed_item) return
-		if (selected_items.includes(allowed_item)) return
+	function select(id?: string) {
+		if (!id) return
+		if (selected_ids.includes(id)) return
 
-		selected_items.push(allowed_item)
+		selected_ids.push(id)
 		item = ''
 		show_suggestions = false
 		active_index = 0
@@ -79,10 +83,11 @@
 
 	function handle_input() {
 		const last_char = item.slice(-1)
-		const rest = item.slice(0, -1).trim()
+		const valid_item =
+			last_char === ',' ? get_valid_item(item.slice(0, -1)) : undefined
 
-		if (last_char === ',' && is_valid(rest)) {
-			selected_items.push(rest)
+		if (valid_item) {
+			selected_ids.push(valid_item.id)
 			item = ''
 			show_suggestions = false
 		} else {
@@ -92,8 +97,8 @@
 		active_index = 0
 	}
 
-	function remove_item(item: string) {
-		selected_items = selected_items.filter((_item) => _item !== item)
+	function remove_item(id: string) {
+		selected_ids = selected_ids.filter((selected_id) => selected_id !== id)
 	}
 
 	let is_expanded = $derived(show_suggestions && suggestions.length > 0)
@@ -106,7 +111,7 @@
 				if (show_suggestions) show_suggestions = false
 				break
 			case 'Enter':
-				select(suggestions.at(active_index))
+				select(suggestions.at(active_index)?.id)
 				break
 			case 'ArrowUp':
 				e.preventDefault()
@@ -135,7 +140,7 @@
 				? get_option_id(listbox_id, active_index)
 				: undefined}
 			name={item_label}
-			aria-invalid={item.trim().length > 0 && !is_valid(item)}
+			aria-invalid={item.trim().length > 0 && !get_valid_item(item)}
 			type="text"
 			bind:value={item}
 			onfocus={() => (show_suggestions = true)}
@@ -152,18 +157,18 @@
 		<Listbox
 			id={listbox_id}
 			label_id={input_id}
-			options={suggestions.map((s) => ({ value: s, label: s }))}
+			options={suggestions.map(({ id, label }) => ({ value: id, label }))}
 			bind:active_index
 			open={is_expanded}
-			is_selected={(value) => selected_items.includes(value)}
+			is_selected={(value) => selected_ids.includes(value)}
 			onselect={select}
 		/>
 	</form>
 
 	<ChipGroup>
-		{#each selected_items as selected_item}
-			<Chip handle_click={() => remove_item(selected_item)}>
-				{selected_item}
+		{#each selected_ids as selected_id}
+			<Chip handle_click={() => remove_item(selected_id)}>
+				{label_by_id.get(selected_id)}
 			</Chip>
 		{/each}
 	</ChipGroup>

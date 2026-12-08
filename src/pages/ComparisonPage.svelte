@@ -4,41 +4,40 @@
 	import MetaData from '#components/MetaData.svelte'
 	import Selection from '#components/Selection.svelte'
 	import {
-		get_compared_structures,
+		get_saved_compared_structures,
 		MAX_STRUCTURES_COMPARE,
-		save_comparison
+		save_compared_structures
 	} from '#lib/commons/compare.utils.ts'
 	import { PLURALS } from '#shared/config.ts'
-	import type { StructureShort, StructureType } from '#lib/commons/types.ts'
+	import type { SelectionItem, StructureType } from '#lib/commons/types.ts'
 
 	type Props = {
 		type: StructureType
-		structures: StructureShort[]
-		keywords_by_name: Record<string, string[]>
+		structure_items: SelectionItem[]
+		keywords: Record<string, string[]>
 	}
 
-	let { type, structures, keywords_by_name }: Props = $props()
+	let { type, structure_items, keywords }: Props = $props()
 
 	// svelte-ignore state_referenced_locally
-	let compared_structures: string[] = $state(get_compared_structures(type))
-
-	$effect(() => {
-		save_comparison(type, compared_structures)
-	})
-
-	let chosen_structures: StructureShort[] = $derived(
-		compared_structures
-			.map((name) => structures.find((s) => s.name === name))
-			.filter((s) => s !== undefined)
+	let compared_structure_ids: string[] = $state(
+		get_saved_compared_structures(type).filter((id) =>
+			structure_items.some((item) => item.id === id)
+		)
 	)
 
+	$effect(() => {
+		save_compared_structures(type, compared_structure_ids)
+	})
+
 	let is_valid_comparison = $derived(
-		chosen_structures.length > 0 && chosen_structures.length <= MAX_STRUCTURES_COMPARE
+		compared_structure_ids.length > 0 &&
+			compared_structure_ids.length <= MAX_STRUCTURES_COMPARE
 	)
 
 	function compare_structures() {
 		if (!is_valid_comparison) return
-		const path = chosen_structures.map((s) => s.id).join('/')
+		const path = compared_structure_ids.join('/')
 		goto(`/${type}-comparison/${path}`)
 	}
 
@@ -57,17 +56,17 @@
 <p class="hint">
 	Select up to {MAX_STRUCTURES_COMPARE}
 	{PLURALS[type]} to compare their properties with each other.
-	{#if compared_structures.length === MAX_STRUCTURES_COMPARE}
+	{#if compared_structure_ids.length === MAX_STRUCTURES_COMPARE}
 		The maximum is reached.
 	{/if}
 </p>
 
 <Selection
-	allowed_items={structures.map((s) => s.name)}
-	keywords={keywords_by_name}
+	allowed_items={structure_items}
+	{keywords}
 	section_label="selected {PLURALS[type]}"
 	item_label={type}
-	bind:selected_items={compared_structures}
+	bind:selected_ids={compared_structure_ids}
 	max={MAX_STRUCTURES_COMPARE}
 	has_shortcut={true}
 />

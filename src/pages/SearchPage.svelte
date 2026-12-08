@@ -6,18 +6,18 @@
 	import { SEARCH_SEPARATOR } from '#lib/commons/search.config.ts'
 	import { navigating } from '$app/state'
 	import { browser } from '$app/env'
-	import type { StructureType } from '#lib/commons/types.ts'
+	import type { SelectionItem, StructureType } from '#lib/commons/types.ts'
 	import { PLURALS } from '#shared/config.ts'
 	import type { Snippet } from 'svelte'
 
 	type Props = {
-		all_properties: string[]
+		property_items: SelectionItem[]
 		keywords: Record<string, string[]>
 		type: StructureType
 		children: Snippet
 	}
 
-	let { all_properties, keywords, type, children }: Props = $props()
+	let { property_items, keywords, type, children }: Props = $props()
 
 	let satisfied_properties: string[] = $state([])
 	let unsatisfied_properties: string[] = $state([])
@@ -30,6 +30,10 @@
 		preload_search_config()
 	})
 
+	function is_property_id(id: string) {
+		return property_items.some((item) => item.id === id)
+	}
+
 	function preload_search_config() {
 		if (!browser) return
 
@@ -41,8 +45,10 @@
 				satisfied_properties: string[]
 				unsatisfied_properties: string[]
 			}
-			satisfied_properties = saved_search.satisfied_properties
-			unsatisfied_properties = saved_search.unsatisfied_properties
+			satisfied_properties =
+				saved_search.satisfied_properties.filter(is_property_id)
+			unsatisfied_properties =
+				saved_search.unsatisfied_properties.filter(is_property_id)
 		} catch (_) {}
 	}
 
@@ -89,8 +95,8 @@
 </p>
 
 <Selection
-	bind:selected_items={satisfied_properties}
-	allowed_items={all_properties}
+	bind:selected_ids={satisfied_properties}
+	allowed_items={property_items}
 	{keywords}
 	section_label="Satisfied properties"
 	item_label="Satisfied property"
@@ -100,8 +106,8 @@
 </Selection>
 
 <Selection
-	bind:selected_items={unsatisfied_properties}
-	allowed_items={all_properties}
+	bind:selected_ids={unsatisfied_properties}
+	allowed_items={property_items}
 	{keywords}
 	section_label="Unsatisfied properties"
 	item_label="Unsatisfied property"
