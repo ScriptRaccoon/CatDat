@@ -109,7 +109,6 @@
 
 <menu>
 	<button
-		type="button"
 		class="button"
 		onclick={request_search_results}
 		disabled={is_searching || !is_valid_search}
@@ -121,7 +120,9 @@
 		{/if}
 	</button>
 
-	<button class="button" onclick={reset} disabled={is_searching}>Reset</button>
+	<button class="button" onclick={reset} disabled={is_searching || !is_valid_search}>
+		Reset
+	</button>
 </menu>
 
 <style>

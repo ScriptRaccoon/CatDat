@@ -36,6 +36,10 @@
 		goto(`/${type}-comparison/${path}`)
 	}
 
+	function reset() {
+		compared_structure_ids = []
+	}
+
 	let is_comparing = $derived(
 		navigating.to?.route.id?.startsWith(`/${type}-comparison`)
 	)
@@ -66,7 +70,7 @@
 	has_shortcut={true}
 />
 
-<p>
+<menu>
 	<button
 		class="button"
 		onclick={compare_structures}
@@ -78,4 +82,19 @@
 			Compare
 		{/if}
 	</button>
-</p>
+
+	<button
+		class="button"
+		onclick={reset}
+		disabled={is_comparing || compared_structure_ids.length === 0}
+	>
+		Reset
+	</button>
+</menu>
+
+<style>
+	menu {
+		display: flex;
+		gap: 1rem;
+	}
+</style>
