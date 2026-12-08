@@ -81,3 +81,30 @@ test('user can enter properties', async ({ page }) => {
 		})
 	).toBeVisible()
 })
+
+test('user sees the properties of a visited search on the search page', async ({
+	page
+}) => {
+	await page.goto(
+		'/category-search/results?satisfied=finitely_complete&unsatisfied=abelian',
+		{
+			waitUntil: 'networkidle'
+		}
+	)
+
+	await page.goto('/', { waitUntil: 'networkidle' })
+
+	await page.goto('/category-search', { waitUntil: 'networkidle' })
+
+	await expect(
+		page
+			.getByRole('region', { name: 'Satisfied properties', exact: true })
+			.getByRole('button', { name: 'finitely complete', exact: true })
+	).toBeVisible()
+
+	await expect(
+		page
+			.getByRole('region', { name: 'Unsatisfied properties', exact: true })
+			.getByRole('button', { name: 'abelian', exact: true })
+	).toBeVisible()
+})

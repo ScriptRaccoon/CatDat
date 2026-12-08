@@ -69,6 +69,22 @@ test('user can select categories for comparison', async ({ page }) => {
 	).toBeVisible()
 })
 
+test('user sees the categories of a visited comparison on the compare page', async ({
+	page
+}) => {
+	await page.goto('/category-comparison/Ring/CRing', { waitUntil: 'networkidle' })
+
+	await page.goto('/', { waitUntil: 'networkidle' })
+
+	await page.goto('/category-comparison', { waitUntil: 'networkidle' })
+
+	for (const category of ['category of rings', 'category of commutative rings']) {
+		await expect(
+			page.getByRole('button', { name: category, exact: true })
+		).toBeVisible()
+	}
+})
+
 test('user can view comparison table', async ({ page }) => {
 	await page.goto('/category-comparison/Ring/CRing')
 
