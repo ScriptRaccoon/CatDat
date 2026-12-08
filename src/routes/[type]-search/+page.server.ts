@@ -10,7 +10,7 @@ export const load = (event) => {
 	if (!is_structure_type(type)) error(404, `Invalid structure type: ${type}`)
 
 	return {
-		all_properties: get_property_ids(type),
+		property_items: get_property_ids(type).map((id) => ({ id, label: id })),
 		keywords: fetch_property_keywords(type),
 		type
 	}

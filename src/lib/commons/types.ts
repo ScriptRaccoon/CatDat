@@ -11,6 +11,11 @@ export type StructureShort = {
 	name: string
 }
 
+export type SelectionItem = {
+	id: string
+	label: string
+}
+
 export type StructureShortDictionary = Partial<Record<StructureType, StructureShort[]>>
 
 export type StructureLookupItem = StructureShort & { status: AssignmentStatus }

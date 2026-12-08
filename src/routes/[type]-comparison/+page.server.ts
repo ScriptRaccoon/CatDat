@@ -12,9 +12,7 @@ export const load = (event) => {
 	const { structures } = fetch_structures(type)
 	const keywords = fetch_structure_keywords(type)
 
-	const keywords_by_name = Object.fromEntries(
-		structures.map((structure) => [structure.name, keywords[structure.id] ?? []])
-	)
+	const structure_items = structures.map(({ id, name }) => ({ id, label: name }))
 
-	return { type, structures, keywords_by_name }
+	return { type, structure_items, keywords }
 }

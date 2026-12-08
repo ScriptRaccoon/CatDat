@@ -4,27 +4,30 @@ import { is_string_array } from '#shared/utils.ts'
 
 export const MAX_STRUCTURES_COMPARE = 10
 
-export function get_compared_structures(type: StructureType): string[] {
+export function get_saved_compared_structures(type: StructureType): string[] {
 	if (!browser) return []
 
-	const names_string = window.sessionStorage.getItem(`comparison:${type}`)
-	if (!names_string) return []
+	const ids_string = window.sessionStorage.getItem(`comparison:${type}`)
+	if (!ids_string) return []
 
 	try {
-		const parsed_names: unknown = JSON.parse(names_string)
-		const is_valid = is_string_array(parsed_names)
-		return is_valid ? parsed_names : []
+		const parsed_ids: unknown = JSON.parse(ids_string)
+		const is_valid = is_string_array(parsed_ids)
+		return is_valid ? parsed_ids : []
 	} catch {
-		console.error('Error parsing saved structured from sessionStorage')
+		console.error('Error parsing saved structures from sessionStorage')
 		return []
 	}
 }
 
-export function save_comparison(type: StructureType, compared_categories: string[]) {
+export function save_compared_structures(
+	type: StructureType,
+	compared_structures: string[]
+) {
 	if (!browser) return
 
 	window.sessionStorage.setItem(
 		`comparison:${type}`,
-		JSON.stringify(compared_categories)
+		JSON.stringify(compared_structures)
 	)
 }
