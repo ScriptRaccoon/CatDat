@@ -1,17 +1,20 @@
 <script lang="ts">
 	import MetaData from '#components/MetaData.svelte'
 	import SearchFilter from '#components/SearchFilter.svelte'
-	import { normalize_text, pluralize } from '#shared/utils.ts'
+	import { pluralize } from '#shared/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 
 	let { data } = $props()
 
-	let search = $state('')
+	let query = $state('')
 
-	let searched_pages = $derived.by(() => {
-		if (!search) return data.pages
-		const query = normalize_text(search)
-		return data.pages.filter(({ title }) => normalize_text(title).includes(query))
-	})
+	function get_search_terms(page: { title: string }) {
+		return { names: [page.title], keywords: [] }
+	}
+
+	let find_pages = $derived(create_search(data.pages, get_search_terms))
+
+	let searched_pages = $derived(find_pages(query))
 </script>
 
 <MetaData
@@ -23,7 +26,7 @@
 
 <p class="hint">For long-form content and reusable lemmas, we use content pages.</p>
 
-<SearchFilter bind:search />
+<SearchFilter bind:query />
 
 <p class="hint">
 	{pluralize(searched_pages.length, {

@@ -14,9 +14,10 @@
 	type Props = {
 		type: StructureType
 		structures: StructureShort[]
+		keywords_by_name: Record<string, string[]>
 	}
 
-	let { type, structures }: Props = $props()
+	let { type, structures, keywords_by_name }: Props = $props()
 
 	// svelte-ignore state_referenced_locally
 	let compared_structures: string[] = $state(get_compared_structures(type))
@@ -63,6 +64,7 @@
 
 <Selection
 	allowed_items={structures.map((s) => s.name)}
+	keywords={keywords_by_name}
 	section_label="selected {PLURALS[type]}"
 	item_label={type}
 	bind:selected_items={compared_structures}

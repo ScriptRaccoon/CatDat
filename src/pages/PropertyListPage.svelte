@@ -3,12 +3,13 @@
 	import SearchFilter from '#components/SearchFilter.svelte'
 	import SuggestionForm from '#components/SuggestionForm.svelte'
 	import TagList from '#components/TagList.svelte'
-	import { normalize_text, pluralize } from '#shared/utils.ts'
+	import { pluralize } from '#shared/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 	import { get_property_label, get_property_url } from '#shared/property.utils.ts'
 	import { PLURALS } from '#shared/config.ts'
 	import type { GroupedPropertyShort, StructureType } from '#lib/commons/types.ts'
 
-	let search = $state('')
+	let query = $state('')
 
 	type Props = {
 		type: StructureType
@@ -22,26 +23,28 @@
 	let { type, grouped_properties, total, grouped_total, tags, keywords }: Props =
 		$props()
 
-	let searched_properties = $derived.by(() => {
-		if (!search) return grouped_properties
-		const query = normalize_text(search)
-		return grouped_properties.filter(({ id, dual_property_id }) =>
-			[id, dual_property_id]
-				.filter((property_id) => property_id !== null)
-				.flatMap((property_id) => [property_id, ...(keywords[property_id] ?? [])])
-				.some((text) => normalize_text(text).includes(query))
-		)
-	})
+	function get_search_terms({ id, dual_property_id }: GroupedPropertyShort) {
+		const ids =
+			dual_property_id && dual_property_id !== id ? [id, dual_property_id] : [id]
+		return {
+			names: ids,
+			keywords: ids.flatMap((property_id) => keywords[property_id] ?? [])
+		}
+	}
+
+	let find_properties = $derived(create_search(grouped_properties, get_search_terms))
+
+	let searched_properties = $derived(find_properties(query))
 </script>
 
 <MetaData title="Properties of {PLURALS[type]}" />
 
 <h1>Properties of {PLURALS[type]}</h1>
 
-<SearchFilter bind:search />
+<SearchFilter bind:query />
 
 <p class="hint">
-	{#if !search}
+	{#if !query}
 		Found {total} properties ({grouped_total} grouped)
 	{:else}
 		{pluralize(searched_properties.length, {
@@ -51,7 +54,7 @@
 	{/if}
 </p>
 
-<ul class="with-margins">
+<ul class="with-margins" aria-label="properties">
 	{#each searched_properties as { id, relation, dual_property_id }}
 		<li>
 			{relation}

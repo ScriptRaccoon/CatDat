@@ -1,7 +1,8 @@
 <script lang="ts">
 	import SearchFilter from './SearchFilter.svelte'
 	import type { StructureShort, StructureType } from '#lib/commons/types.ts'
-	import { search_structures, to_structure_lookup_item } from '#lib/client/utils.ts'
+	import { to_structure_lookup_item } from '#lib/client/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 	import { capitalize, pluralize, remove_underscores } from '#shared/utils.ts'
 	import { PLURALS } from '#shared/config.ts'
 
@@ -23,33 +24,35 @@
 		keywords
 	}: Props = $props()
 
-	let items = $derived(
-		[
-			...examples.map((s) => to_structure_lookup_item(s, 'satisfied')),
-			...counterexamples.map((s) => to_structure_lookup_item(s, 'unsatisfied')),
-			...undecidable_structures.map((s) =>
-				to_structure_lookup_item(s, 'undecidable')
-			),
-			...unknown_structures.map((s) => to_structure_lookup_item(s, 'unknown'))
-		].sort((a, b) => a.name.localeCompare(b.name))
-	)
+	let structures = $derived([
+		...examples.map((s) => to_structure_lookup_item(s, 'satisfied')),
+		...counterexamples.map((s) => to_structure_lookup_item(s, 'unsatisfied')),
+		...undecidable_structures.map((s) => to_structure_lookup_item(s, 'undecidable')),
+		...unknown_structures.map((s) => to_structure_lookup_item(s, 'unknown'))
+	])
 
-	let search = $state('')
+	let query = $state('')
 
-	let results = $derived(search ? search_structures(items, search, keywords) : [])
+	function get_search_terms(structure: StructureShort) {
+		return { names: [structure.name], keywords: keywords[structure.id] ?? [] }
+	}
+
+	let find_structures = $derived(create_search(structures, get_search_terms))
+
+	let results = $derived(find_structures(query))
 
 	let type_label = $derived(remove_underscores(type))
 </script>
 
-<section aria-label="{type_label} lookup" class="lookup" class:empty={!search}>
+<section aria-label="{type_label} lookup" class="lookup" class:empty={!query}>
 	<SearchFilter
-		bind:search
+		bind:query
 		label="look up a {type_label}"
 		placeholder="Look up a {type_label}..."
 		full_width={true}
 	/>
 
-	{#if search}
+	{#if query}
 		<p class="hint">
 			{#if results.length}
 				{pluralize(results.length, {

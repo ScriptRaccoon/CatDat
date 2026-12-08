@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ChipGroup from './ChipGroup.svelte'
 	import Chip from './Chip.svelte'
-	import { get_comparison_score, rank_by_score } from '#lib/client/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 	import type { Snippet } from 'svelte'
 	import { remove_underscores } from '#shared/utils.ts'
 	import { focus_on_shortcut } from '#lib/client/shortcut.ts'
@@ -10,6 +10,7 @@
 
 	type Props = {
 		allowed_items: readonly string[]
+		keywords: Record<string, string[]>
 		selected_items: string[]
 		section_label: string
 		item_label: string
@@ -20,6 +21,7 @@
 
 	let {
 		allowed_items,
+		keywords,
 		selected_items = $bindable(),
 		section_label,
 		item_label,
@@ -36,15 +38,17 @@
 	const input_id = `${id}-input`
 	const listbox_id = `${id}-listbox`
 
+	function get_search_terms(allowed_item: string) {
+		return { names: [allowed_item], keywords: keywords[allowed_item] ?? [] }
+	}
+
+	let find_items = $derived(create_search(allowed_items, get_search_terms))
+
 	let suggestions = $derived.by(() => {
 		if (selected_items.length >= max) return []
-		const q = item.trim()
-		if (!q) return allowed_items
-		return rank_by_score(
-			allowed_items.filter((a) => !selected_items.includes(a)),
-			(a) => get_comparison_score(a, q),
-			(a) => a
-		)
+		const query = item.trim()
+		if (!query) return allowed_items
+		return find_items(query).filter((a) => !selected_items.includes(a))
 	})
 
 	function is_valid(item: string) {

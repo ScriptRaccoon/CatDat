@@ -4,12 +4,8 @@
 	import MetaData from '#components/MetaData.svelte'
 	import SearchFilter from '#components/SearchFilter.svelte'
 	import SuggestionForm from '#components/SuggestionForm.svelte'
-	import {
-		capitalize,
-		normalize_text,
-		pluralize,
-		remove_underscores
-	} from '#shared/utils.ts'
+	import { capitalize, pluralize, remove_underscores } from '#shared/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 	import type { ImplicationDisplay, StructureType } from '#lib/commons/types.ts'
 	import { faInfoCircle } from '@fortawesome/free-solid-svg-icons'
 	import type { Snippet } from 'svelte'
@@ -19,10 +15,12 @@
 		implications: ImplicationDisplay[]
 		undecidable_implications: ImplicationDisplay[]
 		type: StructureType
+		keywords: Record<string, string[]>
 		hints: Snippet
 	}
 
-	let { implications, undecidable_implications, type, hints }: Props = $props()
+	let { implications, undecidable_implications, type, keywords, hints }: Props =
+		$props()
 
 	let show_deduced_implications = $state(false)
 
@@ -36,30 +34,37 @@
 			: implications.filter((implication) => !implication.is_deduced)
 	)
 
-	let search = $state('')
+	let query = $state('')
 
-	function matches_search(implication: ImplicationDisplay) {
-		return [...implication.assumptions, ...implication.conclusions].some((prop) =>
-			normalize_text(prop).includes(normalize_text(search))
+	function get_search_terms(implication: ImplicationDisplay) {
+		const ids = [...implication.assumptions, ...implication.conclusions]
+		const associated_ids = Object.values(implication.associated_assumptions).flatMap(
+			(ids) => [...(ids ?? [])]
 		)
+		return {
+			names: [...ids, ...associated_ids],
+			keywords: ids.flatMap((id) => keywords[id] ?? [])
+		}
 	}
 
-	let filtered_implications = $derived(
-		search ? displayed_implications.filter(matches_search) : displayed_implications
+	let find_implications = $derived(
+		create_search(displayed_implications, get_search_terms)
 	)
 
-	let filtered_undecidable_implications = $derived(
-		search
-			? undecidable_implications.filter(matches_search)
-			: undecidable_implications
+	let find_undecidable_implications = $derived(
+		create_search(undecidable_implications, get_search_terms)
 	)
+
+	let filtered_implications = $derived(find_implications(query))
+
+	let filtered_undecidable_implications = $derived(find_undecidable_implications(query))
 
 	let deduced_implications_count = $derived(
 		implications.filter((implication) => implication.is_deduced).length
 	)
 
 	let deduced_note = $derived(
-		search || show_deduced_implications
+		query || show_deduced_implications
 			? ''
 			: `plus ${deduced_implications_count} deduced, `
 	)
@@ -71,7 +76,7 @@
 	)
 
 	let toggle_text = $derived(
-		show_deduced_implications ? 'hide deduced' : search ? 'show deduced' : 'show them'
+		show_deduced_implications ? 'hide deduced' : query ? 'show deduced' : 'show them'
 	)
 </script>
 
@@ -84,7 +89,7 @@
 	{@render hints()}
 </details>
 
-<SearchFilter bind:search />
+<SearchFilter bind:query />
 
 <p class="hint">
 	{pluralize(filtered_implications.length, {
@@ -100,7 +105,7 @@
 	New here? Click any <Fa icon={faInfoCircle} /> icon to view the proof for that implication.
 </HelpMessage>
 
-<ImplicationList implications={filtered_implications} {type} />
+<ImplicationList implications={filtered_implications} {type} label="Implications" />
 
 {#if filtered_undecidable_implications.length}
 	<h2>Undecidable implications</h2>

@@ -3,6 +3,7 @@
 	import TextWithProof from './TextWithProof.svelte'
 	import type {
 		PropertyAssignmentDisplay,
+		PropertyLookupItem,
 		PropertyShort,
 		StructureType
 	} from '#lib/commons/types.ts'
@@ -12,11 +13,8 @@
 		get_property_label,
 		get_property_url
 	} from '#shared/property.utils.ts'
-	import {
-		get_comparison_score,
-		rank_by_score,
-		to_property_lookup_item
-	} from '#lib/client/utils.ts'
+	import { to_property_lookup_item } from '#lib/client/utils.ts'
+	import { create_search } from '#lib/client/search.ts'
 	import { pluralize } from '#shared/utils.ts'
 
 	type Props = {
@@ -39,47 +37,33 @@
 		keywords
 	}: Props = $props()
 
-	let items = $derived([
+	let properties = $derived([
 		...satisfied_properties.map((p) => to_property_lookup_item(p, 'satisfied')),
 		...unsatisfied_properties.map((p) => to_property_lookup_item(p, 'unsatisfied')),
 		...undecidable_properties.map((p) => to_property_lookup_item(p, 'undecidable')),
 		...unknown_properties.map((p) => to_property_lookup_item(p, 'unknown'))
 	])
 
-	let search = $state('')
+	let query = $state('')
 
-	/**
-	 * Matches of the property ID (scores 4 to 6) come before matches of
-	 * its keywords (scores 1 to 3).
-	 */
-	function get_score(id: string) {
-		const id_score = get_comparison_score(id, search)
-		if (id_score > 0) return id_score + 3
-		const keyword_scores = (keywords[id] ?? []).map((keyword) =>
-			get_comparison_score(keyword, search)
-		)
-		return Math.max(0, ...keyword_scores)
+	function get_search_terms(property: PropertyLookupItem) {
+		return { names: [property.id], keywords: keywords[property.id] ?? [] }
 	}
 
-	let results = $derived.by(() => {
-		if (!search) return []
-		return rank_by_score(
-			items,
-			(item) => get_score(item.id),
-			(item) => item.id
-		)
-	})
+	let find_properties = $derived(create_search(properties, get_search_terms))
+
+	let results = $derived(find_properties(query))
 </script>
 
-<section aria-label="property lookup" class="lookup" class:empty={!search}>
+<section aria-label="property lookup" class="lookup" class:empty={!query}>
 	<SearchFilter
-		bind:search
+		bind:query
 		label="look up a property"
 		placeholder="Look up a property..."
 		full_width={true}
 	/>
 
-	{#if search}
+	{#if query}
 		<p class="hint">
 			{#if results.length}
 				{pluralize(results.length, {
