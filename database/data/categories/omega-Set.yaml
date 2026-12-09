@@ -134,7 +134,7 @@ satisfied_properties:
       which is empty since the images of $\iota_1$ and $\iota_2$ are disjoint. Since the realization relation of an $\omega$-set is a subset of $\IN$ times its underlying set, the realization relation of the pullback is empty as well. Hence the pullback is the initial object $(\varnothing, \varnothing)$ (<a href="/category/omega-Set?proof=initial_object">proof</a>).
 
   - property: generator
-    proof: The terminal object $(\{\ast\}, \IN \times \{\ast\})$ represents the forgetful functor $\omegaSet \to \Set$ which is clearly faithful. (For the non-trivial direction of the isomorphism between $\Hom_{\omegaSet}((\{\ast\}, \IN \times \{\ast\}), (X, R_X))$ and $X$, suppose we have $x \in X$. Then there exists $n \in \IN$ such that $n$ realizes $x$; therefore, the total recursive function given by the constant function with image $n$ forms a realizer tracker compatible with the corresponding function $\{\ast\} \to X$.)
+    proof: The terminal object $(\{\ast\}, \IN \times \{\ast\})$ represents the forgetful functor $\omegaSet \to \Set$ which is clearly faithful. For the non-trivial direction of the isomorphism between $\Hom_{\omegaSet}((\{\ast\}, \IN \times \{\ast\}), (X, R_X))$ and $X$, suppose we have $x \in X$. Then there exists $n \in \IN$ such that $n$ realizes $x$; therefore, the total recursive function given by the constant function with image $n$ forms a realizer tracker compatible with the corresponding function $\{\ast\} \to X$.
 
   - property: extremal generating collection
     proof: >-
@@ -304,7 +304,51 @@ universal_constructions:
   products:
     description: '[binary case] The binary product of $(X, R_X)$ and $(Y, R_Y)$ is $X \times Y$ with realization relation $$R_{X\times Y} \coloneqq \{ (\langle n, m \rangle, (x, y)) \mid (n, x) \in R_X \land (m, y) \in R_Y \}.$$'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: 'finite coproducts of the terminal object, equivalently, $\omega$-sets isomorphic to $(X, \{ (\alpha(x), x) \mid x \in X \})$ for a finite set $X$ and an injective map $\alpha : X \to \IN$'
+    proof: >-
+      For a set $X$ and a map $\alpha : X \to \IN$, let $R_\alpha \coloneqq \{ (\alpha(x), x) \mid x \in X \}$. Then $(X, R_\alpha)$ is an $\omega$-set.
+
+      <strong>Claim.</strong> Let $X$ be a finite set and $\alpha : X \to \IN$ an injective map. Then $(X, R_\alpha)$ is a coproduct of $X$ copies of the terminal object $\nabla \{\ast\}$, with the coprojections $\iota_x : \nabla \{\ast\} \to (X, R_\alpha)$, $\ast \mapsto x$ for $x \in X$.
+
+      Each $\iota_x$ is a morphism, with the constant function with value $\alpha(x)$ as a compatible realizer tracker. Let $(Z, R_Z)$ be an $\omega$-set and $f_x : \nabla \{\ast\} \to (Z, R_Z)$ be morphisms for $x \in X$. The only function $f : X \to Z$ with $f \circ \iota_x = f_x$ for all $x \in X$ is $f(x) \coloneqq f_x(\ast)$. For each $x \in X$, choose $m_x \in \IN$ with $(m_x, f(x)) \in R_Z$. Since $\alpha$ is injective, there is a unique partial function $\code{f} : \IN \dashrightarrow \IN$ with domain $\alpha(X)$ and $\code{f}(\alpha(x)) = m_x$ for $x \in X$. It is partial recursive, since its domain is finite. Every element of $R_\alpha$ has the form $(\alpha(x), x)$, and $(\code{f}(\alpha(x)), f(x)) = (m_x, f(x)) \in R_Z$. Hence, $\code{f}$ is a realizer tracker compatible with $f$, so that $f$ is a morphism $(X, R_\alpha) \to (Z, R_Z)$. This proves the Claim.
+
+      By the Claim, every finite coproduct of the terminal object is isomorphic to $(X, R_\alpha)$ for a finite set $X$ and an injective map $\alpha : X \to \IN$ (e.g. $X = \{1, \dotsc, k\}$ and $\alpha$ the inclusion), and conversely every such $\omega$-set is a finite coproduct of the terminal object.
+
+      ($\impliedby$) The terminal object $\nabla \{\ast\}$ represents the forgetful functor $U : \omegaSet \to \Set$ (<a href="/category/omega-Set?proof=generator">proof</a>). Since the epimorphisms are the morphisms with surjective underlying function (<a href="/category/omega-Set?proof=epimorphism" data-allow-deduced>proof</a>), $U$ preserves epimorphisms. Hence, $\nabla \{\ast\}$ is projective, and so is every finite coproduct of copies of $\nabla \{\ast\}$.
+
+      ($\implies$) Let $(X, R_X)$ be a projective $\omega$-set.
+
+      <strong>Step 1:</strong> There is a map $\alpha : X \to \IN$ with $(X, R_X) \cong (X, R_\alpha)$.
+
+      Consider the $\omega$-set $(R_X, R')$ with $R' \coloneqq \{ (n, (n, x)) \mid (n, x) \in R_X \}$. The function $q : R_X \to X$, $(n, x) \mapsto x$ induces a morphism $q : (R_X, R') \to (X, R_X)$ with $\id_{\IN}$ as a compatible realizer tracker, since $(n, q(n, x)) = (n, x) \in R_X$ for every $(n, x) \in R_X$. Since $(p_2)_*(R_X) = X$, the function $q$ is surjective, hence an epimorphism. Since $(X, R_X)$ is projective, there is a morphism $s : (X, R_X) \to (R_X, R')$ with $q \circ s = \id_{(X, R_X)}$. Thus, $s(x) = (\alpha(x), x)$ for a unique map $\alpha : X \to \IN$. Since $s(x) \in R_X$, we have $R_\alpha \subseteq R_X$. Therefore, the identity map of $X$ induces a morphism $i : (X, R_\alpha) \to (X, R_X)$ with $\id_{\IN}$ as a compatible realizer tracker.
+
+      Let $\code{s}$ be a realizer tracker compatible with $s$. If $(n, x) \in R_X$, then $\code{s}(n)$ is defined and $(\code{s}(n), (\alpha(x), x)) \in R'$, i.e. $\code{s}(n) = \alpha(x)$, so that $(\code{s}(n), x) \in R_\alpha$. Hence, $i$ is an isomorphism (<a href="/category/omega-Set?proof=isomorphism" data-allow-deduced>proof</a>). In particular, $(X, R_\alpha)$ is projective.
+
+      <strong>Step 2:</strong> The map $\alpha$ is injective.
+
+      Let $x_1, x_2 \in X$ with $\alpha(x_1) = \alpha(x_2) \eqqcolon n$. Let $\alpha' : X \to \IN$ be defined by $\alpha'(x_1) \coloneqq 2n + 1$ and $\alpha'(x) \coloneqq 2 \, \alpha(x)$ for $x \ne x_1$. Since $\lfloor \alpha'(x) / 2 \rfloor = \alpha(x)$ for all $x \in X$, the identity map of $X$ induces a morphism $e : (X, R_{\alpha'}) \to (X, R_\alpha)$ with the total recursive function $m \mapsto \lfloor m / 2 \rfloor$ as a compatible realizer tracker. Its underlying function is bijective, so $e$ is an epimorphism. Since $(X, R_\alpha)$ is projective, there is a morphism $g : (X, R_\alpha) \to (X, R_{\alpha'})$ with $e \circ g = \id_{(X, R_\alpha)}$. Since the underlying function of $e$ is the identity map of $X$, so is the underlying function of $g$. Let $\code{g}$ be a realizer tracker compatible with $g$. Since $(n, x_1), (n, x_2) \in R_\alpha$, the value $\code{g}(n)$ is defined and $(\code{g}(n), x_1), (\code{g}(n), x_2) \in R_{\alpha'}$. This means $\alpha'(x_2) = \code{g}(n) = \alpha'(x_1) = 2n + 1$. Since $\alpha'(x) = 2 \, \alpha(x)$ is even for $x \ne x_1$, we get $x_2 = x_1$.
+
+      <strong>Step 3:</strong> The image $\alpha(X)$ is finite.
+
+      Let $S \coloneqq \alpha(X)$. We show that every function $c : S \to \IN$ is the restriction of a partial recursive function $\IN \dashrightarrow \IN$ to $S$. Since there are only countably many partial recursive functions, there are then only countably many functions $S \to \IN$, so that $S$ is finite.
+
+      Let $c : S \to \IN$ be a function, and let
+      $$R_c \coloneqq \{ (\langle n, c(n) \rangle, n) \mid n \in S \}.$$
+      The identity map of $S$ induces a morphism $e : (S, R_c) \to (S, \Delta_S)$ with $p_1$ as a compatible realizer tracker. Its underlying function is bijective, so $e$ is an epimorphism. Moreover, $\alpha$ induces a morphism $a : (X, R_\alpha) \to (S, \Delta_S)$ with $\id_{\IN}$ as a compatible realizer tracker, since $(\alpha(x), \alpha(x)) \in \Delta_S$. Since $(X, R_\alpha)$ is projective, there is a morphism $g : (X, R_\alpha) \to (S, R_c)$ with $e \circ g = a$, so the underlying function of $g$ is $\alpha$. Let $\code{g}$ be a realizer tracker compatible with $g$, and let $n \in S$, say $n = \alpha(x)$ with $x \in X$. Since $(n, x) \in R_\alpha$, the value $\code{g}(n)$ is defined and $(\code{g}(n), n) = (\code{g}(n), g(x)) \in R_c$, i.e. $\code{g}(n) = \langle n, c(n) \rangle$. Hence, the partial recursive function $p_2 \circ \code{g}$ restricts to $c$ on $S$.
+
+      By Steps 2 and 3, $X$ is finite and $\alpha$ is injective. By Step 1 and the Claim, $(X, R_X)$ is a finite coproduct of the terminal object.
+  injective objects:
+    description: 'non-empty $\omega$-sets isomorphic to $\nabla Y = (Y, \IN \times Y)$ for some set $Y$, equivalently, non-empty $\omega$-sets $(X, R_X)$ such that some $n \in \IN$ realizes every element of $X$'
+    proof: >-
+      We show that for an $\omega$-set $(X, R_X)$ the following are equivalent: (1) $(X, R_X)$ is injective, (2) $X$ is non-empty and $(X, R_X) \cong \nabla Y$ for some set $Y$, (3) $X$ is non-empty and some $n \in \IN$ realizes every element of $X$.
+
+      (1) $\iff$ (2): Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \omegaSet \to \Set$. It is faithful, and its right adjoint $\nabla : \Set \to \omegaSet$ is fully faithful. Since the monomorphisms are the morphisms with injective underlying function (<a href="/category/omega-Set?proof=monomorphism" data-allow-deduced>proof</a>), $U$ preserves monomorphisms. Since the injective sets are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), $(X, R_X)$ is injective if and only if $(X, R_X) \cong \nabla Y$ for a non-empty set $Y$. Since an isomorphism $\nabla Y \to (X, R_X)$ has a bijective underlying function $Y \to X$, the set $Y$ is non-empty if and only if $X$ is non-empty.
+
+      (2) $\implies$ (3): Let $h : \nabla Y \to (X, R_X)$ be an isomorphism, and let $\code{h}$ be a compatible realizer tracker. Since every natural number realizes every element of $\nabla Y$, in particular $0$ does, so the value $\code{h}(0)$ is defined and realizes $h(y)$ for every $y \in Y$. Since the underlying function $h : Y \to X$ is surjective, $\code{h}(0)$ realizes every element of $X$.
+
+      (3) $\implies$ (2): Let $n \in \IN$ realize every element of $X$. Then the identity map of $X$ induces a morphism $(X, R_X) \to \nabla X$ with $\id_{\IN}$ as a compatible realizer tracker. Its underlying function is bijective, and the constant function $\IN \to \IN$ with value $n$ maps every natural number to a realizer of every element of $X$. Hence, this morphism is an isomorphism (<a href="/category/omega-Set?proof=isomorphism" data-allow-deduced>proof</a>).
 
 special_morphisms:
   isomorphism:
