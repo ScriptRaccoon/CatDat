@@ -1,9 +1,9 @@
 id: Ch(Ab)
 name: category of cochain complexes of abelian groups
 notation: $\Ch(\Ab)$
-objects: sequences of abelian groups $\cdots \xrightarrow{d} A_0 \xrightarrow{d} A_1 \xrightarrow{d} A_2 \xrightarrow{d} \cdots$ such that $d^2 = 0$
+objects: 'cochain complexes of abelian groups indexed by $\IZ$, that is, sequences $\cdots \to A_0 \xrightarrow{d_0} A_1 \xrightarrow{d_1} A_2 \to \cdots$ of abelian groups $A_n$ and homomorphisms $d_n : A_n \to A_{n+1}$ for $n \in \IZ$ satisfying $d_{n+1} \circ d_n = 0$'
 morphisms: commutative diagrams
-description: For every category $\A$ with zero morphisms, we can construct the category $\Ch(\A)$ of cochain complexes in $\A$. In this entry, $\A$ is the <a href="/category/Ab">category of abelian groups</a>. The category $\Ch(\Ab)$ is isomorphic to the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ[T]/\langle T^2 \rangle$, with the grading concentrated in degrees $0$ and $1$.
+description: For every category $\A$ with zero morphisms, we can construct the category $\Ch(\A)$ of cochain complexes in $\A$. In this entry, $\A$ is the <a href="/category/Ab">category of abelian groups</a>. The category $\Ch(\Ab)$ is isomorphic to the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ[T]/\langle T^2 \rangle$, with the grading concentrated in degrees $0$ and $1$. In the proofs, we write $d$ for each $d_n$, so that $d^2 = 0$ is a shorthand for $d_{n+1} \circ d_n = 0$.
 nlab_link: https://ncatlab.org/nlab/show/cochain+complex
 parent: grMod_G(R)
 
@@ -30,6 +30,28 @@ universal_constructions:
   terminal object:
     description: the zero complex
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: exact complexes of free abelian groups
+    proof: >-
+      For an abelian group $K$ and $n \in \IZ$, let $D^n(K)$ be the complex
+      $$\cdots \xrightarrow{} 0 \xrightarrow{} K \xrightarrow{\id_K} K \xrightarrow{} 0 \xrightarrow{} \cdots$$
+      with $K$ sitting in degrees $n$ and $n+1$.
+
+      <strong>Claim.</strong> Let $A$ be an exact complex such that each $K_n \coloneqq \ker(d : A_n \to A_{n+1})$ is a direct summand of $A_n$. Then $A \cong \bigoplus_{n \in \IZ} D^n(K_{n+1})$.
+
+      To see this, choose subgroups $C_n \subseteq A_n$ with $A_n = K_n \oplus C_n$. Then $d$ maps $C_n$ injectively onto $d(A_n)$, which is $K_{n+1}$ by exactness. For $n \in \IZ$, let $B^n \subseteq A$ consist of $C_n \xrightarrow{d} K_{n+1}$ with $C_n$ in degree $n$, $K_{n+1}$ in degree $n+1$, and $0$ elsewhere. It is a subcomplex since $d(C_n) \subseteq K_{n+1}$ and $d(K_{n+1}) = 0$. In degree $m$, only $B^{m-1}$ and $B^m$ are non-zero, with the groups $K_m$ and $C_m$. Since $A_m = K_m \oplus C_m$, the morphism $\bigoplus_{n \in \IZ} B^n \to A$ induced by the inclusions is an isomorphism in each degree, hence an isomorphism. Finally, the isomorphism $d : C_n \to K_{n+1}$ in degree $n$ and the identity of $K_{n+1}$ in degree $n+1$ form an isomorphism $B^n \to D^n(K_{n+1})$. This proves the claim.
+
+      Since $\Ch(\Ab) \cong \grMod_{\IZ}(R)$ for $R \coloneqq \IZ[T]/\langle T^2 \rangle$, the projective objects are the direct summands of direct sums of the graded modules $R\langle n \rangle$ for $n \in \IZ$ (<a href="/category/grMod_G(R)?proof=projective_objects">proof</a>). Under this isomorphism, $R\langle n \rangle$ corresponds to $D^n(\IZ)$. A direct sum of complexes $D^n(\IZ)$ is an exact complex of free abelian groups, and so is each of its direct summands, since subgroups of free abelian groups are free.
+
+      Conversely, let $A$ be an exact complex of free abelian groups. Then $A_n / K_n \cong d(A_n) = K_{n+1}$ is free as a subgroup of $A_{n+1}$, so $K_n$ is a direct summand of $A_n$. By the claim, $A \cong \bigoplus_{n \in \IZ} D^n(K_{n+1})$. Since $D^n$ preserves direct sums and $K_{n+1}$ is free, this is a direct sum of complexes $D^n(\IZ)$.
+  injective objects:
+    description: exact complexes of divisible abelian groups
+    proof: >-
+      We use the complexes $D^n(K)$ and the claim from the classification of projective objects (<a href="/category/Ch(Ab)?proof=projective_objects">proof</a>). A morphism $f : A \to D^n(K)$ is determined by its component $f_{n+1} : A_{n+1} \to K$, which can be any homomorphism, since $f_n = f_{n+1} \circ d$ and all other components are zero. Hence, $\Hom(-,D^n(K))$ is isomorphic to $A \mapsto \Hom(A_{n+1},K)$. If $K$ is divisible, hence injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>), this functor maps monomorphisms, which are injective in each degree (<a href="/category/Ch(Ab)?proof=monomorphism" data-allow-deduced>proof</a>), to surjections. Thus, $D^n(K)$ is injective.
+
+      Now let $A$ be an exact complex of divisible abelian groups, and let $K_n \coloneqq \ker(d : A_n \to A_{n+1})$. By exactness, $K_n = d(A_{n-1})$ is divisible as a quotient of a divisible group, so $K_n$ is injective and therefore a direct summand of $A_n$. By the claim, $A \cong \bigoplus_{n \in \IZ} D^n(K_{n+1})$. In each degree, only two summands are non-zero, so this direct sum is also a product. Hence, $A$ is injective.
+
+      Conversely, let $A$ be an injective cochain complex. For each $n \in \IZ$, choose an injective homomorphism $A_{n+1} \to Q_{n+1}$ into a divisible abelian group. The corresponding morphisms $A \to D^n(Q_{n+1})$ induce a morphism $A \to \prod_{n \in \IZ} D^n(Q_{n+1})$ that is injective in each degree $m$, since its component $A_m \to Q_m$ in the factor $D^{m-1}(Q_m)$ is the chosen injective homomorphism. Hence, it is a monomorphism. Since $A$ is injective, it splits, so $A$ is a direct summand of $\prod_{n \in \IZ} D^n(Q_{n+1})$. This product is an exact complex of divisible abelian groups, and so is each of its direct summands, since quotients of divisible groups are divisible.
 
 special_morphisms: {}
