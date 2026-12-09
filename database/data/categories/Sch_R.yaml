@@ -133,7 +133,56 @@ universal_constructions:
   products:
     description: '[finite case] There are two descriptions. (a) The product in <a href="/category/LRS_R">$\LRS_R$</a> (see there) is a scheme. (b) The idea is to use $\Spec(A) \times \Spec(B) = \Spec(A \otimes_R B)$ and then to glue affine pieces together. See <a href="https://en.wikipedia.org/wiki/%C3%89l%C3%A9ments_de_g%C3%A9om%C3%A9trie_alg%C3%A9brique">Grothendieck–Dieudonné</a>, EGA I (1971), Ch. I, Thm. 3.2.1.'
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: initial object
+    proof: >-
+      The initial object is projective. Conversely, let $X$ be a projective object of $\Sch_R$. For a commutative $R$-algebra $A$, let $A\langle T \rangle$ denote the localization of the polynomial algebra $A[T]$ at the multiplicative set of monic polynomials. Since monic polynomials are not zero divisors, the canonical homomorphism $A \to A\langle T \rangle$ is injective.
+
+      Choose a covering of $X$ by affine open subschemes $X_i = \Spec(A_i)$, where $i \in I$, and let $e_i : Y_i \coloneqq \Spec(A_i\langle T \rangle) \to X_i$ be the morphism induced by the canonical homomorphism $A_i \to A_i\langle T \rangle$. These induce a morphism
+      $$\textstyle e : Y \coloneqq \coprod_{i \in I} Y_i \to X.$$
+
+      <strong>Claim.</strong> The morphism $e$ is an epimorphism.
+
+      In $\LRS_R$, a morphism is an epimorphism if its underlying map is surjective and its sheaf map is a monomorphism of sheaves (<a href="/category/LRS_R?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Sch_R$ is a full subcategory of $\LRS_R$, it suffices to verify these two conditions for $e$. Let $i \in I$. If $\p \subseteq A_i$ is a prime ideal, then $\p[T] \subseteq A_i[T]$ is a prime ideal that contains no monic polynomial. Hence, it corresponds to a prime ideal of $A_i\langle T \rangle$, whose preimage in $A_i$ is $\p[T] \cap A_i = \p$. This shows that $|e_i|$ is surjective. Since the $X_i$ cover $X$, also $|e|$ is surjective. The open subsets $D(f) \subseteq |X_i|$ for $i \in I$ and $f \in A_i$ form a basis of the topology of $|X|$. Hence, to show that $e^\sharp$ is a monomorphism, it suffices to show that the homomorphism
+      $$e^\sharp : \O_X(D(f)) \to \O_Y(|e|^*(D(f)))$$
+      is injective. Composed with the restriction to $|Y_i|$, it becomes the canonical homomorphism $A_i[f^{-1}] \to A_i\langle T \rangle[f^{-1}]$. This is a localization of the injective homomorphism $A_i \to A_i\langle T \rangle$, hence injective. This proves the Claim.
+
+      Since $X$ is projective, there is a morphism $g : X \to Y$ with $e \circ g = \id_X$. Let $i \in I$, and let $X_i' \subseteq X$ be the open subscheme with $|X_i'| \coloneqq |g|^*(|Y_i|)$. Every point $x \in |X_i'|$ satisfies $x = |e|(|g|(x)) \in |X_i|$, so that $X_i' \subseteq X_i$. Moreover, $|X_i'|$ is also closed in $|X|$, since $|Y_i|$ is closed in $|Y|$. Since open and closed subsets of $|X_i| = |\Spec(A_i)|$ correspond to idempotents of $A_i$, we have $X_i' = \Spec(A_i')$ with $A_i' \coloneqq A_i/\langle \varepsilon \rangle$ for some idempotent $\varepsilon \in A_i$. The restriction $X_i' \to Y_i$ of $g$ is induced by a homomorphism $\varphi : A_i\langle T \rangle \to A_i'$. Since $e \circ g = \id_X$, its composite with $A_i \to A_i\langle T \rangle$ is the projection $A_i \to A_i'$, which is surjective. Hence, there is some $a \in A_i$ with $\varphi(a) = \varphi(T)$. Since $T - a$ is monic, it is a unit of $A_i\langle T \rangle$, so that $\varphi(T - a) = 0$ is a unit of $A_i'$. Thus, $A_i' = 0$ and $|g|^*(|Y_i|) = |X_i'| = \varnothing$. Since the sets $|g|^*(|Y_i|)$ for $i \in I$ cover $|X|$, we get $|X| = \varnothing$, so that $X$ is initial.
+  injective objects:
+    description: terminal object
+    proof: >-
+      The terminal object is injective. Conversely, let $Q$ be an injective object. Since $\Sch_R$ has a strict initial object (<a href="/category/Sch_R?proof=strict_initial_object" data-allow-deduced>proof</a>), $Q$ is weakly terminal by <a href="/content/projective-objects#lemma_4">Lemma 4 on projective objects</a>. So it remains to show that any two morphisms $f,g : X \rightrightarrows Q$ are equal. Since $X$ has a covering by affine open subschemes, we may assume that $X = \Spec(A)$ for a commutative $R$-algebra $A$.
+
+      Let $\pi : \Spec(A[T]) \to X$ and $j : \Spec(A[T,T^{-1}]) \to \Spec(A[T])$ be the morphisms induced by the inclusions $A \hookrightarrow A[T] \hookrightarrow A[T,T^{-1}]$, and let $z : X \to \Spec(A[T])$ be the morphism induced by the homomorphism $A[T] \to A$, $T \mapsto 0$. Then $\pi \circ z = \id_X$. Moreover, $z$ is a closed immersion with image $V(T)$, and $j$ is an open immersion with image $D(T)$. Let
+      $$i : X \sqcup \Spec(A[T,T^{-1}]) \to \Spec(A[T])$$
+      be the morphism that is $z$ on the first and $j$ on the second summand. Since $|z|$ and $|j|$ are injective and have disjoint images, $|i|$ is injective. The stalk maps of $z$ are surjective, and those of $j$ are isomorphisms. Hence, $i$ is a monomorphism (<a href="/category/Sch_R?proof=monomorphism" data-allow-deduced>proof</a>). Since $Q$ is injective, there is a morphism $h : \Spec(A[T]) \to Q$ with
+      $$h \circ z = f, \quad h \circ j = g \circ \pi \circ j.$$
+      The second equation says that $h$ and $g \circ \pi$ agree on $D(T)$.
+
+      <strong>Step 1:</strong> $|f| = |g|$.
+
+      Let $x \in |X|$, and let $\p \subseteq A$ be the corresponding prime ideal. Let $y \in |\Spec(A[T])|$ be the point corresponding to the prime ideal $\p[T]$. Then $|\pi|(y) = x$, and $y \in D(T)$, since $T \notin \p[T]$. Hence, $|h|(y) = |g|(|\pi|(y)) = |g|(x)$. The point $|z|(x)$ corresponds to the prime ideal $\p[T] + \langle T \rangle$, which contains $\p[T]$, so that it lies in the closure of $\{y\}$. Since $|h|$ is continuous, $|f|(x) = |h|(|z|(x))$ lies in the closure of $\{|h|(y)\} = \{|g|(x)\}$. We have shown this for all morphisms $f,g : X \rightrightarrows Q$. Hence, it also applies to $g,f$, which means that $|g|(x)$ lies in the closure of $\{|f|(x)\}$. Since underlying spaces of schemes are $T_0$, we get $|f|(x) = |g|(x)$. This proves Step 1.
+
+      <strong>Step 2:</strong> $h = g \circ \pi$.
+
+      The continuous maps $|h|$ and $|g \circ \pi|$ agree on $D(T)$. Every point outside of $D(T)$ has the form $|z|(x)$ for some $x \in |X|$, and by Step 1 we have
+      $$|h|(|z|(x)) = |f|(x) = |g|(x) = |g \circ \pi|(|z|(x)).$$
+      Hence, $|h| = |g \circ \pi|$. For the sheaf maps, we first show that
+      $$j^\sharp : \O_{\Spec(A[T])} \to |j|_* \O_{\Spec(A[T,T^{-1}])}$$
+      is a monomorphism of sheaves. On a basic open subset $D(a)$ with $a \in A[T]$, it is the localization homomorphism
+      $$A[T][a^{-1}] \to A[T][a^{-1},T^{-1}],$$
+      which is injective, since $T$ is not a zero divisor in $A[T]$. Since $h \circ j = g \circ \pi \circ j$ and $|g \circ \pi| = |h|$, we get
+      $$\begin{align*}
+      |h|_*(j^\sharp) \circ h^\sharp & = (h \circ j)^\sharp \\
+      & = (g \circ \pi \circ j)^\sharp \\
+      & = |h|_*(j^\sharp) \circ (g \circ \pi)^\sharp.
+      \end{align*}$$
+      Since $|h|_*$ is a right adjoint, it preserves monomorphisms, so that $|h|_*(j^\sharp)$ is a monomorphism. Hence, $h^\sharp = (g \circ \pi)^\sharp$. This proves Step 2.
+
+      By Step 2, we have $f = h \circ z = g \circ \pi \circ z = g$.
+
+      <strong>Remark.</strong> If $Q = \Spec(B)$ is affine, there is a shorter proof: The functor $\Spec : \CAlg(R)^{\op} \to \Sch_R$ is fully faithful and, being right adjoint to the global sections functor, preserves monomorphisms. Hence, it reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>. This means that $B$ is projective in $\CAlg(R)$, and therefore initial (<a href="/category/CAlg(R)?proof=projective_objects" data-allow-deduced>proof</a>).
 
 special_morphisms:
   isomorphism:
