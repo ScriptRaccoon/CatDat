@@ -44,24 +44,24 @@ satisfied_properties:
       $$\textstyle G_\alpha \coloneqq \bigoplus_{\gamma \leq \alpha} \IZ \, e_\gamma$$
       with free generators $e_\gamma$. For $\alpha \leq \beta$, define the transition map $G_\alpha \to G_\beta$ by $e_\gamma \mapsto e_\gamma$ for $\gamma \leq \alpha$. Thus, $G$ is the composition of functors
       $$\On \xrightarrow{+1} \On \hookrightarrow \Set \xrightarrow{F} \FreeAb \hookrightarrow \Ab.$$
-      To verify that $G$ is a generator, it suffices to show that for every non-zero functor $A : \On \to \Ab$, there is a non-zero morphism $G \to A$. Pick an ordinal $\kappa$ and a non-zero element $x \in A_\kappa$. For any ordinal $\alpha$, define the homomorphism $f_\alpha : G_\alpha \to A_\alpha$ by
+      To verify that $G$ is a generator, it suffices to show that for every non-zero functor $A : \On \to \Ab$, there is a non-zero morphism $G \to A$. Pick an ordinal $\delta$ and a non-zero element $x \in A_\delta$. For any ordinal $\alpha$, define the homomorphism $f_\alpha : G_\alpha \to A_\alpha$ by
       $$f_\alpha(e_\gamma) \coloneqq \begin{cases}
-      A_{\kappa,\alpha}(x) & \alpha \geq \kappa \text{ and } \gamma = \kappa \\
+      A_{\delta,\alpha}(x) & \alpha \geq \delta \text{ and } \gamma = \delta \\
       0 & \text{else.}
       \end{cases}$$
-      for ordinals $\gamma \leq \alpha$. In particular, $f_\kappa(e_\kappa) = x$, so $f_\kappa$ is non-zero. To show that $f = (f_\alpha) : G \to A$ is a morphism, for $\gamma \leq \alpha \leq \beta$ we compute:
+      for ordinals $\gamma \leq \alpha$. In particular, $f_\delta(e_\delta) = x$, so $f_\delta$ is non-zero. To show that $f = (f_\alpha) : G \to A$ is a morphism, for $\gamma \leq \alpha \leq \beta$ we compute:
       $$\begin{align*}
       A_{\alpha,\beta}(f_\alpha(e_\gamma)) & = \begin{cases}
-      A_{\alpha,\beta}(A_{\kappa,\alpha}(x)) & \alpha \geq \kappa \text{ and } \gamma = \kappa \\
+      A_{\alpha,\beta}(A_{\delta,\alpha}(x)) & \alpha \geq \delta \text{ and } \gamma = \delta \\
       A_{\alpha,\beta}(0) & \text{else.}
       \end{cases} \\
       & = \begin{cases}
-      A_{\kappa,\beta}(x) & \alpha \geq \kappa \text{ and } \gamma = \kappa \\
+      A_{\delta,\beta}(x) & \alpha \geq \delta \text{ and } \gamma = \delta \\
       0 & \text{else.}
       \end{cases} \\
-      & \quad (\text{since } \kappa = \gamma  \implies \kappa \leq \alpha \text{ anyway}) \\
+      & \quad (\text{since } \delta = \gamma  \implies \delta \leq \alpha \text{ anyway}) \\
       & = \begin{cases}
-      A_{\kappa,\beta}(x) & \beta \geq \kappa \text{ and } \gamma = \kappa \\
+      A_{\delta,\beta}(x) & \beta \geq \delta \text{ and } \gamma = \delta \\
       0 & \text{else.}
       \end{cases} \\
       & = f_\beta(e_\gamma) \\
@@ -79,23 +79,23 @@ unsatisfied_properties:
     proof: >-
       Consider the functor $G : \On \to \Ab$ defined by
       $$\textstyle G(\alpha) \coloneqq \bigoplus_{\gamma \leq \alpha} \IZ \, e_\gamma,$$
-      which we have already identified as a generator (<a href="/category/TransSeqAb?proof=generator">proof</a>). For every ordinal $\kappa$, consider the subfunctor $A^\kappa \subseteq G$ defined by
-      $$\textstyle (A^\kappa)_\alpha \coloneqq \bigoplus_{\gamma \leq \min(\alpha,\kappa)} \IZ \, e_\gamma.$$
-      For $\kappa < \lambda$, the subfunctors $A^\kappa$ and $A^{\lambda}$ are distinct because $(A^\kappa)_{\lambda} = \bigoplus_{\gamma \leq \kappa} \IZ \, e_\gamma$ and $(A^\lambda)_{\lambda} = \bigoplus_{\gamma \leq \lambda} \IZ \, e_\gamma$ are distinct subgroups of $G_{\lambda}$.
+      which we have already identified as a generator (<a href="/category/TransSeqAb?proof=generator">proof</a>). For every ordinal $\beta$, consider the subfunctor $A^\beta \subseteq G$ defined by
+      $$\textstyle (A^\beta)_\alpha \coloneqq \bigoplus_{\gamma \leq \min(\alpha,\beta)} \IZ \, e_\gamma.$$
+      For $\beta < \delta$, the subfunctors $A^\beta$ and $A^{\delta}$ are distinct because $(A^\beta)_{\delta} = \bigoplus_{\gamma \leq \beta} \IZ \, e_\gamma$ and $(A^\delta)_{\delta} = \bigoplus_{\gamma \leq \delta} \IZ \, e_\gamma$ are distinct subgroups of $G_{\delta}$.
 
   - property: cogenerator
     proof: >-
-      For each ordinal $\kappa$, define a functor $X^\kappa : \On \to \Ab$ which is constant at $\IZ$ on ordinals $\leq \kappa$ and is $0$ on ordinals $> \kappa$. The transition maps are identities of $\IZ$ for ordinals $\leq \kappa$ and necessarily zero for larger ordinals. Also define the functor $Y^\kappa : \On \to \Ab$ which is $\IZ$ at the ordinal $\kappa$ and $0$ at every other ordinal. Its transition maps are uniquely determined. There is a morphism $\iota^\kappa : Y^\kappa \to X^\kappa$ which is the identity of $\IZ$ at the ordinal $\kappa$ and necessarily zero at all other ordinals. Naturality is easy to check, and $\iota^\kappa$ is non-zero.
+      For each ordinal $\alpha$, define a functor $X^\alpha : \On \to \Ab$ which is constant at $\IZ$ on ordinals $\leq \alpha$ and is $0$ on ordinals $> \alpha$. The transition maps are identities of $\IZ$ for ordinals $\leq \alpha$ and necessarily zero for larger ordinals. Also define the functor $Y^\alpha : \On \to \Ab$ which is $\IZ$ at the ordinal $\alpha$ and $0$ at every other ordinal. Its transition maps are uniquely determined. There is a morphism $\iota^\alpha : Y^\alpha \to X^\alpha$ which is the identity of $\IZ$ at the ordinal $\alpha$ and necessarily zero at all other ordinals. Naturality is easy to check, and $\iota^\alpha$ is non-zero.
 
-      If a cogenerator $C$ exists in $[\On,\Ab]$, then for every $\kappa$ there is a morphism $f^\kappa : X^\kappa \to C$ such that $f^\kappa \circ \iota^\kappa : Y^\kappa \to C$ is non-zero. Since it is necessarily zero at all ordinals $\neq \kappa$, it must be non-zero at $\kappa$. But $\iota^\kappa$ is the identity at $\kappa$. Hence, $f^\kappa$ is non-zero at $\kappa$, i.e. the element $(f^\kappa)_\kappa(1) \in C_\kappa$ is non-zero. Consider the element
-      $$c_\kappa \coloneqq (f^\kappa)_0(1) \in C_0.$$
-      Its image in $C_\kappa$ is, by naturality of $f^\kappa$,
-      $$C_{0,\kappa}(c_\kappa) = (f^\kappa)_\kappa(X^\kappa_{0,\kappa}(1)) = (f^\kappa)_\kappa(1) \neq 0.$$
-      But for $\lambda > \kappa$ we have
-      $$C_{0,\lambda}(c_\kappa) = (f^\kappa)_\lambda(X^\kappa_{0,\lambda}(1)) = (f^\kappa)_\lambda(0) = 0.$$
-      Thus, $\kappa$ is the largest ordinal $\lambda$ such that $C_{0,\lambda}(c_\kappa) \neq 0$. Thus, $\kappa$ can be reconstructed from $c_\kappa$. We conclude that the map
-      $$\OnColl \to C_0, \quad \kappa \mapsto c_\kappa$$
-      is injective. This is impossible since $C_0$ is a set.
+      If a cogenerator $C$ exists in $[\On,\Ab]$, then for every $\alpha$ there is a morphism $f^\alpha : X^\alpha \to C$ such that $f^\alpha \circ \iota^\alpha : Y^\alpha \to C$ is non-zero. Since it is necessarily zero at all ordinals $\neq \alpha$, it must be non-zero at $\alpha$. But $\iota^\alpha$ is the identity at $\alpha$. Hence, $f^\alpha$ is non-zero at $\alpha$, i.e. the element $(f^\alpha)_\alpha(1) \in C_\alpha$ is non-zero. Consider the element
+      $$c_\alpha \coloneqq (f^\alpha)_0(1) \in C_0.$$
+      Its image in $C_\alpha$ is, by naturality of $f^\alpha$,
+      $$C_{0,\alpha}(c_\alpha) = (f^\alpha)_\alpha(X^\alpha_{0,\alpha}(1)) = (f^\alpha)_\alpha(1) \neq 0.$$
+      But for $\beta > \alpha$ we have
+      $$C_{0,\beta}(c_\alpha) = (f^\alpha)_\beta(X^\alpha_{0,\beta}(1)) = (f^\alpha)_\beta(0) = 0.$$
+      Thus, $\alpha$ is the largest ordinal $\beta$ such that $C_{0,\beta}(c_\alpha) \neq 0$. Thus, $\alpha$ can be reconstructed from $c_\alpha$. We conclude that the map
+      $$\OnColl \to |C_0|, \quad \alpha \mapsto c_\alpha$$
+      is injective. This is impossible since $|C_0|$ is a set.
 
 universal_constructions:
   initial object:
@@ -107,7 +107,74 @@ universal_constructions:
   products:
     description: pointwise defined direct products
 
-special_objects: {}
+special_objects:
+  projective objects:
+    description: long transfinite sequences $A$ of injective homomorphisms such that $A_\beta / \sum_{\alpha < \beta} \im(A_{\alpha,\beta})$ is free abelian for every ordinal $\beta$
+    proof: >-
+      The idea is similar to the one for $[(\IN,\leq),\Ab]$ (<a href="/category/SeqAb?proof=projective_objects">proof</a>).
+
+      For a family of sets $X = (X_\gamma)$ indexed by all ordinals, define the sequence of abelian groups $F(X)$ as follows: $F(X)_\alpha$ is the free abelian group on the disjoint union $\coprod_{\gamma \leq \alpha} X_\gamma$, and the transition maps are the inclusions. Every family of maps $\varphi_\gamma : X_\gamma \to |A_\gamma|$ into a sequence of abelian groups $A$ extends uniquely to a morphism $F(X) \to A$, which in degree $\alpha$ maps the basis element $x \in X_\gamma$ to $A_{\gamma,\alpha}(\varphi_\gamma(x))$.
+
+      Thus, the functor $F : \Set^{\OnColl} \to [\On,\Ab]$ is left adjoint to the forgetful functor $[\On,\Ab] \to \Set^{\OnColl}$. The right adjoint preserves epimorphisms, since every epimorphism of $[\On,\Ab]$ is pointwise surjective (<a href="/category/TransSeqAb?proof=epimorphism" data-allow-deduced>proof</a>). Every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>). Hence, every family of sets $X$ is projective in $\Set^{\OnColl}$ by <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, and $F(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Now let $P$ be a projective object, and let $X \coloneqq (|P_\gamma|)$ be its family of underlying sets. The identity maps $X_\gamma \to |P_\gamma|$ extend to a morphism $q : F(X) \to P$. Since $q$ is pointwise surjective, it is an epimorphism. Since $P$ is projective, there is a morphism $s : P \to F(X)$ with $q \circ s = \id_P$. For $\alpha \leq \beta$, the homomorphism $s_\beta \circ P_{\alpha,\beta} = F(X)_{\alpha,\beta} \circ s_\alpha$ is injective, hence $P_{\alpha,\beta}$ is injective. For every ordinal $\beta$, the assignment $A \mapsto A_\beta / \sum_{\alpha < \beta} \im(A_{\alpha,\beta})$ defines a functor $[\On,\Ab] \to \Ab$. It maps $F(X)$ to the free abelian group on the set $X_\beta$, and hence maps $P$ to a direct summand of it, which is free as well.
+
+      Conversely, let $A$ satisfy the conditions. For every ordinal $\beta$, we define $S_\beta \coloneqq \sum_{\alpha < \beta} \im(A_{\alpha,\beta})$. Since $A_\beta / S_\beta$ is free, there is a free subgroup $C_\beta \subseteq A_\beta$ with $A_\beta = S_\beta \oplus C_\beta$. Choose a basis $X_\beta$ of $C_\beta$. The inclusions $X_\beta \hookrightarrow |A_\beta|$ extend to a morphism $f : F(X) \to A$. We show that every $f_\beta$ is an isomorphism by transfinite induction. It then follows that $A \cong F(X)$ is projective.
+
+      Let $\beta$ be an ordinal such that $f_\alpha$ is an isomorphism for all $\alpha < \beta$. We have $F(X)_\beta = T_\beta \oplus \IZ^{\oplus X_\beta}$, where $T_\beta$ is the free abelian group on $\coprod_{\gamma < \beta} X_\gamma$. Since $f_\beta$ maps $\IZ^{\oplus X_\beta}$ isomorphically onto $C_\beta$, it suffices to show that it maps $T_\beta$ isomorphically onto $S_\beta$. For $\alpha < \beta$, the restriction of $f_\beta$ to the subgroup $F(X)_\alpha \subseteq T_\beta$ is $A_{\alpha,\beta} \circ f_\alpha$, which is injective with image $\im(A_{\alpha,\beta})$. Since $T_\beta$ is the sum of the chain of subgroups $F(X)_\alpha$ with $\alpha < \beta$, the restriction of $f_\beta$ to $T_\beta$ is injective with image $\sum_{\alpha < \beta} \im(A_{\alpha,\beta}) = S_\beta$.
+  injective objects:
+    description: long transfinite sequences $A$ of surjective homomorphisms with divisible kernels such that $A_0$ is divisible
+    proof: >-
+      The idea is the same as for $[(\IN,\leq),\Ab]$ (<a href="/category/SeqAb?proof=injective_objects">proof</a>).
+
+      For an ordinal $\gamma$, let $P[\gamma]$ be the sequence of abelian groups with $P[\gamma]_\alpha = 0$ for $\alpha < \gamma$ and $P[\gamma]_\alpha = \IZ$ for $\alpha \geq \gamma$, with identities as transition maps from degree $\gamma$ on. For every sequence of abelian groups $A$ and $x \in A_\gamma$, there is a unique morphism $P[\gamma] \to A$ that maps $1 \in P[\gamma]_\gamma$ to $x$. In degree $\alpha \geq \gamma$, it is given by $b \mapsto b \cdot A_{\gamma,\alpha}(x)$.
+
+      ($\implies$) Let $A$ be injective. We first show that $A_0$ is divisible. Let $a \in A_0$ and $k \geq 1$. Multiplication by $k$ is a monomorphism $P[0] \to P[0]$, so the morphism $P[0] \to A$ that maps $1$ to $a$ extends along it. The extension maps $1 \in P[0]_0$ to some $x \in A_0$ with $k \cdot x = a$.
+
+      Now let $\gamma < \delta$ be ordinals. To show that $A_{\gamma,\delta}$ is surjective, let $y \in A_\delta$. The morphism $P[\delta] \to A$ that maps $1 \in P[\delta]_\delta$ to $y$ extends along the inclusion $P[\delta] \hookrightarrow P[\gamma]$. The extension maps $1 \in P[\gamma]_\gamma$ to some $x \in A_\gamma$ with $A_{\gamma,\delta}(x) = y$. To show that $\ker(A_{\gamma,\delta})$ is divisible, let $z \in \ker(A_{\gamma,\delta})$ and $k \geq 1$. Let $B \subseteq P[\gamma]$ be the subsequence with $B_\alpha = k \IZ$ for $\gamma \leq \alpha < \delta$ and $B_\alpha = \IZ$ for $\alpha \geq \delta$. Since $A_{\gamma,\delta}(z) = 0$, there is a morphism $B \to A$ that maps $k \in B_\alpha$ to $A_{\gamma,\alpha}(z)$ for $\gamma \leq \alpha < \delta$ and is zero in the degrees $\alpha \geq \delta$. Its extension to $P[\gamma]$ maps $1 \in P[\gamma]_\gamma$ to some $x \in A_\gamma$ with $k \cdot x = z$ and $A_{\gamma,\delta}(x) = 0$.
+
+      ($\impliedby$) We first prove a version of Baer's criterion.
+
+      <strong>Claim 1.</strong> Let $A \in [\On,\Ab]$ be such that, for every ordinal $\gamma$, every morphism $B \to A$ on a subsequence $B \subseteq P[\gamma]$ extends to $P[\gamma]$. Then $A$ is injective.
+
+      Let $\Ab^+$ be the <a href="/content/foundations">hypercategory</a> of large abelian groups. We first describe $[\On,\Ab^+]$ as a hypercategory of graded modules, generalizing the isomorphism $[(\IN,\leq),\Ab] \cong \grMod_{\IN}(\IZ[T])$. Let $\Gamma$ be the large monoid of ordinals with the operation $(\gamma,\alpha) \mapsto \alpha + \gamma$, i.e. ordinal addition in reversed order. Let $R$ be its monoid ring with the $\Gamma$-grading $R_\gamma = \IZ \, T^\gamma$, so that $T^\gamma \cdot T^\delta = T^{\delta + \gamma}$. Let $\grMod_\Gamma(R)^+$ be the hypercategory of large $\Gamma$-graded $R$-modules, which consist of objects $M_\alpha \in \Ab^+$ and homomorphisms $T^\gamma : M_\alpha \to M_{\alpha + \gamma}$ with $T^0 = \id$ and $T^\gamma \circ T^\delta = T^{\delta + \gamma}$. For ordinals $\alpha \leq \beta$, there is a unique ordinal $\gamma$ with $\alpha + \gamma = \beta$. Hence,
+      $$\grMod_\Gamma(R)^+ \cong [\On,\Ab^+],$$
+      where $T^\gamma : M_\alpha \to M_{\alpha + \gamma}$ corresponds to the transition map $M_{\alpha,\alpha+\gamma}$.
+
+      Baer's criterion for graded modules (<a href="/category/grMod_G(R)?proof=injective_objects">proof</a>) also holds in $\grMod_\Gamma(R)^+$ with the same proof, since collections satisfy the same axioms as sets (see <a href="/content/foundations">Foundations</a>). The graded module $R\langle \gamma \rangle$ in this criterion corresponds to $P[\gamma]$. Hence, $A$ is injective in $[\On,\Ab^+]$. The inclusion $[\On,\Ab] \hookrightarrow [\On,\Ab^+]$ is fully faithful, and it preserves monomorphisms, since the monomorphisms of $[\On,\Ab]$ are pointwise injective (<a href="/category/TransSeqAb?proof=monomorphism" data-allow-deduced>proof</a>). Hence, $A$ is injective in $[\On,\Ab]$ by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>. This proves Claim 1. (Of course, a direct proof without hypercategories is also possible, but the proof above explains why it is not necessary to repeat the proof of Baer's criterion.)
+
+      Now let $A$ satisfy the conditions, i.e. its transition maps are surjective with divisible kernels, and $A_0$ is divisible. Let $f : B \to A$ be a morphism on a subsequence $B \subseteq P[\gamma]$ for some ordinal $\gamma$.
+
+      <strong>Claim 2.</strong> There are ordinals $\gamma = \gamma_0 < \gamma_1 < \cdots < \gamma_n$ such that $B_\alpha = B_{\gamma_i}$ for $\gamma_i \leq \alpha < \gamma_{i+1}$ when $i < n$, and $B_\alpha = B_{\gamma_n}$ for $\alpha \geq \gamma_n$.
+
+      Since the transition maps of $P[\gamma]$ from degree $\gamma$ on are identities, we have $B_\alpha \subseteq B_\beta \subseteq \IZ$ for all $\gamma \leq \alpha \leq \beta$. We construct the ordinals $\gamma_i$ recursively, starting with $\gamma_0 \coloneqq \gamma$. Assume that $\gamma_i$ has been constructed. If there is an ordinal $\alpha > \gamma_i$ with $B_\alpha \neq B_{\gamma_i}$, let $\gamma_{i+1}$ be the smallest one. Otherwise, let $n \coloneqq i$, and the construction ends.
+
+      The construction ends after finitely many steps, since otherwise it would yield an infinite strictly ascending chain of subgroups
+      $$B_{\gamma_0} \subsetneq B_{\gamma_1} \subsetneq B_{\gamma_2} \subsetneq \cdots$$
+      of $\IZ$, but $\IZ$ is Noetherian. For $i < n$ and $\gamma_i \leq \alpha < \gamma_{i+1}$, we have $B_\alpha = B_{\gamma_i}$ by the minimality of $\gamma_{i+1}$. For $\alpha \geq \gamma_n$, we have $B_\alpha = B_{\gamma_n}$, since the construction ended at $\gamma_n$. This proves Claim 2.
+
+      Write $B_{\gamma_i} = d_i \IZ$ with $d_i \geq 0$.
+
+      <strong>Claim 3.</strong> There are elements $x_i \in A_{\gamma_i}$ for $0 \leq i \leq n$ such that $d_i \cdot x_i = f_{\gamma_i}(d_i)$, and $A_{\gamma_i,\gamma_{i+1}}(x_i) = x_{i+1}$ when $i < n$.
+
+      We choose them by downward induction on $i$. For $i = n$, if $d_n = 0$, we choose $x_n \coloneqq 0$. Otherwise, $x_n$ exists since $A_{\gamma_n}$ is divisible as a quotient of $A_0$.
+
+      For $i < n$, we choose $x' \in A_{\gamma_i}$ with $A_{\gamma_i,\gamma_{i+1}}(x') = x_{i+1}$. Since $d_i \in B_{\gamma_i} \subseteq B_{\gamma_{i+1}} = d_{i+1} \IZ$, the equation $d_{i+1} \cdot x_{i+1} = f_{\gamma_{i+1}}(d_{i+1})$ implies $d_i \cdot x_{i+1} = f_{\gamma_{i+1}}(d_i)$. Hence, the element $z \coloneqq f_{\gamma_i}(d_i) - d_i \cdot x'$ satisfies
+      $$A_{\gamma_i,\gamma_{i+1}}(z) = f_{\gamma_{i+1}}(d_i) - d_i \cdot x_{i+1} = 0.$$
+      If $d_i = 0$, then $z = 0$, and we let $w \coloneqq 0$. Otherwise, since $\ker(A_{\gamma_i,\gamma_{i+1}})$ is divisible, it contains an element $w$ with $d_i \cdot w = z$. Then $x_i \coloneqq x' + w$ has the required properties. This proves Claim 3.
+
+      <strong>Claim 4.</strong> $A$ is injective.
+
+      By Claim 1, it suffices to show that $f$ extends to $P[\gamma]$. By Claim 3, we have $A_{\gamma,\gamma_i}(x_0) = x_i$ for all $i$. We show that the morphism $P[\gamma] \to A$ that maps $1 \in P[\gamma]_\gamma$ to $x_0$ extends $f$. For $\alpha \geq \gamma$, let $i$ be the largest index with $\gamma_i \leq \alpha$, so that $B_\alpha = B_{\gamma_i} = d_i \IZ$. We compute
+      $$\begin{align*}
+      f_\alpha(d_i) & = A_{\gamma_i,\alpha}(f_{\gamma_i}(d_i)) = A_{\gamma_i,\alpha}(d_i \cdot x_i) \\
+      & = d_i \cdot A_{\gamma_i,\alpha}(A_{\gamma,\gamma_i}(x_0)) = d_i \cdot A_{\gamma,\alpha}(x_0).
+      \end{align*}$$
+      This proves Claim 4 and completes the classification.
+
+      <strong>Remark.</strong> The category does not have enough injective objects, although it is Grothendieck abelian (<a href="/category/TransSeqAb?proof=Grothendieck_abelian" data-allow-deduced>proof</a>). To see this, let $G$ be the sequence of abelian groups with $G_\alpha \coloneqq \bigoplus_{\gamma \leq \alpha} \IZ$ and the inclusions as transition maps. If there were a monomorphism from $G$ to an injective object $A$, then for every ordinal $\alpha$ there would be an injective homomorphism $G_\alpha \to A_\alpha$ and a surjective homomorphism $A_0 \to A_\alpha$. This would imply $\card(\alpha) \leq \card(|G_\alpha|) \leq \card(|A_0|)$ for every ordinal $\alpha$, which is impossible.
+
+    # TODO: when adding the property "has enough injectives", convert this remark to an assignment
 
 special_morphisms:
   isomorphism:
