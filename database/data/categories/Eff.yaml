@@ -61,7 +61,10 @@ satisfied_properties:
 
 unsatisfied_properties:
   - property: skeletal
-    proof: Consider $(X, \IN \times \Delta_X)$ and $(Y, \IN \times \Delta_Y)$ for bijective but unequal sets $X, Y$.
+    proof: >-
+      Consider $\nabla X = (X, \IN \times \Delta_X)$ and $\nabla Y = (Y, \IN \times \Delta_Y)$ for bijective but unequal sets $X, Y$.
+
+      In fact, for any two unequal sets $X, Y$, we can show $(X, \varnothing)$ and $(Y, \varnothing)$ are both initial objects and therefore isomorphic. Similarly, for any two unequal non-empty sets $X, Y$, we can show $(X, \IN \times X \times X)$ and $(Y, \IN \times Y \times Y)$ are both terminal objects and therefore isomorphic.
 
   - property: countable copowers
     proof: If there were an $\aleph_0$-indexed copower of the terminal object, it would be isomorphic to the natural numbers object $N$ by <a href="/category-implication/nno_criterion">this result</a>, and any function $\IN \to \IN$ would induce a morphism $N \to N$. However, every morphism $N \to N$ in fact induces a total recursive function $\IN \to \IN$ on the global sections (in fact, the function on global sections agrees with the witness $t$ of totality for a representative of the equivalence class). We therefore get a contradiction from the fact that not every function $\IN \to \IN$ is recursive.
@@ -78,6 +81,22 @@ unsatisfied_properties:
 
   - property: ℵ₁-filtered colimits
     proof: Suppose to the contrary that $\Eff$ had ℵ₁-filtered colimits. Then since <a href="/category/omega-Set">$\omegaSet$</a> is a reflective subcategory of $\Eff$, we would have that $\omegaSet$ also has ℵ₁-filtered colimits, contradicting the proof <a href="/category/omega-Set?proof=aleph1-filtered_colimits">here</a>.
+
+  - property: generator
+    proof: >-
+      Suppose to the contrary that $\Eff$ had a generator $(G, E_G)$. Now define $G'$ to be the natural domain of the PER $(p_{2,3})_*(E_G)$, i.e.
+
+      $$G' \coloneqq \{ x \in G \mid \exists n \in \IN, \, (n, x, x) \in E_G \}.$$
+
+      We can equip this set with a realization relation
+
+      $$R_{G'} \coloneqq \{ (n, x) \mid (n, x, x) \in E_G \} \subseteq \IN \times G'.$$
+
+      It is trivial to check that $(G', R_{G'})$ is an $\omega$-set. We can also define an effective functional relation $f$ between $\nabla (G', R_{G'})$ and $(G, E_G)$ such that for $x' \in G'$ and $x \in G$, $n \Vdash x' \xmapsto{f} x$ if and only if $n \Vdash x' \equiv x$. (The details of verifying this is a valid effective functional relation are similar to the proof that the identity morphisms in $\Eff$ are valid.) It is also easy to see that the morphism $[f]$ is an epimorphism, using the criterion below with $s$ being the identity function on $\IN$.
+
+      It follows that $\nabla (G', R_{G'})$ is also a generator. Since $\Eff$ is an elementary topos and therefore balanced, then $\nabla (G', R_{G'})$ is in fact an extremal generator (see the discussion in <a href="/category-implication/generator_balanced_consequence">this proof</a>). Since $\nabla : \omegaSet \to \Eff$ is fully faithful, this would imply that $(G', R_{G'})$ is an extremal generator of $\omegaSet$. However, this is a contradiction since we know that $\omegaSet$ does not have an extremal generator (<a href="/category/omega-Set?proof=extremal_generator">proof</a>).
+
+      <b>Remark:</b> The construction of $(G', R_{G'})$ above is <i>not</i> functorial in $(G, E_G)$.
 
 universal_constructions:
   initial object:
