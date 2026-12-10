@@ -33,7 +33,12 @@ satisfied_properties:
 
   - property: finitary
     # TODO: refactor this once we add "preserves sifted colimits"
-    proof: This is obvious. The functor even preserves all sifted colimits.
+    proof: >-
+      Let $(X_i)_{i \in \I}$ be a small filtered diagram of sets. By the explicit construction of filtered colimits in $\Set$, the elements of $\colim_i X_i$ are represented by elements of the sets $X_i$, and two of them are equal if and only if their representatives become equal in some $X_k$. The canonical map
+      $$\textstyle \colim_i X_i^2 \to (\colim_i X_i)^2, \quad [(x,y)] \mapsto ([x],[y])$$
+      is surjective, since two elements of $\colim_i X_i$ have representatives in a common $X_i$. It is injective: if $x,y,x',y' \in X_i$ satisfy $[x] = [x']$ and $[y] = [y']$, then both equations hold in a common $X_k$.
+
+      Remark: The functor even preserves all sifted colimits.
 
   - property: preserves reflexive coequalizers
     # TODO: refactor this once we add "preserves sifted colimits"
