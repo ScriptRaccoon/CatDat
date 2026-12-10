@@ -274,6 +274,7 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 
 <style>
 	.popup {
+		--resize-duration: 0s;
 		position: fixed;
 		z-index: 5;
 		bottom: 0;
@@ -293,10 +294,22 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 		transform: translateY(1.5rem);
 		pointer-events: none;
 
+		/* the transitions with 0s keep the size and border until the popup is faded out */
 		transition:
 			opacity 140ms linear,
 			transform 140ms ease-out,
-			visibility 0s linear 140ms;
+			visibility 0s linear 140ms,
+			height 0s linear 140ms,
+			max-height 0s linear 140ms,
+			border-top-color 0s linear 140ms;
+	}
+
+	/* expanding and collapsing is animated only if height: auto can be animated */
+	@supports (interpolate-size: allow-keywords) {
+		.popup {
+			--resize-duration: 200ms;
+			interpolate-size: allow-keywords;
+		}
 	}
 
 	.popup.open {
@@ -308,13 +321,16 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 		transition:
 			opacity 140ms linear,
 			transform 140ms ease-out,
-			visibility 0s;
+			visibility 0s,
+			height var(--resize-duration) ease-out,
+			max-height var(--resize-duration) ease-out,
+			border-top-color var(--resize-duration) ease-out;
 	}
 
-	.popup.expanded {
-		max-height: unset;
+	.popup.open.expanded {
 		height: 100dvh;
-		border-top: none;
+		max-height: 100dvh;
+		border-top-color: transparent;
 	}
 
 	.popup .content {
