@@ -20,6 +20,9 @@ related:
 comments:
   # TODO: maybe create separate entries for specific spaces X
   - It is likely that none of the currently remaining unknown properties (finitary algebraic, locally finitely presentable, etc.) are satisfied for a <i>generic</i> space $X$, but we need to make this precise by adding additional requirements to $X$. Maybe we need to create separate entries for specific spaces $X$.
+  # TODO: add separate entries for specific spaces X to decide the projective objects there
+  - >-
+    The projective objects depend on $X$. For example, if $X$ is a locally connected $T_1$-space, an abelian sheaf is projective if and only if all of its stalks are free abelian groups and its stalks at the non-isolated points are trivial. In particular, for $X = \IR$, only the trivial abelian sheaf is projective. In contrast, if $X$ is a totally disconnected compact Hausdorff space, the constant sheaf $\underline{\IZ}$ is projective.
 
 satisfied_properties:
   - property: locally small
@@ -45,7 +48,29 @@ universal_constructions:
   products:
     description: section-wise defined direct product
 
-special_objects: {}
+special_objects:
+  injective objects:
+    description: abelian sheaves $Q$ such that for all open sets $U \subseteq V$, the restriction map $Q(V) \to Q(U)$ is a split epimorphism between divisible abelian groups
+    proof: >-
+      For an open set $U \subseteq X$, let $\IZ_U$ be the abelian sheaf associated to the presheaf $P_U$ that maps an open set $W$ to $\IZ$ if $W \subseteq U$, and to $0$ otherwise. For every abelian sheaf $F$, we have $\Hom(\IZ_U,F) \cong F(U)$. For open sets $U \subseteq V$, there is a monomorphism $P_U \hookrightarrow P_V$. Since sheafification is exact, it induces a monomorphism $\IZ_U \hookrightarrow \IZ_V$. The induced map $\Hom(\IZ_V,F) \to \Hom(\IZ_U,F)$ corresponds to the restriction map $F(V) \to F(U)$.
+
+      ($\implies$) Let $Q$ be injective and $U \subseteq V$ be open sets. Since every morphism $\IZ_U \to Q$ extends to $\IZ_V$, the restriction map $Q(V) \to Q(U)$ is surjective. Its kernel is isomorphic to $\Hom(\IZ_V/\IZ_U,Q)$. Let $n \geq 1$. Since sheafification is exact, $\IZ_V/\IZ_U$ is the sheaf associated to the presheaf $P_V/P_U$, whose values are $\IZ$ or $0$. The multiplication by $n$ is a monomorphism $P_V/P_U \to P_V/P_U$ and hence induces a monomorphism $\IZ_V/\IZ_U \to \IZ_V/\IZ_U$. Since $Q$ is injective, every morphism $\IZ_V/\IZ_U \to Q$ extends along it, which means that it is divisible by $n$ in $\Hom(\IZ_V/\IZ_U,Q)$. Hence, the kernel of $Q(V) \to Q(U)$ is divisible. For $U = \varnothing$, this says that $Q(V)$ is divisible. Since divisible abelian groups are injective (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>), the inclusion of the kernel into $Q(V)$ splits, so that $Q(V) \to Q(U)$ is a split epimorphism.
+
+      ($\impliedby$) Assume that $Q$ satisfies the condition. For all open sets $U \subseteq V$, the kernel of $Q(V) \to Q(U)$ is a direct summand of the divisible group $Q(V)$, hence divisible. Let $A$ be a subsheaf of an abelian sheaf $B$, and let $f : A \to Q$ be a morphism. We need to extend $f$ to $B$. By Zorn's lemma, $f$ has a maximal extension to a subsheaf of $B$ containing $A$. By replacing $f$ with it, we may assume that $f$ does not extend to any subsheaf of $B$ that properly contains $A$. We need to show $A = B$. Let $V \subseteq X$ be an open set and $b \in B(V)$. Let $U \subseteq V$ be the largest open subset with $b|_U \in A(U)$, i.e. the union of all open subsets $W \subseteq V$ with $b|_W \in A(W)$.
+
+      <strong>Claim 1.</strong> Assume that there is a section $t \in Q(V)$ such that $f(k b|_W) = k t|_W$ for all open subsets $W \subseteq V$ and $k \in \IZ$ with $k b|_W \in A(W)$. Then $b \in A(V)$.
+
+      This actually holds without the condition on $Q$. Let $\beta : \IZ_V \to B$ and $\tau : \IZ_V \to Q$ be the morphisms corresponding to $b$ and $t$, and let $\iota : A \hookrightarrow B$ be the inclusion. We first show that $(f;\tau) : A \oplus \IZ_V \to Q$ vanishes on the kernel of $(\iota;\beta) : A \oplus \IZ_V \to B$. Since sheafification is exact, this kernel is the sheaf associated to the kernel of the induced morphism of presheaves $A \oplus P_V \to B$. Over an open set $W \subseteq V$, the latter consists of the pairs $(-k b|_W,k)$ with $k \in \IZ$ and $k b|_W \in A(W)$, and by assumption, the induced morphism $A \oplus P_V \to Q$ maps them to $-f(k b|_W) + k t|_W = 0$. Over all other open sets, the kernel is trivial. Hence, $(f;\tau)$ vanishes on the kernel of $(\iota;\beta)$ and therefore induces a morphism $A' \to Q$ on the image $A' \subseteq B$ of $(\iota;\beta)$. This morphism extends $f$. By the assumption on $f$, we have $A' = A$. Since $b = \beta(1) \in A'(V)$, we conclude $b \in A(V)$. This proves Claim 1.
+
+      <strong>Claim 2.</strong> If $n b \in A(V)$ for some integer $n \neq 0$, then $b \in A(V)$.
+
+      By induction on the number of prime factors of $n$, we may assume that $n = p$ is a prime. Since $Q(V) \to Q(U)$ is surjective, there is a section $t_1 \in Q(V)$ with $t_1|_U = f(b|_U)$. Then $f(pb) - p t_1 \in Q(V)$ lies in the kernel of the restriction map $Q(V) \to Q(U)$. Since this kernel is divisible, it contains some $c$ with $f(pb) - p t_1 = p c$. The section $t \coloneqq t_1 + c$ satisfies $t|_U = f(b|_U)$ and $p t = f(pb)$. We show that $t$ satisfies the assumption of Claim 1. Let $W \subseteq V$ be an open subset and $k \in \IZ$ with $k b|_W \in A(W)$. If $k = p \ell$ for some $\ell \in \IZ$, then $f(k b|_W) = \ell f(p b|_W) = \ell p t|_W = k t|_W$. Otherwise, $k$ and $p$ are coprime, so that $k b|_W \in A(W)$ and $p b|_W \in A(W)$ imply $b|_W \in A(W)$. Thus, $W \subseteq U$ and $f(b|_W) = t|_W$, hence $f(k b|_W) = k t|_W$. This proves Claim 2.
+
+      <strong>Claim 3.</strong> We have $b \in A(V)$.
+
+      Since $Q(V) \to Q(U)$ is surjective, there is a section $t \in Q(V)$ with $t|_U = f(b|_U)$. We show that $t$ satisfies the assumption of Claim 1. Let $W \subseteq V$ be an open subset and $k \in \IZ$ with $k b|_W \in A(W)$. If $k = 0$, then $f(k b|_W) = 0 = k t|_W$. If $k \neq 0$, we have $b|_W \in A(W)$ by Claim 2, applied to $b|_W$. Thus, $W \subseteq U$ and $f(b|_W) = t|_W$, hence $f(k b|_W) = k t|_W$. By Claim 1, we get $b \in A(V)$. This proves Claim 3 and hence $A = B$.
+
+      <strong>Literature.</strong> The classification is due to Spaltenstein; see <a href="https://doi.org/10.1007/978-0-8176-4765-0_5">Borel</a>, Ch. V, Lemma 1.13. There, it is proved more generally for $\Sh(X,R{-}\Mod)$, where $R$ is a commutative Noetherian ring, with injective modules instead of divisible abelian groups. A similar classification, for modules over certain sheaves of rings, is due to <a href="https://zbmath.org/3927375">Golovin</a>. The proof above does not use points and works verbatim for abelian sheaves on locales. This answers a question from <a href="https://doi.org/10.1017/S0004972700004135">Bhutani</a>, Section 3.
 
 special_morphisms:
   isomorphism:
