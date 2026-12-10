@@ -141,3 +141,31 @@ $$
 
 using in the second line that $L$ preserves binary products. Under these isomorphisms, the canonical comparison map $\colim_{i \in \I} (X \times Y_i) \to X \times \colim_{i \in \I} Y_i$ corresponds to $L$ applied to the canonical comparison map $\colim_{i \in \I} (U(X) \times U(Y_i)) \to U(X) \times \colim_{i \in \I} U(Y_i)$, which is an isomorphism since $\D$ has cartesian filtered colimits. Hence, the comparison map in $\C$ is an isomorphism.
 :::
+
+::: Lemma 11
+Let $U : \C \to \D$ be a fully faithful functor with a left adjoint $L : \D \to \C$ (i.e. $\C$ is equivalent to a reflective subcategory of $\D$). Assume that $\D$ has pullbacks and that $L$ preserves them. Let $X$ be an object of $\D$. Then every subobject $i : A \to L(X)$ is isomorphic, as a subobject of $L(X)$, to $L(i') : L(X') \to L(X)$ for some subobject $i' : X' \to X$.
+:::
+
+::: Proof
+Let $\eta : \id_\D \to U \circ L$ be the unit and $\varepsilon : L \circ U \to \id_\C$ the counit of the adjunction. Choose a pullback
+
+$$
+\begin{CD}
+X' @>{i'}>> X \\
+@V{q}VV @VV{\eta_X}V \\
+U(A) @>>{U(i)}> U(L(X)).
+\end{CD}
+$$
+
+Since $U(i)$ is a monomorphism, $i'$ is a monomorphism as well. Since $U$ is fully faithful, $\varepsilon$ is an isomorphism. By the triangle identity $\varepsilon_{L(X)} \circ L(\eta_X) = \id_{L(X)}$, it follows that $L(\eta_X)$ is an isomorphism. Since $L$ preserves the pullback, $L(q)$ is an isomorphism as well. Hence, we have an isomorphism
+$$\varepsilon_A \circ L(q) : L(X') \to A.$$
+It is compatible with the morphisms to $L(X)$, since
+
+$$
+\begin{align*}
+i \circ \varepsilon_A \circ L(q) & = \varepsilon_{L(X)} \circ L(U(i)) \circ L(q) \\
+& = \varepsilon_{L(X)} \circ L(\eta_X) \circ L(i') = L(i').
+\end{align*}
+$$
+
+:::
