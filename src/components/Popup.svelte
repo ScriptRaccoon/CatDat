@@ -314,6 +314,7 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 	.popup.expanded {
 		max-height: unset;
 		height: 100dvh;
+		border-top: none;
 	}
 
 	.popup .content {
