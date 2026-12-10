@@ -291,7 +291,7 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 		border-top: 2px solid var(--secondary-outline-color);
 		color: var(--text-color);
 		padding-inline: 1rem;
-		padding-block: 1rem 1.5rem;
+		padding-block: 0 1.5rem;
 		box-shadow: 0 0 3rem var(--bg-color);
 
 		opacity: 0;
@@ -344,7 +344,11 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 	}
 
 	.popup header {
-		margin-block: 0rem 0.75rem;
+		position: sticky;
+		z-index: 1;
+		top: 0;
+		background-color: var(--bg-color);
+		padding-block: 1rem 0.75rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: start;
