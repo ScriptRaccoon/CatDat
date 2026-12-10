@@ -117,7 +117,7 @@
 	New here? Click any <Fa icon={faInfoCircle} /> icon to view the proof for that implication.
 </HelpMessage>
 
-<h2 class="sticky-heading">Relevant implications</h2>
+<h2 class="sticky-header">Relevant implications</h2>
 
 <ImplicationList
 	implications={relevant_implications}
@@ -126,7 +126,7 @@
 />
 
 {#if undecidable_implications.length}
-	<h2 class="sticky-heading">Undecidable implications</h2>
+	<h2 class="sticky-header">Undecidable implications</h2>
 
 	<p class="hint">It is undecidable in ZFC whether these implications hold.</p>
 
@@ -147,7 +147,7 @@
 	keywords={structure_keywords}
 />
 
-<h2 class="sticky-heading">Examples</h2>
+<h2 class="sticky-header">Examples</h2>
 
 <p class="hint">
 	{pluralize(examples.length, {
@@ -158,7 +158,7 @@
 
 <StructureList structures={examples} {type} />
 
-<h2 class="sticky-heading">Counterexamples</h2>
+<h2 class="sticky-header">Counterexamples</h2>
 
 <p class="hint">
 	{pluralize(counterexamples.length, {
@@ -170,7 +170,7 @@
 <StructureList structures={counterexamples} {type} />
 
 {#if undecidable_structures.length}
-	<h2 class="sticky-heading">Undecidable {PLURALS[type]}</h2>
+	<h2 class="sticky-header">Undecidable {PLURALS[type]}</h2>
 
 	<p class="hint">
 		{pluralize(undecidable_structures.length, {
@@ -182,7 +182,7 @@
 	<StructureList structures={undecidable_structures} {type} />
 {/if}
 
-<h2 class="sticky-heading">Unknown</h2>
+<h2 class="sticky-header">Unknown</h2>
 
 <p class="hint">
 	{pluralize(unknown_structures.length, {

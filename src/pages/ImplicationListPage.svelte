@@ -108,18 +108,20 @@
 <ImplicationList implications={filtered_implications} {type} label="Implications" />
 
 {#if filtered_undecidable_implications.length}
-	<h2>Undecidable implications</h2>
+	<section>
+		<h2 class="sticky-header">Undecidable implications</h2>
 
-	<p class="hint">
-		It is undecidable in ZFC whether these implications hold. They are not used for
-		deductions.
-	</p>
+		<p class="hint">
+			It is undecidable in ZFC whether these implications hold. They are not used
+			for deductions.
+		</p>
 
-	<ImplicationList
-		implications={filtered_undecidable_implications}
-		{type}
-		label="Undecidable implications"
-	/>
+		<ImplicationList
+			implications={filtered_undecidable_implications}
+			{type}
+			label="Undecidable implications"
+		/>
+	</section>
 {/if}
 
 <SuggestionForm />

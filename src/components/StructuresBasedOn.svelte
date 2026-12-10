@@ -15,17 +15,19 @@
 {#each STRUCTURE_TYPES as type}
 	{@const structures = structures_based_on[type]}
 	{#if structures && structures.length > 0}
-		<h2>{capitalize(PLURALS[type])}</h2>
+		<section>
+			<h2 class="sticky-header">{capitalize(PLURALS[type])}</h2>
 
-		<p class="hint">
-			The database stores {structures.length}
-			{pluralize(structures.length, {
-				one: remove_underscores(type),
-				other: PLURALS[type]
-			})}
-			based on the {structure_name}.
-		</p>
+			<p class="hint">
+				The database stores {structures.length}
+				{pluralize(structures.length, {
+					one: remove_underscores(type),
+					other: PLURALS[type]
+				})}
+				based on the {structure_name}.
+			</p>
 
-		<StructureList {structures} {type} />
+			<StructureList {structures} {type} />
+		</section>
 	{/if}
 {/each}

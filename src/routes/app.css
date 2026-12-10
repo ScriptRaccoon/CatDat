@@ -96,14 +96,9 @@ h2 {
 	font-size: 1.45rem;
 	margin-block: 2rem 1rem;
 
-	&.sticky-heading {
-		position: sticky;
-		top: 0;
-		background-color: var(--bg-color);
-		z-index: 1;
+	&.sticky-header {
 		margin-block: 1rem 1rem;
 		padding-top: 1rem;
-		box-shadow: 0 1rem 0 var(--bg-color);
 	}
 }
 
@@ -333,6 +328,16 @@ label {
 
 .no-break {
 	white-space: nowrap;
+}
+
+/* content fades out below the header */
+.sticky-header {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background-color: var(--bg-color);
+	box-shadow: 0 0 0.5rem 0.75rem var(--bg-color);
+	clip-path: inset(0 -1.25rem -1.25rem); /* no fade above the header */
 }
 
 /* extends the box of an element (its background, target, or outline) to the left

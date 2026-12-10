@@ -247,7 +247,7 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 	bind:this={popup}
 >
 	<div class="content underline-formula-links">
-		<header>
+		<header class="sticky-header">
 			{#if back_stack.length}
 				<button
 					class="back"
@@ -344,11 +344,8 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 	}
 
 	.popup header {
-		position: sticky;
-		z-index: 1;
-		top: 0;
-		background-color: var(--bg-color);
-		padding-block: 1rem 0.75rem;
+		padding-top: 1rem;
+		margin-bottom: 1rem;
 		display: flex;
 		justify-content: space-between;
 		align-items: start;
