@@ -27,7 +27,7 @@
 
 	{#snippet specials()}
 		<section>
-			<h2>Universal constructions</h2>
+			<h2 class="sticky-header">Universal constructions</h2>
 
 			{#if data.universal_constructions.length}
 				<ul class="with-margins underline-formula-links">
@@ -41,7 +41,7 @@
 		</section>
 
 		<section>
-			<h2>Special morphisms</h2>
+			<h2 class="sticky-header">Special morphisms</h2>
 
 			<ul class="with-margins no-bullets underline-formula-links">
 				{#each data.special_morphisms as morphism}

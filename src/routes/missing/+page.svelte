@@ -27,7 +27,9 @@
 	{@const structures = data.structures_with_unknown_properties[type]}
 	{@const total = data.unknown_totals[type]}
 	<section>
-		<h2>{capitalize(PLURALS[type])} with unknown properties</h2>
+		<h2 class:sticky-header={structures.length > 0}>
+			{capitalize(PLURALS[type])} with unknown properties
+		</h2>
 
 		<p class="hint">
 			{pluralize(structures.length, {
@@ -48,7 +50,9 @@
 {/each}
 
 <section>
-	<h2>Categories with unknown special morphisms</h2>
+	<h2 class:sticky-header={data.categories_with_missing_morphisms.length > 0}>
+		Categories with unknown special morphisms
+	</h2>
 
 	<p class="hint">
 		{pluralize(data.categories_with_missing_morphisms.length, {
@@ -65,7 +69,9 @@
 
 	{#if pairs.length > 0}
 		<section>
-			<h2>Indistinguishable {remove_underscores(type)} pairs</h2>
+			<h2 class="sticky-header">
+				Indistinguishable {remove_underscores(type)} pairs
+			</h2>
 
 			<p class="hint">
 				{pluralize(pairs.length, {
@@ -98,7 +104,9 @@
 	{@const combinations = data.missing_combinations[type]}
 
 	<section>
-		<h2>Missing {remove_underscores(type)} combinations</h2>
+		<h2 class:sticky-header={combinations.length > 0}>
+			Missing {remove_underscores(type)} combinations
+		</h2>
 
 		{#if combinations.length}
 			<p class="hint">

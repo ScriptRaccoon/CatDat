@@ -10,7 +10,7 @@
 
 {#if comments.length}
 	<section>
-		<h2>Comments</h2>
+		<h2 class="sticky-header">Comments</h2>
 
 		<ul class="with-big-margins underline-formula-links">
 			{#each comments as { id, comment } (id)}

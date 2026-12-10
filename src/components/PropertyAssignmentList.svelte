@@ -81,7 +81,7 @@
 
 <div class="two-columns">
 	<section>
-		<h2 class="sticky-heading">Satisfied properties</h2>
+		<h2 class="sticky-header">Satisfied properties</h2>
 
 		<p class="hint">Assigned properties ({satisfied_assigned.length})</p>
 		<PropertyListWithProofs
@@ -111,7 +111,7 @@
 	</section>
 
 	<section>
-		<h2 class="sticky-heading">Unsatisfied properties</h2>
+		<h2 class="sticky-header">Unsatisfied properties</h2>
 
 		<p class="hint">Assigned properties ({unsatisfied_assigned.length})</p>
 		<PropertyListWithProofs
@@ -144,7 +144,7 @@
 </div>
 
 <section>
-	<h2 class="sticky-heading">Unknown properties</h2>
+	<h2 class="sticky-header">Unknown properties</h2>
 
 	<p class="hint">
 		{#if decided_properties.length === total_count}
@@ -171,7 +171,7 @@
 
 {#if undecidable_properties.length > 0}
 	<section>
-		<h2>Undecidable properties</h2>
+		<h2 class="sticky-header">Undecidable properties</h2>
 
 		{#if undecidable_properties.length > 0}
 			<p class="hint">

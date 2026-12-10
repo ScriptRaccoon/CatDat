@@ -43,29 +43,13 @@
 	let show_only_differences = $state(false)
 
 	let displayed_rows = $derived(show_only_differences ? differences : comparison_table)
-
-	let paragraph_element = $state<HTMLElement | null>(null)
-	let show_thead_outline = $state(false)
-
-	$effect(() => {
-		if (!paragraph_element) return
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				show_thead_outline = entry.intersectionRatio == 0
-			},
-			{ threshold: [0] }
-		)
-
-		observer.observe(paragraph_element)
-	})
 </script>
 
 <MetaData title="Comparison of {PLURALS[type]}" />
 
 <h1>Comparison of {PLURALS[type]}</h1>
 
-<p class="hint" bind:this={paragraph_element}>
+<p class="hint">
 	Selected:
 	{structures.map((c) => c.name).join(', ')}.
 	{#if structures.length > 1}
@@ -87,7 +71,7 @@
 </div>
 
 <table>
-	<thead class:outlined={show_thead_outline}>
+	<thead class="sticky-header">
 		<tr>
 			<th>Property</th>
 			{#each structures as structure}
@@ -143,14 +127,11 @@
 		width: 100%;
 	}
 
-	thead {
-		top: 0;
-		position: sticky;
-		background-color: var(--bg-color);
-	}
-
-	thead.outlined {
-		box-shadow: 0px 10px 30px var(--shadow-color);
+	/* gap below the header, since a table section has no margin */
+	tbody::before {
+		content: '';
+		display: block;
+		height: 1.25rem;
 	}
 
 	th:first-child {
@@ -171,7 +152,7 @@
 	}
 
 	th {
-		padding-block: 0.5rem;
+		padding-top: 0.5rem;
 	}
 
 	table a {
