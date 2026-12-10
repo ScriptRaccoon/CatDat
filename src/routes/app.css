@@ -65,7 +65,7 @@ body {
 	line-height: 1.5;
 }
 
-body:has(#nav_dialog[open]) {
+body:has(#nav_dialog[open], .popup.open.expanded) {
 	overflow: hidden;
 }
 
