@@ -116,7 +116,12 @@
 
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation'
-	import { faArrowLeft, faExpand, faXmark } from '@fortawesome/free-solid-svg-icons'
+	import {
+		faArrowLeft,
+		faCompress,
+		faExpand,
+		faXmark
+	} from '@fortawesome/free-solid-svg-icons'
 	import Fa from 'svelte-fa'
 	import { tick } from 'svelte'
 
@@ -259,7 +264,7 @@ an issue when clicking two proofs in a row. So it's a <div> then.
 				onclick={toggle_expanded}
 				aria-label={popup_state.expanded ? 'collapse' : 'expand'}
 			>
-				<Fa icon={faExpand} />
+				<Fa icon={popup_state.expanded ? faCompress : faExpand} />
 			</button>
 
 			<button onclick={close_popup} aria-label="close popup">
