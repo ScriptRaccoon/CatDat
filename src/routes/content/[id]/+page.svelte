@@ -97,6 +97,10 @@
 			margin-block: 1rem;
 		}
 
+		:global(:is(h2, h3, h4)[id]) {
+			scroll-margin-top: 1.5rem;
+		}
+
 		:global(.theorem) {
 			padding: 0.5rem 1rem;
 			border-radius: 0.4rem;
