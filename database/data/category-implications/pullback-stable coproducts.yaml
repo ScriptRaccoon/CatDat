@@ -56,6 +56,22 @@
   is_equivalence: true
   check_redundancy: false
 
+- id: exact_filtered_colimits_pullback-stable_coproducts
+  assumptions:
+    - exact filtered colimits
+    - pullback-stable finite coproducts
+  conclusions:
+    - pullback-stable coproducts
+  proof: >-
+    Let $(A_i)_{i \in I}$ be a family of objects with coproduct $A$, and let $T \to A$ be a morphism. Since filtered colimits are exact and finite coproducts are pullback-stable, we have
+    $$\begin{align*}
+    T & \cong \textstyle T \times_A A \\
+    & \cong \textstyle T \times_A \colim_{E \subseteq I \text{ finite}} \coprod_{i \in E} A_i \\
+    & \cong \textstyle \colim_{E \subseteq I \text{ finite}} (T \times_A \coprod_{i \in E} A_i) \\
+    & \cong \textstyle \colim_{E \subseteq I \text{ finite}} \coprod_{i \in E} (T \times_A A_i) \\
+    & \cong \textstyle \coprod_{i \in I} (T \times_A A_i).
+    \end{align*}$$
+
 - id: lcc_pullback-stable_coproducts
   assumptions:
     - coproducts
