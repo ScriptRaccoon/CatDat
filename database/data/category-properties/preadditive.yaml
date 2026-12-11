@@ -1,12 +1,14 @@
 id: preadditive
 relation: is
 description: >-
-  A category is <i>preadditive</i> if, for every pair of objects $A,B$, the collection of morphisms $\Hom(A,B)$ is equipped with the structure of an abelian group such that composition is bilinear:
+  A <i>preadditive structure</i> on a category consists of an abelian group structure on the collection of morphisms $\Hom(A,B)$ for every pair of objects $A,B$ such that composition is bilinear:
   $$\begin{align*}
   f \circ (g + h) &= f \circ g + f \circ h \\
   (f + g) \circ h &= f \circ h + g \circ h.
   \end{align*}$$
-  Note that being preadditive is an extra structure. The property here merely says that a preadditive structure exists. Furthermore, since categories are not assumed to be locally small (see <a href="/content/foundations">Foundations</a>), the collection $\Hom(A,B)$ with abelian group structure is not necessarily a set. In contrast, a locally small preadditive category is precisely an $(\Ab,\otimes)$-enriched category, also called an <i>$\Ab$-category</i>.
+  A category is <i>preadditive</i> if it has a preadditive structure. This structure is not unique in general, but it is unique when the category has finite products, or equivalently, finite coproducts (see <a href="/content/preadditive_structure_unique#lemma_2">Lemma 2 on preadditive structures</a>).
+
+  Since categories are not assumed to be locally small (see <a href="/content/foundations">Foundations</a>), the collection $\Hom(A,B)$ with abelian group structure is not necessarily a set. In contrast, a locally small category with a preadditive structure is precisely an $(\Ab,\otimes)$-enriched category, also called an <i>$\Ab$-category</i>.
 nlab_link: https://ncatlab.org/nlab/show/Ab-enriched+category
 dual: preadditive
 invariant_under_equivalences: true

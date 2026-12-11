@@ -7,22 +7,13 @@
     - zero morphisms
   proof: This is trivial.
 
-- id: preadditive_products_criterion
-  assumptions:
-    - finite coproducts
-    - preadditive
-  conclusions:
-    - finite products
-  proof: See <a href="https://ncatlab.org/nlab/show/Categories+for+the+Working+Mathematician">Mac Lane</a>, VIII.2, Theorem 2.
-  check_redundancy: false
-
 - id: additive_definition
   assumptions:
     - additive
   conclusions:
     - finite products
     - preadditive
-  proof: This holds by definition.
+  proof: This holds by definition. The dual statement, that a preadditive category with finite coproducts has finite products, is the dual of <a href="/content/preadditive_structure_unique#lemma_1">Lemma 1 on preadditive structures</a>.
   is_equivalence: true
   check_redundancy: false
 
@@ -31,7 +22,8 @@
     - additive
   conclusions:
     - biproducts
-  proof: This is standard, see e.g. Prop. 2.1 on the <a href="https://ncatlab.org/nlab/show/additive+category">nLab</a>.
+  proof: >-
+    By the remark in the description of <a href="/category-property/biproducts">biproducts</a>, it suffices that there is a zero object and that for all objects $X,Y$ the canonical morphism $X \sqcup Y \to X \times Y$ is an isomorphism. The terminal object is also an initial object by the proof of <a href="/content/preadditive_structure_unique#lemma_1">Lemma 1 on preadditive structures</a>, hence a zero object. The second condition holds by <a href="/content/preadditive_structure_unique#lemma_2">Lemma 2 on preadditive structures</a>.
 
 - id: abelian_definition
   assumptions:
