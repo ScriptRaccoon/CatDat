@@ -1,13 +1,17 @@
 id: filtered colimits
 relation: has
-description: A category has <i>filtered colimits</i> if it has colimits of diagrams indexed by small <a href="/category-property/filtered">filtered</a> categories. This is actually equivalent to having directed colimits.
+description: A category has <i>filtered colimits</i> if it has colimits of diagrams indexed by small <a href="/category-property/filtered">filtered</a> categories. This is equivalent to having <i>directed colimits</i>, i.e. colimits of diagrams indexed by directed posets, since for every small filtered category $\I$ there is a directed poset $P$ with a final functor $P \to \I$ (<a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Theorem 1.5). Directed colimits are (somewhat confusingly) also known as <i>direct limits</i> or <i>inductive limits</i>.
 nlab_link: https://ncatlab.org/nlab/show/filtered+colimit
 dual: cofiltered limits
 invariant_under_equivalences: true
 
+keywords:
+  - directed colimits
+  - direct limits
+  - inductive limits
+
 related:
   - filtered
-  - directed colimits
   - sequential colimits
   - sifted colimits
   - ℵ₁-filtered colimits
