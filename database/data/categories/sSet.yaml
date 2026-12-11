@@ -9,6 +9,7 @@ nlab_link: https://ncatlab.org/nlab/show/SimpSet
 tags:
   - category theory
   - topology
+  - functor category
 
 related:
   - Delta
