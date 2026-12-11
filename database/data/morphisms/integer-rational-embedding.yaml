@@ -26,4 +26,4 @@ unsatisfied_properties:
     proof: Clearly, this map is not surjective.
 
   - property: constant
-    proof: The underlying map of sets is not constant, so that the claim follows from <a href="/content/constant_morphisms#lemma_2">Lemma 2 on constant morphisms</a>.
+    proof: Assume that $\iota_{\IZ,\IQ}$ is constant. Since the forgetful functor $\CRing \to \Set$ is representable, the underlying map of $\iota_{\IZ,\IQ}$ is constant by <a href="/content/constant_morphisms#lemma_2">Lemma 2 on constant morphisms</a>, which is not the case.

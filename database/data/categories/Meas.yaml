@@ -144,7 +144,7 @@ unsatisfied_properties:
 
   - property: coaccessible
     proof: >-
-      Apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $F : \Set \to \Meas$ that equips a set with the discrete $\sigma$-algebra. Here, $F(\{\ast\})$ is not initial. Let $\kappa$ be a regular cardinal. Since $\Meas$ is complete (<a href="/category/Meas?proof=complete" data-allow-deduced>proof</a>) and the forgetful functor $\Meas \to \Set$ preserves limits, the limit of the measurable spaces $F(\kappa_{\geq \alpha})$ has the underlying set $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$. Hence, it is the empty measurable space, which is initial.
+      Assume that $\Meas$ is coaccessible. Consider the functor $F : \Set \to \Meas$ that equips a set with the discrete $\sigma$-algebra. Let $\kappa$ be a regular cardinal. Since $\Meas$ is complete (<a href="/category/Meas?proof=complete" data-allow-deduced>proof</a>) and the forgetful functor $\Meas \to \Set$ preserves limits, the limit of the measurable spaces $F(\kappa_{\geq \alpha})$ has the underlying set $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$. Therefore, it is the empty measurable space, which is initial. Hence, by <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a>, $F(\{\ast\})$ is initial, a contradiction.
 
 universal_constructions:
   initial object:

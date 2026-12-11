@@ -23,4 +23,4 @@ unsatisfied_properties:
     proof: The map is not constant since $X$ has at least two elements, and by <a href="/content/constant_morphisms#lemma_1">Lemma 1 on constant morphisms</a> this means that the morphism in $\Set$ is not constant.
 
   - property: coconstant
-    proof: This is clear since there are two different maps $X \rightrightarrows X$. Conceptually, we can say that $X$ is not co-subterminal and apply the dual of <a href="/content/constant_morphisms#lemma_5">Lemma 5 on constant morphisms</a>.
+    proof: This is clear since there are two different maps $X \rightrightarrows X$. Conceptually, if $\id_X$ is coconstant, then $X$ is co-subterminal by the dual of <a href="/content/constant_morphisms#lemma_5">Lemma 5 on constant morphisms</a>, which is not the case.

@@ -68,13 +68,13 @@ unsatisfied_properties:
 
   - property: coequalizers of kernel pairs
     proof: >-
-      We have a diagram of closed immersions of affine spaces
+      Assume that $\Sch_R$ has coequalizers of kernel pairs. We have a diagram of closed immersions of affine spaces
       $$\begin{array}{cccc}
       \IA^1_R & \to & \IA^2_R & \to ~ \cdots \\[1ex]
       \downarrow & \swarrow & & \\[1ex]
       \IA^\infty_R, &&&
       \end{array}$$
-      where $\IA^n_R = \Spec(R[X_1,\dotsc,X_n])$ and $\IA^\infty_R = \Spec(R[X_1,X_2,\dotsc])$. By <a href="https://mathoverflow.net/questions/511944">MO/511944</a>, the sequence $\IA^1_R \hookrightarrow \IA^2_R \hookrightarrow \cdots$ has no colimit. Moreover, we already know that $\Sch_R$ is infinitary extensive (<a href="/category/Sch_R?proof=infinitary_extensive" data-allow-deduced>proof</a>). Hence, <a href="/content/monic_sequential_colimits#lemma_2">Lemma 2 on sequential colimits of monomorphisms</a> implies that $\Sch_R$ does not have coequalizers of kernel pairs. Specifically, the kernel pair of $\coprod_{n \geq 0} \IA^n_R \to \IA^\infty_R$ has no coequalizer.
+      where $\IA^n_R = \Spec(R[X_1,\dotsc,X_n])$ and $\IA^\infty_R = \Spec(R[X_1,X_2,\dotsc])$. Since $\Sch_R$ is infinitary extensive (<a href="/category/Sch_R?proof=infinitary_extensive" data-allow-deduced>proof</a>), the sequence $\IA^1_R \hookrightarrow \IA^2_R \hookrightarrow \cdots$ has a colimit by <a href="/content/monic_sequential_colimits#lemma_2">Lemma 2 on sequential colimits of monomorphisms</a>. But this is not the case by <a href="https://mathoverflow.net/questions/511944">MO/511944</a>. More precisely, the proof shows that the kernel pair of $\coprod_{n \geq 0} \IA^n_R \to \IA^\infty_R$ has no coequalizer.
 
   - property: pullback-stable regular epimorphisms
     proof: >-
