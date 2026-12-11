@@ -5,7 +5,7 @@ description: How to make sense of categories in set theory
 
 # Foundations
 
-In CatDat, we work with the following convenient set-theoretic foundation for category theory. For our notational conventions, see [Notation](/content/notation).
+In CatDat, we work with the following convenient set-theoretic foundation for category theory. For our notational conventions, see [Notation](/content/notation). At the end of this page, we list [further resources](#further_resources) on category theory.
 
 ## Sets, collections, and hypercollections
 
@@ -124,3 +124,15 @@ There are special types of limits, such as equalizers, products, and cofiltered 
 ## Conclusion
 
 There is much more to say about set-theoretic foundations for category theory (in fact, many papers have been written on the subject, and the approach developed above is just _one_ of [many](https://xkcd.com/927/) approaches), but this suffices for the purposes of CatDat.
+
+## Further resources
+
+Beyond its foundations, the following resources on category theory may be helpful:
+
+- [nLab](https://ncatlab.org/)
+- [Wikipedia](https://en.wikipedia.org/wiki/Category_theory)
+- [List of textbooks on category theory](https://ncatlab.org/nlab/show/list+of+textbooks+on+category+theory)
+- [Category theory Zulip server](https://categorytheory.zulipchat.com)
+- [n-Café](https://golem.ph.utexas.edu/category/)
+- [Mathematics › category theory](https://math.stackexchange.com/questions/tagged/category-theory)
+- [MathOverflow › category theory](https://mathoverflow.net/questions/tagged/ct.category-theory)

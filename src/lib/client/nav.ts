@@ -1,7 +1,6 @@
 import type { StructureType } from '#lib/commons/types.ts'
 import {
 	faArrowsSplitUpAndLeft,
-	faBook,
 	faChartBar,
 	faCog,
 	faCubes,
@@ -75,11 +74,6 @@ export function get_footer_links() {
 			href: '/missing',
 			text: 'Missing data',
 			icon: faPuzzlePiece
-		},
-		{
-			href: '/content/resources',
-			text: 'Resources',
-			icon: faBook
 		},
 		{
 			href: '/content/notation',
