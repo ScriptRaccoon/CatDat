@@ -165,13 +165,15 @@
 
 - id: grothendieck_topos_criterion
   assumptions:
-    - coproducts
-    - elementary topos
     - generating collection
+    - infinitary pretopos
     - locally essentially small
   conclusions:
     - Grothendieck topos
-  proof: See <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Appendix, Prop. 4.4.
+  proof: >-
+    This is part of Giraud's theorem, see <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Appendix, Theorem 1.1. One of its conditions is that every epimorphism is regular. This holds since every pretopos is balanced (by <a href="/category-implication/pretopos_balanced">this result</a>) and every balanced regular category is epi-regular (by <a href="/category-implication/regular_balanced_epi-regular">this result</a>). The other conditions follow directly from the assumptions.
+
+    <strong>Remark.</strong> Conversely, every Grothendieck topos has these properties, which can be deduced from other results in the database.
 
 - id: grothendieck_topos_consequence
   assumptions:
