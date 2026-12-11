@@ -22,17 +22,20 @@ satisfied_properties:
   - property: essentially small
     proof: Every object is isomorphic to $K^n$ for some $n \in \IN$, and $\Hom(K^n,K^m) \cong M_{m \times n}(K)$ is a set.
 
-  - property: extremal generator
-    proof: The one-dimensional vector space $K$ is an extremal generator even in $\Vect_K$ (<a href="/category/Vect?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinVect_K$.
+  - property: preadditive
+    proof: The category is a full subcategory of $\Vect_K$, which is preadditive (<a href="/category/Vect?proof=preadditive" data-allow-deduced>proof</a>).
 
-  - property: abelian
-    proof: The category is a full subcategory of <a href="/category/Vect">$\Vect_K$</a> that is closed under finite direct sums, kernels, and cokernels. Hence, it is abelian since $\Vect_K$ is abelian (<a href="/category/Vect?proof=abelian" data-allow-deduced>proof</a>).
+  - property: finitely cocomplete
+    proof: 'Let $(V_i)_{i \in \I}$ be a finite diagram in $\FinVect_K$. Its colimit in $\Vect_K$ (<a href="/category/Vect?proof=cocomplete" data-allow-deduced>proof</a>) is a quotient of the direct sum $\bigoplus_{i \in \I} V_i$, which is finite-dimensional. Hence, the colimit is finite-dimensional, and $\FinVect_K$ is closed under finite colimits in $\Vect_K$.'
 
   - property: all epimorphisms split
     proof: Every epimorphism is a surjective linear map (<a href="/category/FinVect?proof=epimorphism">proof</a>), which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
   - property: self-dual
     proof: The functor $V \mapsto V^*$ defines an equivalence of categories $\FinVect_K^{\op} \simeq \FinVect_K$. In fact, the natural map $V \to V^{**}$, $v \mapsto (\omega \mapsto \omega(v))$ is an isomorphism by standard linear algebra.
+
+  - property: extremal generator
+    proof: The one-dimensional vector space $K$ is an extremal generator even in $\Vect_K$ (<a href="/category/Vect?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinVect_K$.
 
   - property: ℵ₁-accessible
     proof: 'The inclusion $\FinVect_K \hookrightarrow \Vect_K$ is closed under $\aleph_1$-filtered colimits by <a href="https://mathoverflow.net/a/511519">MO/400763</a>. In particular, $\FinVect_K$ has $\aleph_1$-filtered colimits. Moreover, every object in $\FinVect_K$ is $\aleph_1$-presentable: it is isomorphic to some $K^n$, which is finitely presentable in $\Vect_K$, hence $\aleph_1$-presentable in $\Vect_K$, and therefore also $\aleph_1$-presentable in $\FinVect_K$.'
