@@ -2293,6 +2293,14 @@
 		{
 			"type": "category",
 			"id": "exponentials"
+		},
+		{
+			"type": "category",
+			"id": "infinitary precotopos"
+		},
+		{
+			"type": "category",
+			"id": "infinitary pretopos"
 		}
 	]
 }
