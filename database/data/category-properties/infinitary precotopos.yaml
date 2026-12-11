@@ -1,0 +1,17 @@
+id: infinitary precotopos
+relation: is an
+description: An <i>infinitary precotopos</i> is a category whose opposite is an infinitary pretopos. Equivalently, it is <a href="/category-property/Barr-coexact">Barr-coexact</a> and <a href="/category-property/infinitary_coextensive">infinitary coextensive</a>. This terminology is not standard.
+nlab_link: null
+dual: infinitary pretopos
+invariant_under_equivalences: true
+
+related:
+  - precotopos
+  - infinitary coextensive
+  - Barr-coexact
+  - exact cofiltered limits
+  - elementary cotopos
+
+tags:
+  - topos theory
+  - limit–colimit interaction

@@ -1,0 +1,21 @@
+id: infinitary pretopos
+relation: is an
+description: An <i>infinitary pretopos</i> is a category which is <a href="/category-property/Barr-exact">Barr-exact</a> and <a href="/category-property/infinitary_extensive">infinitary extensive</a>. Equivalently, it is a <a href="/category-property/pretopos">pretopos</a> with <a href="/category-property/exact_filtered_colimits">exact filtered colimits</a>.
+nlab_link: https://ncatlab.org/nlab/show/pretopos
+dual: infinitary precotopos
+invariant_under_equivalences: true
+
+keywords:
+  - infinity-pretopos
+
+related:
+  - pretopos
+  - infinitary extensive
+  - Barr-exact
+  - exact filtered colimits
+  - elementary topos
+  - Grothendieck topos
+
+tags:
+  - topos theory
+  - limit–colimit interaction

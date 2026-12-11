@@ -196,6 +196,19 @@
   is_equivalence: true
   check_redundancy: false
 
+- id: infinitary_pretopos_definition
+  assumptions:
+    - infinitary pretopos
+  conclusions:
+    - Barr-exact
+    # we need 'coproducts' as well since this is a
+    # requirement for 'infinitary extensive', thus not deduced
+    - coproducts
+    - infinitary extensive
+  proof: This is true by definition.
+  is_equivalence: true
+  check_redundancy: false
+
 - id: quasitopos_definition
   assumptions:
     - quasitopos
