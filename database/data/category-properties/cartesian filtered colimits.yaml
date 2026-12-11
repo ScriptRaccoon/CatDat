@@ -5,7 +5,7 @@ description: >-
 
   This is not standard terminology; it has been suggested in <a href="https://mathoverflow.net/questions/510240">MO/510240</a>. We have added it to the database since it clarifies the relationship between many related properties.
 
-  Remark: If $\D$ has this property, $\C$ has filtered colimits and finite products, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves filtered colimits and binary products, then $\C$ has this property as well.
+  <strong>Remark.</strong> If $\D$ has this property, $\C$ has filtered colimits and finite products, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves filtered colimits and binary products, then $\C$ has this property as well.
 nlab_link: null
 dual: cocartesian cofiltered limits
 invariant_under_equivalences: true

@@ -30,7 +30,7 @@
   proof: >-
     See <a href="http://www.tac.mta.ca/tac/volumes/8/n3/8-03abs.html">Adámek–Rosický</a>, Rem. 4.8(2).
 
-    Remark: A generalized variety is not necessarily finitely accessible, see <a href="https://arxiv.org/abs/2610.08548">Kawase</a>.
+    <strong>Remark.</strong> A generalized variety is not necessarily finitely accessible, see <a href="https://arxiv.org/abs/2610.08548">Kawase</a>.
 
 - id: generalized_inverse_implies_generalized_variety
   assumptions:
@@ -74,7 +74,7 @@
     $$(q_1)_*, (q_2)_* : \Hom(T,R) \rightrightarrows \Hom(T,X)$$
     in $\Set$. By definition of a congruence, $(q_1)_*, (q_2)_*$ are jointly injective and their image in $\Hom(T,X)^2$ is an equivalence relation, i.e. they form a congruence in $\Set$. Since $\Set$ has effective congruences (<a href="/category/Set?proof=effective_congruences" data-allow-deduced>proof</a>), <a href="/content/effective-congruence-quotients">this lemma</a> shows that $(q_1)_*, (q_2)_*$ is a kernel pair of $h_*$. Since $T \in G$ was arbitrary and limits in $[G^{\op},\Set]$ are computed pointwise, $Y(q_1), Y(q_2)$ is a kernel pair of $Y(h)$. Since $Y$ is fully faithful, it reflects limits. Hence, $q_1, q_2$ is a kernel pair of $h$.
 
-    Remark: For multi-algebraic categories, this result is also proven in <a href="https://doi.org/10.1007/BF01224953">Diers</a>, Thm. 4.0 (see also <a href="https://translations.thosgood.net/ADM-34-1980-193.pdf">its English translation</a>).
+    <strong>Remark.</strong> For multi-algebraic categories, this result is also proven in <a href="https://doi.org/10.1007/BF01224953">Diers</a>, Thm. 4.0 (see also <a href="https://translations.thosgood.net/ADM-34-1980-193.pdf">its English translation</a>).
 
 - id: multi-algebraic_implies_locally_finitely_multi-presentable
   assumptions:

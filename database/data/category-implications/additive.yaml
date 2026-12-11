@@ -66,7 +66,7 @@
   proof: >-
     See <a href="https://ncatlab.org/nlab/show/Categories+and+Sheaves">Kashiwara–Schapira</a>, Thm. 9.6.3.
 
-    Remark: The assumption that the category is locally essentially small is necessary (and is implicit in most of the literature), as the example $[\On,\Ab]$ shows: it is Grothendieck abelian (<a href="/category/TransSeqAb?proof=Grothendieck_abelian" data-allow-deduced>proof</a>), but does not have a cogenerator (<a href="/category/TransSeqAb?proof=cogenerator" data-allow-deduced>proof</a>).
+    <strong>Remark.</strong> The assumption that the category is locally essentially small is necessary (and is implicit in most of the literature), as the example $[\On,\Ab]$ shows: it is Grothendieck abelian (<a href="/category/TransSeqAb?proof=Grothendieck_abelian" data-allow-deduced>proof</a>), but does not have a cogenerator (<a href="/category/TransSeqAb?proof=cogenerator" data-allow-deduced>proof</a>).
 
 - id: preadditive_infinitary_biproducts_trivial
   assumptions:
@@ -79,7 +79,7 @@
     $$\textstyle \alpha : \coprod_{n \geq 1} A \to \prod_{n \geq 1} A$$
     is an isomorphism. By <a href="/content/infinite-products-coproducts-additive-categories">this proposition</a>, this implies that $A = 0$.
 
-    Remark: This result strengthens the well-known theorem (and is inspired by it) stating that the dual of a Grothendieck abelian category can only be Grothendieck abelian when it is trivial, which appears as exercise B on p. 116 in Freyd's book <i>Abelian categories</i>. Indeed, a Grothendieck abelian category is additive, balanced, and satisfies CIP (by <a href="/category-implication/CIP_criterion">this result</a>). If its dual is also Grothendieck abelian, it satisfies CSP as well, and hence has infinitary biproducts (by <a href="/category-implication/CIP_CSP_infinitary_biproducts">this result</a>).
+    <strong>Remark.</strong> This result strengthens the well-known theorem (and is inspired by it) stating that the dual of a Grothendieck abelian category can only be Grothendieck abelian when it is trivial, which appears as exercise B on p. 116 in Freyd's book <i>Abelian categories</i>. Indeed, a Grothendieck abelian category is additive, balanced, and satisfies CIP (by <a href="/category-implication/CIP_criterion">this result</a>). If its dual is also Grothendieck abelian, it satisfies CSP as well, and hence has infinitary biproducts (by <a href="/category-implication/CIP_CSP_infinitary_biproducts">this result</a>).
 
 - id: split_abelian_characterization
   assumptions:

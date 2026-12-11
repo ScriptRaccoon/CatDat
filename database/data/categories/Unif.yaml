@@ -83,11 +83,11 @@ satisfied_properties:
       $$U \coloneqq W^{\op} \cap (r \times r)^*(j_1 \times j_1)^*(W) \cap (r \times r)^*(j_2 \times j_2)^*(W)$$
       is an entourage of $C$. We claim that $U \subseteq (s \times s)^*(V)$, which will establish that $(s \times s)^*(V)$ is an entourage, as required. For the proof, let $(a,b) \in U$. Up to symmetry, there are two cases to consider:
 
-      Case 1: We have $a = j_1(x)$ and $b = j_1(x')$ for some $x,x' \in X$. Since $(a,b) \in U$, we have $(a,b) \in (r \times r)^*(j_2 \times j_2)^*(W)$. Thus, $W$ contains the pair
+      <strong>Case 1.</strong> We have $a = j_1(x)$ and $b = j_1(x')$ for some $x,x' \in X$. Since $(a,b) \in U$, we have $(a,b) \in (r \times r)^*(j_2 \times j_2)^*(W)$. Thus, $W$ contains the pair
       $$(j_2(r(a)),j_2(r(b))) = (j_2(x),j_2(x')) = (s(a),s(b)).$$
       Since $W \subseteq V$, we conclude that $(s(a),s(b)) \in V$.
 
-      Case 2: We have $a = j_1(x)$ and $b = j_2(x')$ for some $x,x' \in X$. Since $(a,b) \in U$, the entourage $W$ contains $(b,a)= (j_2(x'),j_1(x))$, and it also contains the pairs $(j_1(r(a)), j_1(r(b))) = (j_1(x),j_1(x'))$ and $(j_2(r(a)), j_2(r(b))) = (j_2(x),j_2(x'))$. Thus, using infix notation,
+      <strong>Case 2.</strong> We have $a = j_1(x)$ and $b = j_2(x')$ for some $x,x' \in X$. Since $(a,b) \in U$, the entourage $W$ contains $(b,a)= (j_2(x'),j_1(x))$, and it also contains the pairs $(j_1(r(a)), j_1(r(b))) = (j_1(x),j_1(x'))$ and $(j_2(r(a)), j_2(r(b))) = (j_2(x),j_2(x'))$. Thus, using infix notation,
       $$j_2(x) \; W \; j_2(x') \; W \; j_1(x) \; W \; j_1(x')$$
       which shows that
       $$(s(a),s(b)) = (j_2(x),j_1(x')) \in W \circ W \circ W \subseteq V.$$
@@ -99,9 +99,10 @@ satisfied_properties:
       $$V \coloneqq (y_1 \times y_1)^*(W) \cap (y_2 \times y_2)^*(W) \cap (r \times r)^* (v \times v)^*(W)^{\op}$$
       is an entourage of $C$, and we claim that $V \subseteq (y_3 \times y_3)^*(E)$, which will prove, as required, that $(y_3 \times y_3)^*(E)$ is an entourage. If $(a,b) \in V$, there are again two cases to consider:
 
-      Case 1: We have $a = j_1(x)$ and $b = j_1(x')$ for some $x,x' \in X$. Since $(a,b) \in V \subseteq (y_1 \times y_1)^*(W)$, we have $(y_1(a),y_1(b)) \in W$. Then
+      <strong>Case 1.</strong> We have $a = j_1(x)$ and $b = j_1(x')$ for some $x,x' \in X$. Since $(a,b) \in V \subseteq (y_1 \times y_1)^*(W)$, we have $(y_1(a),y_1(b)) \in W$. Then
       $$(y_3(a),y_3(b)) = (u(x),u(x')) = (y_1(a), y_1(b)) \in W \subseteq E.$$
-      Case 2: We have $a = j_1(x)$ and $b = j_2(x')$ for some $x,x' \in X$. Since $(a,b) \in V \subseteq (y_1 \times y_1)^*(W)$, the entourage $W$ contains $(y_1(a),y_1(b)) = (u(x),v(x'))$, and similarly it contains $(y_2(a),y_2(b)) = (v(x),w(x'))$. Furthermore, $W$ contains $(v(r(b)),v(r(a))) = (v(x'),v(x))$. Thus,
+
+      <strong>Case 2.</strong> We have $a = j_1(x)$ and $b = j_2(x')$ for some $x,x' \in X$. Since $(a,b) \in V \subseteq (y_1 \times y_1)^*(W)$, the entourage $W$ contains $(y_1(a),y_1(b)) = (u(x),v(x'))$, and similarly it contains $(y_2(a),y_2(b)) = (v(x),w(x'))$. Furthermore, $W$ contains $(v(r(b)),v(r(a))) = (v(x'),v(x))$. Thus,
       $$u(x) \; W \; v(x') \; W \; v(x) \; W \; w(x'),$$
       which shows
       $$(y_3(a),y_3(b)) = (u(x),w(x')) \in W \circ W \circ W \subseteq E.$$

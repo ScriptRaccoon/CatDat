@@ -209,7 +209,7 @@
     and
     $$q_A F(i_B) = 0 = F(0) = F(p_A i_B) = F(p_A) F(i_B).$$
 
-    Remark: It now follows that $F$ is also additive, i.e., for two morphisms $f,g : A \rightrightarrows B$, we have $F(f+g) = F(f) + F(g)$. In fact, $f+g$ decomposes as
+    <strong>Remark.</strong> It now follows that $F$ is also additive, i.e., for two morphisms $f,g : A \rightrightarrows B$, we have $F(f+g) = F(f) + F(g)$. In fact, $f+g$ decomposes as
     $$A \xrightarrow{(f,g)} B \times B \xrightarrow{\mu^{-1}} B \sqcup B \xrightarrow{\nabla} B,$$
     and each of these components is preserved by $F$.
 
