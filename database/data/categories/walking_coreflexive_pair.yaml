@@ -9,7 +9,7 @@ description: >-
   The morphisms $i,j$ are the two inclusions, $p$ is their unique retraction, and $ip,jp : [1] \rightrightarrows [1]$ are the two constant maps. The name of this category comes from the fact that a functor $\Delta^{\leq 1} \to \C$ is the same as a <a href="https://ncatlab.org/nlab/show/reflexive+pair">coreflexive pair</a> in $\C$. Its dual is therefore the walking reflexive pair.
 nlab_link: null
 tags:
-  - category theory
+  - diagram shape
 
 related:
   - Delta

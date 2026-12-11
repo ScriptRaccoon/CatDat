@@ -7,8 +7,7 @@ description: Every monoid $M$ induces a category $BM$ with a single object $*$, 
 nlab_link: null
 
 tags:
-  - category theory
-  - number theory
+  - algebra
 
 related:
   - BG_c
