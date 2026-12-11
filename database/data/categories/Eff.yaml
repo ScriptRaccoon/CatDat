@@ -75,10 +75,6 @@ unsatisfied_properties:
   - property: locally finite
     proof: For example, $\Hom(1, N)$ is countably infinite where $N$ is the natural numbers object.
 
-  # TODO: This would become redundant if we add "boolean" category property, implication "effective topos + all epimorphisms split -> boolean", and then show that the effective topos is not boolean
-  - property: all epimorphisms split
-    proof: Suppose to the contrary that $\Eff$ had all epimorphisms split. Then since $\omegaSet$ is a reflective subcategory of $\Eff$, all epimorphisms would also be split in $\omegaSet$. However, we know this is not the case (<a href="/category/omega-Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
-
   - property: ℵ₁-filtered colimits
     proof: Suppose to the contrary that $\Eff$ had ℵ₁-filtered colimits. Then since <a href="/category/omega-Set">$\omegaSet$</a> is a reflective subcategory of $\Eff$, we would have that $\omegaSet$ also has ℵ₁-filtered colimits, contradicting the proof <a href="/category/omega-Set?proof=aleph1-filtered_colimits">here</a>.
 
@@ -97,6 +93,29 @@ unsatisfied_properties:
       It follows that $\nabla (G', R_{G'})$ is also a generator. Since $\Eff$ is an elementary topos and therefore balanced, then $\nabla (G', R_{G'})$ is in fact an extremal generator (see the discussion in <a href="/category-implication/generator_balanced_consequence">this proof</a>). Since $\nabla : \omegaSet \to \Eff$ is fully faithful, this would imply that $(G', R_{G'})$ is an extremal generator of $\omegaSet$. However, this is a contradiction since we know that $\omegaSet$ does not have an extremal generator (<a href="/category/omega-Set?proof=extremal_generator">proof</a>).
 
       <b>Remark:</b> The construction of $(G', R_{G'})$ above is <i>not</i> functorial in $(G, E_G)$.
+
+  # TODO: Refactor into "boolean" category property, implication "effective topos + all epimorphisms split -> boolean", and then show that the effective topos is not boolean using this argument
+  - property: all epimorphisms split
+    proof: >-
+      Suppose to the contrary that $\Eff$ had all epimorphisms split. Then all subobjects in $\Eff$ would be complemented by the corollary <a href="/content/complemented-subobjects-extensive">here</a> and the fact that $\Eff$ is epi-regular.
+
+      In particular, for a complementary pair of subobjects $X$ and $Y$ of the natural numbers object $N$, the isomorphism $N \simeq X + Y$ induces a morphism $f : N \to 1 + 1$ with a pullback square
+
+      $$
+      \begin{CD}
+      X @>>> N \\
+      @VVV @VV f V \\
+      1 @>> i_1 > 1+1.
+      \end{CD}
+      $$
+
+      Now, the image of $f$ under the factored global sections functor $\Eff \to \omegaSet$ is a morphism $N \to 1+1$, for which there exists a compatible realizer tracker $\varphi : \IN \dashrightarrow \IN$. This function $\varphi$ must be a total recursive function. Furthermore, $1+1 \simeq (\{ 0, 1 \}, \{ (2n, 0) \mid n \in \IN \} \cup \{ (2n+1, 1) \mid n \in \IN \}$. Therefore, the image of the function $\Hom(1, f) : \Hom(1, X) \to \IN$ is the set of $n$ such that $\varphi(n)$ is even, which must be a recursive subset of $\IN$.
+
+      On the other hand, for any subset $S \subseteq \IN$, we can define an object
+      $$K_S \coloneqq (S, \{ (n, n, n) \mid n \in S \})$$
+      of $\Eff$, along with an effective PER
+      $$f_S \coloneqq \{ (n, n, n) \mid n \in S \}$$
+      between $K_S$ and $N$. It is easy to see that $[f]$ is a monomorphism using the criterion below, and that the image of $[f]$ under the global sections functor $\Eff \to \Set$ is the inclusion map $S \hookrightarrow \IN$. Therefore, if $S$ is any non-recursive subset of $\IN$, then $K_S$ is a subobject of $N$ which is not complemented, giving a contradiction.
 
 universal_constructions:
   initial object:
