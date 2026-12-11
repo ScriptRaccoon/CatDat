@@ -25,9 +25,6 @@ satisfied_properties:
   - property: infinitary extensive
     proof: This follows immediately from the fact that $\Set$ is infinitary extensive (<a href="/category/Set?proof=infinitary_extensive" data-allow-deduced>proof</a>).
 
-  - property: exact filtered colimits
-    proof: This follows immediately from the fact that $\Set$ has exact filtered colimits (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).
-
   - property: product-stable epimorphisms
     proof: Since products (<a href="/category/Z?proof=complete">proof</a>) and epimorphisms (<a href="/category/Z?proof=epimorphism">proof</a>) are computed pointwise, this follows from the fact that $\Set$ has this property (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>).
 

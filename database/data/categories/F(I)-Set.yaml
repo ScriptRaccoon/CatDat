@@ -36,9 +36,6 @@ satisfied_properties:
     proof: The forgetful functor $F(I){-}\Set \to \Set$ creates colimits, and $\Set$ is cocomplete (<a href="/category/Set?proof=cocomplete" data-allow-deduced>proof</a>).
     check_redundancy: false
 
-  - property: exact filtered colimits
-    proof: $\Set$ has exact filtered colimits (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>), and this property is inherited since the forgetful functor to $\Set$ is continuous, cocontinuous, and conservative.
-
   - property: product-stable epimorphisms
     proof: The forgetful functor $F(I){-}\Set \to \Set$ is faithful and preserves products (<a href="/category/F(I)-Set?proof=complete">proof</a>) and epimorphisms (<a href="/category/F(I)-Set?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $F(I){-}\Set$.
 

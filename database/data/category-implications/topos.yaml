@@ -180,8 +180,7 @@
     - locally presentable
     - subobject classifier
     - cartesian closed
-    - exact filtered colimits
-  proof: A Grothendieck topos is locally presentable by <a href="https://www.cambridge.org/core/books/handbook-of-categorical-algebra/5033A02442342401E7BCC26A042DAB94">Borceux</a>, Vol. 3, Prop. 3.4.16. It is cartesian closed by <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Prop. III.6.1 (or Borceux, Prop. 3.4.17), and it has a subobject classifier by Prop. III.7.3 in op. cit. To show that it has exact filtered colimits, first observe that this is clearly true in every presheaf topos, since $\Set$ has the property (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>). By Theorem III.5.1 in op. cit., every Grothendieck topos is a full reflective subcategory of a presheaf topos such that the reflector preserves finite limits, so we conclude with <a href="/content/subcategories#lemma_2">Lemma 2 on subcategories</a>.
+  proof: A Grothendieck topos is locally presentable by <a href="https://www.cambridge.org/core/books/handbook-of-categorical-algebra/5033A02442342401E7BCC26A042DAB94">Borceux</a>, Vol. 3, Prop. 3.4.16. It is cartesian closed by <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Prop. III.6.1 (or Borceux, Prop. 3.4.17), and it has a subobject classifier by Prop. III.7.3 in op. cit.
 
 - id: pretopos_definition
   assumptions:
@@ -262,7 +261,7 @@
     $$\eta_\G \circ g \circ s = g^+_K \circ \eta_\F \circ s = g^+_K \circ \eta_\F \circ t = \eta_\G \circ g \circ t,$$
     hence $g \circ s = g \circ t$. So $g$ coequalizes the kernel pair of $\eta_\F$, which is the kernel pair of $q_\F$ since $\F_\sep \hookrightarrow \F^+_K$ is a monomorphism. Every epimorphism in a topos is the coequalizer of its kernel pair, so $g$ factors uniquely through $q_\F$. This shows that $q_\F : \F \to \F_\sep$ is the reflection of $\F$ into $\BiSep(\C, J, K)$. If $f : \F \to \F'$ is a monomorphism of $J$-sheaves, then $f^+_K$ is a monomorphism since $K$-sheafification is left exact (<a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Theorem III.5.1). The composite $\F_\sep \hookrightarrow \F^+_K \xrightarrow{f^+_K} \F'^+_K$ is therefore a monomorphism. It equals the composite $\F_\sep \xrightarrow{f_\sep} \F'_\sep \hookrightarrow \F'^+_K$, so $f_\sep$ is a monomorphism.
 
-    Now suppose $(f_i : \F_i \to \G_i)_{i\in \I}$ is a filtered diagram of monomorphisms in $\BiSep(\C, J, K)$. In order to form the filtered colimit in $\BiSep(\C, J, K)$, we can take the filtered colimit in $\Sh(\C, J)$, and then apply the reflector to $\BiSep(\C, J, K)$. Since $\Sh(\C, J)$ has exact filtered colimits by <a href="/category-implication/grothendieck_topos_consequence">this result</a>, the first step results in a monomorphism, and since the reflector preserves monomorphisms, the filtered colimit in $\BiSep(\C, J, K)$ is also a monomorphism.
+    Now suppose $(f_i : \F_i \to \G_i)_{i\in \I}$ is a filtered diagram of monomorphisms in $\BiSep(\C, J, K)$. In order to form the filtered colimit in $\BiSep(\C, J, K)$, we can take the filtered colimit in $\Sh(\C, J)$, and then apply the reflector to $\BiSep(\C, J, K)$. Since $\Sh(\C, J)$ has exact filtered colimits by <a href="/category-implication/infinitary_pretopos_exact_filtered_colimits">this result</a>, the first step results in a monomorphism, and since the reflector preserves monomorphisms, the filtered colimit in $\BiSep(\C, J, K)$ is also a monomorphism.
 
 - id: grothendieck_quasitopos_cogenerator
   assumptions:
