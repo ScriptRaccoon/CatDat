@@ -35,9 +35,6 @@ satisfied_properties:
   - property: well-powered
     proof: This is clear since the monomorphisms are the injective pointed continuous maps (<a href="/category/Top_*?proof=monomorphism">proof</a>).
 
-  - property: well-copowered
-    proof: This is clear since the epimorphisms are the surjective pointed continuous maps (<a href="/category/Top_*?proof=epimorphism">proof</a>).
-
   - property: generator
     proof: The discrete space $\{0,1\}$ with base point $0$ is a generator since it represents the forgetful functor $\Top_* \to \Set$.
 

@@ -39,6 +39,22 @@
     - extremal generating collection
   proof: This is immediate from the <a href="/functor-implication/faithful_with_balanced_domain">fact</a> that any faithful functor out of a balanced category is also conservative.
 
+- id: extremal_generating_collection_well-powered
+  assumptions:
+    - extremal generating collection
+    - locally essentially small
+    - pullbacks
+  conclusions:
+    - well-powered
+  proof: >-
+    Let $S$ be an extremal generating collection, and let $A$ be an object. For every subobject $U \hookrightarrow A$ and every $G \in S$ we regard $\Hom(G,U)$ as a subcollection of $\Hom(G,A)$. Consider the map
+    $$\textstyle \Sub(A) \to \prod_{G \in S} P(\Hom(G,A)), \quad U \mapsto (\Hom(G,U))_{G \in S}.$$
+    Since $S$ and all $\Hom(G,A)$ are essentially small, the codomain is essentially small. Therefore, it suffices to prove that the map is injective.
+
+    Let $U,V \hookrightarrow A$ be two subobjects such that $\Hom(G,U) = \Hom(G,V)$ as subcollections of $\Hom(G,A)$ for every $G \in S$. Then we have
+    $$\Hom(G,U \cap V) = \Hom(G,U) \cap \Hom(G,V) = \Hom(G,U)$$
+    for every $G \in S$. Hence, the monomorphism $U \cap V \hookrightarrow U$ is an isomorphism. By symmetry, $U \cap V \hookrightarrow V$ is an isomorphism as well, so that $U = V$.
+
 - id: generator_via_coproduct
   assumptions:
     - coproducts

@@ -29,9 +29,6 @@ satisfied_properties:
   - property: well-powered
     proof: This follows from the fact that monomorphisms are injective in this category.
 
-  - property: well-copowered
-    proof: This follows from the fact that epimorphisms are surjective in this category.
-
   - property: complete
     proof: Take the limit of the underlying sets and take the smallest $\sigma$-algebra making all projections measurable.
     check_redundancy: false

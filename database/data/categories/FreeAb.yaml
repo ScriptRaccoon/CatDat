@@ -35,9 +35,6 @@ satisfied_properties:
   - property: extremal generator
     proof: The group $\IZ$ is an extremal generator even in $\Grp$ (<a href="/category/Grp?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FreeAb$.
 
-  - property: well-powered
-    proof: This is clear since the monomorphisms are injective.
-
   - property: well-copowered
     proof: See <a href="https://math.stackexchange.com/questions/5025660">MSE/5025660</a>.
 

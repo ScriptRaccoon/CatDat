@@ -45,9 +45,6 @@ satisfied_properties:
   - property: generator
     proof: The suplattice $\{0 < 1\}$ represents the forgetful functor $\SupLat \to \Set$, since a morphism $\{0 < 1\} \to (X,\leq)$ must map $0$ to $\bot$ and may map $1$ to any element of $X$. The forgetful functor is faithful.
 
-  - property: well-powered
-    proof: This follows since monomorphisms are injective (<a href="/category/SupLat?proof=monomorphism" data-allow-deduced>proof</a>).
-
   - property: Barr-exact
     proof: The forgetful functor $\SupLat \to \Set$ is monadic, with the power set monad as the associated monad, see <a href="https://tac.mta.ca/tac/reprints/articles/17/tr17abs.html">Adámek–Herrlich–Strecker</a>, Example 20.5(3). Therefore, by <a href="https://ncatlab.org/nlab/show/colimits+in+categories+of+algebras#exact">this result</a>, $\SupLat$ is Barr-exact.
 
