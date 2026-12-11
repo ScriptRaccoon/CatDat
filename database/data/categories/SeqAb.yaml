@@ -9,6 +9,7 @@ parent: grMod_G(R)
 
 tags:
   - algebra
+  - functor category
 
 related:
   - Ab

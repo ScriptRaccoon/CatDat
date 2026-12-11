@@ -9,6 +9,7 @@ nlab_link: https://ncatlab.org/nlab/show/graded+abelian+group
 parent: grMod_G(R)
 tags:
   - algebra
+  - functor category
 
 related:
   - Ab

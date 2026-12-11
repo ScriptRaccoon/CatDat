@@ -12,7 +12,8 @@ structure_tags:
   - set theory
   - topology
 
-category_tags: []
+category_tags:
+  - functor category
 
 functor_tags:
   - forgetful
