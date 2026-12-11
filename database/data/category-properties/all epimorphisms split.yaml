@@ -1,7 +1,7 @@
 id: all epimorphisms split
 relation: has
 description: >-
-  A category <i>has all epimorphisms split</i> if every epimorphism $p : X \to Y$ is split, i.e. there is a morphism $s : Y \to X$ with $p \circ s = \id_Y$. For the category of sets, this is equivalent to the axiom of choice. Hence, in topos theory, this property is also called the <i>axiom of choice</i>; see the <a href="https://ncatlab.org/nlab/show/axiom+of+choice">nLab</a>.
+  A category <i>has all epimorphisms split</i> if every epimorphism $p : X \to Y$ is split, i.e. there is a morphism $s : Y \to X$ with $p \circ s = \id_Y$. Equivalently, every object is <a href="/content/projective-objects">projective</a>: if $p$ has a section $s$, every morphism $f : P \to Y$ lifts to $s \circ f$, and if $Y$ is projective, a lift of $\id_Y$ along $p$ is a section of $p$. For the category of sets, this is equivalent to the axiom of choice. Hence, in topos theory, this property is also called the <i>axiom of choice</i>; see the <a href="https://ncatlab.org/nlab/show/axiom+of+choice">nLab</a>.
 
   Remark: If $\D$ has this property and $U : \C \to \D$ is a fully faithful functor that preserves epimorphisms, then $\C$ has this property as well.
 nlab_link: https://ncatlab.org/nlab/show/split+epimorphism

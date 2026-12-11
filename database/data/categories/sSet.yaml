@@ -51,6 +51,15 @@ universal_constructions:
   products:
     description: pointwise defined direct product
 
+special_objects:
+  projective objects:
+    description: coproducts of standard simplices $\Delta^n$
+    proof: >-
+      Since $\sSet = [\Delta^{\op},\Set]$ and the representable functors are the standard simplices $\Delta^n$, this follows from <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a>, since $\Delta$ is Cauchy complete (<a href="/category/Delta?proof=Cauchy_complete" data-allow-deduced>proof</a>).
+  injective objects:
+    description: simplicial sets $Q$ such that every morphism $\partial \Delta^n \to Q$ extends to $\Delta^n$ for all $n \geq 0$ (equivalently, contractible Kan complexes)
+    proof: >-
+      Every injective simplicial set has this property, since the boundary inclusions $\partial \Delta^n \hookrightarrow \Delta^n$ are monomorphisms. Conversely, let $Q$ be a simplicial set with this property. Since $\Delta^0$ is terminal, this means that the morphism $Q \to \Delta^0$ is a <a href="https://kerodon.net/tag/006W">trivial Kan fibration</a>. By <a href="https://kerodon.net/tag/006Y">Kerodon/006Y</a>, it has the right lifting property with respect to every monomorphism $i : A \hookrightarrow B$, i.e. every morphism $A \to Q$ extends along $i$ to a morphism $B \to Q$. Hence, $Q$ is injective.
 special_morphisms:
   isomorphism:
     description: natural isomorphisms

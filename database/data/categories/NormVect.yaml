@@ -178,6 +178,16 @@ universal_constructions:
   products:
     description: 'The product of a family of normed vector spaces $(V_i)_{i \in I}$ is the subspace $\bigl\{v \in \prod_{i \in I} V_i : \sup_{i \in I} |v_i| < \infty\bigr\}$ of the product of the underlying vector spaces equipped with the norm $|v| \coloneqq \sup_{i \in I} |v_i|$.'
 
+special_objects:
+  projective objects:
+    description: zero space
+    proof: >-
+      The zero space is initial and hence projective. Now let $P$ be a non-zero normed vector space. The linear map $\tfrac{1}{2} \id_P : P \to P$ is a bijective linear contraction, hence an epimorphism. The only linear map $g : P \to P$ with $\tfrac{1}{2} \id_P \circ g = \id_P$ is $2 \id_P$, which is not a contraction, since $|2p| = 2|p| > |p|$ for every non-zero vector $p \in P$. Hence, $P$ is not projective.
+  injective objects:
+    description: zero space
+    proof: >-
+      The zero space is terminal and hence injective. Conversely, the second part of the <a href="/category/SemiNormVect?proof=injective_objects">proof</a> for $\SemiNormVect$ works verbatim and shows that the norm of an injective normed vector space is zero. Hence, the space is zero.
+
 special_morphisms:
   isomorphism:
     description: bijective linear isometries

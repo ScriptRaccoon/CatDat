@@ -157,6 +157,17 @@ universal_constructions:
   products:
     description: disjoint unions (!)
 
+special_objects:
+  projective objects:
+    description: empty set
+    proof: >-
+      The empty set is initial and hence projective. Conversely, let $P$ be a non-empty set, and choose $p \in P$. The morphism $e : \{\ast\} \to \{\ast\}$ with $e(\ast,\ast) \coloneqq 2$ is an epimorphism (<a href="/category/Span(Set)?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : P \to \{\ast\}$ be the morphism with $f(\ast,p) \coloneqq 1$ and $f(\ast,p') \coloneqq 0$ for $p' \neq p$. For every morphism $g : P \to \{\ast\}$, we have
+      $$(e \circ g)(\ast,p) = e(\ast,\ast) \cdot g(\ast,p) = 2 \cdot g(\ast,p),$$
+      which is either an even natural number or infinite, and hence different from $f(\ast,p) = 1$. Thus, $f$ does not lift along $e$, and $P$ is not projective.
+  injective objects:
+    description: empty set
+    proof: This follows from the classification of projective objects (<a href="/category/Span(Set)?proof=projective_objects">proof</a>), since the isomorphism $\Span(\Set) \cong \Span(\Set)^{\op}$ is the identity on objects (<a href="/category/Span(Set)?proof=self-dual">proof</a>).
+
 special_morphisms:
   isomorphism:
     description: >-

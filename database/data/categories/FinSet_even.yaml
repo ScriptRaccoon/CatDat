@@ -100,6 +100,11 @@ universal_constructions:
   products:
     description: '[non-empty, finite case] direct products'
 
+special_objects:
+  injective objects:
+    description: non-empty finite sets of even cardinality
+    proof: The <a href="/category/Set?proof=injective_objects">proof</a> for $\Set$ works verbatim with $\{0,1\}$ in place of $\{\ast\}$, since the monomorphisms are the injective maps (<a href="/category/FinSet_even?proof=monomorphism" data-allow-deduced>proof</a>).
+
 special_morphisms:
   isomorphism:
     description: bijective maps

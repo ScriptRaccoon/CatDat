@@ -108,6 +108,14 @@ universal_constructions:
   products:
     description: pointwise direct products
 
+special_objects:
+  injective objects:
+    description: families of non-empty sets
+    proof: >-
+      The inclusion $\Set^{(I)}_1 \hookrightarrow \Set^I$ is fully faithful, and it preserves monomorphisms, since these are the families of injective maps (<a href="/category/Set_family_mostly_1?proof=monomorphism">proof</a>). By <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, it reflects injective objects. Since the injective objects of $\Set^I$ are the families of non-empty sets (<a href="/category/Set_family?proof=injective_objects">proof</a>), every family of non-empty sets in $\Set^{(I)}_1$ is injective.
+
+      Conversely, let $Q$ be an object of $\Set^{(I)}_1$ with $Q_i = \varnothing$ for some $i \in I$. Let $B$ be the family with $B_i = \{\ast\}$ and $B_j = Q_j$ for $j \neq i$. Then $S(B) \subseteq S(Q)$, so $B$ belongs to $\Set^{(I)}_1$. The morphism $Q \to B$ that is the identity at every index $j \neq i$ is pointwise injective, hence a monomorphism. The identity of $Q$ does not extend along it, since there is no map $\{\ast\} \to \varnothing$. Hence, $Q$ is not injective.
+
 special_morphisms:
   isomorphism:
     description: families of bijective maps

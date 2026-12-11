@@ -2,7 +2,7 @@ id: LRS_R
 name: category of locally ringed spaces
 notation: $\LRS_R$
 objects: locally ringed spaces $X$ over $R \neq 0$, each consisting of a topological space $|X|$ and a sheaf $\O_X$ of commutative $R$-algebras on $|X|$ whose stalks are local rings
-morphisms: 'A morphism $f : X \to Y$ consists of a continuous map $|f| : |X| \to |Y|$ and a homomorphism $f^\sharp : \O_Y \to |f|_* \O_X$ of sheaves of $R$-algebras such that for every $x \in |X|$ the induced map on stalks $f^\sharp_x : \O_{Y,|f|(x)} \to \O_{X,x}$ is local.'
+morphisms: 'A morphism $f : X \to Y$ is a pair $f = (|f|,f^\sharp)$ consisting of a continuous map $|f| : |X| \to |Y|$ and a homomorphism $f^\sharp : \O_Y \to |f|_* \O_X$ of sheaves of $R$-algebras such that for every $x \in |X|$ the induced map on stalks $f^\sharp_x : \O_{Y,|f|(x)} \to \O_{X,x}$ is local.'
 description: Here, $R$ is a fixed non-trivial commutative ring. Most properties of this category do not depend on the choice of $R$. For $R = \IZ$ we obtain the category $\LRS$ of locally ringed spaces. We exclude $R=0$ because this yields the trivial category.
 nlab_link: https://ncatlab.org/nlab/show/locally+ringed+topological+space
 
@@ -211,6 +211,54 @@ universal_constructions:
   products:
     description: >-
       Let $X$ be the product of a family $(X_i)_{i \in I}$. For a family $x = (x_i)_{i \in I}$ of points $x_i \in |X_i|$, let $A_x \coloneqq \bigotimes_{i \in I} \O_{X_i,x_i}$ be the tensor product of $R$-algebras. The points of $|X|$ are the pairs $(x,\p)$ of such a family $x$ and a prime ideal $\p \subseteq A_x$ whose preimage in each $\O_{X_i,x_i}$ is its maximal ideal. For a family $U = (U_i)_{i \in I}$ of open subsets $U_i \subseteq |X_i|$ with $U_i = |X_i|$ for all but finitely many $i$ and an element $s \in \bigotimes_{i \in I} \O_{X_i}(U_i)$, let $D(U,s)$ be the set of points $(x,\p)$ with $x_i \in U_i$ for all $i$ and $s_x \notin \p$, where $s_x \in A_x$ is the image of $s$. These sets form a basis of the topology. The stalk of $\O_X$ at $(x,\p)$ is the localization $(A_x)_\p$, and the sections over an open subset $W \subseteq |X|$ are the families in $\prod_{(x,\p) \in W} (A_x)_\p$ that are locally of the form $(x,\p) \mapsto a_x/s_x$ on some $D(U,s) \subseteq W$ with $a \in \bigotimes_{i \in I} \O_{X_i}(U_i)$. The projection $X \to X_i$ maps $(x,\p)$ to $x_i$, and its stalk maps are the canonical local homomorphisms $\O_{X_i,x_i} \to (A_x)_\p$.
+
+special_objects:
+  projective objects:
+    description: initial object
+    proof: >-
+      The initial object is projective. Conversely, let $X$ be a projective object, and assume that $|X|$ is non-empty. For a local commutative ring $A$ with maximal ideal $\m$, the ideal $\m[T] \subseteq A[T]$ is prime, since $A[T]/\m[T]$ is a polynomial ring over a field, and we let $A(T) \coloneqq A[T]_{\m[T]}$. This is a local ring, and the canonical homomorphism $\iota : A \to A(T)$ is local. It is injective: if $c \in A$ satisfies $f c = 0$ for some $f \in A[T] \setminus \m[T]$, then some coefficient $u$ of $f$ is a unit and $u c = 0$, so that $c = 0$. Moreover, for every $a \in A$, the polynomial $T - a$ does not lie in $\m[T]$, so that its image in $A(T)$ is a unit.
+
+      For a local commutative $R$-algebra $A$, let $P_A$ denote the locally ringed space with a single point whose stalk is $A$. Then a morphism $P_A \to X$ is the same as a point $x \in |X|$ together with a local homomorphism of $R$-algebras $\O_{X,x} \to A$. For $x \in |X|$, the point $x$ and the canonical local homomorphism $\iota_x : \O_{X,x} \to \O_{X,x}(T)$ correspond to a morphism $e_x : P_{\O_{X,x}(T)} \to X$. These induce a morphism
+      $$\textstyle e : Y \coloneqq \coprod_{x \in |X|} P_{\O_{X,x}(T)} \to X.$$
+      By the description of coproducts, the space $|Y|$ is discrete and has the same underlying set as $|X|$. Since $|e_x|$ maps the point of $|P_{\O_{X,x}(T)}|$ to $x$, the map $|e|$ is the identity map of this set. For an open subset $U \subseteq |X|$, the sheaf map of $e$ is
+      $$\textstyle e^\sharp : \O_X(U) \to \O_Y(U) = \prod_{x \in U} \O_{X,x}(T), \quad s \mapsto (\iota_x(s_x))_{x \in U}.$$
+      It is injective, since a section is determined by its germs and each $\iota_x$ is injective. Since $|e|$ is surjective and $e^\sharp$ is a monomorphism of sheaves, $e$ is an epimorphism (<a href="/category/LRS_R?proof=epimorphism" data-allow-deduced>proof</a>).
+
+      Since $X$ is projective, there is a morphism $g : X \to Y$ with $e \circ g = \id_X$. Then $|g|$ is the identity map as well. Choose $x \in |X|$. The stalk maps at $x$ satisfy
+      $$\id_{\O_{X,x}} = (e \circ g)^\sharp_x = g^\sharp_x \circ \iota_x.$$
+      Let $a \coloneqq g^\sharp_x(T) \in \O_{X,x}$. As shown above, $T - \iota_x(a)$ is a unit of $\O_{X,x}(T)$. Since $g^\sharp_x \circ \iota_x$ is the identity, $g^\sharp_x$ maps it to $a - a = 0$, which is a contradiction, since $\O_{X,x}$ is a local ring. Hence, $|X| = \varnothing$, and $X$ is initial.
+  injective objects:
+    description: 'locally ringed spaces isomorphic to $\Spec(R)_\sigma$ for a set $S$ and a surjective map of sets $\sigma : S \to |\Spec(R)|$, where $|\Spec(R)_\sigma|$ is the set $S$ with the open subsets $\sigma^*(U)$ for open subsets $U \subseteq |\Spec(R)|$, and $\O_{\Spec(R)_\sigma}(\sigma^*(U)) \coloneqq \O_{\Spec(R)}(U)$ with the restriction maps of $\O_{\Spec(R)}$. For example, if $R$ is a field, then $|\Spec(R)|$ has a single point, so that the injective objects are the locally ringed spaces whose underlying space is non-empty and indiscrete and whose ring of global sections is $R$.'
+    proof: >-
+      For every locally ringed space $X$ over $R$, let $\pi_X : X \to \Spec(R)$ be the unique morphism. Let $\sigma : S \to |\Spec(R)|$ be a surjective map of sets. Since $U \mapsto \sigma^*(U)$ is a bijection between the open subsets of $|\Spec(R)|$ and of $|\Spec(R)_\sigma|$ that preserves unions and intersections, $\Spec(R)_\sigma$ is a well-defined ringed space. The open neighborhoods of a point $s \in S$ are the sets $\sigma^*(U)$ with $\sigma(s) \in U$, so that its stalk is $\O_{\Spec(R),\sigma(s)}$, which is local. The pair $\hat{\sigma} \coloneqq (\sigma,\id) : \Spec(R)_\sigma \to \Spec(R)$ is a morphism. Its stalk maps are the identities.
+
+      <strong>Claim.</strong> For every locally ringed space $X$, the map $f \mapsto |f|$ is a bijection from the set of morphisms $X \to \Spec(R)_\sigma$ to the set of maps of sets $\varphi : |X| \to S$ with $\sigma \circ \varphi = |\pi_X|$.
+
+      Every morphism $f : X \to \Spec(R)_\sigma$ satisfies $\hat{\sigma} \circ f = \pi_X$. In particular, $\sigma \circ |f| = |\pi_X|$, and for every open subset $U \subseteq |\Spec(R)|$, the map
+      $$f^\sharp : \O_{\Spec(R)_\sigma}(\sigma^*(U)) = \O_{\Spec(R)}(U) \to \O_X(|\pi_X|^*(U))$$
+      is $\pi_X^\sharp$. Hence, $f$ is determined by $|f|$. Conversely, let $\varphi : |X| \to S$ be a map of sets with $\sigma \circ \varphi = |\pi_X|$. It is continuous, since $\varphi^*(\sigma^*(U)) = |\pi_X|^*(U)$ is open for every open subset $U \subseteq |\Spec(R)|$. Hence, $f \coloneqq (\varphi,\pi_X^\sharp) : X \to \Spec(R)_\sigma$ is a morphism of ringed spaces. Its stalk map at $x \in |X|$ is the stalk map of $\pi_X$ at $x$, which is local. This proves the Claim.
+
+      ($\impliedby$) Let $i : Y \to Z$ be a monomorphism, and let $g : Y \to \Spec(R)_\sigma$ be a morphism. Then $|i|$ is injective (<a href="/category/LRS_R?proof=monomorphism" data-allow-deduced>proof</a>). We define a map of sets $\varphi : |Z| \to S$ by $\varphi(|i|(y)) \coloneqq |g|(y)$ for $y \in |Y|$, and by choosing $\varphi(z) \in \sigma^*(\{|\pi_Z|(z)\})$ for $z \notin |i|(|Y|)$, which is possible since $\sigma$ is surjective. Since $\hat{\sigma} \circ g = \pi_Y$ and $\pi_Z \circ i = \pi_Y$, we have
+      $$\sigma \circ \varphi \circ |i| = \sigma \circ |g| = |\pi_Y| = |\pi_Z| \circ |i|.$$
+      So $\sigma \circ \varphi$ and $|\pi_Z|$ agree on $|i|(|Y|)$, and by the choice of $\varphi$ also outside of it, so that $\sigma \circ \varphi = |\pi_Z|$. By the Claim, there is a morphism $h : Z \to \Spec(R)_\sigma$ with $|h| = \varphi$. Since $|h \circ i| = \varphi \circ |i| = |g|$, the Claim gives $h \circ i = g$.
+
+      ($\implies$) Let $Q$ be an injective object.
+
+      <strong>Step 1:</strong> For every $q \in |Q|$, the stalk map $(\pi_Q)^\sharp_q : \O_{\Spec(R),|\pi_Q|(q)} \to \O_{Q,q}$ is an epimorphism in the category of local commutative rings and local homomorphisms.
+
+      Let $\alpha,\beta : \O_{Q,q} \rightrightarrows A$ be local homomorphisms into a local commutative ring $A$ with $\alpha \circ (\pi_Q)^\sharp_q = \beta \circ (\pi_Q)^\sharp_q$. We regard $A$ as an $R$-algebra via $\alpha$, which is the same as via $\beta$. Let $Z$ be the locally ringed space whose underlying space is $\{1,2\}$ with the indiscrete topology, with $\O_Z(\{1,2\}) \coloneqq A$ and $\O_Z(\varnothing) \coloneqq 0$. For $k \in \{1,2\}$, the only open neighborhood of $k$ is $\{1,2\}$, so that the canonical homomorphism $\gamma_k : A = \O_Z(\{1,2\}) \to \O_{Z,k}$ is an isomorphism. With the notation $P_A$ from the <a href="/category/LRS_R?proof=monomorphism">proof</a> for monomorphisms, let $j : P_A \sqcup P_A \to Z$ be the morphism whose restriction to the $k$-th summand corresponds to the point $k$ and $\gamma_k^{-1}$, and let $g : P_A \sqcup P_A \to Q$ be the morphism whose restrictions to the summands correspond to $(q,\alpha)$ and $(q,\beta)$, respectively. Since $|j|$ is injective and the stalk maps of $j$ are isomorphisms, $j$ is a monomorphism (<a href="/category/LRS_R?proof=monomorphism" data-allow-deduced>proof</a>). Since $Q$ is injective, there is a morphism $h : Z \to Q$ with $h \circ j = g$. Comparing the restrictions to the summands, we get $|h|(1) = |h|(2) = q$, $\gamma_1^{-1} \circ h^\sharp_1 = \alpha$, and $\gamma_2^{-1} \circ h^\sharp_2 = \beta$. Every open neighborhood $V \subseteq |Q|$ of $q$ satisfies $|h|^*(V) = \{1,2\}$, since $|h|^*(V)$ contains $1$ and $2$. For a section $s \in \O_Q(V)$ and $k \in \{1,2\}$, we have $h^\sharp(s) \in \O_Z(\{1,2\}) = A$ and $h^\sharp_k(s_q) = h^\sharp(s)_k = \gamma_k(h^\sharp(s))$. Hence, $(\gamma_1^{-1} \circ h^\sharp_1)(s_q) = h^\sharp(s) = (\gamma_2^{-1} \circ h^\sharp_2)(s_q)$ for all germs $s_q \in \O_{Q,q}$, so that $\alpha = \beta$. This proves Step 1.
+
+      <strong>Step 2:</strong> $Q$ is a retract of an object of the form $\Spec(R)_\sigma$.
+
+      Let $S$ be the disjoint union of the underlying sets of $|\Spec(R)|$ and $|Q|$, and let $\sigma : S \to |\Spec(R)|$ be the surjective map of sets that is the identity on $|\Spec(R)|$ and $|\pi_Q|$ on $|Q|$. By the Claim, there is a morphism $e : Q \to \Spec(R)_\sigma$ such that $|e|$ is the inclusion map. Since $\hat{\sigma} \circ e = \pi_Q$ and the stalk maps of $\hat{\sigma}$ are identities, the stalk maps of $e$ are those of $\pi_Q$, which are epimorphisms of local commutative rings by Step 1. Since moreover $|e|$ is injective, $e$ is a monomorphism (<a href="/category/LRS_R?proof=monomorphism" data-allow-deduced>proof</a>). Since $Q$ is injective, $e$ splits. This proves Step 2.
+
+      <strong>Step 3:</strong> $Q \cong \Spec(R)_\tau$, where $\tau \coloneqq |\pi_Q|$.
+
+      By Step 2, there are a set $S$, a surjective map of sets $\sigma : S \to |\Spec(R)|$, and morphisms $e : Q \to \Spec(R)_\sigma$ and $p : \Spec(R)_\sigma \to Q$ with $p \circ e = \id_Q$. Since $\hat{\sigma} \circ e = \pi_Q$ and the stalk maps of $\hat{\sigma}$ are identities, we have $\sigma \circ |e| = |\pi_Q|$, and the stalk maps of $e$ are those of $\pi_Q$. Since $\pi_Q \circ p = \hat{\sigma}$, we have $|\pi_Q| \circ |p| = \sigma$, so that $\tau$ is surjective. Every open subset $V \subseteq |Q|$ satisfies $V = |e|^*(|p|^*(V))$, and $|p|^*(V) = \sigma^*(U)$ for an open subset $U \subseteq |\Spec(R)|$, so that
+      $$V = |e|^*(\sigma^*(U)) = |\pi_Q|^*(U).$$
+      Let $q \in |Q|$ and $\p \coloneqq |\pi_Q|(q)$. The stalk maps of $p \circ e = \id_Q$ at $q$ give $(\pi_Q)^\sharp_q \circ p^\sharp_{|e|(q)} = \id_{\O_{Q,q}}$, where $p^\sharp_{|e|(q)} : \O_{Q,q} \to \O_{\Spec(R)_\sigma,|e|(q)} = R_\p$ is the stalk map of $p$ at $|e|(q)$. The composite $p^\sharp_{|e|(q)} \circ (\pi_Q)^\sharp_q$ is an endomorphism of the $R$-algebra $R_\p$, hence the identity. Thus, $(\pi_Q)^\sharp_q$ is an isomorphism.
+
+      By the Claim, there is a morphism $c : Q \to \Spec(R)_\tau$ such that $|c|$ is the identity map of $|Q|$. By the above, $|c|$ is a homeomorphism. Since $\hat{\tau} \circ c = \pi_Q$ and the stalk maps of $\hat{\tau}$ are identities, the stalk maps of $c$ are those of $\pi_Q$, which are isomorphisms. Hence, $c$ is an isomorphism.
 
 special_morphisms:
   isomorphism:

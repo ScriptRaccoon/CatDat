@@ -129,7 +129,7 @@ Let $\C$ be a locally small category. Then $\widehat{\C}$ is epi-regular.
 Notice that this would be easy if $\widehat{\C}$ had pullbacks. In that case, every epimorphism would even be effective since every epimorphism in $\Set$ is regular (<a href="/category/Set?proof=epi-regular" data-allow-deduced>proof</a>) and hence effective. But in general, $\widehat{\C}$ may fail to have pullbacks. This is why the proof is more complicated.
 
 ::: Proof
-First, notice that the Yoneda Lemma and the description of epimorphisms (see [Lemma 5](#lemma_5)) imply that representable functors are [projective objects](https://ncatlab.org/nlab/show/projective+object). Therefore, also coproducts of representable functors are projective.
+First, notice that the Yoneda Lemma and the description of epimorphisms (see [Lemma 5](#lemma_5)) imply that representable functors are [projective objects](/content/projective-objects). Therefore, also coproducts of representable functors are projective.
 
 Now let $\eta : F \to G$ be an epimorphism of small presheaves. Since $F$ is small, there is an epimorphism
 $$F_0 \xrightarrow{~ \pi ~} F,$$
@@ -197,4 +197,18 @@ Since $(X,x) \downarrow \K$ is connected, the two morphisms $f$ and $f'$ are con
 In this case, we can prove inductively that $a_i \in F_1(A_i)$ as follows. The base case follows from $a \in F_1(A)$. If $a_i \in F_1(A_i)$ and there is a morphism $(A_{i+1},a_{i+1}) \to (A_i,a_i)$, we immediately get $a_{i+1} \in F_1(A_{i+1})$ since $F_1$ is a sub-presheaf of $P$. If, on the other hand, there is a morphism $(A_i,a_i) \to (A_{i+1},a_{i+1})$ and $a_{i+1} \notin F_1(A_{i+1})$, we would get $a_{i+1} \in F_2(A_{i+1})$, hence $a_i \in F_1(A_i) \cap F_2(A_i) = E(A_i)$, contradicting our assumption.
 
 Therefore, every $a_i$ lies in $F_1(A_i)$. But the last element in this chain is $b \in F_2(A)$, so we would have $b \in E(A)$, contradicting our assumption.
+:::
+
+::: Lemma 13
+Let $\C$ be a locally small category. A small presheaf $P$ is projective in $\widehat{\C}$ if and only if it is a small coproduct of retracts of representable presheaves. If idempotents split in $\C$, these retracts are representable.
+:::
+
+::: Proof
+By [Lemma 5](#lemma_5) above, the epimorphisms are the objectwise surjective morphisms.
+
+($\impliedby$) By the Yoneda lemma, $\Hom(\Hom(-,X),-)$ is isomorphic to the evaluation at $X$, which preserves epimorphisms. Hence, representable presheaves are projective, and so are their retracts and small coproducts of these.
+
+($\implies$) Let $P$ be projective. Since $P$ is small, it is the colimit of a small diagram $I \to \widehat{\C}$, $i \mapsto \Hom(-,X_i)$. Colimits are computed objectwise by [Lemma 3](#lemma_3), and every colimit of sets is a quotient of the coproduct. Hence, the canonical morphism
+$$\textstyle q : \coprod_{i \in I} \Hom(-,X_i) \to P$$
+is objectwise surjective, hence an epimorphism. Since $P$ is projective, there is a morphism $s$ in the other direction with $q \circ s = \id_P$. As in the proof of [Lemma 5 on projective objects](/content/projective-objects#lemma_5), every connected component of $P$ is a retract of a summand $\Hom(-,X_i)$, in particular small, and the image of this summand under $q$. Hence, $P$ has at most $\card(I)$ connected components and is their small coproduct. If idempotents split in $\C$, every retract of a representable presheaf is representable, as in the proof of that lemma.
 :::

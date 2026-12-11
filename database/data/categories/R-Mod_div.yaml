@@ -19,10 +19,12 @@ related:
 
 satisfied_properties:
   - property: all epimorphisms split
-    proof: If $R$ is a division ring, then by linear algebra every $R$-module has a basis, hence is projective. Therefore, every epimorphism, i.e. every surjective linear map, splits.
+    proof: If $R$ is a division ring, then by linear algebra every $R$-module is free, hence projective (<a href="/category/R-Mod?proof=projective_objects" data-allow-deduced>proof</a>). Therefore, every epimorphism, i.e. every surjective linear map, splits.
 
 unsatisfied_properties: []
 
 universal_constructions: {}
+
+special_objects: {}
 
 special_morphisms: {}

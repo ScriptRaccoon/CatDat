@@ -30,7 +30,10 @@ satisfied_properties:
     proof: This follows from the fact that $\Ab$ is abelian (<a href="/category/Ab?proof=abelian" data-allow-deduced>proof</a>).
 
   - property: self-dual
-    proof: 'This is a simple special case of Pontryagin duality: The functor $\Hom(-,\IQ/\IZ)$ provides the equivalence.'
+    proof: >-
+      This is a simple special case of Pontryagin duality: The functor $\Hom(-,\IQ/\IZ)$ provides the equivalence $\FinAb^{\op} \simeq \FinAb$. In fact, the canonical morphism
+      $$A \to \Hom(\Hom(A,\IQ/\IZ),\IQ/\IZ), \, a \mapsto (\varphi \mapsto \varphi(a))$$
+      is an isomorphism when $A = \IZ/n$ is finite cyclic, and the general case follows since every finite abelian group is a finite direct sum of finite cyclic groups.
 
 unsatisfied_properties:
   - property: small
@@ -57,6 +60,16 @@ universal_constructions:
     description: '[finite case] direct sums'
   products:
     description: '[finite case] direct products with pointwise operations'
+
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: >-
+      Since the trivial group is the only injective object (<a href="/category/FinAb?proof=injective_objects" data-allow-deduced>proof</a>) and $\FinAb$ is self-dual (<a href="/category/FinAb?proof=self-dual" data-allow-deduced>proof</a>), the trivial group is the only projective object.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, let $Q$ be an injective finite abelian group. The <a href="/category/TorsAb?proof=injective_objects">proof</a> for $\TorsAb$ shows that $Q$ is divisible, since it only uses the finite abelian groups $\IZ/m$ and $\IZ/nm$. For $n \coloneqq \card(Q)$, we have $n Q = 0$, hence $Q = n Q = 0$.
 
 special_morphisms:
   isomorphism:

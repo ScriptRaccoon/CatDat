@@ -102,6 +102,16 @@ export type UniversalConstruction = {
 	description: string
 }
 
+export type SpecialObjectDB = {
+	kind: string
+	// description, proof, and is_deduced are null when the objects of this type have not been determined
+	description: string | null
+	proof: string | null
+	is_deduced: 0 | 1 | null
+}
+
+export type SpecialObject = Replace<SpecialObjectDB, { is_deduced: boolean }>
+
 export type SpecialMorphismDB = {
 	kind: string
 	// description, proof, and is_deduced are null when the morphisms of this type have not been determined
@@ -186,5 +196,6 @@ export type CategorySpecificDisplay = {
 	objects: string
 	morphisms: string
 	universal_constructions: UniversalConstruction[]
+	special_objects: SpecialObject[]
 	special_morphisms: SpecialMorphism[]
 }

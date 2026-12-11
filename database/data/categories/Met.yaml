@@ -163,6 +163,15 @@ universal_constructions:
   products:
     description: '[finite case] $(\prod_i X_i,d)$ for metric spaces $(X_i,d_i)$, where $d(x,y) = \sup_i d_i(x_i,y_i)$'
 
+special_objects:
+  projective objects:
+    description: empty metric space
+    proof: The <a href="/category/Haus?proof=projective_objects">proof</a> for $\Haus$ works verbatim, since the epimorphisms of $\Met$ are the non-expansive maps with dense image (<a href="/category/Met?proof=epimorphism" data-allow-deduced>proof</a>), the inclusion $\IQ \hookrightarrow \IR$ is non-expansive for the usual metrics, and constant maps are non-expansive.
+  injective objects:
+    description: singleton metric space
+    proof: >-
+      Every metric space with a single point is terminal and hence injective. Conversely, the second part of the <a href="/category/PMet?proof=injective_objects">proof</a> for $\PMet$ works verbatim, since the monomorphisms of $\Met$ are the injective non-expansive maps (<a href="/category/Met?proof=monomorphism" data-allow-deduced>proof</a>), and the pseudo-metric spaces used there are metric spaces. It shows that an injective metric space is non-empty and that any two of its points have distance $0$. Hence, it has a single point.
+
 special_morphisms:
   isomorphism:
     description: bijective isometries

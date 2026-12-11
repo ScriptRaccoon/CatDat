@@ -68,6 +68,12 @@ universal_constructions:
   products:
     description: direct products
 
+special_objects:
+  injective objects:
+    description: every inhabited set
+    proof: >-
+      The empty set is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{\ast\}$. Conversely, let $I$ be a non-empty set, $i : X \to Y$ be a monomorphism and $f : X \to I$ be a map. Since $i$ is injective (<a href="/category/Set?proof=monomorphism" data-allow-deduced>proof</a>), we can choose an element $c \in I$ and define $g : Y \to I$ by $g(i(x)) \coloneqq f(x)$ for $x \in X$ and $g(y) \coloneqq c$ for $y \notin i(X)$. Then $g \circ i = f$.
+
 special_morphisms:
   isomorphism:
     description: bijective maps

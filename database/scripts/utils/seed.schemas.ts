@@ -36,6 +36,13 @@ export const config_yaml_schema = v.strictObject({
 		})
 	),
 
+	special_objects: v.array(
+		v.strictObject({
+			kind: v.string(),
+			dual: v.string()
+		})
+	),
+
 	special_morphisms: distinct_strings_schema
 })
 
@@ -47,6 +54,8 @@ export const special_morphism_rule_yaml_schema = v.array(
 		proof: v.optional(v.string())
 	})
 )
+
+export const special_object_rule_yaml_schema = special_morphism_rule_yaml_schema
 
 export const subcategory_closed_properties_yaml_schema = v.array(
 	v.strictObject({
@@ -103,6 +112,10 @@ export const category_yaml_schema = v.object({
 	universal_constructions: v.record(
 		v.string(),
 		v.strictObject({ description: v.string() })
+	),
+	special_objects: v.record(
+		v.string(),
+		v.strictObject({ description: v.string(), proof: v.string() })
 	),
 	special_morphisms: v.record(
 		v.string(),

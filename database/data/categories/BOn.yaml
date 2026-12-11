@@ -55,6 +55,14 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
+special_objects:
+  projective objects:
+    description: none
+    proof: The ordinal $1$ is an epimorphism (<a href="/category/BOn?proof=epimorphism">proof</a>). If the unique object $*$ were projective, the identity $0$ would lift along $1$ to an ordinal $\beta$ with $1 + \beta = 0$, which is impossible.
+  injective objects:
+    description: none
+    proof: The ordinal $1$ is a monomorphism, since $B\OnColl$ is left cancellative (<a href="/category/BOn?proof=left_cancellative">proof</a>). If the unique object $*$ were injective, the identity $0$ would extend along $1$ to an ordinal $\beta$ with $\beta + 1 = 0$, which is impossible.
+
 special_morphisms:
   isomorphism:
     description: only the ordinal $0$

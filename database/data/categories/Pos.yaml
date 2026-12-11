@@ -85,6 +85,16 @@ universal_constructions:
   products:
     description: direct products with the evident partial order
 
+special_objects:
+  projective objects:
+    description: discrete posets
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Pos \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Pos$, which equips a set with the discrete partial order, is fully faithful. Since the epimorphisms of $\Pos$ are the surjective order-preserving maps (<a href="/category/Pos?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective posets are those of the form $D(X)$ for a set $X$, that is, the discrete posets.
+  injective objects:
+    description: singleton poset
+    proof: >-
+      The singleton poset is terminal and hence injective. The empty poset is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{\ast\}$. Now let $(E,\leq)$ be an injective poset and $a,b \in E$. The identity map $i : (\{0,1\},=) \to \{0 < 1\}$ is an injective order-preserving map, hence a monomorphism. The map $f : (\{0,1\},=) \to (E,\leq)$ with $f(0) \coloneqq a$ and $f(1) \coloneqq b$ is order-preserving. Since $(E,\leq)$ is injective, there is an order-preserving map $g : \{0 < 1\} \to (E,\leq)$ with $g \circ i = f$. Then $a = g(0) \leq g(1) = b$. By symmetry, we also have $b \leq a$, hence $a = b$. Thus, $E$ is a singleton.
+
 special_morphisms:
   isomorphism:
     description: bijective functions that are order-preserving and order-reflecting

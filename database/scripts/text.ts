@@ -28,6 +28,9 @@ const UPDATE_LABELS = [
 	'structure keywords',
 	'object descriptions',
 	'morphism descriptions',
+	'universal constructions',
+	'special objects',
+	'special morphisms',
 	'proofs',
 	'property descriptions',
 	'property nLab links',
@@ -36,6 +39,16 @@ const UPDATE_LABELS = [
 ] as const
 
 type UpdateLabel = (typeof UPDATE_LABELS)[number]
+
+/**
+ * Labels of the updates whose entries have deduced copies
+ * that the text update does not change
+ */
+const COPIED_LABELS: UpdateLabel[] = [
+	'universal constructions',
+	'special objects',
+	'special morphisms'
+]
 
 const watch_mode = process.argv.includes('--watch')
 
@@ -108,6 +121,11 @@ function run_text_update() {
 
 		if (update_txt) {
 			console.info(`Updated text: ${update_txt}.`)
+			if (COPIED_LABELS.some((label) => counts.get(label))) {
+				console.info(
+					'Their deduced copies (for the dual category and child categories) are not updated; run pnpm db:update for them.'
+				)
+			}
 			mark_database_update()
 		} else {
 			console.info('Text is up to date.')
@@ -246,7 +264,9 @@ function update_structure(
 }
 
 /**
- * Updates the descriptions of objects and morphisms of a category
+ * Updates the descriptions of objects and morphisms of a category,
+ * and the descriptions and proofs of its universal constructions,
+ * special objects, and special morphisms
  */
 function update_category(
 	category: v.InferOutput<typeof category_yaml_schema>,
@@ -276,6 +296,77 @@ function update_category(
 		)
 		record('morphism descriptions')
 	}
+
+	const assignment_tables = [
+		{
+			table: 'universal_construction_assignments',
+			assignments: category.universal_constructions,
+			label: 'universal constructions'
+		},
+		{
+			table: 'special_object_assignments',
+			assignments: category.special_objects,
+			label: 'special objects'
+		},
+		{
+			table: 'special_morphism_assignments',
+			assignments: category.special_morphisms,
+			label: 'special morphisms'
+		}
+	] as const
+
+	for (const { table, assignments, label } of assignment_tables) {
+		for (const [kind, assignment] of Object.entries(assignments)) {
+			update_category_assignment(category.id, table, kind, assignment, () =>
+				record(label)
+			)
+		}
+	}
+}
+
+/**
+ * Updates the description and, if present, the proof of a universal construction,
+ * special object, or special morphism assigned to a category
+ */
+function update_category_assignment(
+	category_id: string,
+	table:
+		| 'universal_construction_assignments'
+		| 'special_object_assignments'
+		| 'special_morphism_assignments',
+	kind: string,
+	assignment: { description: string; proof?: string },
+	record: () => void
+) {
+	const has_proof = assignment.proof !== undefined
+	const existing = db
+		.prepare<
+			[string, string],
+			{ description: string; proof: string | null; is_deduced: number }
+		>(
+			`SELECT description, ${has_proof ? 'proof' : 'NULL AS proof'}, is_deduced
+			FROM ${table} WHERE category_id = ? AND kind = ?`
+		)
+		.get(category_id, kind)
+
+	if (!existing || existing.is_deduced) {
+		throw new Error(
+			`Assignment ${category_id}/${kind} is missing or derived; run pnpm db:update first.`
+		)
+	}
+
+	const proof = assignment.proof ?? null
+
+	if (existing.description === assignment.description && existing.proof === proof) {
+		return
+	}
+
+	db.prepare(
+		`UPDATE ${table} SET description = ?${has_proof ? ', proof = ?' : ''}
+		WHERE category_id = ? AND kind = ?`
+	).run(assignment.description, ...(has_proof ? [proof] : []), category_id, kind)
+
+	record()
 }
 
 /**

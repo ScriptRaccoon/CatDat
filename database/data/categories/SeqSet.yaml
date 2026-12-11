@@ -51,6 +51,16 @@ universal_constructions:
   products:
     description: component-wise defined direct product
 
+special_objects:
+  projective objects:
+    description: sequences $X_0 \to X_1 \to \cdots$ of injective maps
+    proof: >-
+      Since the only idempotents of $(\IN,\leq)$ are the identities, <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a> shows that the projective objects are the coproducts of the representable functors $H_n$, where $(H_n)_m = \varnothing$ for $m < n$ and $(H_n)_m = \{\ast\}$ for $m \geq n$. These coproducts are exactly the sequences of injective maps: such a sequence $X$ is the coproduct of copies of $H_n$ indexed by the elements of $X_n$ that are not in the image of $X_{n-1}$ (for $n > 0$), respectively by the elements of $X_0$ (for $n = 0$).
+  injective objects:
+    description: sequences $X_0 \to X_1 \to \cdots$ of surjective maps with $X_0 \neq \varnothing$
+    proof: >-
+      For a sequence $X$ and $n \leq m$ we write $X_{n,m} : X_n \to X_m$ for the transition map. We apply <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a>. The representable functors are the sequences $H_n$ with $(H_n)_m = \varnothing$ for $m < n$ and $(H_n)_m = \{\ast\}$ for $m \geq n$. Since their components have at most one element, every quotient of $H_n$ is isomorphic to $H_n$, and the subsequences of $H_n$ are $\varnothing$ and $H_k$ for $k \geq n$. Hence, a sequence $Q$ is injective if and only if every morphism extends along the inclusions $\varnothing \subseteq H_n$ and $H_k \subseteq H_n$ for $k \geq n$. By the Yoneda lemma, a morphism $H_n \to Q$ corresponds to an element of $Q_n$, and the restriction along $H_k \subseteq H_n$ corresponds to $Q_{n,k} : Q_n \to Q_k$. Thus, $Q$ is injective if and only if each $Q_n$ is non-empty and each $Q_{n,k}$ is surjective, which means that $Q_0$ is non-empty and each $Q_{n,n+1}$ is surjective.
+
 special_morphisms:
   isomorphism:
     description: morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is bijective

@@ -142,6 +142,22 @@ universal_constructions:
   coproducts:
     description: 'For a family $(G_i,X_i)_{i \in I}$, let $G \coloneqq \coprod_{i \in I} G_i$ be the free product. The coproduct is $(G, \coprod_{i \in I} G \times_{G_i} X_i)$, where $G \times_{G_i} X_i$ is the quotient of $G \times X_i$ by the action $h \cdot (g,x) \coloneqq (g h^{-1}, h \cdot x)$ of $G_i$, and $G$ acts by left multiplication on the first component.'
 
+special_objects:
+  projective objects:
+    description: objects $(G,X)$ such that $G$ is a free group acting freely on $X$
+    proof: >-
+      Recall that $G$ acts <i>freely</i> on $X$ if $g \cdot x = x$ implies $g = 1$ for all $g \in G$ and $x \in X$. Consider the forgetful functor $V : \GrpAct \to \Set \times \Set$, $(G,X) \mapsto (|G|,X)$. It has the left adjoint $\Set \times \Set \to \GrpAct$, $(A,B) \mapsto (F(A), F(A) \times B)$, where $F(A)$ is the free group on $A$, acting on $F(A) \times B$ by left multiplication on the first component: a morphism $(F(A), F(A) \times B) \to (H,Y)$ is determined by its restrictions to $A$ and to $\{1\} \times B$, which can be arbitrary maps $A \to |H|$ and $B \to Y$.
+
+      Let $(G,X)$ be an object such that $G$ is a free group acting freely on $X$. We may assume that $G = F(A)$ for a set $A$. Let $B \subseteq X$ contain exactly one element of each orbit. Since the action is free, the map $F(A) \times B \to X$, $(g,b) \mapsto g \cdot b$ is bijective, so that $(G,X) \cong (F(A), F(A) \times B)$. Since the epimorphisms are the morphisms with surjective components (<a href="/category/GrpAct?proof=epimorphism">proof</a>), $V$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $(A,B)$ is projective in $\Set \times \Set$ by <a href="/content/projective-objects#lemma_2">Lemma 2</a>, and hence $(F(A), F(A) \times B)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1</a> on projective objects.
+
+      Conversely, let $(G,X)$ be projective. The morphism $(p,q) : (F(|G|), F(|G|) \times X) \to (G,X)$ corresponding to the identity maps of $|G|$ and $X$ consists of the homomorphism $p : F(|G|) \to G$ extending $\id_{|G|}$ and the map $q : F(|G|) \times X \to X$, $(w,x) \mapsto p(w) \cdot x$. Both are surjective, so $(p,q)$ is an epimorphism. Since $(G,X)$ is projective, there is a morphism $(s,\sigma) : (G,X) \to (F(|G|), F(|G|) \times X)$ with $(p,q) \circ (s,\sigma) = \id_{(G,X)}$. In particular, $G$ is a retract of the free group $F(|G|)$, hence projective in $\Grp$, hence free (<a href="/category/Grp?proof=projective_objects" data-allow-deduced>proof</a>). Now let $g \in G$ and $x \in X$ with $g \cdot x = x$. Then $s(g) \cdot \sigma(x) = \sigma(g \cdot x) = \sigma(x)$. Since $F(|G|)$ acts freely on $F(|G|) \times X$, we get $s(g) = 1$, and hence $g = p(s(g)) = 1$.
+  injective objects:
+    description: terminal object
+    proof: >-
+      The terminal object $(1,\{\ast\})$ is injective. Conversely, let $(G,X)$ be injective. The forgetful functor $\GrpAct \to \Grp$, $(G,X) \mapsto G$ has the left adjoint $\Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$, which preserves monomorphisms, since these are the morphisms with injective components (<a href="/category/GrpAct?proof=monomorphism">proof</a>). By <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, the forgetful functor preserves injective objects, so $G$ is injective in $\Grp$, hence trivial (<a href="/category/Grp?proof=injective_objects" data-allow-deduced>proof</a>). Similarly, the forgetful functor $\GrpAct \to \Set$, $(G,X) \mapsto X$ has the left adjoint $\Set \to \GrpAct$, $Y \mapsto (1,Y)$, which preserves monomorphisms. Hence, $X$ is injective in $\Set$, i.e. non-empty (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).
+
+      Now let $x,x' \in X$. Let $C_2 = \{1,c\}$ act on $\{0,1\}$ by swapping the two elements. The morphism $(1,\{0,1\}) \to (C_2,\{0,1\})$ consisting of the inclusion $1 \hookrightarrow C_2$ and the identity of $\{0,1\}$ has injective components, hence is a monomorphism. Since $(1,X)$ is injective, the morphism $(1,\{0,1\}) \to (1,X)$ with $0 \mapsto x$ and $1 \mapsto x'$ extends along it to a morphism $(\varphi,f) : (C_2,\{0,1\}) \to (1,X)$. Then $x' = f(1) = f(c \cdot 0) = \varphi(c) \cdot f(0) = x$. Hence, $X$ is a singleton.
+
 special_morphisms:
   isomorphism:
     description: morphisms $(\varphi,f)$ such that $\varphi$ and $f$ are bijective

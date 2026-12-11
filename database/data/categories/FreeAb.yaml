@@ -143,6 +143,20 @@ universal_constructions:
   products:
     description: '[finite case] direct sums'
 
+special_objects:
+  projective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is initial and hence projective. Conversely, let $P$ be projective.
+
+      The homomorphism $2 \, \id_P : P \to P$ is an epimorphism in $\TorsFreeAb$, since $P/2P$ is a torsion group (<a href="/category/TorsFreeAb?proof=epimorphism" data-allow-deduced>proof</a>). Since the inclusion functor $\FreeAb \to \TorsFreeAb$ is faithful, it reflects epimorphisms, so that $2 \, \id_P$ is also an epimorphism in $\FreeAb$.
+
+      Since $P$ is projective, there is a homomorphism $g : P \to P$ with $2 \, \id_P \circ g = \id_P$. For every $p \in P$, we have $p = 2 g(p)$, so that $P = 2P$. Since $P$ is free, it is trivial.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, every injective free abelian group is divisible by the same argument as for $\Ab$ (<a href="/category/Ab?proof=injective_objects">proof</a>), which only uses the monomorphisms $\IZ \to \IZ$, $k \mapsto kn$. Divisible free abelian groups are trivial.
+
 special_morphisms:
   isomorphism:
     description: bijective homomorphisms
@@ -158,4 +172,4 @@ special_morphisms:
     proof: 'If $f$ is injective and $B/f(A)$ is free abelian, then $f$ is a kernel of the canonical projection $B \to B/f(A)$. Since $B/f(A)$ is free abelian, the sequence $0 \to A \to B \to B/f(A) \to 0$ splits, so by the splitting lemma, $f$ is a split monomorphism. Conversely, if $f$ is a kernel of some homomorphism $g : B \to C$ of free abelian groups, by applying $\Hom(\IZ,-)$ we see that it is also the kernel in $\Ab$. In particular, $f$ is injective, and the quotient $B/f(A)$ embeds into $C$ and is therefore free abelian.'
   regular epimorphism:
     description: surjective homomorphisms (which are automatically split epimorphisms)
-    proof: 'If $f : A \to B$ is a surjective homomorphism in $\FreeAb$ with kernel $K$, then $f$ is the cokernel of $K \hookrightarrow A$ in $\Ab$. Since $K$ is free abelian, this remains true in $\FreeAb$. Moreover, $f$ splits since $B$ is projective. Conversely, assume that $f : A \to B$ is a regular epimorphism in $\FreeAb$ and hence the cokernel of some homomorphism $g : C \to A$ in $\FreeAb$. Consider the image factorization $A \to \im(f) \hookrightarrow B$ in $\Ab$. Here, $\im(f)$ is also free abelian. Since $\im(f) \hookrightarrow B$ is a monomorphism in $\FreeAb$ and $f$ is a regular, hence extremal, epimorphism, $\im(f) \hookrightarrow B$ is an isomorphism. Thus, $f$ is surjective.'
+    proof: 'If $f : A \to B$ is a surjective homomorphism in $\FreeAb$ with kernel $K$, then $f$ is the cokernel of $K \hookrightarrow A$ in $\Ab$. Since $K$ is free abelian, this remains true in $\FreeAb$. Moreover, $f$ splits, since $B$ is projective in $\Ab$ (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>). Conversely, assume that $f : A \to B$ is a regular epimorphism in $\FreeAb$ and hence the cokernel of some homomorphism $g : C \to A$ in $\FreeAb$. Consider the image factorization $A \to \im(f) \hookrightarrow B$ in $\Ab$. Here, $\im(f)$ is also free abelian. Since $\im(f) \hookrightarrow B$ is a monomorphism in $\FreeAb$ and $f$ is a regular, hence extremal, epimorphism, $\im(f) \hookrightarrow B$ is an isomorphism. Thus, $f$ is surjective.'

@@ -27,9 +27,9 @@ tags:
 
 related:
   - walking_pair
-  - '2'
+  - Set_family_mostly_0
+  - Quiv
   - Z
-  - Sp
 
 comments:
   - This category was suggested by Simon Henry in <a href="https://mathoverflow.net/questions/509754">MO/509754</a> and further explained in <a href="https://math.stackexchange.com/questions/5137415">MSE/5137415</a>.
@@ -167,6 +167,23 @@ universal_constructions:
     description: constant presheaf with value $\{\ast\}$
   coproducts:
     description: objectwise defined disjoint union of presheaves
+
+special_objects:
+  projective objects:
+    description: small coproducts of representable presheaves
+    proof: This follows from <a href="/content/free-cocompletion#lemma_13">Lemma 13 on the free cocompletion</a>, since every endomorphism in $\C$ is an identity, so that idempotents split in $\C$.
+  injective objects:
+    description: 'presheaves $Q$ such that $Q(X)$ is a singleton for every set $X$, $Q(A)$ is non-empty, and the map $(f^*,g^*) : Q(B) \to Q(A) \times Q(A)$ is surjective'
+    proof: >-
+      For a presheaf $Q$, we write $f^*,g^*,u_X^*$ for its restriction maps. Recall that, by <a href="/content/nice-and-small-presheaves#lemma_1">Lemma 1 on small presheaves</a>, a presheaf $Q$ is small if and only if there is a set $S_Q$ of sets such that $Q(B) \rightrightarrows Q(A) \xrightarrow{u_X^*} Q(X)$ is a coequalizer diagram for every set $X \notin S_Q$. We use that the monomorphisms are the objectwise injective morphisms (<a href="/category/cocompletion-discrete-pair-join?proof=monomorphism">proof</a>).
+
+      Let $Q$ be a presheaf as described. The coequalizer of $f^*,g^* : Q(B) \rightrightarrows Q(A)$ is a singleton, since every two elements of $Q(A)$ are of the form $f^*(b)$ and $g^*(b)$. Hence, $Q$ is small. Consider the functor $\rho : \widehat{\C} \to \Quiv$ that maps a presheaf $F$ to the quiver with vertex set $F(A)$, edge set $F(B)$, source map $f^*$, and target map $g^*$. Since $Q(X)$ is a singleton for every set $X$, a morphism $F \to Q$ is the same as a morphism of quivers $\rho(F) \to \rho(Q)$: the components at sets are unique, and they are automatically natural. The quiver $\rho(Q)$ has at least one vertex, and for all vertices $v,w$ there is an edge from $v$ to $w$. Hence, it is injective in $\Quiv$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>). Now let $i : F \to G$ be a monomorphism and $\alpha : F \to Q$ a morphism. Then $\rho(i)$ has injective components, hence is a monomorphism of quivers. So $\rho(\alpha)$ extends along $\rho(i)$ to a morphism $\rho(G) \to \rho(Q)$, which is a morphism $G \to Q$ extending $\alpha$.
+
+      Conversely, let $Q$ be an injective small presheaf. By the Yoneda lemma, a morphism $\Hom(-,A) \to Q$ is an element of $Q(A)$. Extending the morphism from the initial presheaf along the monomorphism into $\Hom(-,A)$ shows that $Q(A)$ is non-empty. For distinct sets $X,Y$, the morphism $\Hom(-,X) \sqcup \Hom(-,Y) \to \Hom(-,A)$ induced by $(u_X)_*$ and $(u_Y)_*$ is objectwise injective, hence a monomorphism. Extending morphisms along it shows that the map $Q(A) \to Q(X) \times Q(Y)$, $a \mapsto (u_X^*(a),u_Y^*(a))$ is surjective. In particular, $u_X^* : Q(A) \to Q(X)$ is surjective for every set $X$.
+
+      Since the collection of all sets is not a set, we can choose distinct sets $X,Y \notin S_Q$. Since $u_X^*$ and $u_Y^*$ are both coequalizers of $f^*,g^*$, there is a bijection $\varphi : Q(Y) \to Q(X)$ with $u_X^* = \varphi \circ u_Y^*$. Hence, the surjective map $Q(A) \to Q(X) \times Q(Y)$, $a \mapsto (u_X^*(a),u_Y^*(a))$ factors through the map $Q(Y) \to Q(X) \times Q(Y)$, $y \mapsto (\varphi(y),y)$, which is therefore surjective as well. For $y,y' \in Q(Y)$, the pair $(\varphi(y),y')$ lies in its image only if $y = y'$, since $\varphi$ is injective. Hence, $Q(Y)$ has at most one element. It contains $u_Y^*(a)$ for any $a \in Q(A)$, so it is a singleton. Now let $Z$ be any set. Since $u_Z^*$ coequalizes $f^*,g^*$, it factors through $u_Y^*$, and it is surjective by the previous paragraph. Hence, $Q(Z)$ is a singleton.
+
+      Finally, let $a,a' \in Q(A)$. Since the coequalizer $Q(Y)$ of $f^*,g^*$ is a singleton, there are elements $a = a_0,a_1,\dotsc,a_n = a'$ of $Q(A)$ and $b_1,\dotsc,b_n \in Q(B)$ such that, for every $1 \leq k \leq n$, the pair $(f^*(b_k),g^*(b_k))$ is $(a_{k-1},a_k)$ or $(a_k,a_{k-1})$. Let $M$ be the presheaf with $M(A) = \{0,\dotsc,n\}$, $M(B) = \{1,\dotsc,n\}$, and $M(X) = \{\ast\}$ for every set $X$, where $(f^*(k),g^*(k))$ is $(k-1,k)$ or $(k,k-1)$, matching the case for $b_k$. Let $N$ be the presheaf obtained from $M$ by adding an element $e$ to $M(B)$ with $f^*(e) = 0$ and $g^*(e) = n$. In both presheaves, the coequalizer of $f^*,g^*$ is a singleton, so they are small. The inclusion $M \hookrightarrow N$ is objectwise injective, hence a monomorphism. The morphism $M \to Q$ with $k \mapsto a_k$ at $A$ and $k \mapsto b_k$ at $B$ extends along it to a morphism $\beta : N \to Q$. Then $b \coloneqq \beta_B(e)$ satisfies $f^*(b) = \beta_A(0) = a$ and $g^*(b) = \beta_A(n) = a'$.
 
 special_morphisms:
   isomorphism:

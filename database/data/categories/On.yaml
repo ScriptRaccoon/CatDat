@@ -52,6 +52,14 @@ universal_constructions:
   coproducts:
     description: supremum
 
+special_objects:
+  projective objects:
+    description: $0$
+    proof: $\On$ is thin (<a href="/category/On?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/On?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: none
+    proof: $\On$ is thin (<a href="/category/On?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/On?proof=connected" data-allow-deduced>proof</a>), and it has no terminal object (<a href="/category/On?proof=terminal_object" data-allow-deduced>proof</a>). Hence, it has no injective objects by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>.
+
 special_morphisms:
   isomorphism:
     description: only the identities

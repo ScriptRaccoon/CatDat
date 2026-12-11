@@ -184,6 +184,17 @@ universal_constructions:
   products:
     description: 'The product of a family of Banach spaces $(X_i,|{-}|)_{i \in I}$ is the subspace $\bigl\{x \in \prod_{i \in I} X_i : \sup_{i \in I} |x_i| < \infty\bigr\}$ of their vector space product equipped with the $\sup$-norm $|x|_\infty \coloneqq \sup_{i \in I} |x_i|$.'
 
+special_objects:
+  projective objects:
+    description: zero space
+    proof: The <a href="/category/NormVect?proof=projective_objects">proof</a> for $\NormVect$ works verbatim, since $\tfrac{1}{2} \id_P$ is a morphism of $\Ban$ when $P$ is a Banach space.
+  injective objects:
+    description: zero space
+    proof: >-
+      The zero space is terminal and hence injective. Conversely, the second part of the <a href="/category/SemiNormVect?proof=injective_objects">proof</a> for $\SemiNormVect$ works verbatim and shows that the norm of an injective Banach space is zero. Hence, the space is zero.
+
+      <strong>Remark.</strong> The regular monomorphisms of $\Ban$ are the isometric linear maps (<a href="/category/Ban?proof=regular_monomorphism" data-allow-deduced>proof</a>). The Banach spaces that are injective with respect to them are, up to isomorphism, exactly the spaces $C(K)$ of continuous functions $K \to \IC$ with the supremum norm, where $K$ is an extremally disconnected compact Hausdorff space. See <a href="https://doi.org/10.2748/tmj/1178244708">Hasumi</a>, Theorem 2, which is the complex version of a theorem of Nachbin, Goodner, and Kelley.
+
 special_morphisms:
   isomorphism:
     description: bijective linear isometries

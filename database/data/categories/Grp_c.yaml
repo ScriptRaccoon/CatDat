@@ -116,6 +116,18 @@ universal_constructions:
   products:
     description: '[finite case] direct products with pointwise operations'
 
+special_objects:
+  projective objects:
+    description: free groups of countable rank
+    proof: >-
+      Every free group of countable rank is projective in $\Grp$ (<a href="/category/Grp?proof=projective_objects" data-allow-deduced>proof</a>) and belongs to $\Grp_\c$. Since epimorphisms in $\Grp_\c$ are surjective (<a href="/category/Grp_c?proof=epimorphism" data-allow-deduced>proof</a>), the fully faithful inclusion $\Grp_\c \hookrightarrow \Grp$ preserves epimorphisms and hence reflects projective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $P$ be a projective countable group. Let $F$ be the free group on the underlying set of $P$, which is countable, and let $e : F \to P$ be the surjective homomorphism that maps each generator to the corresponding element of $P$. Since $e$ is an epimorphism and $P$ is projective, there is a homomorphism $s : P \to F$ with $e \circ s = \id_P$. Thus, $P$ is isomorphic to a subgroup of a free group and therefore free by the Nielsen–Schreier theorem. Its rank is countable, since $P$ is countable.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, let $E$ be an injective countable group. Claims 1 and 2 of the <a href="/category/Grp?proof=injective_objects">proof</a> for $\Grp$ hold verbatim, since the groups $W$ and $V$ constructed there are countable. Claim 3 holds as well, since $E$ is divisible by the same argument as for $\Ab$ (<a href="/category/Ab?proof=injective_objects">proof</a>), which only uses the monomorphisms $\IZ \to \IZ$, $k \mapsto kn$. Hence, $E$ is trivial.
+
 special_morphisms:
   isomorphism:
     description: bijective homomorphisms

@@ -93,6 +93,11 @@ universal_constructions:
   coproducts:
     description: '[finite case] disjoint union'
 
+special_objects:
+  injective objects:
+    description: none
+    proof: $\Set_\ff$ has a strict initial object (<a href="/category/Set_ff?proof=strict_initial_object" data-allow-deduced>proof</a>), but no weakly terminal object (<a href="/category/Set_ff?proof=weakly_terminal_object">proof</a>). Hence, it has no injective objects by <a href="/content/projective-objects#lemma_4">Lemma 4 on projective objects</a>.
+
 special_morphisms:
   isomorphism:
     description: bijective maps

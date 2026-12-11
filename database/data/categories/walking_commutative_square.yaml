@@ -52,4 +52,12 @@ universal_constructions:
   products:
     description: $b \times c = a$, $x \times x = x$, $a \times x = a$, $d \times x = x$
 
+special_objects:
+  projective objects:
+    description: $a$
+    proof: $\Square$ is thin (<a href="/category/walking_commutative_square?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_commutative_square?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: $d$
+    proof: $\Square$ is thin (<a href="/category/walking_commutative_square?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_commutative_square?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its injective objects are its terminal objects.
+
 special_morphisms: {}

@@ -44,4 +44,6 @@ universal_constructions:
   products:
     description: every set, with the unique morphisms as projections
 
+special_objects: {}
+
 special_morphisms: {}

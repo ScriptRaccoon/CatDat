@@ -86,6 +86,16 @@ universal_constructions:
   products:
     description: '[non-empty case] direct products with the evident partial order'
 
+special_objects:
+  projective objects:
+    description: empty poset
+    proof: >-
+      The empty poset is initial and hence projective. Now let $(P,\leq)$ be a non-empty poset without isolated points, and choose $p,p' \in P$ with $p < p'$. Let $X \coloneqq \{a < a'\} \sqcup \{b < b'\}$ be the coproduct of two chains with two elements. The map $e : X \to \{0 < 1\}$ with $e(a) = e(a') \coloneqq 0$ and $e(b) = e(b') \coloneqq 1$ is surjective and order-preserving, hence an epimorphism. The map $f : (P,\leq) \to \{0 < 1\}$ that maps every element $\geq p'$ to $1$ and every other element to $0$ is order-preserving, and it satisfies $f(p) = 0$, $f(p') = 1$. A lift $g : (P,\leq) \to X$ of $f$ along $e$ satisfies $g(p) \in \{a,a'\}$ and $g(p') \in \{b,b'\}$, so that $g(p)$ and $g(p')$ are incomparable, although $p < p'$. Hence, $(P,\leq)$ is not projective.
+  injective objects:
+    description: none
+    proof: >-
+      The empty poset is not injective, since the identity $\varnothing \to \varnothing$ does not extend along the monomorphism $\varnothing \to \{0 < 1\}$. Now let $(Q,\leq)$ be a non-empty poset without isolated points, and let $q,q' \in Q$. Let $A \coloneqq \{0 < 1\} \sqcup \{2 < 3\}$ be the coproduct of two chains with two elements. The identity map $i : A \to \{0 < 1 < 2 < 3\}$ is injective and order-preserving, hence a monomorphism. The map $f : A \to (Q,\leq)$ with $f(0) = f(1) \coloneqq q$ and $f(2) = f(3) \coloneqq q'$ is order-preserving. If $(Q,\leq)$ were injective, there would be an order-preserving map $g : \{0 < 1 < 2 < 3\} \to (Q,\leq)$ with $g \circ i = f$, so that $q = g(1) \leq g(2) = q'$. By symmetry, we would also have $q' \leq q$, hence $q = q'$. Thus, $Q$ would have a single point, which is isolated, a contradiction.
+
 special_morphisms:
   isomorphism:
     description: bijective functions that are order-preserving and order-reflecting

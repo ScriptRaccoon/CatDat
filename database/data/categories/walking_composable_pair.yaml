@@ -48,4 +48,12 @@ universal_constructions:
   products:
     description: infimum taken in $\{0 < 1 < 2\}$
 
+special_objects:
+  projective objects:
+    description: $0$
+    proof: $\Comp$ is thin (<a href="/category/walking_composable_pair?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_composable_pair?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its projective objects are its initial objects.
+  injective objects:
+    description: $2$
+    proof: $\Comp$ is thin (<a href="/category/walking_composable_pair?proof=thin" data-allow-deduced>proof</a>) and connected (<a href="/category/walking_composable_pair?proof=connected" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, its injective objects are its terminal objects.
+
 special_morphisms: {}

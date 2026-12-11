@@ -6,6 +6,9 @@ morphisms: pointed continuous functions
 description: This category plays an important role in algebraic topology and homotopy theory. Although it may appear similar to $\Top$, adding a base point drastically changes its categorical properties. In particular, it introduces a zero object.
 nlab_link: https://ncatlab.org/nlab/show/pointed+topological+space
 
+keywords:
+  - pointed space
+
 tags:
   - topology
 
@@ -110,6 +113,21 @@ universal_constructions:
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a> and the obvious base point
 
+special_objects:
+  projective objects:
+    description: discrete pointed spaces
+    proof: >-
+      The forgetful functor $U : \Top_* \to \Top$ has the left adjoint $(-)_+ : \Top \to \Top_*$, $X \mapsto X_+ \coloneqq X \sqcup \{\ast\}$ with base point $\ast$. Since epimorphisms in $\Top_*$ are surjective (<a href="/category/Top_*?proof=epimorphism" data-allow-deduced>proof</a>), $U$ preserves epimorphisms. Every discrete pointed space $(X,x)$ is isomorphic to $(X \setminus \{x\})_+$, and the discrete space $X \setminus \{x\}$ is projective in $\Top$ (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>). Hence, $(X,x)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $(P,p)$ be a projective pointed space. We show that $P$ is projective in $\Top$, so that it is discrete. Let $e : X \to Y$ be an epimorphism and $f : P \to Y$ be a continuous map in $\Top$. Since $e$ is surjective (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>), we can choose $x \in X$ with $e(x) = f(p)$. Then $e : (X,x) \to (Y,f(p))$ is a surjective pointed continuous map, hence an epimorphism in $\Top_*$, and $f : (P,p) \to (Y,f(p))$ is pointed. Since $(P,p)$ is projective, there is a pointed continuous map $g : (P,p) \to (X,x)$ with $e \circ g = f$.
+  injective objects:
+    description: indiscrete pointed spaces
+    proof: >-
+      We show that a pointed space $(E,e)$ is injective in $\Top_*$ if and only if $E$ is injective in $\Top$, that is, non-empty and indiscrete (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>). Since $E$ is non-empty anyway, this proves the classification.
+
+      The forgetful functor $U : \Top_* \to \Top$ has the left adjoint $(-)_+ : \Top \to \Top_*$, $X \mapsto X_+ \coloneqq X \sqcup \{\ast\}$ with base point $\ast$. It preserves monomorphisms, since these are the injective continuous maps in $\Top$ (<a href="/category/Top?proof=monomorphism" data-allow-deduced>proof</a>) and in $\Top_*$ (<a href="/category/Top_*?proof=monomorphism" data-allow-deduced>proof</a>). Hence, if $(E,e)$ is injective in $\Top_*$, then $E$ is injective in $\Top$ by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, assume that $E$ is injective in $\Top$. Let $i : (A,a) \to (B,b)$ be a monomorphism and $g : (A,a) \to (E,e)$ be a pointed continuous map. Since $U$ is a right adjoint, it preserves monomorphisms. Since $E$ is injective in $\Top$, there is a continuous map $\tilde{g} : B \to E$ with $\tilde{g} \circ i = g$. It is pointed, since $\tilde{g}(b) = \tilde{g}(i(a)) = g(a) = e$.
 special_morphisms:
   isomorphism:
     description: pointed homeomorphisms

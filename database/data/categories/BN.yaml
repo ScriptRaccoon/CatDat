@@ -48,6 +48,14 @@ unsatisfied_properties:
 
 universal_constructions: {}
 
+special_objects:
+  projective objects:
+    description: none
+    proof: Since every morphism is an epimorphism (<a href="/category/BN?proof=epimorphism" data-allow-deduced>proof</a>), so is $1$. If the unique object $*$ were projective, the identity $0$ would lift along $1$ to a morphism $n$ with $1 + n = 0$, which is impossible.
+  injective objects:
+    description: none
+    proof: This follows from the classification of projective objects (<a href="/category/BN?proof=projective_objects">proof</a>), since $B\IN$ is self-dual (<a href="/category/BN?proof=self-dual" data-allow-deduced>proof</a>).
+
 special_morphisms:
   isomorphism:
     description: only the number $0$

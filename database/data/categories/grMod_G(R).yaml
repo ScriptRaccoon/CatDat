@@ -3,7 +3,7 @@ name: category of graded modules over a graded ring
 notation: $\grMod_G(R)$
 objects: $G$-graded modules over a $G$-graded ring $R$
 morphisms: $R$-linear $G$-graded maps
-description: Here, $G$ is a monoid (written additively), $R = (R_n)_{n \in G}$ is a non-trivial $G$-graded ring, and we consider $G$-graded $R$-modules, consisting of abelian groups $(M_n)_{n \in G}$ and bilinear maps $R_n \times M_m \to M_{n+m}$ satisfying the module axioms. Typical examples are $G = \IN$ and $G = \IZ$, both with respect to addition.
+description: Here, $G$ is a monoid (written additively, not necessarily commutative), $R = (R_n)_{n \in G}$ is a non-trivial $G$-graded ring, and we consider $G$-graded $R$-modules, consisting of abelian groups $(M_n)_{n \in G}$ and bilinear maps $R_n \times M_m \to M_{n+m}$ satisfying the module axioms. Typical examples are $G = \IN$ and $G = \IZ$, both with respect to addition.
 nlab_link: https://ncatlab.org/nlab/show/grMod
 tags:
   - algebra
@@ -59,6 +59,24 @@ universal_constructions:
     description: degree-wise defined direct sums
   products:
     description: degree-wise defined direct products
+
+special_objects:
+  projective objects:
+    description: direct summands of direct sums of the free graded modules $R\langle n \rangle$ on one generator of degree $n \in G$
+    proof: >-
+      For $n \in G$, the graded module $R\langle n \rangle$ is defined by
+      $$\textstyle R\langle n \rangle_m \coloneqq \bigoplus_{k \in G,\, k + n = m} R_k,$$
+      where $r \in R_j$ maps the summand $R_k \subseteq R\langle n \rangle_m$ to the summand $R_{j+k} \subseteq R\langle n \rangle_{j+m}$ by multiplication. When $G$ is a group, we simply have $R\langle n \rangle_m = R_{m+(-n)}$, so $R\langle n \rangle$ is the shifted module usually denoted by $R(-n)$ or $R[-n]$. Let $M$ be a graded module and $x \in M_n$. The maps $R_k \to M_{k+n}$, $a \mapsto a \cdot x$ on the summands $R_k \subseteq R\langle n \rangle_{k+n}$ define a graded linear map $\varphi_x : R\langle n \rangle \to M$, which maps $1 \in R_0 \subseteq R\langle n \rangle_n$ to $x$. Conversely, every graded linear map $\psi : R\langle n \rangle \to M$ satisfies $\psi(a) = \psi(a \cdot 1) = a \cdot \psi(1)$ for $a \in R_k$, so $\psi = \varphi_{\psi(1)}$. Hence, $\Hom(R\langle n \rangle,-)$ is isomorphic to the functor $\grMod_G(R) \to \Set$, $M \mapsto M_n$. This functor preserves epimorphisms, since they are surjective in each degree (<a href="/category/grMod_G(R)?proof=epimorphism">proof</a>). Hence, $R\langle n \rangle$ is projective, and so is every direct summand of a direct sum of such modules.
+
+      Conversely, let $P$ be a projective graded module. The graded linear map
+      $$\textstyle p : \bigoplus_{n \in G} \bigoplus_{x \in P_n} R\langle n \rangle \to P$$
+      that maps $1$ in the summand indexed by $x$ to $x$ is surjective in each degree, hence an epimorphism. Since $P$ is projective, there is a graded linear map $s$ in the other direction with $p \circ s = \id_P$. Thus, $P$ is a direct summand of the domain of $p$.
+  injective objects:
+    description: graded modules $Q$ such that, for every $n \in G$, every graded linear map $I \to Q$ on a graded submodule $I \subseteq R\langle n \rangle$ extends to $R\langle n \rangle$
+    proof: >-
+      This is the graded version of Baer's criterion, and the proof is the same as for modules (<a href="https://stacks.math.columbia.edu/tag/0AVF">SP/0AVF</a>). Every injective graded module satisfies the condition, since the inclusion $I \hookrightarrow R\langle n \rangle$ is a monomorphism. For the non-trivial direction, let $Q$ satisfy the condition. Since the monomorphisms are injective in each degree (<a href="/category/grMod_G(R)?proof=monomorphism">proof</a>), it suffices to extend a graded linear map $f : M \to Q$ on a graded submodule $M \subseteq N$ to $N$. By Zorn's lemma, there is a graded submodule $M \subseteq M' \subseteq N$ with a graded linear map $f' : M' \to Q$ extending $f$ that admits no extension to a larger graded submodule.
+
+      We show that $M' = N$. Let $n \in G$ and $x \in N_n$, and let $\varphi : R\langle n \rangle \to N$ be the graded linear map with $\varphi(1) = x$, and let $I \coloneqq \varphi^*(M')$, which is a graded submodule of $R\langle n \rangle$. By assumption, the graded linear map $f' \circ \varphi|_I : I \to Q$ extends to a graded linear map $g : R\langle n \rangle \to Q$. We define $f'' : M' + \varphi(R\langle n \rangle) \to Q$ by $f''(m + \varphi(a)) \coloneqq f'(m) + g(a)$. This is well-defined: if $m + \varphi(a) = 0$, then $\varphi(a) = -m \in M'$, hence $a \in I$ and $g(a) = f'(\varphi(a)) = -f'(m)$. Then $f''$ is a graded linear map extending $f'$. By the choice of $f'$, we get $M' + \varphi(R\langle n \rangle) = M'$, so that $x = \varphi(1) \in M'$.
 
 special_morphisms:
   isomorphism:

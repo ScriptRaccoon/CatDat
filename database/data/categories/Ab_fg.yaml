@@ -134,6 +134,18 @@ universal_constructions:
   products:
     description: '[finite case] direct products'
 
+special_objects:
+  projective objects:
+    description: finitely generated free abelian groups
+    proof: >-
+      Every finitely generated free abelian group is projective in $\Ab$ (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>). Since epimorphisms in $\Ab_\fg$ are surjective (<a href="/category/Ab_fg?proof=epimorphism">proof</a>), the fully faithful inclusion $\Ab_\fg \hookrightarrow \Ab$ preserves epimorphisms and hence reflects projective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      Conversely, let $P$ be a projective finitely generated abelian group. Choose a surjective homomorphism $e : \IZ^n \to P$, which is an epimorphism. Since $P$ is projective, there is a homomorphism $s : P \to \IZ^n$ with $e \circ s = \id_P$. Thus, $P$ is isomorphic to a subgroup of $\IZ^n$ and therefore free.
+  injective objects:
+    description: trivial group
+    proof: >-
+      The trivial group is terminal and hence injective. Conversely, every injective finitely generated abelian group is divisible by the same argument as for $\Ab$ (<a href="/category/Ab?proof=injective_objects">proof</a>), which only uses the monomorphisms $\IZ \to \IZ$, $k \mapsto kn$. Finitely generated divisible abelian groups are trivial.
+
 special_morphisms:
   isomorphism:
     description: bijective homomorphisms

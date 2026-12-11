@@ -140,6 +140,17 @@ universal_constructions:
   products:
     description: '[finite case] direct product'
 
+special_objects:
+  projective objects:
+    description: empty space
+    proof: The empty space is initial, hence projective. Let $P$ be a non-empty space in $\Euclidsqcup$. The space $\IR \setminus \{0\}$ belongs to $\Euclidsqcup$ (<a href="/category/Euclid_coprod?proof=balanced">proof</a>), and the inclusion $\IR \setminus \{0\} \hookrightarrow \IR$ has dense image, hence is an epimorphism (<a href="/category/Euclid_coprod?proof=epimorphism">proof</a>). The constant map $P \to \IR$ with value $0$ does not lift along it. Hence, $P$ is not projective.
+  injective objects:
+    description: singleton space
+    proof: >-
+      The singleton space is terminal, hence injective. Conversely, let $Q$ be an injective space in $\Euclidsqcup$. The empty space is not injective, since the identity of $\varnothing$ does not extend along the monomorphism $\varnothing \hookrightarrow \IR^0$. Hence, $Q$ is non-empty. Now let $q,q' \in Q$. The space $\IR \setminus \{0\}$ belongs to $\Euclidsqcup$ (<a href="/category/Euclid_coprod?proof=balanced">proof</a>), and the inclusion $\IR \setminus \{0\} \hookrightarrow \IR$ is injective, hence a monomorphism. The continuous map $\IR \setminus \{0\} \to Q$ with value $q$ on $\IR_{<0}$ and value $q'$ on $\IR_{>0}$ extends along it to a continuous map $h : \IR \to Q$. Since $Q$ is Hausdorff, we get
+      $$q = \textstyle\lim_{k \to \infty} h(-1/k) = h(0) = \lim_{k \to \infty} h(1/k) = q'.$$
+      Hence, $Q$ is a singleton.
+
 special_morphisms:
   isomorphism:
     description: homeomorphisms

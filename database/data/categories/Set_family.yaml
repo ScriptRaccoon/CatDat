@@ -65,6 +65,11 @@ universal_constructions:
   products:
     description: pointwise defined direct products
 
+special_objects:
+  injective objects:
+    description: families of non-empty sets
+    proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since the injective objects of $\Set$ are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).
+
 special_morphisms:
   isomorphism:
     description: families of bijective maps

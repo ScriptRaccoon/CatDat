@@ -1,8 +1,13 @@
 import { fetch_missing_data } from '#lib/server/fetchers/missing_data.ts'
-import { fetch_categories_with_missing_morphisms } from '#lib/server/fetchers/category.ts'
+import {
+	fetch_categories_with_missing_morphisms,
+	fetch_categories_with_missing_special_objects
+} from '#lib/server/fetchers/category.ts'
 import { STRUCTURE_TYPES } from '#shared/config.ts'
 
 export const load = () => {
+	const categories_with_missing_special_objects =
+		fetch_categories_with_missing_special_objects()
 	const categories_with_missing_morphisms = fetch_categories_with_missing_morphisms()
 
 	const missing_data = Object.fromEntries(
@@ -24,6 +29,7 @@ export const load = () => {
 		unknown_totals: select((data) => data.total_unknown_property_pairs),
 		indistinguishable_pairs: select((data) => data.indistinguishable_structure_pairs),
 		missing_combinations: select((data) => data.missing_combinations),
+		categories_with_missing_special_objects,
 		categories_with_missing_morphisms
 	}
 }

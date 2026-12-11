@@ -50,14 +50,32 @@
 {/each}
 
 <section>
+	<h2 class:sticky-header={data.categories_with_missing_special_objects.length > 0}>
+		Categories with unknown special objects
+	</h2>
+
+	<p class="hint">
+		{pluralize(data.categories_with_missing_special_objects.length, {
+			one: 'There is {count} category with at least one unknown kind of special object (e.g. projective objects).',
+			other: 'There are {count} categories with at least one unknown kind of special object (e.g. projective objects).'
+		})}
+	</p>
+
+	<StructureList
+		structures={data.categories_with_missing_special_objects}
+		type="category"
+	/>
+</section>
+
+<section>
 	<h2 class:sticky-header={data.categories_with_missing_morphisms.length > 0}>
 		Categories with unknown special morphisms
 	</h2>
 
 	<p class="hint">
 		{pluralize(data.categories_with_missing_morphisms.length, {
-			one: 'There is {count} category with at least one unknown kind of special morphism.',
-			other: 'There are {count} categories with at least one unknown kind of special morphism.'
+			one: 'There is {count} category with at least one unknown kind of special morphism (e.g. regular monomorphisms).',
+			other: 'There are {count} categories with at least one unknown kind of special morphism (e.g. regular monomorphisms).'
 		})}
 	</p>
 

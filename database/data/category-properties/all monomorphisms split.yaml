@@ -1,7 +1,7 @@
 id: all monomorphisms split
 relation: has
 description: >-
-  A category <i>has all monomorphisms split</i> if every monomorphism $i : X \to Y$ is split, i.e. there is a morphism $r : Y \to X$ with $r \circ i = \id_X$.
+  A category <i>has all monomorphisms split</i> if every monomorphism $i : X \to Y$ is split, i.e. there is a morphism $r : Y \to X$ with $r \circ i = \id_X$. Equivalently, every object is <a href="/content/projective-objects">injective</a>: if $i$ has a retraction $r$, every morphism $g : X \to Q$ extends to $g \circ r$, and if $X$ is injective, an extension of $\id_X$ along $i$ is a retraction of $i$.
 
   Remark: If $\D$ has this property and $U : \C \to \D$ is a fully faithful functor that preserves monomorphisms, then $\C$ has this property as well.
 nlab_link: https://ncatlab.org/nlab/show/split+monomorphism

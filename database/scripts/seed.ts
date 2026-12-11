@@ -9,6 +9,7 @@ import {
 	implications_yaml_schema,
 	property_yaml_schema,
 	special_morphism_rule_yaml_schema,
+	special_object_rule_yaml_schema,
 	structure_yaml_schema,
 	subcategory_closed_properties_yaml_schema
 } from './utils/seed.schemas'
@@ -42,6 +43,7 @@ function seed() {
 	// special morphisms are morphism properties, so they are seeded afterwards
 	seed_special_morphisms()
 	seed_special_morphism_rules()
+	seed_special_object_rules()
 	seed_special_category_data()
 
 	seed_subcategory_closed_properties()
@@ -61,6 +63,9 @@ function clear_all_tables() {
 		db.prepare(`DELETE FROM special_morphism_rules`).run()
 		db.prepare(`DELETE FROM special_morphism_assignments`).run()
 		db.prepare(`DELETE FROM special_morphisms`).run()
+		db.prepare(`DELETE FROM special_object_rules`).run()
+		db.prepare(`DELETE FROM special_object_assignments`).run()
+		db.prepare(`DELETE FROM special_objects`).run()
 		db.prepare(`DELETE FROM universal_construction_assignments`).run()
 		db.prepare(`DELETE FROM universal_constructions`).run()
 
@@ -115,6 +120,10 @@ function seed_config() {
 		`INSERT INTO universal_constructions (kind, dual) VALUES (?, ?)`
 	)
 
+	const special_object_insert = db.prepare(
+		`INSERT INTO special_objects (kind, dual) VALUES (?, ?)`
+	)
+
 	function insert_config(config: v.InferOutput<typeof config_yaml_schema>) {
 		for (const type of STRUCTURE_TYPES) {
 			for (const tag of config.structure_tags) {
@@ -136,6 +145,10 @@ function seed_config() {
 
 		for (const { kind, dual } of config.universal_constructions) {
 			universal_construction_insert.run(kind, dual)
+		}
+
+		for (const { kind, dual } of config.special_objects) {
+			special_object_insert.run(kind, dual)
 		}
 	}
 
@@ -295,6 +308,12 @@ function seed_special_category_data() {
 		) VALUES (?, ?, ?)`
 	)
 
+	const special_object_insert = db.prepare(
+		`INSERT INTO special_object_assignments (
+			category_id, kind, description, proof
+		) VALUES (?, ?, ?, ?)`
+	)
+
 	const special_morphism_insert = db.prepare(
 		`INSERT INTO special_morphism_assignments (
 			category_id, kind, description, proof
@@ -306,6 +325,10 @@ function seed_special_category_data() {
 
 		for (const [kind, entry] of Object.entries(category.universal_constructions)) {
 			universal_construction_insert.run(category.id, kind, entry.description)
+		}
+
+		for (const [kind, entry] of Object.entries(category.special_objects)) {
+			special_object_insert.run(category.id, kind, entry.description, entry.proof)
 		}
 
 		for (const [kind, entry] of Object.entries(category.special_morphisms)) {
@@ -572,6 +595,31 @@ function seed_special_morphism_rules() {
 		'special morphism rules',
 		path.join(DATA_FOLDER, 'special-morphism-rules.yaml'),
 		special_morphism_rule_yaml_schema,
+		insert_rules
+	)
+}
+
+/**
+ * Seeds special object deduction rules from a YAML file.
+ */
+function seed_special_object_rules() {
+	const rule_insert = db.prepare(
+		`INSERT INTO special_object_rules
+			(property_id, kind, description, proof)
+		VALUES (?, ?, ?, ?)`
+	)
+
+	function insert_rules(rules: v.InferOutput<typeof special_object_rule_yaml_schema>) {
+		for (const { property, kind, description, proof } of rules) {
+			rule_insert.run(property, kind, description, proof ?? null)
+		}
+	}
+
+	seed_file(
+		db,
+		'special object rules',
+		path.join(DATA_FOLDER, 'special-object-rules.yaml'),
+		special_object_rule_yaml_schema,
 		insert_rules
 	)
 }
