@@ -34,21 +34,30 @@ satisfied_properties:
   - property: essentially countable
     proof: Every finite set is isomorphic to $\{1,\dotsc,n\}$ for some $n \in \IN$.
 
+  - property: semi-strongly connected
+    proof: Every non-empty finite set is weakly terminal (by using constant maps).
+
+  - property: finite products
+    proof: The category $\Set$ has finite products (<a href="/category/Set?proof=finite_products" data-allow-deduced>proof</a>), and the full subcategory $\FinSet \subseteq \Set$ is closed under them, since a direct product of finitely many finite sets is finite.
+
+  - property: equalizers
+    proof: The category $\Set$ has equalizers (<a href="/category/Set?proof=equalizers" data-allow-deduced>proof</a>), and the full subcategory $\FinSet \subseteq \Set$ is closed under them, since every subset of a finite set is finite.
+
+  - property: cartesian closed
+    proof: The category $\Set$ is cartesian closed (<a href="/category/Set?proof=cartesian_closed" data-allow-deduced>proof</a>). For finite sets $X,Y$, the exponential in $\Set$, which is the set of maps $X \to Y$, is finite. Since the full subcategory $\FinSet \subseteq \Set$ is closed under finite products (<a href="/category/FinSet?proof=finite_products">proof</a>), this is also the exponential in $\FinSet$.
+
+  - property: subobject classifier
+    proof: We can recycle the <a href="/category/Set?proof=subobject_classifier">proof</a> from $\Set$.
+
+  - property: ℵ₁-cofiltered limits
+    proof: 'Let $D : \I \to \FinSet$ be an $\aleph_1$-cofiltered diagram. Let $(p_i : P \to D(i))_{i \in \I}$ be a limit cone of the corresponding diagram in $\Set$. We only need to show that $P$ is finite. If not, then it contains a sequence of pairwise distinct elements $x_1,x_2,\dotsc$. For all $n \neq m$ there is some $i_{n,m} \in \I$ with $p_{i_{n,m}}(x_n) \neq p_{i_{n,m}}(x_m)$. Since $\I$ is $\aleph_1$-cofiltered, it contains a cone $(j \to i_{m,n})$. Then $p_j(x_n) \neq p_j(x_m)$ for all $n \neq m$. This is not possible since $D(j)$ is a finite set.'
+    check_redundancy: false
+
   - property: all epimorphisms split
     proof: The inclusion $\FinSet \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet$ (<a href="/category/FinSet?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet$.
 
   - property: extremal generator
     proof: The one-point set is an extremal generator even in $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinSet$.
-
-  - property: semi-strongly connected
-    proof: Every non-empty finite set is weakly terminal (by using constant maps).
-
-  - property: elementary topos
-    proof: This follows easily from the fact that sets form an elementary topos.
-
-  - property: ℵ₁-cofiltered limits
-    proof: 'Let $D : \I \to \FinSet$ be an $\aleph_1$-cofiltered diagram. Let $(p_i : P \to D(i))_{i \in \I}$ be a limit cone of the corresponding diagram in $\Set$. We only need to show that $P$ is finite. If not, then it contains a sequence of pairwise distinct elements $x_1,x_2,\dotsc$. For all $n \neq m$ there is some $i_{n,m} \in \I$ with $p_{i_{n,m}}(x_n) \neq p_{i_{n,m}}(x_m)$. Since $\I$ is $\aleph_1$-cofiltered, it contains a cone $(j \to i_{m,n})$. Then $p_j(x_n) \neq p_j(x_m)$ for all $n \neq m$. This is not possible since $D(j)$ is a finite set.'
-    check_redundancy: false
 
 unsatisfied_properties:
   - property: small

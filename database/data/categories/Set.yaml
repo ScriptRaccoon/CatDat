@@ -32,14 +32,18 @@ satisfied_properties:
   - property: one-sorted finitary algebraic
     proof: Use the empty one-sorted algebraic theory.
 
-  - property: Grothendieck topos
-    proof: It is equivalent to the category of sheaves on a one-point space.
+  - property: subobject classifier
+    proof: 'We claim that the inclusion $\{1\} \hookrightarrow \{0,1\}$ is a subobject classifier. Since monomorphisms are injective (<a href="/category/Set?proof=monomorphism">proof</a>), every subobject of a set $X$ is represented by a unique subset $U \subseteq X$. There is a unique map $\chi : X \to \{0,1\}$ whose pullback of $\{1\}$ is $U$, namely the characteristic map of $U$ that sends the elements of $U$ to $1$ and everything else to $0$.'
+    check_redundancy: false
 
   - property: semi-strongly connected
     proof: Every non-empty set is weakly terminal (by using constant maps).
 
   - property: all epimorphisms split
     proof: Every epimorphism is surjective (<a href="/category/Set?proof=epimorphism">proof</a>) and therefore has a section by the axiom of choice.
+
+  - property: Grothendieck topos
+    proof: It is equivalent to the category of sheaves on a one-point space.
 
   - property: extremal generator
     proof: >-
