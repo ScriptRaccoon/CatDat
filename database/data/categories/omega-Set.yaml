@@ -243,7 +243,7 @@ unsatisfied_properties:
 
   - property: coaccessible
     proof: >-
-      Apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $\nabla : \Set \to \omegaSet$. It preserves limits since it is a right adjoint, and $\nabla(\varnothing) = (\varnothing,\varnothing)$ is initial. Moreover, $\nabla \{\ast\}$ is not initial.
+      Assume that $\omegaSet$ is coaccessible. The functor $\nabla : \Set \to \omegaSet$ preserves limits since it is a right adjoint, and $\nabla(\varnothing) = (\varnothing,\varnothing)$ is initial. Hence, by <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a>, $\nabla(\{\ast\})$ is initial, a contradiction.
 
   - property: extremal generator
     proof: >-

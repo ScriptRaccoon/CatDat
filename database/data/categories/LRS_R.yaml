@@ -128,7 +128,7 @@ unsatisfied_properties:
 
   - property: effective cocongruences
     proof: >-
-      Consider the functor $\Delta : \Top \to \LRS_R$ from the <a href="/category/LRS_R?proof=cartesian_filtered_colimits">proof</a> above. It is fully faithful and preserves non-empty limits and all colimits, in particular equalizers, pushouts, and binary coproducts. Since $\Top$ does not have effective cocongruences (<a href="/category/Top?proof=effective_cocongruences" data-allow-deduced>proof</a>), the contrapositive of the dual of <a href="/content/subcategories#lemma_6">Lemma 6 on subcategories</a> applied to $\Delta$ shows that $\LRS_R$ does not have effective cocongruences either.
+      Assume that $\LRS_R$ has effective cocongruences. The functor $\Delta : \Top \to \LRS_R$ from the <a href="/category/LRS_R?proof=cartesian_filtered_colimits">proof</a> above is fully faithful and preserves non-empty limits and all colimits, in particular equalizers, pushouts, and binary coproducts. Hence, by the dual of <a href="/content/subcategories#lemma_6">Lemma 6 on subcategories</a>, $\Top$ has effective cocongruences as well. But this is not the case (<a href="/category/Top?proof=effective_cocongruences" data-allow-deduced>proof</a>).
 
       Concretely, this argument transports the counterexample from the <a href="/category/Top?proof=effective_cocongruences">proof</a> for $\Top$ along $\Delta$: if $I$ denotes the indiscrete topological space with two points, then the two morphisms $\Spec(K) \rightrightarrows \Delta(I)$ corresponding to the two points of $I$ form a cocongruence in $\LRS_R$ that is not effective. Here, $\Delta(I)$ is the locally ringed space with underlying space $I$ and $\O_{\Delta(I)}(I) = K$.
 

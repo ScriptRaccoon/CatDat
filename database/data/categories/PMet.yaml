@@ -198,7 +198,7 @@ unsatisfied_properties:
 
   - property: coaccessible
     proof: >-
-      Apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $F : \Set \to \PMet$ that equips a set $X$ with the discrete metric $d_X$ given by $d_X(x,y) \coloneqq 1$ for $x \neq y$. Here, $F(\{\ast\})$ is not initial. Let $\kappa$ be a regular cardinal. The limit of the pseudo-metric spaces $F(\kappa_{\geq \alpha})$ is the empty space, which is initial: for every cone with vertex $(Y,d_Y)$, the underlying maps form a cone in $\Set$ over the sets $\kappa_{\geq \alpha}$, whose limit is $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$, so that $Y = \varnothing$.
+      Assume that $\PMet$ is coaccessible. Consider the functor $F : \Set \to \PMet$ that equips a set $X$ with the discrete metric $d_X$ given by $d_X(x,y) \coloneqq 1$ for $x \neq y$. Let $\kappa$ be a regular cardinal. The limit of the pseudo-metric spaces $F(\kappa_{\geq \alpha})$ is the empty space, which is initial: for every cone with vertex $(Y,d_Y)$, the underlying maps form a cone in $\Set$ over the sets $\kappa_{\geq \alpha}$, whose limit is $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$, so that $Y = \varnothing$. Hence, by <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a>, $F(\{\ast\})$ is initial, a contradiction.
 
   - property: finitely accessible
     proof: >-
