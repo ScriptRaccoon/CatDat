@@ -8,6 +8,7 @@ import {
 	faDatabase,
 	faDownload,
 	faList,
+	faPencil,
 	faPenToSquare,
 	faPuzzlePiece,
 	faSearch,
@@ -79,6 +80,11 @@ export function get_footer_links() {
 			href: '/content/resources',
 			text: 'Resources',
 			icon: faBook
+		},
+		{
+			href: '/content/notation',
+			text: 'Notation',
+			icon: faPencil
 		},
 		{
 			href: '/content/foundations',
