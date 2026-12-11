@@ -18,17 +18,20 @@ related:
   - Set_family
 
 satisfied_properties:
+  - property: preadditive
+    proof: 'The sum of two morphisms $f,g : V \to W$ is defined pointwise by $(f + g)_i \coloneqq f_i + g_i$, as for $\Ab^I$ (<a href="/category/Ab_family?proof=preadditive">proof</a>).'
+
   - property: cocomplete
     proof: Since $\Vect_K$ is cocomplete (<a href="/category/Vect?proof=cocomplete" data-allow-deduced>proof</a>), the product category $\Vect_K^I$ is cocomplete with pointwise colimits. (The size of the index collection does not matter.) Since our colimits are small by convention, it is easy to check that its full subcategory $\Vect^{(I)}_K$ is closed under colimits.
 
   - property: complete
     proof: Since $\Vect_K$ is complete (<a href="/category/Vect?proof=complete" data-allow-deduced>proof</a>), the product category $\Vect_K^I$ is complete with pointwise limits. (The size of the index collection does not matter.) Since our limits are small by convention, it is easy to check that its full subcategory $\Vect^{(I)}_K$ is closed under limits.
 
-  - property: abelian
-    proof: Finite direct sums, kernels, and cokernels exist and are computed component-wise. Hence, the category is abelian since $\Vect_K$ is.
-
   - property: all epimorphisms split
     proof: Every epimorphism is a family of surjective linear maps (<a href="/category/Vect_family_mostly_0?proof=epimorphism">proof</a>), each of which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+
+  - property: all monomorphisms split
+    proof: Every monomorphism is a family of injective linear maps (<a href="/category/Vect_family_mostly_0?proof=monomorphism">proof</a>), each of which splits since $\Vect_K$ has all monomorphisms split (<a href="/category/Vect?proof=all_monomorphisms_split">proof</a>).
 
   - property: exact filtered colimits
     proof: This follows easily from the fact that $\Vect_K$ has exact filtered colimits (<a href="/category/Vect?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).
@@ -78,7 +81,7 @@ special_morphisms:
     proof: This is trivial.
   monomorphism:
     description: families of injective linear maps
-    proof: The category is abelian (<a href="/category/Vect_family_mostly_0?proof=abelian" data-allow-deduced>proof</a>) and hence has kernels, constructed pointwise. Thus, a homomorphism $f = (f_i)_{i \in I}$ is a monomorphism if and only if $\ker(f_i) = 0$ for all $i$, i.e. each $f_i$ is a monomorphism.
+    proof: The category is preadditive (<a href="/category/Vect_family_mostly_0?proof=preadditive">proof</a>) and has kernels, constructed pointwise (<a href="/category/Vect_family_mostly_0?proof=complete">proof</a>). Thus, a homomorphism $f = (f_i)_{i \in I}$ is a monomorphism if and only if $\ker(f_i) = 0$ for all $i$, i.e. each $f_i$ is a monomorphism.
   epimorphism:
     description: families of surjective linear maps
-    proof: The category is abelian (<a href="/category/Vect_family_mostly_0?proof=abelian" data-allow-deduced>proof</a>) and hence has cokernels, constructed pointwise. Thus, a homomorphism $f = (f_i)_{i \in I}$ is an epimorphism if and only if $\coker(f_i) = 0$ for all $i$, i.e. each $f_i$ is an epimorphism.
+    proof: The category is preadditive (<a href="/category/Vect_family_mostly_0?proof=preadditive">proof</a>) and has cokernels, constructed pointwise (<a href="/category/Vect_family_mostly_0?proof=cocomplete">proof</a>). Thus, a homomorphism $f = (f_i)_{i \in I}$ is an epimorphism if and only if $\coker(f_i) = 0$ for all $i$, i.e. each $f_i$ is an epimorphism.
