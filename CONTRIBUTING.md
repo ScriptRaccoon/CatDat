@@ -114,7 +114,7 @@ When contributing new data (categories, functors, properties, implications, etc.
 
 - **Avoid redundant assignments**: Only assign properties (satisfied or not) to a category or any other categorical structure if they cannot be deduced from other assignments or inherited from a parent structure. For example, if a category is complete by a direct proof, record that it is complete, but do not also record that it has a terminal object; the application infers this automatically. Redundant assignments are reported by `pnpm db:test`, see below.
 
-- **Links to proofs**: If a proof refers to another assigned proof, link to it, e.g. `<a href="/category/Ab?proof=all_epimorphisms_split">proof</a>`. The linked proof must be assigned, not deduced. If a proof uses a property of a structure (the same one or another one), or a classification of its special morphisms, cite the statement with a link that has `data-allow-deduced`, e.g. `$\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>)`; the linked proof may then also be deduced. This link replaces a plain link to the structure. This also applies to well-known facts such as "Set is locally small" or "the isomorphisms in Grp are the bijective homomorphisms"; only results outside the database, such as the Yoneda lemma, need no link. The same rules and the same syntax apply to content pages. When you change a proof, check the proofs and content pages that link to it.
+- **Links to proofs**: When a proof cites another proof, or a property of a structure, link to it as described in [Links to proofs](#links-to-proofs).
 
 - **No dual categories**: Instead of adding the dual of a category already in the database, consider adding properties to the original category (use the corresponding dual properties).
 
@@ -199,12 +199,28 @@ As a practical guideline, avoid introducing more than four properties (or four c
 
 ### Conventions
 
+Follow the notation explained on the [notation page](https://catdat.app/content/notation), e.g. $f_*(A)$ for direct images and $f^*(B)$ for preimages. In addition:
+
 1. Write `non-empty`, not `nonempty`. Same for `non-unital`, `non-expansive`, etc.
 2. Use `\varnothing` to display the empty set, not `\emptyset`.
-3. Write concrete sets explicitly, not as `0`, `1`, `2`: the empty set as `\varnothing`, a singleton as `\{\ast\}`, a two-element set as `\{0,1\}` or `\{a,b\}`, also when they are initial or terminal objects (e.g. `x : \{\ast\} \to X` in `\Set`).
-4. For declarations of functions or morphisms, use `f : X \to Y`, not `f \colon X \to Y`.
-5. For definitions, use `\coloneqq` instead of `:=`.
-6. For LaTeX symbols that are used repeatedly, in particular category-theoretic notation, define a LaTeX macro in [macros.yaml](database/data/macros.yaml).
+3. For declarations of functions or morphisms, use `f : X \to Y`, not `f \colon X \to Y`.
+4. For definitions, use `\coloneqq` instead of `:=`.
+5. Write two parallel morphisms as `f, g : A \rightrightarrows B`.
+6. Write variables of polynomial rings in uppercase, as in `R[T]` and `K[X,Y]`, since lowercase letters denote elements.
+7. Write the localization of a commutative ring $A$ at an element $f$ as `A[f^{-1}]`, not `A_f`, which is easily confused with the localization `A_{\p}` at a prime ideal and, for an element such as $k$, looks like a member $A_k$ of a family of rings.
+8. Do not use one-off font commands such as `\mathcal`, `\mathrm`, `\mathbf`, or `\operatorname` directly. Reuse a LaTeX macro from [macros.yaml](database/data/macros.yaml) (e.g. `\IN`, `\Grp`, `\C`) or define a new one there.
+
+### Links to proofs
+
+When a proof cites a property assignment or a classification of special morphisms, of the same structure or of another one, link to its proof with `?proof=`:
+
+- If the proof uses the argument or construction of the cited proof, use a plain link, e.g. `<a href="/category/Ab?proof=all_epimorphisms_split">proof</a>`. The linked proof must be assigned, not deduced.
+- If the proof uses only the statement, add `data-allow-deduced`, e.g. `$\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>)`. The linked proof may then also be deduced. This also applies to well-known facts such as "Set is locally small" or "the isomorphisms in Grp are the bijective homomorphisms"; only results outside the database, such as the Yoneda lemma, need no link.
+- The link text is "proof" (or a more specific noun such as "counterexample"), in parentheses directly after the statement of the cited fact, not after phrases such as "inherited from $\Ab$". If the sentence gives its own reason, link the reason. When citing a classification, state the part that is used, e.g. "every epimorphism is surjective (proof)". Trivial directions, such as the fact that faithful functors reflect monomorphisms, need no link.
+- Use one link per fact and per structure: "$\Grp$ is locally small (proof) and $\Set$ is locally small (proof)", not "(proof for $\Grp$ and proof for $\Set$)". A fact used several times is linked at its first use only.
+- A proof link replaces a plain link to the structure. Plain links to structures remain for constructions and universal constructions.
+
+The same rules and the same HTML syntax apply to content pages, since Markdown links cannot have `data-allow-deduced`. When you change or remove a proof, check the proofs and content pages that link to it.
 
 ### Citations
 
@@ -213,6 +229,7 @@ When citing a book or paper, follow these rules:
 1. The link text is the author's last name, not the title of the work.
 2. The location (theorem, proposition, section, etc.) comes after the link, separated by a comma.
 3. Multiple authors are joined with an en-dash (`–`), not a hyphen.
+4. Cite a specific result whenever possible, also for the nLab, e.g. `See Prop. 4.2 at the <a href="https://ncatlab.org/nlab/show/separator">nLab</a>.`
 
 For example:
 
@@ -259,7 +276,7 @@ If you are not familiar with YAML, a short beginner-friendly introduction can be
 
 1. It is recommended to enable word wrap in your editor when working with YAML files.
 2. HTML may be used inside string values, for example for links (`<a>`), italic text (`<i>`), and ordered lists (`<ol>`).
-3. Use single-quoted strings (`'...'`) for values containing `:`. See [`Cat.yaml`](/database/data/categories/Cat.yaml) for an example. Inside single-quoted strings, a literal single quote must be escaped as `''`. See [`Man.yaml`](/database/data/categories/Man.yaml) for an example.
+3. Use single-quoted strings (`'...'`) for values containing `:`. See [`Cat.yaml`](/database/data/categories/Cat.yaml) for an example. If such a value also contains a single quote (e.g. `$x'$`), use a `>-` block instead of escaping the quote as `''`, which is hard to read and to copy elsewhere.
 4. Use `>-` for multiline text. Single line breaks are ignored when rendered, which is useful for improving readability of longer texts or HTML lists in the YAML file itself. See [`core-thin.yaml`](/database/data/category-properties/core-thin.yaml) for an example.
 5. In a `>-` block, an empty line starts a new paragraph when rendered. See [`Ab_fg.yaml`](/database/data/categories/Ab_fg.yaml) for an example. Do not use `|-`.
 
