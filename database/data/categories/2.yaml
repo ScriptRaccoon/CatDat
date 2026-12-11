@@ -5,9 +5,11 @@ objects: two objects $0$ and $1$
 morphisms: only the two identity morphisms
 description: A concrete representation is the full subcategory of <a href="/category/CRing">$\CRing$</a> consisting of the two fields $\IF_2$ and $\IF_3$.
 nlab_link: null
+keywords:
+  - walking pair of objects
 
 tags:
-  - category theory
+  - diagram shape
 
 related:
   - '1'

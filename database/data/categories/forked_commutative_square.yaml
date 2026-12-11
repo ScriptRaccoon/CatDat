@@ -17,7 +17,7 @@ description: >-
   and the evident relations: the square commutes, and the parallel pair $u,v$ is equalized by both $g$ and $m$. We have added this category to the database solely as an example of an extremal monomorphism (namely $m$) that is not a strong monomorphism. There is probably no common name for this category, but "forked commutative square" seems like a good fit.
 nlab_link: null
 tags:
-  - category theory
+  - diagram shape
 
 related:
   - walking_fork

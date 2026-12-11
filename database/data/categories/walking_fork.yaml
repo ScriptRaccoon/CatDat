@@ -9,7 +9,7 @@ description: >-
   Its name comes from the fact that a functor $\Fork \to \C$ is the same as a <a href="https://ncatlab.org/nlab/show/fork">fork</a> in $\C$. It can also be realized as the category of ordered sets of cardinality $\leq 2$ with injective order-preserving maps.
 nlab_link: null
 tags:
-  - category theory
+  - diagram shape
 
 related:
   - walking_commutative_square

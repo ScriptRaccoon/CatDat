@@ -9,7 +9,7 @@ description: >-
   Its name comes from the fact that a functor $\Comp \to \C$ is the same as a composable pair of morphisms in $\C$.
 nlab_link: https://ncatlab.org/nlab/show/composable+pair
 tags:
-  - category theory
+  - diagram shape
 
 related:
   - walking_fork
