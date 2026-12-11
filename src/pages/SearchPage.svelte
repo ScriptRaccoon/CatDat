@@ -62,6 +62,12 @@
 		goto(url)
 	}
 
+	function swap() {
+		const previous_satisfied_properties = satisfied_properties
+		satisfied_properties = unsatisfied_properties
+		unsatisfied_properties = previous_satisfied_properties
+	}
+
 	function reset() {
 		save_selection('satisfied-properties-search', type, [])
 		save_selection('unsatisfied-properties-search', type, [])
@@ -118,6 +124,10 @@
 		{:else}
 			Search
 		{/if}
+	</button>
+
+	<button class="button" onclick={swap} disabled={is_searching || !is_valid_search}>
+		Swap
 	</button>
 
 	<button class="button" onclick={reset} disabled={is_searching || !is_valid_search}>
