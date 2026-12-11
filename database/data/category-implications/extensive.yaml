@@ -50,3 +50,48 @@
     Let $T$ be an object, let $T_m$ be the summand with index $m$ of the coproduct $\coprod_{m \in \IN} T$, and for $n \in \IN$ let
     $$\textstyle D(n) \coloneqq \coprod_{m \geq n} T_m.$$
     The canonical morphisms $D(n') \to D(n)$ for $n \leq n'$ form a cofiltered diagram $D : (\IN,\geq) \to \C$, whose limit is initial by <a href="/content/tail-coproducts-extensive">this lemma</a>. For every $n \in \IN$, the codiagonal $D(n) \to T$ is an epimorphism, since its composite with the coproduct inclusion $T_n \hookrightarrow D(n)$ is the identity. Together, they form a morphism from $D$ to the constant diagram with value $T$, whose limit is $T$. By assumption, their limit $0 \to T$ is an epimorphism. Since $0$ is initial, it follows that any two morphisms $T \rightrightarrows Y$ coincide. Thus, $\C$ is thin.
+
+- id: extensive_products_criterion
+  assumptions:
+    - coproducts
+    - equalizers
+    - extensive
+    - powers
+  conclusions:
+    - products
+  proof: >-
+    Let $(X_i)_{i \in I}$ be a family of objects in such a category. Let $X \coloneqq \coprod_{i \in I} X_i$. We generalize the construction of products in $\Set$ as sets of choice functions:
+    $$\textstyle \prod_{i \in I} X_i = \{f \in X^I \mid f(i) \in X_i \text{ for all } i \in I\}$$
+    Let $u : 1 \to 1 + 1$ be the first coproduct inclusion. For $i \in I$ let $R_i \coloneqq \coprod_{j \neq i} X_j$, so that $X \cong X_i + R_i$, and define
+    $$q_i : X \cong X_i + R_i \xrightarrow{! \, + \, !} 1 + 1.$$
+    In an extensive category, for all morphisms $f : A \to A'$ and $g : B \to B'$, the pullback of $f + g : A + B \to A' + B'$ along the coproduct inclusion $A' \to A' + B'$ is $f : A \to A'$ (see the claim in the proof of <a href="/content/extensive-characterization">this proposition</a>). For the unique morphisms $X_i \to 1$ and $R_i \to 1$ this means that the commutative square
+    $$\begin{CD}
+    X_i @>>> X \\
+    @V ! VV @VV q_i V \\
+    1 @>> u > 1 + 1
+    \end{CD}$$
+    is a pullback. Hence, for every object $T$, families of morphisms $(T \to X_i)_{i \in I}$ correspond to families of morphisms $(f_i : T \to X)_{i \in I}$ such that each $q_i \circ f_i$ is equal to the composite $T \xrightarrow{!} 1 \xrightarrow{u} 1 + 1$. These correspond to morphisms $T \to X^I$ that equalize the two morphisms
+    $$X^I \rightrightarrows (1+1)^I$$
+    whose components at $i \in I$ are $q_i \circ p_i$ and $X^I \xrightarrow{!} 1 \xrightarrow{u} 1 + 1$, respectively. Therefore, the equalizer of these two morphisms is the product $\prod_{i \in I} X_i$.
+
+    <strong>Remark.</strong> In particular, every elementary topos with coproducts has products, since it has powers by <a href="/category-implication/power_construction">this result</a>. This special case is proven in the comments at <a href="https://mathoverflow.net/a/258301">MO/258269</a>.
+
+- id: extensive_countable_products_criterion
+  assumptions:
+    - countable coproducts
+    - countable powers
+    - equalizers
+    - extensive
+  conclusions:
+    - countable products
+  proof: We can recycle <a href="/category-implication/extensive_products_criterion">this proof</a>.
+
+- id: extensive_aleph2-small_products_criterion
+  assumptions:
+    - equalizers
+    - extensive
+    - ℵ₂-small coproducts
+    - ℵ₂-small powers
+  conclusions:
+    - ℵ₂-small products
+  proof: We can recycle <a href="/category-implication/extensive_products_criterion">this proof</a>.
