@@ -6,7 +6,6 @@ dual: sequential limits
 invariant_under_equivalences: true
 
 related:
-  - directed colimits
   - filtered colimits
 
 tags:

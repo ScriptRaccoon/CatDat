@@ -67,11 +67,11 @@ test('user can search for a category property by a keyword of its dual', async (
 	await search.fill('inverse limits')
 
 	await expect(
-		results.getByRole('link', { name: 'directed colimits', exact: true })
+		results.getByRole('link', { name: 'filtered colimits', exact: true })
 	).toBeVisible()
 
 	await expect(
-		results.getByRole('link', { name: 'directed limits', exact: true })
+		results.getByRole('link', { name: 'cofiltered limits', exact: true })
 	).toBeVisible()
 
 	await expect(

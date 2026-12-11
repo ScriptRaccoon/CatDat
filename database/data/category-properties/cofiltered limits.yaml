@@ -1,13 +1,17 @@
 id: cofiltered limits
 relation: has
-description: A category has <i>cofiltered limits</i> if it has limits of diagrams indexed by small <a href="/category-property/cofiltered">cofiltered</a> categories. This is actually equivalent to having directed limits.
+description: A category has <i>cofiltered limits</i> if it has limits of diagrams indexed by small <a href="/category-property/cofiltered">cofiltered</a> categories. This is equivalent to having <i>directed limits</i>, i.e. limits of diagrams indexed by codirected posets, since for every small cofiltered category $\I$ there is a codirected poset $P$ with an initial functor $P \to \I$ (dual of <a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Theorem 1.5). Directed limits are also known as <i>inverse limits</i> or <i>projective limits</i>.
 nlab_link: https://ncatlab.org/nlab/show/filtered+limit
 dual: filtered colimits
 invariant_under_equivalences: true
 
+keywords:
+  - directed limits
+  - inverse limits
+  - projective limits
+
 related:
   - cofiltered
-  - directed limits
   - sequential limits
   - cosifted limits
   - ℵ₁-cofiltered limits

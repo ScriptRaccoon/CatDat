@@ -1,14 +1,6 @@
 # results on filtered colimits, sequential colimits, sifted colimits,
 # and the dual notions.
 
-- id: directed_colimits_suffice
-  assumptions:
-    - directed colimits
-  conclusions:
-    - filtered colimits
-  proof: See <a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Theorem 1.5.
-  is_equivalence: true
-
 - id: sequential_colimits_consequence
   assumptions:
     - sequential colimits
@@ -23,12 +15,12 @@
     $$f_n = f_{n+1} e = f_{n+2} e^2 = f_{n+2} e = f_{n+1}$$
     shows that all the morphisms are equal. Thus, a cocone is the same as a morphism $f_0 : X \to Y$ with $f_0 = f_0 e$, meaning it coequalizes $\id_X,e : X \rightrightarrows X$. Hence, if a colimit exists, $e$ splits.
 
-- id: directed_limits_consequence
+- id: cofiltered_limits_consequence
   assumptions:
-    - directed limits
+    - cofiltered limits
   conclusions:
     - sequential limits
-  proof: This is trivial.
+  proof: The index category $\cdots \to \bullet \to \bullet \to \bullet$ of a sequential limit is cofiltered.
 
 - id: sequential_limits_criterion
   assumptions:
