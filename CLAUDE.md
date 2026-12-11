@@ -17,7 +17,7 @@ The admin functionality is in a separate repository, [CatDatAdmin](https://githu
 These files in [.claude/rules/](.claude/rules/) load automatically when working on matching files. Read them before writing data, proofs, or tests in any other way (e.g. when drafting a proof in chat):
 
 - [data-guidelines.md](.claude/rules/data-guidelines.md): YAML data format and contribution guidelines (proofs for every claim, no redundant assignments, atomic implications, ...).
-- [writing-proofs.md](.claude/rules/writing-proofs.md): writing and notation conventions, and how to write proofs (content, links, format).
+- [writing-proofs.md](.claude/rules/writing-proofs.md): writing conventions and how to write proofs (content, links, format). It refers to [content/notation.md](content/notation.md) for the notation and to [CONTRIBUTING.md](CONTRIBUTING.md) for the conventions shared with human authors (LaTeX source, links to proofs, citations).
 - [database.md](.claude/rules/database.md): database tables and the details of `db:test` and `db:text`.
 - [e2e-tests.md](.claude/rules/e2e-tests.md): organization of the Playwright tests.
 
