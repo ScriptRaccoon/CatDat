@@ -7,7 +7,7 @@ description: >-
 
   In the literature, the definition usually only requires this for binary coproducts, which is equivalent by <a href="/content/extensive-characterization#corollary">this corollary</a>. We use finite families to match the definitions of <a href="/category-property/countably_extensive">countably extensive</a> and <a href="/category-property/infinitary_extensive">infinitary extensive</a> categories.
 
-  Remark: If $\D$ has this property, $\C$ has finite coproducts and pullbacks along coproduct inclusions, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves both, then $\C$ has this property as well.
+  <strong>Remark.</strong> If $\D$ has this property, $\C$ has finite coproducts and pullbacks along coproduct inclusions, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves both, then $\C$ has this property as well.
 nlab_link: https://ncatlab.org/nlab/show/extensive+category
 dual: coextensive
 invariant_under_equivalences: true

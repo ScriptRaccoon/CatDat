@@ -5,7 +5,7 @@ description: >-
   $$\textstyle \prod_{i \in I} (A_i/\C) \to (\prod_{i \in I} A_i) / \C,$$
   which maps a family of morphisms $(A_i \to X_i)_{i \in I}$ to their product $\prod_{i \in I} A_i \to \prod_{i \in I} X_i$, is an equivalence of categories. By <a href="/category-implication/dual_extensive_characterization">this result</a>, this is equivalent to $\C$ having <a href="/category-property/pushout-stable_finite_products">pushout-stable finite products</a> and <a href="/category-property/disjoint_finite_products">disjoint finite products</a>. The prototypical example is the category of commutative rings.
 
-  Remark: If $\D$ has this property, $\C$ has finite products and pushouts along product projections, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves both, then $\C$ has this property as well.
+  <strong>Remark.</strong> If $\D$ has this property, $\C$ has finite products and pushouts along product projections, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves both, then $\C$ has this property as well.
 nlab_link: null
 dual: extensive
 invariant_under_equivalences: true

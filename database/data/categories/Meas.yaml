@@ -101,12 +101,12 @@ satisfied_properties:
       $$h^*(M) = \bigl((B_1 \cup B_2) \setminus r^*(A)\bigr) \cup (B_1 \cap B_2), \tag{2}$$
       which will prove that $h^*(M)$ is measurable. Let $y \in C$. There are two cases to consider.
 
-      Case 1: We have $y = j_1(x)$ for some $x \in X$. The following are equivalent:
+      <strong>Case 1.</strong> We have $y = j_1(x)$ for some $x \in X$. The following are equivalent:
       $$y \in (B_1 \cup B_2) \setminus r^*(A) \iff (u(x) \in M \vee v(x) \in M) \wedge v(x) \notin M,$$
       $$y \in B_1 \cap B_2 \iff (u(x) \in M \wedge v(x) \in M).$$
       Hence, $y$ lies in the RHS of $(2)$ if and only if $h(y) = u(x) \in M$, i.e. $y \in h^*(M)$.
 
-      Case 2: We have $y = j_2(x)$ for some $x \in X$. The following are equivalent:
+      <strong>Case 2.</strong> We have $y = j_2(x)$ for some $x \in X$. The following are equivalent:
       $$y \in (B_1 \cup B_2) \setminus r^*(A) \iff (v(x) \in M \vee w(x) \in M) \wedge v(x) \notin M,$$
       $$y \in B_1 \cap B_2 \iff (v(x) \in M \wedge w(x) \in M).$$
       Hence, $y$ lies in the RHS of $(2)$ if and only if $h(y) = w(x) \in M$, i.e. $y \in h^*(M)$.
