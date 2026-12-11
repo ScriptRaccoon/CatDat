@@ -20,8 +20,7 @@ satisfied_properties:
     proof: There is a forgetful functor $\Man \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
   - property: finite products
-    # TODO: give a reference or explain this in more detail
-    proof: In short, this follows from the corresponding statement for topological spaces and $\IR^n \times \IR^m \cong \IR^{n+m}$.
+    proof: This follows from the corresponding statement for topological spaces and $\IR^n \times \IR^m \cong \IR^{n+m}$; see <a href="https://doi.org/10.1007/978-1-4419-9982-5">Lee</a>, Example 1.13.
 
   - property: finite-product-stable epimorphisms
     proof: The forgetful functor $\Man \to \Haus$ is faithful and preserves finite products (<a href="/category/Man?proof=finite_products">proof</a>) and epimorphisms (<a href="/category/Man?proof=epimorphism">proof</a>). Since $\Haus$ has product-stable epimorphisms (<a href="/category/Haus?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), it follows that $\Man$ has finite-product-stable epimorphisms.
@@ -61,9 +60,9 @@ satisfied_properties:
 
   - property: extremal cogenerator
     proof: >-
-      The manifold $\IR$ is a cogenerator, since for every smooth manifold $M$ and points $p \neq q$ in $M$ there is a smooth function $f : M \to \IR$ with $f(p) = 1$ and $f(q) = 0$ (John Lee, Introduction to Smooth Manifolds, Prop. 2.25).
+      The manifold $\IR$ is a cogenerator, since for every smooth manifold $M$ and points $p \neq q$ in $M$ there is a smooth function $f : M \to \IR$ with $f(p) = 1$ and $f(q) = 0$ (<a href="https://doi.org/10.1007/978-1-4419-9982-5">Lee</a>, Prop. 2.25).
 
-      In fact, $\IR$ is an extremal cogenerator. To see this, suppose we have a smooth map $f : M \to N$ such that ${-} \circ f : \Hom(N, \IR) \to \Hom(M, \IR)$ is a bijection. Then using maps as before that separate points of $M$, we can see that $f$ must be injective on underlying sets. Also, since $\IR$ is a cogenerator and ${-} \circ f$ is injective, we get that $f$ is an epimorphism, so it has dense image (<a href="/category/Man?proof=epimorphism">proof</a>). We claim that in fact, $f$ is surjective. To see this, suppose we had $q \in N \setminus \im(f)$. Then there is a smooth function $\varphi : N \to \IR$ such that $\varphi^*(\{0\}) = \{q\}$ (John Lee, Introduction to Smooth Manifolds, Thm. 2.29). But then we can construct a smooth function $\psi : M \to \IR$ by
+      In fact, $\IR$ is an extremal cogenerator. To see this, suppose we have a smooth map $f : M \to N$ such that ${-} \circ f : \Hom(N, \IR) \to \Hom(M, \IR)$ is a bijection. Then using maps as before that separate points of $M$, we can see that $f$ must be injective on underlying sets. Also, since $\IR$ is a cogenerator and ${-} \circ f$ is injective, we get that $f$ is an epimorphism, so it has dense image (<a href="/category/Man?proof=epimorphism">proof</a>). We claim that in fact, $f$ is surjective. To see this, suppose we had $q \in N \setminus \im(f)$. Then there is a smooth function $\varphi : N \to \IR$ such that $\varphi^*(\{0\}) = \{q\}$ (<a href="https://doi.org/10.1007/978-1-4419-9982-5">Lee</a>, Thm. 2.29). But then we can construct a smooth function $\psi : M \to \IR$ by
       $$\psi(p) \coloneqq \frac{1}{\varphi(f(p))}.$$
       Let $\xi : N \to \IR$ be the corresponding smooth function such that $f^* \xi = \psi$. Then $\varphi \cdot \xi$ must take value $1$ at any point in the image of $f$. Since the image of $f$ is dense, that implies that $\varphi \cdot \xi$ is the constant function with value 1, contradicting the fact that $\varphi(q) = 0$.
 
@@ -129,4 +128,4 @@ special_morphisms:
     proof: For the non-trivial direction, the forgetful functor to $\Set$ is representable (by the terminal object), hence preserves monomorphisms.
   epimorphism:
     description: smooth maps with dense image
-    proof: 'Let $f : X \to Y$ be a smooth map whose image is not dense. Choose some non-empty open subset $U \subseteq Y$ that is disjoint from $f(X)$. Take any $p \in U$. There is a smooth <i>bump function</i> $g : Y \to \IR$ with $g(p) = 1$ and $\supp(g) \subseteq U$ (John Lee, Introduction to Smooth Manifolds, Prop. 2.25). Hence, $g \neq 0$ and $g \circ f = 0 = 0 \circ f$. Thus, $f$ is not an epimorphism.'
+    proof: 'Let $f : X \to Y$ be a smooth map whose image is not dense. Choose some non-empty open subset $U \subseteq Y$ that is disjoint from $f(X)$. Take any $p \in U$. There is a smooth <i>bump function</i> $g : Y \to \IR$ with $g(p) = 1$ and $\supp(g) \subseteq U$ (<a href="https://doi.org/10.1007/978-1-4419-9982-5">Lee</a>, Prop. 2.25). Hence, $g \neq 0$ and $g \circ f = 0 = 0 \circ f$. Thus, $f$ is not an epimorphism.'
