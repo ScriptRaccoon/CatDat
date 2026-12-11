@@ -97,9 +97,6 @@ unsatisfied_properties:
 
       Consider the path quiver $P_n$ with $n$ vertices and $n-1$ edges. It is finite, hence belongs to $\Quiv_{\fc}$, and there is a canonical embedding $P_n \hookrightarrow P_{n+1}$. The colimit of this sequence in $\Quiv$ is the path quiver $P_\infty$ with infinitely many vertices. It is connected but not finite, hence does not belong to $\Quiv_{\fc}$.
 
-  - property: quotients of congruences
-    proof: Since the category is infinitary extensive (<a href="/category/Quiv_fc?proof=infinitary_extensive" data-allow-deduced>proof</a>) and we have just identified a sequence of monomorphisms without a colimit (<a href="/category/Quiv_fc?proof=sequential_colimits">proof</a>), there is a congruence without a quotient by <a href="/content/monic_sequential_colimits#lemma_1">Lemma 1 on sequential colimits of monomorphisms</a>.
-
 universal_constructions:
   initial object:
     description: the quiver with no vertices and hence no edges
