@@ -33,12 +33,6 @@ satisfied_properties:
   - property: semi-strongly connected
     proof: 'Suppose we have two objects $(X, R_X)$ and $(Y, R_Y)$. If $Y$ is non-empty, suppose $y_0 \in Y$, and find $n_0 \in \IN$ such that $n_0$ realizes $y_0$. Then it is easy to see that the constant function with value $y_0$ is a morphism in $\Hom_{\omegaSet}((X, R_X), (Y, R_Y))$, where we can choose the compatible realizer tracker $\code{y_0} : \IN \dashrightarrow \IN$ to be the total recursive function with constant value $n_0$. Otherwise, if $Y$ is empty, then the unique function $Y \to X$ is a morphism in $\Hom_{\omegaSet}((Y, R_Y), (X, R_X))$, and in fact any partial recursive function $\IN \dashrightarrow \IN$ is a compatible realizer tracker.'
 
-  - property: well-powered
-    proof: If $(X, R_X) \hookrightarrow (Y, R_Y)$ is a monomorphism, then the underlying function $X \to Y$ is injective (<a href="/category/omega-Set?proof=monomorphism">proof</a>). Therefore, we can find an equivalent subobject $(X, R_X) \cong (Y', R_{Y'})$ where $Y' \subseteq Y$ by transporting $R_X$ to the image of the underlying function. The collection of possible $Y'$ is then small, and for each $Y'$, the collection of possible $R_{Y'}$ is also small.
-
-  - property: well-copowered
-    proof: If $(X, R_X) \twoheadrightarrow (Y, R_Y)$ is an epimorphism, then the underlying function $X \to Y$ is surjective (<a href="/category/omega-Set?proof=epimorphism">proof</a>). Therefore, if $E$ is the kernel pair of this underlying function, then we can find an equivalent quotient object $(X / E, R_{X / E})$ by transporting $R_X$ to $X / E$. The collection of possible equivalence relations $E$ is then small, and for each $E$, the collection of possible $R_{X / E}$ is also small.
-
   - property: terminal object
     proof: 'The $\omega$-set $\nabla \{\ast\} = (\{\ast\}, \IN \times \{\ast\})$ is terminal, since $\nabla : \Set \to \omegaSet$ is a right adjoint and therefore preserves terminal objects.'
     check_redundancy: false

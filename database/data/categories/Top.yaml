@@ -36,6 +36,7 @@ satisfied_properties:
 
   - property: well-copowered
     proof: This is clear since the epimorphisms are the surjective continuous maps (<a href="/category/Top?proof=epimorphism">proof</a>).
+    check_redundancy: false
 
   - property: filtered-colimit-stable monomorphisms
     proof: The forgetful functor $\Top \to \Set$ is faithful, and it preserves monomorphisms and filtered colimits since it has a left and a right adjoint, which equip a set with the discrete and the indiscrete topology, respectively. Since $\Set$ has filtered-colimit-stable monomorphisms (<a href="/category/Set?proof=filtered-colimit-stable_monomorphisms" data-allow-deduced>proof</a>), so does $\Top$.
