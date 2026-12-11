@@ -1,13 +1,11 @@
 <script lang="ts">
-	import Fa from 'svelte-fa'
 	import { get_footer_links } from '#lib/client/nav.ts'
 </script>
 
 <footer class="hint">
 	<ul class="no-bullets">
-		{#each get_footer_links() as { text, href, icon }}
+		{#each get_footer_links() as { text, href }}
 			<li>
-				<Fa {icon} scale={0.875} />
 				<a {href}>{text}</a>
 			</li>
 		{/each}
