@@ -30,9 +30,6 @@ satisfied_properties:
   - property: all epimorphisms split
     proof: Every epimorphism is a family of surjective maps (<a href="/category/Set_family?proof=epimorphism">proof</a>) and therefore has a section by the axiom of choice.
 
-  - property: exact filtered colimits
-    proof: This follows immediately from the fact that $\Set$ has exact filtered colimits (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).
-
   - property: cartesian closed
     proof: This follows immediately from the fact that $\Set$ is cartesian closed (<a href="/category/Set?proof=cartesian_closed" data-allow-deduced>proof</a>). Exponentials are constructed pointwise.
 

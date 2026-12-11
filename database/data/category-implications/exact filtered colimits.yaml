@@ -18,6 +18,79 @@
     - cartesian filtered colimits
   proof: If filtered colimits commute with finite limits, they commute with finite products in particular.
 
+- id: infinitary_pretopos_exact_filtered_colimits
+  assumptions:
+    - infinitary pretopos
+  conclusions:
+    - exact filtered colimits
+    # we need 'filtered colimits' as well since this is
+    # a requirement for 'exact filtered colimits'
+    - filtered colimits
+  proof: >-
+    This result is mentioned without proof in the introduction of <a href="https://arxiv.org/abs/1201.0805">Garner</a>.
+
+    Let $\C$ be an infinitary pretopos. For a family of subobjects $(U_s \hookrightarrow A)_{s \in S}$ of an object $A \in \C$, let $\bigcup_{s \in S} U_s \hookrightarrow A$ be the image of the induced morphism $\coprod_{s \in S} U_s \to A$, i.e. we have a decomposition
+    $$\textstyle \coprod_{s \in S} U_s \twoheadrightarrow \bigcup_{s \in S} U_s \hookrightarrow A$$
+    into a regular epimorphism followed by a monomorphism. The union is the smallest subobject of $A$ which contains every $U_s$. Coproducts and regular epimorphisms in $\C$ are stable under pullbacks, hence so are unions. In particular, for two families of subobjects of $A$ we have
+    $$\textstyle (\bigcup_{s \in S} U_s) \cap (\bigcup_{t \in T} V_t) = \bigcup_{(s,t) \in S \times T} (U_s \cap V_t).$$
+
+    For a filtered diagram $(X_i)_{i \in \I}$ in $\C$ and $i,j \in \I$ we define the subobject
+    $$\textstyle R_{i,j} \coloneqq \bigcup_{i \to k \leftarrow j} (X_i \times_{X_k} X_j) \hookrightarrow X_i \times X_j,$$
+    where the union runs over all cospans $i \to k \leftarrow j$ in $\I$. Thus, we have a regular epimorphism
+    $$\textstyle \pi_{i,j} : \coprod_{i \to k \leftarrow j} (X_i \times_{X_k} X_j) \twoheadrightarrow R_{i,j}.$$
+    Since $\C$ is infinitary extensive, the coproduct of the monomorphisms $R_{i,j} \hookrightarrow X_i \times X_j$ is a monomorphism
+    $$\textstyle R \coloneqq \coprod_{i,j \in \I} R_{i,j} \hookrightarrow \coprod_{i,j \in \I} (X_i \times X_j) \cong \bigl(\coprod_{i \in \I} X_i\bigr) \times \bigl(\coprod_{j \in \I} X_j\bigr)$$
+    whose pullback to $X_i \times X_j$ is $R_{i,j}$. We will see that $R$ is a congruence on $\coprod_{i \in \I} X_i$ and that its quotient is the colimit of $(X_i)_{i \in \I}$. This generalizes the usual description of filtered colimits in $\Set$ as quotients of disjoint unions, where $x \in X_i$ and $y \in X_j$ are equivalent if and only if there is a cospan $i \to k \leftarrow j$ such that $x$ and $y$ have the same image in $X_k$.
+
+    <strong>Claim 1.</strong> $R \rightrightarrows \coprod_{i \in \I} X_i$ is a congruence.
+
+    The cospan $i \to i \leftarrow i$ consisting of identities shows that $R_{i,i}$ contains the diagonal of $X_i \times X_i$. Thus, $R$ is reflexive. Since we may reverse cospans, $R$ is symmetric. For transitivity, we need to show that for all $i,j,l \in \I$ the projection $X_i \times X_j \times X_l \to X_i \times X_l$ maps the subobject
+    $$(R_{i,j} \times X_l) \cap (X_i \times R_{j,l}) \hookrightarrow X_i \times X_j \times X_l$$
+    to $R_{i,l}$. Since unions are stable under pullbacks, this subobject is the union of the subobjects
+    $$X_i \times_{X_k} X_j \times_{X_{k'}} X_l,$$
+    where $i \to k \leftarrow j$ and $j \to k' \leftarrow l$ are cospans. Since $\I$ is filtered, there are morphisms $k \to m$ and $k' \to m$ such that the two composites $j \to k \to m$ and $j \to k' \to m$ are equal. Therefore, the projection maps $X_i \times_{X_k} X_j \times_{X_{k'}} X_l$ to $X_i \times_{X_m} X_l$ for the cospan $i \to m \leftarrow l$, and hence to $R_{i,l}$. This proves Claim 1.
+
+    <strong>Claim 2.</strong> The coequalizer of $R \rightrightarrows \coprod_{i \in \I} X_i$ exists and is a colimit of $(X_i)_{i \in \I}$.
+
+    The coequalizer exists by Claim 1, since every Barr-exact category has quotients of congruences (by <a href="/category-implication/kernel_pairs_are_effective">this result</a>). Morphisms $h : \coprod_{i \in \I} X_i \to T$ correspond to families of morphisms $(h_i : X_i \to T)_{i \in \I}$. Since each $\pi_{i,j}$ is an epimorphism, $h$ coequalizes $R \rightrightarrows \coprod_{i \in \I} X_i$ if and only if for every cospan $i \to k \leftarrow j$ the two morphisms
+    $$\begin{align*}
+    & X_i \times_{X_k} X_j \to X_i \xrightarrow{h_i} T, \\
+    & X_i \times_{X_k} X_j \to X_j \xrightarrow{h_j} T
+    \end{align*}$$
+    are equal. If $(h_i)_{i \in \I}$ is a cocone, both morphisms are equal to $X_i \times_{X_k} X_j \to X_k \xrightarrow{h_k} T$. Conversely, assume that they are equal for all cospans. For every morphism $i \to k$ we consider the cospan $i \to k \leftarrow k$ whose second morphism is the identity. Since $X_i \times_{X_k} X_k \cong X_i$, the two morphisms are $h_i : X_i \to T$ and $X_i \to X_k \xrightarrow{h_k} T$. Hence, $(h_i)_{i \in \I}$ is a cocone. This proves Claim 2.
+
+    <strong>Claim 3.</strong> A cocone $(X_i \to X)_{i \in \I}$ is a colimit cocone if and only if the following two conditions are satisfied:
+    <ol>
+    <li>The induced morphism $\coprod_{i \in \I} X_i \to X$ is a regular epimorphism.</li>
+    <li>For all $i,j \in \I$ we have $X_i \times_X X_j = R_{i,j}$ as subobjects of $X_i \times X_j$.</li>
+    </ol>
+    By Claim 2, we may assume for the first direction that $\coprod_{i \in \I} X_i \to X$ is the coequalizer of $R \rightrightarrows \coprod_{i \in \I} X_i$. In particular, it is a regular epimorphism. Since $R$ is an effective congruence, it is the kernel pair of $\coprod_{i \in \I} X_i \to X$ (by <a href="/content/effective-congruence-quotients">this lemma</a>). Pulling back to $X_i \times X_j$ yields $X_i \times_X X_j = R_{i,j}$.
+
+    Conversely, let $(X_i \to X)_{i \in \I}$ be a cocone that satisfies both conditions. The induced morphism $\coprod_{i \in \I} X_i \to X$ is a regular epimorphism, hence the coequalizer of its kernel pair (by <a href="/content/regular-epis-kernel-pairs">this lemma</a>), which is given by
+    $$\textstyle \coprod_{i,j \in \I} (X_i \times_X X_j) = \coprod_{i,j \in \I} R_{i,j} = R.$$
+    By Claim 2, the cocone is a colimit cocone. This proves Claim 3.
+
+    We now show that for every small filtered category $\I$ the functor $\colim : [\I,\C] \to \C$ preserves finite limits. It suffices to consider the terminal object and pullbacks. The colimit of the constant diagram with value $1$ is $1$, since $\I$ is connected. For pullbacks, let $(X_i)_{i \in \I} \to (Z_i)_{i \in \I} \leftarrow (Y_i)_{i \in \I}$ be morphisms of diagrams, and let $X \to Z \leftarrow Y$ be their colimits. We need to prove that the induced cocone $(X_i \times_{Z_i} Y_i \to X \times_Z Y)_{i \in \I}$ is a colimit cocone. To do this, we verify the two conditions in Claim 3.
+
+    (1) By Claim 3, the morphisms $\coprod_{i \in \I} X_i \to X$ and $\coprod_{j \in \I} Y_j \to Y$ are regular epimorphisms. Since coproducts and regular epimorphisms are stable under pullbacks, we get regular epimorphisms
+    $$\textstyle \coprod_{i,j \in \I} (X_i \times_Z Y_j) \to \coprod_{i \in \I} (X_i \times_Z Y) \to X \times_Z Y.$$
+    Since $(Z_i \to Z)_{i \in \I}$ is a colimit cocone, it satisfies the second condition in Claim 3. By the definition of the subobjects $R_{i,j}$, applied to the diagram $(Z_i)_{i \in \I}$, this means that for all $i,j \in \I$ we have
+    $$\textstyle Z_i \times_Z Z_j = \bigcup_{i \to k \leftarrow j} (Z_i \times_{Z_k} Z_j)$$
+    as subobjects of $Z_i \times Z_j$. By pulling back along $X_i \times Y_j \to Z_i \times Z_j$, it follows that $X_i \times_Z Y_j$ is the union of the subobjects $X_i \times_{Z_k} Y_j$. Hence, we also get a regular epimorphism
+    $$\textstyle \coprod_{i \to k \leftarrow j} (X_i \times_{Z_k} Y_j) \to X \times_Z Y,$$
+    where the coproduct runs over all cospans in $\I$. The morphisms $X_i \times_{Z_k} Y_j \to X \times_Z Y$ factor through $X_k \times_{Z_k} Y_k$. Hence, the regular epimorphism factors through the morphism $\coprod_{k \in \I} (X_k \times_{Z_k} Y_k) \to X \times_Z Y$, which is therefore a regular epimorphism as well.
+
+    (2) Let $i,j \in \I$. As subobjects of
+    $$(X_i \times_{Z_i} Y_i) \times (X_j \times_{Z_j} Y_j) \cong (X_i \times X_j) \times_{Z_i \times Z_j} (Y_i \times Y_j),$$
+    we have
+    $$(X_i \times_{Z_i} Y_i) \times_{X \times_Z Y} (X_j \times_{Z_j} Y_j) = (X_i \times_X X_j) \times_{Z_i \times Z_j} (Y_i \times_Y Y_j).$$
+    Likewise, for every cospan $i \to m \leftarrow j$ we have
+    $$(X_i \times_{Z_i} Y_i) \times_{X_m \times_{Z_m} Y_m} (X_j \times_{Z_j} Y_j) = (X_i \times_{X_m} X_j) \times_{Z_i \times Z_j} (Y_i \times_{Y_m} Y_j).$$
+    Hence, we need to show that $(X_i \times_X X_j) \times_{Z_i \times Z_j} (Y_i \times_Y Y_j)$ is the union of the subobjects $(X_i \times_{X_m} X_j) \times_{Z_i \times Z_j} (Y_i \times_{Y_m} Y_j)$. It contains them since $X_m \to X$ and $Y_m \to Y$ are part of cocones. Conversely, by Claim 3, $X_i \times_X X_j$ is the union of the subobjects $X_i \times_{X_k} X_j$ for all cospans $i \to k \leftarrow j$, and $Y_i \times_Y Y_j$ is the union of the subobjects $Y_i \times_{Y_{k'}} Y_j$ for all cospans $i \to k' \leftarrow j$. Since unions are stable under pullbacks, $(X_i \times_X X_j) \times_{Z_i \times Z_j} (Y_i \times_Y Y_j)$ is the union of the subobjects
+    $$(X_i \times_{X_k} X_j) \times_{Z_i \times Z_j} (Y_i \times_{Y_{k'}} Y_j),$$
+    for all these cospans. Since $\I$ is filtered, there are morphisms $k \to m$ and $k' \to m$ that induce the same cospan $i \to m \leftarrow j$. Hence, the subobject is contained in $(X_i \times_{X_m} X_j) \times_{Z_i \times Z_j} (Y_i \times_{Y_m} Y_j)$.
+  check_redundancy: false
+
 - id: thin_exact_filtered_colimits
   assumptions:
     - cartesian filtered colimits
