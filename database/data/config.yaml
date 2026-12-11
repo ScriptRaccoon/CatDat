@@ -13,6 +13,7 @@ structure_tags:
   - topology
 
 category_tags:
+  - finiteness conditions
   - diagram shape
   - functor category
 
