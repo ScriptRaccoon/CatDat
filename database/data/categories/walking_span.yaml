@@ -24,6 +24,7 @@ satisfied_properties:
 
   - property: thin
     proof: Between any two objects there is at most one morphism, since the only non-identity morphisms are $0 \to 1$ and $0 \to 2$.
+    check_redundancy: false
 
   - property: skeletal
     proof: The three objects are not isomorphic.

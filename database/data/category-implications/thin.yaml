@@ -132,11 +132,12 @@
 
 - id: freyd_finite
   assumptions:
+    - binary powers
     - essentially finite
-    - finite powers
   conclusions:
     - thin
-  proof: Adjust the proof of <a href="https://ncatlab.org/nlab/show/Categories+for+the+Working+Mathematician">Mac Lane</a>, V.2, Prop. 3.
+  proof: >-
+    Let $\C$ be an essentially finite category with binary powers. Since $\C$ has only finitely many objects up to isomorphism and its Hom-sets are finite, there is some $m \in \IN$ with $\card(\Hom(A,B)) \leq m$ for all objects $A,B$. Let $X,Y$ be objects. Define $Y_0 \coloneqq Y$ and $Y_{k+1} \coloneqq Y_k \times Y_k$ for $k \in \IN$. Then $\Hom(X,Y_{k+1}) \cong \Hom(X,Y_k)^2$, and by induction $\Hom(X,Y_k) \cong \Hom(X,Y)^{2^k}$. Hence, $\card(\Hom(X,Y))^{2^k} \leq m$ for all $k \in \IN$, so that $\card(\Hom(X,Y)) \leq 1$.
 
 - id: thin_finite_discretely_cofiltered_limits
   assumptions:
