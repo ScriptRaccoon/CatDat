@@ -86,6 +86,14 @@
     - countable powers
   proof: We can recycle <a href="/category-implication/power_construction">this proof</a>.
 
+- id: aleph2-small_power_construction
+  assumptions:
+    - cartesian closed
+    - ℵ₂-small copowers
+  conclusions:
+    - ℵ₂-small powers
+  proof: We can recycle <a href="/category-implication/power_construction">this proof</a>.
+
 - id: pullbacks_are_local_products
   assumptions:
     - locally cartesian closed
