@@ -95,6 +95,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The trivial category $\1$ is discrete and hence projective (<a href="/category/Cat?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The indiscrete category with two objects is injective (<a href="/category/Cat?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: <a href="/category/0">empty category</a>

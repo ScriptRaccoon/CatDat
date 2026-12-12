@@ -68,6 +68,9 @@ satisfied_properties:
   - property: effective congruences
     proof: Let $R \rightrightarrows X$ be a congruence in $\Set^{(I)}_0$. We claim that it is the kernel pair of its coequalizer $X \twoheadrightarrow X/R$. This holds in $\Set$, which has effective congruences (<a href="/category/Set?proof=effective_congruences" data-allow-deduced>proof</a>), and for every $i \in I$, the pair $R_i \rightrightarrows X_i$ is a congruence in $\Set$. Therefore, the claim follows since kernel pairs (in fact, all connected limits) and coequalizers (in fact, all colimits) are constructed pointwise.
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/Set_family_mostly_0?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: Fix some $i_0 \in I$. The families $X$ and $Y$ with $X_{i_0} = \{0\}$, $Y_{i_0} = \{1\}$, and $X_i = Y_i = \varnothing$ for $i \neq i_0$ are isomorphic but not equal.

@@ -44,6 +44,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The projective objects are the initial objects (<a href="/category/Sch_R?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: only terminal injectives
+    proof: 'The injective objects are the terminal objects (<a href="/category/Sch_R?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: For $c \in \{0,1\}$, let $E_c$ be the empty space equipped with the sheaf whose value on $\varnothing$ is the zero $R$-algebra with underlying set $\{c\}$. Then $E_0$ and $E_1$ are initial objects, hence isomorphic, but not equal.

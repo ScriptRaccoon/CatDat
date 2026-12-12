@@ -193,6 +193,10 @@ unsatisfied_properties:
       $$\chi \circ \Spec(u) = \chi \circ \Spec(v) = \top \circ {!}.$$
       Since the first square is a pullback, $\Spec(u)$ factors through $\Spec(\pi)$. Since $\Spec$ is fully faithful, $u$ factors through $\pi$. But then $X \in \ker(\pi) \subseteq \ker(u) = \langle X+Y \rangle$, which is a contradiction.
 
+  - property: only terminal injectives
+    proof: >-
+      Let $\sigma : |\Spec(R)| \times \{0,1\} \to |\Spec(R)|$ be the projection. Since $\sigma$ is surjective, $\Spec(R)_\sigma$ is injective (<a href="/category/LRS_R?proof=injective_objects" data-allow-deduced>proof</a>). The unique morphism $\Spec(R)_\sigma \to \Spec(R)$ has the underlying map $\sigma$. Since $R \neq 0$, the space $|\Spec(R)|$ is non-empty, so that $\sigma$ is not bijective. Hence, this morphism is not an isomorphism, and $\Spec(R)_\sigma$ is not terminal.
+
 undecidable_properties:
   - property: finite-product-stable epimorphisms
     proof: This depends on $R$. It fails for $R = \IZ$ by <a href="/content/LRS-product-stable-epis#proposition_1">Proposition 1 on locally ringed spaces</a>. For a field $R$, it holds if and only if $R$ is separably closed by <a href="/content/LRS-product-stable-epis#theorem_2">Theorem 2</a> and <a href="/content/LRS-product-stable-epis#theorem_8">Theorem 8</a> on locally ringed spaces.

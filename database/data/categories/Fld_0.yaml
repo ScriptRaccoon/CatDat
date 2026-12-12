@@ -39,6 +39,9 @@ satisfied_properties:
   - property: multi-algebraic
     proof: 'An FPC-sketch that models fields is presented in <a href="http://www.tac.mta.ca/tac/volumes/8/n3/8-03abs.html">Adámek–Rosický</a>, Example 4.3(1). It is an extension of the FP-sketch that models commutative rings. To model fields of characteristic $0$, we make the same construction with the FP-sketch that models commutative $\IQ$-algebras.'
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/Fld_0?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The field $\IQ(T)$ and its subfield $\IQ(T^2)$ are isomorphic (via $T \mapsto T^2$) but not equal.

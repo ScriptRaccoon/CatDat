@@ -100,6 +100,9 @@ unsatisfied_properties:
 
       <strong>Remark.</strong> More generally, the projective objects are the extremally disconnected compact Hausdorff spaces (<a href="/category/CompHaus?proof=projective_objects">proof</a>).
 
+  - property: only terminal injectives
+    proof: 'The unit interval $[0,1]$ is injective (<a href="/category/CompHaus?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty space

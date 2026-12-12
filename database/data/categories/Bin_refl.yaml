@@ -103,6 +103,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The object $(\{\ast\},\Delta_{\{\ast\}})$ is projective (<a href="/category/Bin_refl?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The object $(\{0,1\},\{0,1\} \times \{0,1\})$ is injective (<a href="/category/Bin_refl?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the reflexive directed graph with no vertices and no directed edges

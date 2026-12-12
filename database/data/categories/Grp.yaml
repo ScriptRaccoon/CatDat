@@ -54,6 +54,9 @@ satisfied_properties:
     proof: The group $\IZ$ is an extremal generator since it represents the forgetful functor $\Grp \to \Set$, which is faithful and conservative.
     check_redundancy: false
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the trivial group (<a href="/category/Grp?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

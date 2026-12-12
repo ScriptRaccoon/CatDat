@@ -75,6 +75,13 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The terminal object $\Hom(\IZ,-)$ is projective, since $\Hom(\Hom(\IZ,-),F) \cong F(\IZ)$ by the Yoneda lemma and epimorphisms are pointwise surjective (<a href="/category/Z?proof=epimorphism">proof</a>). But it is not initial, since $\Hom(\IZ,\IZ)$ is non-empty.'
 
+  # TODO: link to the classification of injective objects once it has been added (#533)
+  - property: only terminal injectives
+    proof: >-
+      More generally, let $\C$ be a category with a terminal object $1$, let $S$ be a set with at least two elements, and let $Q : \C \to \Set$ be the constant functor with value $S$. We claim that $Q$ is injective in the functor category $[\C,\Set]$, but not terminal. Since $1$ is terminal, every functor $F : \C \to \Set$ satisfies $\colim(F) = F(1)$. Hence, naturally in $F$, we have
+      $$\Hom(F,Q) \cong \Hom(\colim(F),S) = \Hom(F(1),S).$$
+      So $\Hom(-,Q)$ is isomorphic to the composition of the evaluation $F \mapsto F(1)$ and $\Hom(-,S) : \Set^{\op} \to \Set$. The evaluation preserves monomorphisms, since these are pointwise injective, and $S$ is injective in $\Set$, since it is non-empty (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Thus, $Q$ is injective. It is not terminal, since the terminal object is the constant functor with value $\{\ast\}$, and $S$ is not a singleton.
+
 universal_constructions:
   initial object:
     description: constant functor with value $\varnothing$

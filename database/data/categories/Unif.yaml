@@ -162,6 +162,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The singleton set with the discrete uniform structure is projective (<a href="/category/Unif?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The set $\{0,1\}$ with the indiscrete uniform structure is injective (<a href="/category/Unif?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty set with the unique uniform structure

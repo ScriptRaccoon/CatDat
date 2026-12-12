@@ -81,6 +81,9 @@ satisfied_properties:
       \end{align*}$$
       Here, $F(X_1) \cap F(X_2) = F(X_1 \cap X_2)$ holds since every element of $F(X)$ is represented by a unique reduced word, and it lies in $F(X_i)$ if and only if all letters of this word lie in $X_i$.
 
+  - property: only terminal injectives
+    proof: 'The injective objects are the terminal objects (<a href="/category/GrpAct?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: 'The objects $(\IZ,\varnothing)$ and $(2\IZ,\varnothing)$ are distinct but isomorphic.'
@@ -107,10 +110,6 @@ unsatisfied_properties:
 
   - property: epic product projections
     proof: 'The terminal object is $(1,\{\ast\})$, and $(1,\{\ast\}) \times (1,\varnothing) \cong (1,\varnothing)$. Hence, the product projection $(1,\{\ast\}) \times (1,\varnothing) \to (1,\{\ast\})$ is the unique morphism $(1,\varnothing) \to (1,\{\ast\})$ up to isomorphism. Its map $\varnothing \to \{\ast\}$ is not surjective, so it is not an epimorphism (<a href="/category/GrpAct?proof=epimorphism">proof</a>).'
-
-  - property: regular subobject classifier
-    proof: >-
-      Assume that $\GrpAct$ has a regular subobject classifier. The functor $L : \Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$ is fully faithful and left adjoint to the forgetful functor $U : \GrpAct \to \Grp$. Since monomorphisms are injective in both components (<a href="/category/GrpAct?proof=monomorphism">proof</a>), every monomorphism into $(G,\varnothing)$ is, up to isomorphism, the image under $L$ of a subgroup inclusion $H \hookrightarrow G$, which is a regular monomorphism since $\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>). Hence, by <a href="/content/subcategories#lemma_1">Lemma 1 on subcategories</a>, $\Grp$ has a regular subobject classifier as well. But this is not the case (<a href="/category/Grp?proof=regular_subobject_classifier" data-allow-deduced>proof</a>).
 
   - property: regular quotient object classifier
     proof: >-

@@ -43,6 +43,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'There are no projective objects (<a href="/category/BOn?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/BOn?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: balanced
     proof: Every finite ordinal is a monomorphism (<a href="/category/BOn?proof=monomorphism" data-allow-deduced>proof</a>) and an epimorphism (<a href="/category/BOn?proof=epimorphism">proof</a>), but only $0$ is an isomorphism.

@@ -53,6 +53,9 @@ satisfied_properties:
       $${-} \circ f : \Hom((Q,\leq), \{0<1\}) \to \Hom((P,\leq), \{0<1\})$$
       is a bijection. Since it is injective and $\{0<1\}$ is a cogenerator, we get that $f$ is an epimorphism and therefore $f : P \to Q$ is surjective (<a href="/category/Pos?proof=epimorphism">proof</a>). On the other hand, the fact that $f$ induces a bijection of upper sets implies that $f : P \to Q$ is also injective, and also that $f(a_1) \le f(a_2)$ implies $a_1 \le a_2$. Therefore, $f$ is an isomorphism.
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the singleton poset (<a href="/category/Pos?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The posets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

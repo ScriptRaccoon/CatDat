@@ -55,6 +55,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The projective objects are the initial objects (<a href="/category/CAlg(R)?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: only terminal injectives
+    proof: 'The injective objects are the terminal objects (<a href="/category/CAlg(R)?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero $R$-algebras with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

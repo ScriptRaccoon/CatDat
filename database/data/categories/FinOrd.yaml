@@ -97,6 +97,9 @@ unsatisfied_properties:
 
       Alternatively, the <a href="/category/Ord?proof=natural_numbers_object">proof</a> for $\Ord$ works verbatim, since it only uses the finite ordered set $\{0 < 1\}$.
 
+  - property: only terminal injectives
+    proof: 'The ordered set $\{0 < 1\}$ is injective because it is non-empty (<a href="/category/FinOrd?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty ordered set

@@ -112,6 +112,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The object $(\{\ast\},\varnothing)$ is projective (<a href="/category/Mono?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The object $(\{0,1\},\{0,1\})$ is injective (<a href="/category/Mono?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing, \varnothing)$

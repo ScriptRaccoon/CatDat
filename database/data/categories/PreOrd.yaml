@@ -75,6 +75,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The singleton preordered set is discrete and hence projective (<a href="/category/PreOrd?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The preordered set $(\{0,1\},\{0,1\} \times \{0,1\})$ is injective because it is non-empty and chaotic (<a href="/category/PreOrd?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty preordered set

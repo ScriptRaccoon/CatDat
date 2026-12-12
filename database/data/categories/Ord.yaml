@@ -137,6 +137,9 @@ unsatisfied_properties:
     proof: >-
       Assume that $\Ord$ is $\kappa$-coaccessible for a regular cardinal $\kappa$. For $\alpha < \kappa$ consider the set $X_\alpha \coloneqq \{\beta < \kappa : \beta \geq \alpha\}$ of ordinals with the usual order, and the inclusions $(X_{\alpha'},\leq) \hookrightarrow (X_\alpha,\leq)$ for $\alpha \leq \alpha'$. By the <a href="/category/Ord?proof=discretely_cofiltered_limits">proof</a> for discretely cofiltered limits, the limit of this diagram $D : (\kappa,\geq) \to \Ord$, $\alpha \mapsto (X_\alpha,\leq)$ is computed as in <a href="/category/Pos">$\Pos$</a>, hence on the underlying sets as in $\Set$. Thus, its underlying set is $\bigcap_{\alpha < \kappa} X_\alpha = \varnothing$, so it is the initial object. Every map $(X_\alpha,\leq) \to \{\ast\}$ is a split epimorphism, since $X_\alpha$ is non-empty. By <a href="/content/decreasing-chains-coaccessible#lemma">this lemma</a>, applied to the unique morphism $! : (X_0,\leq) \to \{\ast\}$, the ordered set $\{\ast\}$ is initial, a contradiction.
 
+  - property: only terminal injectives
+    proof: 'Every subset of the ordered set $\{0 < 1\}$ has a supremum. Hence, it is injective (<a href="/category/Ord?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty ordered set
