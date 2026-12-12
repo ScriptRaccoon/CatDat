@@ -19,9 +19,9 @@ Thus, in principle everything is a set, but we rename them as follows to introdu
 
 For example, $\IR$ is a set, $\SetColl$ is a collection, and $\SetColl^+$ is a hypercollection. The collection $\SetColl$ consists of all sets, and the hypercollection $\SetColl^+$ consists of all collections. Every set is also a collection, and every collection is also a hypercollection. There is a collection $\GrpColl$ that consists of all groups, a collection $\TopColl$ of all topological spaces, etc.
 
-Note that sets, collections, and hypercollections all satisfy the ZFC axioms. In this sense, (hyper)collections behave in the same way as sets. This is crucial for category theory. For example, we can form the collection of all maps between two collections. This basic property is not satisfied by [classes](<https://en.wikipedia.org/wiki/Class_(set_theory)>), which are not adequate for category theory.
+Note that sets, collections, and hypercollections all satisfy the ZFC axioms. In this sense, (hyper)collections behave in the same way as sets. This is crucial for category theory. For example, we can form the collection $\Map(X,Y)$ of all maps $X \to Y$ between two collections $X,Y$, which is a subcollection of $P(X \times Y)$. This basic property is not satisfied by [classes](<https://en.wikipedia.org/wiki/Class_(set_theory)>), which are not adequate for category theory. Another problem with classes is that they cannot contain other classes.
 
-For example, there is a collection $[\SetColl,\SetColl]$ that consists of all maps $\SetColl \to \SetColl$.
+To get familiar with this, consider a few examples. There is a collection $\Map(\SetColl,\SetColl)$ that consists of all maps $\SetColl \to \SetColl$. It contains maps such as $X \mapsto X^2$ and $X \mapsto P(X)$. Likewise, $\Map(\SetColl,\GrpColl)$ contains the map that sends a set $X$ to the free group $F(X)$. The collection $P(\SetColl)$ consists of all subcollections of $\SetColl$, such as the collection of all finite sets. With classes, none of these collections could be formed.
 
 Just imagine three copies of ZFC embedded into each other, each representing a "level of size". Grothendieck universes are merely an implementation detail, which we can _and will_ drop from now on. Sets are on level 1, collections on level 2, and hypercollections on level 3. Concrete mathematical objects such as numbers or functions can be thought of as living on level 0 (even though they are usually modeled as sets in ZFC).
 
@@ -68,16 +68,21 @@ When a morphism $f : X \to Y$ happens to be uniquely determined, it will be writ
 
 A _small category_ is defined as above, but using _sets_ $O$ and $M$ (instead of collections). A _hypercategory_ is defined similarly using _hypercollections_ $O$ and $M$. Every small category is a category, and every category is a hypercategory. Notice that there is a collection of all small categories $\CatColl$, and likewise a hypercollection of all categories $\CatColl^+$.
 
-For example, the category of sets $\Set$ has $\Ob(\Set) = \SetColl$, the collection of all sets. The category of groups $\Grp$ has $\Ob(\Grp) = \GrpColl$, the collection of all groups. Other typical categories (topological spaces, graphs, metric spaces, etc.) are constructed as usual. All these examples are locally small.
+For example, the category of sets $\Set$ has $\Ob(\Set) = \SetColl$, the collection of all sets, and $\Hom(X,Y) = \Map(X,Y)$. The category of groups $\Grp$ has $\Ob(\Grp) = \GrpColl$, the collection of all groups. Other typical categories (topological spaces, graphs, metric spaces, etc.) are constructed as usual. All these examples are locally small.
 
 Collections are the objects of a hypercategory $\Set^+$.
 
 ## Product categories
 
 If $(\C_i)_{i \in I}$ is a collection of categories, we can define their product $\prod_{i \in I} \C_i$ by
-$$\textstyle \Ob(\prod_{i \in I} \C_i) = \prod_{i \in I} \Ob(\C_i)$$
-and
-$$\textstyle \Hom(X,Y) = \prod_{i \in I} \Hom(X_i,Y_i).$$
+
+$$
+\begin{align*}
+\textstyle \Ob\bigl(\prod_{i \in I} \C_i\bigr) & \coloneqq \textstyle \prod_{i \in I} \Ob(\C_i), \\
+\Hom(X,Y) & \coloneqq \textstyle \prod_{i \in I} \Hom(X_i,Y_i).
+\end{align*}
+$$
+
 Identities and compositions are defined pointwise. This construction works for any collection $I$ because collections are closed under products; $I$ does not need to be small. The size of $I$ only matters if we want to determine whether the product is locally small: if $I$ is (essentially) small and each $\C_i$ is locally (essentially) small, then $\prod_{i \in I} \C_i$ is locally (essentially) small. If $I$ is not essentially small, the product is usually not locally essentially small.
 
 In particular, if $\C$ is a single category and $I$ is any collection, we can construct the product category $\C^I$, whose objects are $I$-indexed families of objects in $\C$. This is in fact an example of a functor category $[I_{\disc},\C]$, which we describe next.
@@ -85,32 +90,39 @@ In particular, if $\C$ is a single category and $I$ is any collection, we can co
 ## Functors
 
 A _functor_ $F : \C \to \D$ between two categories (or small categories, or hypercategories) is defined as usual; it consists of maps
-$$\Ob(F) : \Ob(\C) \to \Ob(\D),$$
-$$\Mor(F) : \Mor(\C) \to \Mor(\D)$$
-satisfying the [functor axioms](https://en.wikipedia.org/wiki/Functor). Between two categories there is a collection of all functors, just as between two small categories there is a set of all functors.
+
+$$
+\begin{align*}
+\Ob(F) & : \Ob(\C) \to \Ob(\D), \\
+\Mor(F) & : \Mor(\C) \to \Mor(\D)
+\end{align*}
+$$
+
+satisfying the [functor axioms](https://en.wikipedia.org/wiki/Functor). Between two categories $\C,\D$ there is a collection $\Hom(\C,\D)$ of all functors, just as between two small categories there is a set of all functors. It is a suitable subcollection
+$$\Hom(\C,\D) \subseteq \Map(\Ob(\C),\Ob(\D)) \times \Map(\Mor(\C),\Mor(\D)).$$
 
 Small categories and functors form the category $\Cat$ of small categories, which is locally small. There is also a hypercategory $\Cat^+$ consisting of all categories. For instance, $\Set$ is an object of $\Cat^+$, but not of $\Cat$.
 
-If $F,G : \C \rightrightarrows \D$ are two functors, a morphism $F \to G$ (a _natural transformation_) is defined as a map $\Ob(\C) \to \Mor(\D)$ satisfying the usual naturality condition. These morphisms form a collection $\Hom(F,G)$.
+If $F,G : \C \rightrightarrows \D$ are two functors, a morphism $F \to G$ (a _natural transformation_) is defined as a map of collections
+$$\alpha : \Ob(\C) \to \Mor(\D)$$
+satisfying the two equations $s_\D \circ \alpha = \Ob(F)$, $t_\D \circ \alpha = \Ob(G)$, and the usual naturality condition. Thus, the collection $\Hom(F,G)$ of morphisms is a suitable subcollection of $\Map(\Ob(\C),\Mor(\D))$. Using the two equations, we can equivalently regard it as a subcollection of $\prod_{A \in \Ob(\C)} \Hom(F(A),G(A))$.
 
-If $\C, \D$ are categories, we can therefore construct the functor category $[\C, \D]$ as usual, whose objects are functors and whose morphisms are morphisms of functors. There is no set-theoretic issue, since collections behave like sets. If $\C$ is small and $\D$ is locally small, then $[\C, \D]$ is locally small. This extra assumption on $\C$ is one of many indications that categories should not be assumed locally small by default. For example, one could not even form the category of endofunctors of a general category under such a restriction, and hence no category of monads.
+If $\C, \D$ are categories, we can therefore construct the functor category $[\C, \D]$ as usual, whose objects are functors and whose morphisms are morphisms of functors. There is no set-theoretic issue, since collections behave like sets.
 
-It is better to state explicitly when the assumption of being locally small is needed.
+If $\C$ is small and $\D$ is locally small, then $[\C, \D]$ is locally small. This extra assumption on $\C$ is one of many indications that categories should not be assumed locally small by default. For example, one could not even form the category of endofunctors of a general category under such a restriction, and hence no category of monads. It is better to state explicitly when the assumption of being locally small is needed.
 
-Equivalences of categories are defined [as usual](https://en.wikipedia.org/wiki/Equivalence_of_categories). A category is _essentially small_ if it is equivalent to a small category. A collection $S$ is essentially small if and only if the associated discrete category $S_{\disc}$ (which has only identity morphisms) is essentially small. In this sense, the two notions are compatible.
+[Equivalences of categories](https://en.wikipedia.org/wiki/Equivalence_of_categories) are defined as usual. A category is _essentially small_ if it is equivalent to a small category. A collection $S$ is essentially small if and only if the associated discrete category $S_{\disc}$ (which has only identity morphisms) is essentially small. In this sense, the two notions are compatible.
 
 However, a collection of objects $S \subseteq \Ob(\C)$ of a category $\C$ must not be identified with the full subcategory of $\C$ spanned by $S$: they are different kinds of objects, and their notions of being essentially small differ. For example, the collection of all singletons in $\Set$ is not essentially small, since it is isomorphic to the collection of all sets, whereas the full subcategory of $\Set$ spanned by the singletons is essentially small, since it is equivalent to the trivial category $\1$. For instance, a [generating collection](/category-property/generating_collection) is required to be essentially small as a collection, i.e., isomorphic to a set.
 
 ## Representable functors
 
-If $\C$ is any category and $A \in \C$, we have the Hom-functor
-
+If $\C$ is any category and $A \in \C$, we have the [Hom-functor](https://en.wikipedia.org/wiki/Hom_functor)
 $$\Hom(A,-) : \C \to \Set^+$$
+defined as usual, but taking values in the hypercategory of all collections. The [Yoneda lemma](https://en.wikipedia.org/wiki/Yoneda_lemma) and its corollaries can be proved without assuming that $\C$ is locally small. If $\C$ is locally small, then $\Hom(A,-)$ takes values in $\Set$.
 
-defined as usual, but taking values in the hypercategory of all collections. The Yoneda lemma and its corollaries can be proved without assuming that $\C$ is locally small. If $\C$ is locally small, then $\Hom(A,-)$ takes values in $\Set$.
-
-Adjunctions are defined as usual via natural isomorphisms
-$$\Hom(F(A),B) \cong \Hom(A,G(B))$$
+[Adjunctions](https://en.wikipedia.org/wiki/Adjoint_functors) are defined as usual via natural isomorphisms
+$$\Hom(F(A),B) \xrightarrow{\,\sim\,} \Hom(A,G(B))$$
 of functors valued in $\Set^+$. No local smallness assumption is required. Equivalently, they can be defined via morphisms of functors $\id \to G \circ F$ and $F \circ G \to \id$ satisfying the triangle identities.
 
 ## Limits and colimits

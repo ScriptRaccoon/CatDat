@@ -62,6 +62,7 @@
 \Mor: \operatorname{Mor}
 \Hom: \operatorname{Hom}
 \HomInternal: \underline{\operatorname{Hom}}
+\Map: \operatorname{Map}
 \End: \operatorname{End}
 \Ext: \operatorname{Ext}
 \Aut: \operatorname{Aut}
