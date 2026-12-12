@@ -125,6 +125,9 @@ unsatisfied_properties:
   - property: cogenerator
     proof: Let $Q$ be a finitely generated abelian group. By their well-known classification, we have $Q = F \oplus T$ for a free abelian group $F$ and a finite abelian group $T$. Let $p$ be a prime number which does not divide the order of $T$. Then $\Hom(\IZ/p, Q) = 0$, but $\IZ/p \neq 0$. Therefore, $Q$ is not a cogenerator.
 
+  - property: only initial projectives
+    proof: 'The free abelian group $\IZ$ is projective (<a href="/category/Ab_fg?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: trivial group

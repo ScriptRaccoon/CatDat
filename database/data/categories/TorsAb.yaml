@@ -38,6 +38,9 @@ satisfied_properties:
   - property: finitely accessible
     proof: We already know that (filtered) colimits exist and are preserved by the forgetful functor to $\Ab$ (<a href="/category/TorsAb?proof=cocomplete">proof</a>). Every torsion abelian group is the filtered colimit of its finitely generated subgroups (which are finite). These are finitely presentable in $\Ab$, hence also in $\TorsAb$.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial group (<a href="/category/TorsAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

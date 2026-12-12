@@ -53,6 +53,9 @@ satisfied_properties:
       $$\varphi : G \to \lim_n (G / p^n G) \to \lim_n (\IZ / p^n \IZ) = \IZ_p.$$
       We have $\varphi(x) = 1$; thus, the $(\IZ_p, \varphi)$ component of $\alpha(x)$ is not $p$-divisible, implying that $\alpha(x)$ itself is not $p$-divisible.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial group (<a href="/category/TorsFreeAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

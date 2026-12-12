@@ -88,6 +88,9 @@ unsatisfied_properties:
     proof: >-
       We can take the same <a href="/category/Bin_symm?proof=co-Malcev">counterexample</a> as for $\Bin_{\symm}$ by adding loops to each vertex.
 
+  - property: only initial projectives
+    proof: 'The object $(\{\ast\},\Delta_{\{\ast\}})$ is projective (<a href="/category/Bin_symm_refl?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the reflexive undirected graph with no vertices and no edges

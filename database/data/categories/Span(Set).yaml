@@ -125,6 +125,9 @@ satisfied_properties:
   - property: effective congruences
     proof: 'Every congruence $q_1,q_2 : E \rightrightarrows X$ has a split coequalizer by Claim 3 in the <a href="/category/Span(Set)?proof=quotients_of_congruences">proof</a> that $\Span(\Set)$ has quotients of congruences. By <a href="/content/effective-congruence-quotients">this lemma</a>, the congruence is the kernel pair of this coequalizer.'
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty set (<a href="/category/Span(Set)?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: Two distinct sets with one element are isomorphic, but not equal.

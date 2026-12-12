@@ -55,6 +55,9 @@ unsatisfied_properties:
   - property: well-powered
     proof: The collection of subobjects of the constant family $(\IZ/2)_{i \in I}$ identifies with the collection $P(I)$, which is not essentially small.
 
+  - property: only initial projectives
+    proof: 'The family $(\IZ)_{i \in I}$ is projective (<a href="/category/Ab_family?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: family of trivial groups

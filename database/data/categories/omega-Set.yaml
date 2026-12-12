@@ -288,6 +288,9 @@ unsatisfied_properties:
       $$\code{h}(m) = \langle g(x), c(g(x)) \rangle,$$
       which realizes $g(x) = h(x)$ in $(T, R_T ')$ by definition of $R_T '$. Furthermore, we certainly have $f \circ h = g$.
 
+  - property: only initial projectives
+    proof: 'The terminal object is projective (<a href="/category/omega-Set?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing, \varnothing)$

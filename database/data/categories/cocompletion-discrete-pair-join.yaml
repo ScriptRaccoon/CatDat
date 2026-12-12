@@ -160,6 +160,9 @@ unsatisfied_properties:
       $$F \coloneqq \Hom(-,A) \sqcup_{\Hom(-,X)} \Hom(-,A).$$
       This is a small presheaf, since it is a pushout of representable presheaves. Let $a,b \in F(A)$ be the images of $\id_A$ under the two canonical maps $\Hom(-,A) \to F$. Since the two copies of $\Hom(-,X)$ are identified in the pushout, we have $u_X^*(a) = u_X^*(b)$ in $F(X)$. On the other hand, $F(Y) = \Hom(Y,A) \sqcup \Hom(Y,A)$ shows that the two copies of $\id_A$ remain distinct, so $u_Y^*(a) \neq u_Y^*(b)$.
 
+  - property: only initial projectives
+    proof: 'The projective objects are the coproducts of representable presheaves (<a href="/category/cocompletion-discrete-pair-join?proof=projective_objects" data-allow-deduced>proof</a>). In particular, $\Hom(-,A)$ is projective. It is not initial, since $\Hom(A,A)$ is non-empty.'
+
 universal_constructions:
   initial object:
     description: constant presheaf with value $\varnothing$
@@ -170,7 +173,7 @@ universal_constructions:
 
 special_objects:
   projective objects:
-    description: small coproducts of representable presheaves
+    description: coproducts of representable presheaves
     proof: This follows from <a href="/content/free-cocompletion#lemma_13">Lemma 13 on the free cocompletion</a>, since every endomorphism in $\C$ is an identity, so that idempotents split in $\C$.
   injective objects:
     description: 'presheaves $Q$ such that $Q(X)$ is a singleton for every set $X$, $Q(A)$ is non-empty, and the map $(f^*,g^*) : Q(B) \to Q(A) \times Q(A)$ is surjective'

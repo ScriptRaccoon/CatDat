@@ -52,6 +52,9 @@ satisfied_properties:
 
       An alternative proof, which we only sketch, uses the category of locally ringed spaces $\LRS_R$ over $R$, which is infinitary extensive (<a href="/category/LRS_R?proof=infinitary_extensive" data-allow-deduced>proof</a>). Its full subcategory of affine $R$-schemes is closed under finite coproducts and pullbacks, hence extensive as well, and it is anti-equivalent to $\CAlg(R)$. Hence, $\CAlg(R)$ is coextensive, and in particular has pushout-stable binary products. This argument is not circular since our proof of extensivity of $\LRS_R$ does not use coextensivity of $\CAlg(R)$.
 
+  - property: only initial projectives
+    proof: 'The projective objects are the initial objects (<a href="/category/CAlg(R)?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero $R$-algebras with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

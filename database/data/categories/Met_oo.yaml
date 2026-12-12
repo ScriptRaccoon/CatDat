@@ -83,6 +83,9 @@ satisfied_properties:
   - property: product-stable epimorphisms
     proof: The <a href="/category/Met?proof=finite-product-stable_epimorphisms">proof</a> for $\Met$ works verbatim for arbitrary families, since the supremum of extended metrics is an extended metric.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty extended metric space (<a href="/category/Met_oo?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The extended metric spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

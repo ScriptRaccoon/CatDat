@@ -50,6 +50,9 @@ satisfied_properties:
   - property: locally cartesian closed
     proof: We need to check that every slice category is cartesian closed. The slice category over $0$ is the trivial category, which is cartesian closed (<a href="/category/1?proof=cartesian_closed" data-allow-deduced>proof</a>). The slice category over $1$ is the walking morphism, which is cartesian closed (<a href="/category/walking_morphism?proof=cartesian_closed" data-allow-deduced>proof</a>). Finally, the slice category over $2$ is the walking commutative square, which is cartesian closed (<a href="/category/walking_commutative_square?proof=cartesian_closed" data-allow-deduced>proof</a>).
 
+  - property: only initial projectives
+    proof: 'The only projective object is the object $0$ (<a href="/category/walking_fork?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: strongly connected
     proof: There is no morphism $1 \to 0$.

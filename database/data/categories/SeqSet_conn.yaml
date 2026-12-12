@@ -302,6 +302,9 @@ unsatisfied_properties:
 
       This finishes the proof that every strongly finitely presentable object $X$ has injective transition maps. Then each $X_n$ embeds into $\colim(X)$, which is a singleton. Thus, each set $X_n$ is subterminal, and it follows easily that $X$ is isomorphic to some $H_n$. In $\Set$, a connected colimit of subterminal sets is again subterminal. It follows that the strongly finitely presentable objects of $[(\IN,\leq),\Set]_{\conn}$ are closed under connected colimits, and hence also under sifted colimits. Since not every connected sequence is of this form, $[(\IN,\leq),\Set]_{\conn}$ cannot be a generalized variety.
 
+  - property: only initial projectives
+    proof: 'The terminal object $\{\ast\} \to \{\ast\} \to \cdots$ is projective (<a href="/category/SeqSet_conn?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial, since $[(\IN,\leq),\Set]_{\conn}$ has no initial object at all (<a href="/category/SeqSet_conn?proof=initial_object" data-allow-deduced>proof</a>).'
+
 universal_constructions:
   terminal object:
     description: the constant sequence $\{\ast\} \to \{\ast\} \to \cdots$

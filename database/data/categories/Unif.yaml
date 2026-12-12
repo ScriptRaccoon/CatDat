@@ -159,6 +159,9 @@ unsatisfied_properties:
       $$\card(X/\ker(f)) = \card(\im(f)) \leq \card(G) < \kappa.$$
       Therefore, $(f \times f)^*(V)$ is an entourage of $X_r$.
 
+  - property: only initial projectives
+    proof: 'The singleton set with the discrete uniform structure is projective (<a href="/category/Unif?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: empty set with the unique uniform structure

@@ -94,6 +94,9 @@ unsatisfied_properties:
   - property: multi-initial object
     proof: If a multi-initial object exists, then the connected component consisting of non-empty finite sets has an initial object $X$. Then, any non-empty finite set cannot have a cardinality strictly greater than that of $X$, which is a contradiction.
 
+  - property: only initial projectives
+    proof: 'The empty set is projective (<a href="/category/FS?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial, since $\FS$ has no initial object at all (<a href="/category/FS?proof=initial_object" data-allow-deduced>proof</a>).'
+
 universal_constructions: {}
 
 special_objects:

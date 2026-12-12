@@ -150,6 +150,9 @@ satisfied_properties:
 
       Now we can finish the proof. Recall that for every linear subspace $M \subseteq X^*$, the functionals on $X$ vanishing on $\{x \in X : f(x) = 0 \text{ for all } f \in M\}$ form the weak-$*$ closure of $M$ (see <a href="https://arxiv.org/abs/2112.11166v8">van Neerven</a>, Prop. 4.49). Since $N$ is weak-$*$ closed (Claim 3), it consists of all functionals on $X$ vanishing on $U$ by Claim 4. Now let $a,b \in B$ with $a|_U = b|_U$. Then $a - b$ vanishes on $U$, so $a - b \in N$, and Claim 2 gives $(a,b) \in E$.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the zero space (<a href="/category/Ban?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero Banach spaces with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

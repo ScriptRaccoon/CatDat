@@ -106,6 +106,9 @@ satisfied_properties:
       $$\textstyle d_Y(f(x),y) = \sup_{i \in I} d_{Y_i}(f_i(x_i),y_i) \leq \varepsilon/2 < \varepsilon.$$
       Hence, $f$ has dense image.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty metric space (<a href="/category/Met?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The metric spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

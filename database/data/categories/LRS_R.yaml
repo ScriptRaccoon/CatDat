@@ -77,6 +77,9 @@ satisfied_properties:
       $$\textstyle \lambda \coloneqq \max\bigl(\aleph_0, \sup_{y \in |Y|} \card(\O_{Y,y})\bigr).$$
       Fix a set $S$ of cardinality $\lambda$, and choose injective maps $\O_{X,x} \to S$. Since a section of $\O_X$ is determined by its germs, we obtain injective maps $\O_X(U) \to S^U$ for all open subsets $U \subseteq |X|$, which are compatible with the restriction maps. Transporting the structure along these maps and along $|f|$, we see that $X$ is isomorphic to a locally ringed space $X'$ with $|X'| \subseteq |Y|$ and $\O_{X'}(U) \subseteq S^U$ for all open subsets $U \subseteq |X'|$, such that the restriction maps are the projections. These locally ringed spaces form a set, and for each of them there is only a set of morphisms $X' \to Y$. Hence, $\Sub(Y)$ is essentially small.
 
+  - property: only initial projectives
+    proof: 'The projective objects are the initial objects (<a href="/category/LRS_R?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: For $c \in \{0,1\}$, let $E_c$ be the empty space equipped with the sheaf whose value on $\varnothing$ is the zero $R$-algebra with underlying set $\{c\}$. Then $E_0$ and $E_1$ are initial objects, hence isomorphic, but not equal.

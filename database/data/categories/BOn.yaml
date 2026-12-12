@@ -40,6 +40,9 @@ satisfied_properties:
   - property: ℵ₁-filtered colimits
     proof: We apply <a href="/content/deloopings-aleph1-accessible#proposition_6">Proposition 6 on deloopings of monoids</a> to the large monoid $(\OnColl,+,0)$. We already know that $B\OnColl$ is left cancellative (<a href="/category/BOn?proof=left_cancellative" data-allow-deduced>proof</a>). The principal right ideals of $\OnColl$ are the collections $\alpha + \OnColl$ for $\alpha \in \OnColl$. If $\alpha + \OnColl \subseteq \alpha' + \OnColl$, then $\alpha = \alpha' + \beta$ for some ordinal $\beta$, so that $\alpha \geq \alpha'$. Hence, every ascending chain $\alpha_0 + \OnColl \subseteq \alpha_1 + \OnColl \subseteq \cdots$ satisfies $\alpha_0 \geq \alpha_1 \geq \cdots$ and therefore becomes stationary, since $\OnColl$ is well-ordered.
 
+  - property: only initial projectives
+    proof: 'There are no projective objects (<a href="/category/BOn?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: balanced
     proof: Every finite ordinal is a monomorphism (<a href="/category/BOn?proof=monomorphism" data-allow-deduced>proof</a>) and an epimorphism (<a href="/category/BOn?proof=epimorphism">proof</a>), but only $0$ is an isomorphism.

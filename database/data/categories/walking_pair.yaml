@@ -44,6 +44,9 @@ satisfied_properties:
   - property: left cancellative
     proof: The two morphisms $0 \rightrightarrows 1$ are clearly monomorphisms.
 
+  - property: only initial projectives
+    proof: 'There are no projective objects (<a href="/category/walking_pair?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: strongly connected
     proof: There is no morphism $1 \to 0$.

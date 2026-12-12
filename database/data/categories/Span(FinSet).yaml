@@ -70,6 +70,9 @@ satisfied_properties:
 
       It follows that $\FreeCMon_\fg$ has $\aleph_1$-filtered colimits, and that they are preserved by the inclusion functor $\FreeCMon_\fg \hookrightarrow \CMon$. Since the objects of $\FreeCMon_\fg$ are finitely presentable in $\CMon$, hence $\aleph_1$-presentable, they are $\aleph_1$-presentable in $\FreeCMon_\fg$. Up to isomorphism, there is only a set of objects.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty set (<a href="/category/Span(FinSet)?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: locally small
     proof: 'The collection $\Hom(\{\ast\},\{\ast\})$ is isomorphic to $\IN$, but it is not a set: The isomorphism class of the identity span $\{\ast\} \xleftarrow{\id} \{\ast\} \xrightarrow{\id} \{\ast\}$ contains the span $\{\ast\} \leftarrow \{X\} \rightarrow \{\ast\}$ for every set $X$, and therefore is not a set, whereas every element of a set is a set. However, this result is not relevant for category theory; only the fact that the category is locally essentially small matters, which holds since it is essentially countable (<a href="/category/Span(FinSet)?proof=essentially_countable">proof</a>).'

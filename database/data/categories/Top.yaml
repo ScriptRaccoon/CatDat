@@ -94,6 +94,12 @@ unsatisfied_properties:
 
       To see this, suppose we have a continuous function $f : G \to \kappa + 1$, and consider $T \coloneqq \im(f) \cap \kappa$. Then $T \subseteq \kappa$ and $\card(T) \leq \card(G) < \kappa$. Since $\kappa$ is regular, this implies $\alpha \coloneqq \sup(T) < \kappa$. Therefore, $f^*(\{ \kappa \}) = f^*((\alpha, \kappa])$ is open, showing that $f$ is also continuous as a function $G \to \kappa \sqcup \{ \kappa \}$.
 
+  - property: only initial projectives
+    proof: 'The singleton space is discrete and hence projective (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
+  - property: only terminal injectives
+    proof: 'The indiscrete space with two points is injective (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty space

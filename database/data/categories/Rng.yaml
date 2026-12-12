@@ -37,6 +37,9 @@ satisfied_properties:
   - property: Malcev
     proof: This follows in the same way as for $\Grp$ (<a href="/category/Grp?proof=Malcev">proof</a>); see also <a href="https://ncatlab.org/nlab/show/Malcev,+protomodular,+homological+and+semi-abelian+categories">Borceux–Bourn</a>, Example 2.2.5.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the zero ring (<a href="/category/Rng?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero rngs with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

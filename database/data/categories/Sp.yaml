@@ -60,6 +60,9 @@ unsatisfied_properties:
   - property: natural numbers object
     proof: By <a href="/content/natural_numbers_objects#lemma_2">Lemma 2 on natural numbers objects</a>, if $(N,z,s)$ is a natural numbers object, then $N \cong T \sqcup N$, where $T$ denotes the terminal species. But there is no combinatorial species $N$ with this property, since evaluating this isomorphism at, say, $\varnothing$, would yield a finite set $N$ with this property.
 
+  - property: only initial projectives
+    proof: 'By the <a href="/category/Sp?proof=projective_objects" data-allow-deduced>classification</a> of projective objects, a species $X$ is projective if every non-identity permutation of a finite set $A$ acts on $X(A)$ without fixed points. This holds for the species $X$ concentrated in degree $0$ with $X(\varnothing) \coloneqq \{\ast\}$, since the only permutation of $\varnothing$ is the identity. But $X$ is not initial.'
+
 universal_constructions:
   initial object:
     description: species $X$ with $X_n = \varnothing$
