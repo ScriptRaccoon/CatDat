@@ -189,8 +189,15 @@ special_morphisms:
     description: >-
       matrices of cardinal numbers $\kappa : A \to B$ such that for every $b \in B$ there is some $a \in A$ such that $\kappa(b,a)$ is finite and non-zero, and $\kappa(b',a) = 0$ for all $b' \neq b$
     proof: This follows from the classification of monomorphisms (<a href="/category/Span(Set)?proof=monomorphism">proof</a>), since the isomorphism $\Span(\Set) \cong \Span(\Set)^{\op}$ transposes the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>).
+  regular monomorphism:
+    description: >-
+      monomorphisms $\kappa : A \to B$ such that for every $a \in A$, the finite entries $\kappa(b,a)$ of the rows of $\kappa$ that vanish outside of $a$ have greatest common divisor $1$, and that satisfy a condition at infinity, see <a href="/content/span-regular-monomorphisms#theorem_13">Theorem 13 on regular monomorphisms of spans</a>
+    proof: See <a href="/content/span-regular-monomorphisms#theorem_13">Theorem 13 on regular monomorphisms of spans</a>.
+  regular epimorphism:
+    description: >-
+      epimorphisms $\kappa : A \to B$ such that for every $b \in B$, the finite entries $\kappa(b,a)$ of the columns of $\kappa$ that vanish outside of $b$ have greatest common divisor $1$, and whose transpose satisfies the condition at infinity of <a href="/content/span-regular-monomorphisms#theorem_13">Theorem 13 on regular monomorphisms of spans</a>
+    proof: This follows from the classification of regular monomorphisms (<a href="/category/Span(Set)?proof=regular_monomorphism">proof</a>), since the isomorphism $\Span(\Set) \cong \Span(\Set)^{\op}$ transposes the matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>).
 
 comments:
   - >-
     The cardinal numbers form a <i>complete semiring</i>, i.e. a complete commutative monoid $R$ with an associative multiplication with a unit that distributes over all sums. For every complete semiring $R$, the sets and the matrices with entries in $R$ form a category in the same way, with composition given by matrix multiplication, and $\Span(\Set)$ is the case $R = \Card$. However, the proofs of properties use specific properties of $\Card$, for example that the multiplication is commutative, that a sum is $0$ only if all summands are $0$, that a product is $0$ only if one of the factors is $0$, that $1$ is not a sum of two non-zero elements, and that $\lambda + \mu = \max(\lambda,\mu)$ if $\lambda$ or $\mu$ is infinite.
-  - Partial results on regular monomorphisms are collected on <a href="/content/span-regular-monomorphisms">this page</a>.
