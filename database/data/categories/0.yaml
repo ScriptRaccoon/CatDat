@@ -36,6 +36,9 @@ satisfied_properties:
   - property: binary CIP
     proof: This is vacuously true.
 
+  - property: only initial projectives
+    proof: 'This is trivial, since $\0$ has no objects.'
+
 unsatisfied_properties:
   - property: inhabited
     proof: This is trivial.

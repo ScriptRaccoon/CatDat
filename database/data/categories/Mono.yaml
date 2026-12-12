@@ -109,6 +109,9 @@ unsatisfied_properties:
       $$\Hom((G, G'), (\{\ast\}, \varnothing)) \to \Hom((G, G'), (\{0,1\}, \varnothing))$$
       is bijective because both sides are empty. Thus, in either case, $(G,G')$ is not an extremal generator.
 
+  - property: only initial projectives
+    proof: 'The object $(\{\ast\},\varnothing)$ is projective (<a href="/category/Mono?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing, \varnothing)$

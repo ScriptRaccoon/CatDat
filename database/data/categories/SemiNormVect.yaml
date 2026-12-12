@@ -227,6 +227,9 @@ satisfied_properties:
 
       <strong>Remark.</strong> The same proof works for semi-normed vector spaces over $\IR$, using $\IQ$ instead of $\IQ(i)$. The thread <a href="https://mathoverflow.net/questions/511025">MO/511025</a> also has other viewpoints.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the zero space (<a href="/category/SemiNormVect?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial semi-normed vector spaces with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

@@ -92,6 +92,9 @@ unsatisfied_properties:
 
       Consider the path quiver $P_n$ with $n$ vertices and $n-1$ edges. It is finite, hence belongs to $\Quiv_{\fc}$, and there is a canonical embedding $P_n \hookrightarrow P_{n+1}$. The colimit of this sequence in $\Quiv$ is the path quiver $P_\infty$ with infinitely many vertices. It is connected but not finite, hence does not belong to $\Quiv_{\fc}$.
 
+  - property: only initial projectives
+    proof: 'By the <a href="/category/Quiv_fc?proof=projective_objects" data-allow-deduced>classification</a> of projective objects, a quiver is projective if it has no loops and every vertex is incident to at most one edge. Hence, the quiver with one vertex and no edges is projective, but it is not initial.'
+
 universal_constructions:
   initial object:
     description: the quiver with no vertices and hence no edges

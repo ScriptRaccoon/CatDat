@@ -82,6 +82,9 @@ satisfied_properties:
   - property: finite-product-stable epimorphisms
     proof: The inclusion functor $\Met_\c \to \Haus$ is faithful and preserves finite products (<a href="/category/Met_c?proof=countable_products">proof</a>) and epimorphisms (<a href="/category/Met_c?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Haus$ has product-stable epimorphisms (<a href="/category/Haus?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), it follows that $\Met_\c$ has finite-product-stable epimorphisms.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty metric space (<a href="/category/Met_c?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The metric spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

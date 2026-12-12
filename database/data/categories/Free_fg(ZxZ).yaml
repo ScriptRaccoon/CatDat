@@ -47,6 +47,9 @@ satisfied_properties:
 
       The quotient of the congruence $R \rightrightarrows M$ in $(\IZ \times \IZ){-}\Mod$ is $M/U$, but this will <i>not</i> be the quotient in the subcategory of free modules. Instead, consider the congruences $R_i \rightrightarrows M_i$ for $i=1,2$ in $\Ab$, whose quotients in $\TorsFreeAb$ and hence also in $\FreeAb_{\fg}$ are the torsion-free reflections $(M_i / U_i) / T(M_i / U_i)$. The rank of this abelian group is $\rank(M_i) - \rank(U_i)$, which therefore does not depend on $i$. Thus, the pair of these quotients belongs to $\Free_{\fg}(\IZ \times \IZ)$.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial module (<a href="/category/Free_fg(ZxZ)?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero modules with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

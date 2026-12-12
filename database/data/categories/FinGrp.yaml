@@ -51,6 +51,9 @@ satisfied_properties:
   - property: regular
     proof: This follows from <a href="/content/subcategories#lemma_5">Lemma 5 on subcategories</a> applied to the inclusion functor $\FinGrp \hookrightarrow \Grp$ into the regular category $\Grp$ and the fact that the regular epimorphisms in $\FinGrp$ are the epimorphisms (<a href="/category/FinGrp?proof=regular_epimorphism" data-allow-deduced>proof</a>), i.e. the surjective homomorphisms (<a href="/category/FinGrp?proof=epimorphism">proof</a>).
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial group (<a href="/category/FinGrp?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of trivial groups is not small, since every set $X$ yields a trivial group with underlying set $\{X\}$.
@@ -60,9 +63,6 @@ unsatisfied_properties:
 
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
-
-  - property: all epimorphisms split
-    proof: The inclusion $\FinAb \hookrightarrow \FinGrp$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinAb$ (<a href="/category/FinAb?proof=epimorphism">proof</a>) and in $\FinGrp$ (<a href="/category/FinGrp?proof=epimorphism">proof</a>). Since $\FinAb$ does not have all epimorphisms split (<a href="/category/FinAb?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $\FinGrp$.
 
   - property: all monomorphisms split
     proof: The inclusion $\FinAb \hookrightarrow \FinGrp$ is fully faithful and preserves monomorphisms, since these are injective in $\FinAb$ (<a href="/category/FinAb?proof=monomorphism">proof</a>) and in $\FinGrp$ (<a href="/category/FinGrp?proof=monomorphism">proof</a>). Since $\FinAb$ does not have all monomorphisms split (<a href="/category/FinAb?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), neither does $\FinGrp$.

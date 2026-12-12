@@ -102,6 +102,9 @@ unsatisfied_properties:
   - property: CSP
     proof: The canonical filtered linear map $\bigoplus_{n \geq 0} (K,0) \to \prod_{n \geq 0} (K,0)$ is not an epimorphism, since its underlying linear map is the canonical map $\bigoplus_{n \geq 0} K \to \prod_{n \geq 0} K$, which is not surjective.
 
+  - property: only initial projectives
+    proof: 'The filtered vector space $(K,F)$ with $F^n(K) = 0$ for all $n \in \IZ$ is projective (<a href="/category/FiltVect?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: the trivial vector space equipped with the unique filtration

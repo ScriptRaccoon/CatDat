@@ -38,6 +38,9 @@ satisfied_properties:
       $$B_i \times C_i \times B_i \times \cdots \times C_i$$
       with any positive product length, starting and ending either with $B_i$ or $C_i$. Moreover, connected limits commute with coproducts in $\Set$, and of course also with products. This shows that $\alpha$ is bijective.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty semigroup (<a href="/category/SemiGrp?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The semigroups with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

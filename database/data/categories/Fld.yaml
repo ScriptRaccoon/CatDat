@@ -70,6 +70,9 @@ unsatisfied_properties:
       $$\IF_p(X) \supseteq \IF_p(X^p) \supseteq \IF_p(X^{p^2}) \supseteq \cdots,$$
       whose intersection is $\IF_p$. Each $\IF_p(X^{p^n}) \hookrightarrow \IF_p(X)$ is purely inseparable, hence an epimorphism, but in the limit we obtain $\IF_p \hookrightarrow \IF_p(X)$, which is not even algebraic.
 
+  - property: only initial projectives
+    proof: 'The field $\IQ$ is projective since it has characteristic $0$ (<a href="/category/Fld?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial, since $\Fld$ has no initial object at all (<a href="/category/Fld?proof=initial_object" data-allow-deduced>proof</a>).'
+
 universal_constructions: {}
 
 special_objects:

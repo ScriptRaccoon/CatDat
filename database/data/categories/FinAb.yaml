@@ -36,6 +36,9 @@ satisfied_properties:
       $$A \to \Hom(\Hom(A,\IQ/\IZ),\IQ/\IZ), \, a \mapsto (\varphi \mapsto \varphi(a))$$
       is an isomorphism when $A = \IZ/n$ is finite cyclic, and the general case follows since every finite abelian group is a finite direct sum of finite cyclic groups.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial group (<a href="/category/FinAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of trivial groups is not small, since every set $X$ yields a trivial group with underlying set $\{X\}$.
@@ -45,9 +48,6 @@ unsatisfied_properties:
 
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
-
-  - property: all epimorphisms split
-    proof: 'The quotient homomorphism $p : \IZ/4 \to \IZ/2$ does not split: if $s : \IZ/2 \to \IZ/4$ is a homomorphism, then $2 \cdot s(1) = s(2) = s(0) = 0$, so $s(1) \in \{0,2\}$, and hence $p(s(1)) = 0 \neq 1$.'
 
   - property: generator
     proof: If $A,B$ are finite abelian groups whose orders are coprime, then we know that $\Hom(A,B)$ is trivial. But a generator would admit a non-trivial homomorphism to any other non-trivial finite abelian group.

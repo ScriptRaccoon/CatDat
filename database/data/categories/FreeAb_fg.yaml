@@ -49,6 +49,9 @@ satisfied_properties:
 
       More generally, if $R$ is a left Noetherian ring, then $\Proj_\fg(R)$ is $\aleph_1$-accessible, as shown in the <a href="/category/Proj_fg(Re)?proof=aleph1-accessible">proof</a> for $\Proj_\fg(\IR[\varepsilon])$.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial group (<a href="/category/FreeAb_fg?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

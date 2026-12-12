@@ -100,6 +100,9 @@ unsatisfied_properties:
   - property: co-Malcev
     proof: We may copy the <a href="/category/Bin?proof=co-Malcev">proof</a> from $\Bin$.
 
+  - property: only initial projectives
+    proof: 'The object $(\{\ast\},\Delta_{\{\ast\}})$ is projective (<a href="/category/Bin_refl?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the reflexive directed graph with no vertices and no directed edges

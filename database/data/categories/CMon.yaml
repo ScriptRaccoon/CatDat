@@ -30,6 +30,9 @@ satisfied_properties:
   - property: biproducts
     proof: This follows from the explicit construction of coproducts and products.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial monoid (<a href="/category/CMon?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial monoids with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

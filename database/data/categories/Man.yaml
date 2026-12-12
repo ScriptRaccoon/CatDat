@@ -70,6 +70,9 @@ satisfied_properties:
       $$(f^*)^{-1}(g)(f(p)) = f^*((f^*)^{-1}(g))(p) = g(p)$$
       for each $g \in C^\infty(M)$. Therefore, we see that for each $\partial \in T_{f(p)}(N)$, $\partial \circ (f^*)^{-1} \in T_p(M)$, and this defines an inverse to $f_* : T_p(M) \to T_{f(p)}(N)$. Thus, by the inverse function theorem, $f$ is a local diffeomorphism. Since $f$ is bijective, $f$ must be a diffeomorphism.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty manifold (<a href="/category/Man?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The manifolds with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

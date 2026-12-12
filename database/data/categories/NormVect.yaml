@@ -83,6 +83,9 @@ satisfied_properties:
 
       Now let $K$ be a normed vector space of countable algebraic dimension. Then $\Hom(K,-) \cong \Hom(I(K),I(-))$ preserves $\aleph_1$-filtered colimits, since $I$ does, and $I(K)$ is $\aleph_1$-presentable in $\SemiNormVect$ by Claim 4 in the proof for $\SemiNormVect$. So $K$ is $\aleph_1$-presentable in $\NormVect$. Every normed vector space is the colimit in $\SemiNormVect$ of its subspaces of countable algebraic dimension, ordered by inclusion, and this diagram is $\aleph_1$-filtered and consists of normed vector spaces, so it is also the colimit in $\NormVect$. Finally, up to isomorphism the normed vector spaces of countable algebraic dimension constitute a set, since the semi-normed ones do (see the proof of Claim 5 in the proof for $\SemiNormVect$).
 
+  - property: only initial projectives
+    proof: 'The only projective object is the zero space (<a href="/category/NormVect?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial normed vector spaces with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

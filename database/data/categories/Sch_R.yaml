@@ -41,6 +41,9 @@ satisfied_properties:
   - property: infinitary extensive
     proof: $\LRS_R$ is infinitary extensive (<a href="/category/LRS_R?proof=infinitary_extensive" data-allow-deduced>proof</a>), and this property is inherited by its full subcategory $\Sch_R$, since it is closed under pullbacks (<a href="/category/Sch_R?proof=pullbacks">proof</a>) and coproducts (<a href="/category/Sch_R?proof=coproducts">proof</a>) in $\LRS_R$.
 
+  - property: only initial projectives
+    proof: 'The projective objects are the initial objects (<a href="/category/Sch_R?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: For $c \in \{0,1\}$, let $E_c$ be the empty space equipped with the sheaf whose value on $\varnothing$ is the zero $R$-algebra with underlying set $\{c\}$. Then $E_0$ and $E_1$ are initial objects, hence isomorphic, but not equal.

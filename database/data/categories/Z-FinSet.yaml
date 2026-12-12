@@ -42,6 +42,9 @@ satisfied_properties:
   - property: subobject classifier
     proof: 'We already know that finite limits exist (<a href="/category/Z-FinSet?proof=finitely_complete" data-allow-deduced>proof</a>). Since the monomorphisms are the injective morphisms (<a href="/category/Z-FinSet?proof=monomorphism">proof</a>), the subobjects of $(X,\sigma)$ are the objects $(U,\sigma|_U)$, where $U \subseteq X$ is a subset such that $\sigma_*(U)=U$, and $\sigma|_U : U \to U$ is the restricted permutation. The subset corresponds to a map of sets $f : X \to \{0,1\}$ with $f^*(\{1\}) = U$, and the condition $\sigma_*(U) = U$ is equivalent to $f$ being a morphism $(X,\sigma) \to (\{0,1\},\id)$. This shows that $(\{0,1\},\id)$ is a subobject classifier in both $\IZ{-}\FinSet$ and $\IZ{-}\Set$.'
 
+  - property: only initial projectives
+    proof: 'The projective objects are the initial objects (<a href="/category/Z-FinSet?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The two terminal objects $(\{0\},\id)$ and $(\{1\},\id)$ are isomorphic, but not equal.
@@ -51,9 +54,6 @@ unsatisfied_properties:
 
   - property: countable
     proof: For every set $X$ this category contains the terminal object $(\{X\},\id)$.
-
-  - property: all epimorphisms split
-    proof: 'Let $\sigma : \{0,1\} \to \{0,1\}$ be the permutation that swaps $0$ and $1$. The unique morphism $(\{0,1\},\sigma) \to (\{\ast\},\id)$ is surjective, hence an epimorphism. It has no section, since $\sigma$ has no fixed point.'
 
   - property: cogenerator
     proof: >-

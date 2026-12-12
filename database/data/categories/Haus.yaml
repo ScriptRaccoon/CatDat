@@ -57,6 +57,9 @@ satisfied_properties:
   - property: effective cocongruences
     proof: As the proof at <a href="https://mathoverflow.net/a/509582">MO/509548</a> shows, in fact any coreflexive corelation on $X$ in $\Haus$ is of the form $X +_S X$ for a closed subset $S$ of $X$. Such a cocongruence is clearly effective.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty space (<a href="/category/Haus?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

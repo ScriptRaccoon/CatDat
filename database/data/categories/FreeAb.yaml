@@ -68,6 +68,9 @@ satisfied_properties:
 
       By Claims 1 and 2, $C$ is a $\IQ$-vector space, so that $C = 0$ by Claim 3. Hence, $f$ is bijective and therefore an isomorphism.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the trivial group (<a href="/category/FreeAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: balanced
     proof: 'The homomorphism $2 : \IZ \to \IZ$ is a counterexample.'

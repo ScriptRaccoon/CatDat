@@ -81,6 +81,9 @@ satisfied_properties:
       $$X \rightrightarrows X \sqcup_U X$$
       for some subset $U \subseteq X$ which is a union of connected components of $X$ (<a href="/category/Euclid_coprod?proof=effective_cocongruences">proof</a>). Since $U \hookrightarrow X$ is the equalizer of $X \rightrightarrows X \sqcup_U X$ in $\Top$, this remains true in $\Euclidsqcup$.
 
+  - property: only initial projectives
+    proof: 'The only projective object is the empty space (<a href="/category/Euclid_coprod?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
