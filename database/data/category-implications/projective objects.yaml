@@ -1,0 +1,78 @@
+# results on projective and injective objects
+
+- id: thin_connected_injective_objects
+  assumptions:
+    - thin
+    - connected
+  conclusions:
+    - only terminal injectives
+  proof: This follows from <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>.
+
+- id: thin_terminal_enough_injectives
+  assumptions:
+    - thin
+    - terminal object
+  conclusions:
+    - enough injectives
+  proof: Terminal objects are injective. Since the category is thin, every morphism is a monomorphism. Hence, for every object $X$, the unique morphism from $X$ to a terminal object is a monomorphism into an injective object.
+
+- id: all_monos_split_enough_injectives
+  assumptions:
+    - all monomorphisms split
+  conclusions:
+    - enough injectives
+  proof: This is trivial, since every object is injective.
+
+- id: topos_enough_injectives
+  assumptions:
+    - elementary topos
+  conclusions:
+    - enough injectives
+  proof: For every object $X$, the power object $[X,\Omega]$ is injective, and there is a monomorphism $X \hookrightarrow [X,\Omega]$; see the proof of <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a>.
+
+- id: grothendieck_abelian_enough_injectives
+  assumptions:
+    - Grothendieck abelian
+    - locally essentially small
+  conclusions:
+    - enough injectives
+  # TODO: once TransSeqAb is assigned "enough injectives" as unsatisfied, add a remark that the
+  # assumption "locally essentially small" is necessary, linking to /category/TransSeqAb?proof=enough_injectives
+  proof: See <a href="https://doi.org/10.2748/tmj/1178244839">Grothendieck</a>, Thm. 1.10.1, or <a href="https://stacks.math.columbia.edu/tag/079H">SP/079H</a>.
+
+- id: algebraic_epi-regular_enough_projectives
+  assumptions:
+    - finitary algebraic
+    - epi-regular
+  conclusions:
+    - enough projectives
+  proof: >-
+    We may assume that the category $\C$ is the category of models of a finitary algebraic theory with a set $S$ of sorts, with forgetful functor $U : \C \to \Set^S$ and free functor $F : \Set^S \to \C$. Every regular epimorphism of $\C$ is surjective in each sort by the proof of <a href="/category-implication/multi-algebraic_classification_regular_epis">this result</a>. Since $\C$ is epi-regular, $U$ preserves epimorphisms. Every object of $\Set^S$ is projective by <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>). Hence, <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a> shows that $F(X)$ is projective for every object $X$ of $\Set^S$. Finally, for every algebra $A$, the homomorphism $F(U(A)) \to A$ extending $\id_{U(A)}$ is surjective in each sort and hence an epimorphism.
+
+- id: enough_injectives_terminal_thin
+  assumptions:
+    - enough injectives
+    - only terminal injectives
+  conclusions:
+    - thin
+  proof: Every object $X$ admits a monomorphism $X \hookrightarrow Q$ into an injective object $Q$, which is terminal by assumption. Any two parallel morphisms $T \rightrightarrows X$ agree after composing with $X \hookrightarrow Q$, and hence agree.
+
+- id: enough_injectives_terminal_object
+  assumptions:
+    - enough injectives
+    - only terminal injectives
+    - inhabited
+  conclusions:
+    - terminal object
+  proof: Since the category is inhabited and has enough injectives, it has an injective object, which is terminal by assumption.
+
+- id: subobject_classifier_injective
+  assumptions:
+    - subobject classifier
+    - only terminal injectives
+  conclusions:
+    - subobject-trivial
+  proof: >-
+    Let $\top : 1 \to \Omega$ be the subobject classifier. We claim that $\Omega$ is injective (see also <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Prop. IV.10.1). Let $m : A \hookrightarrow B$ be a monomorphism and $\chi : A \to \Omega$ a morphism, which classifies a monomorphism $n : S \hookrightarrow A$. Since $m$ is a monomorphism, $n$ is a pullback of $m \circ n$ along $m$. Hence, $\chi_{m \circ n} \circ m$ classifies $n$ as well, so that $\chi_{m \circ n} \circ m = \chi$. This proves the claim.
+
+    By assumption, $\Omega$ is terminal, so that $\top$ is an isomorphism. Since every monomorphism is a pullback of $\top$, it is an isomorphism as well.

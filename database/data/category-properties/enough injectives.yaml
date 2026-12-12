@@ -1,0 +1,13 @@
+id: enough injectives
+relation: has
+description: A category <i>has enough injectives</i> if for every object $X$ there is a monomorphism $X \hookrightarrow Q$ into an <a href="/content/projective-objects">injective</a> object $Q$.
+nlab_link: https://ncatlab.org/nlab/show/enough+injectives
+dual: enough projectives
+invariant_under_equivalences: true
+
+related:
+  - all monomorphisms split
+  - only terminal injectives
+
+tags:
+  - object behavior

@@ -1,0 +1,15 @@
+id: only initial projectives
+relation: has
+description: >-
+  A category <i>has only initial projectives</i> if every <a href="/content/projective-objects">projective</a> object is initial. It is not assumed that the category has an initial object: if it has none, the property says that it has no projective objects. Since initial objects are projective, the projective objects of a category with an initial object and this property are exactly its initial objects.
+nlab_link: null
+dual: only terminal injectives
+invariant_under_equivalences: true
+
+related:
+  - initial object
+  - all epimorphisms split
+  - enough projectives
+
+tags:
+  - object behavior
