@@ -1,0 +1,13 @@
+id: enough projectives
+relation: has
+description: A category <i>has enough projectives</i> if for every object $X$ there is an epimorphism $P \twoheadrightarrow X$ from a <a href="/content/projective-objects">projective</a> object $P$.
+nlab_link: https://ncatlab.org/nlab/show/enough+projectives
+dual: enough injectives
+invariant_under_equivalences: true
+
+related:
+  - all epimorphisms split
+  - only initial projectives
+
+tags:
+  - object behavior

@@ -2293,6 +2293,22 @@
 		{
 			"type": "category",
 			"id": "infinitary pretopos"
+		},
+		{
+			"type": "category",
+			"id": "only terminal injectives"
+		},
+		{
+			"type": "category",
+			"id": "only initial projectives"
+		},
+		{
+			"type": "category",
+			"id": "enough injectives"
+		},
+		{
+			"type": "category",
+			"id": "enough projectives"
 		}
 	]
 }

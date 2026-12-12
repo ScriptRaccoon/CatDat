@@ -10,11 +10,14 @@ invariant_under_equivalences: true
 
 keywords:
   - axiom of choice
+  - every object is projective
 
 related:
   - epi-regular
   - retract-trivial
   - split abelian
+  - only initial projectives
+  - enough projectives
 
 tags:
   - morphism behavior

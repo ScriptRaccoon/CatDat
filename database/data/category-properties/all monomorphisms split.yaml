@@ -8,10 +8,15 @@ nlab_link: https://ncatlab.org/nlab/show/split+monomorphism
 dual: all epimorphisms split
 invariant_under_equivalences: true
 
+keywords:
+  - every object is injective
+
 related:
   - mono-regular
   - retract-trivial
   - split abelian
+  - only terminal injectives
+  - enough injectives
 
 tags:
   - morphism behavior

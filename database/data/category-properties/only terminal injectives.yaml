@@ -1,0 +1,15 @@
+id: only terminal injectives
+relation: has
+description: >-
+  A category <i>has only terminal injectives</i> if every <a href="/content/projective-objects">injective</a> object is terminal. It is not assumed that the category has a terminal object: if it has none, the property says that it has no injective objects. Since terminal objects are injective, the injective objects of a category with a terminal object and this property are exactly its terminal objects.
+nlab_link: null
+dual: only initial projectives
+invariant_under_equivalences: true
+
+related:
+  - terminal object
+  - all monomorphisms split
+  - enough injectives
+
+tags:
+  - object behavior
