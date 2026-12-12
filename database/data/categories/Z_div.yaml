@@ -1,5 +1,5 @@
 id: Z_div
-name: preordered set of integers w.r.t. divisibility
+name: preordered set of integers under divisibility
 notation: $(\IZ,\mid)$
 objects: integers
 morphisms: 'a unique morphism $(a,b) : a \to b$ if $a$ divides $b$'
@@ -13,6 +13,7 @@ tags:
 
 related:
   - N
+  - N_oo
 
 satisfied_properties:
   - property: small
@@ -25,24 +26,38 @@ satisfied_properties:
     proof: By definition, there is at most one morphism between any two objects.
     check_redundancy: false
 
-  - property: distributive
-    proof: 'We need to prove $\lcm_i \gcd(a, b_i) \cong \gcd(a, \lcm_i b_i)$ for finite families. If $x$ denotes the LHS and $y$ denotes the RHS, the relation $x \mid y$ is formal. If $v_p(-) : \IZ \to \IN_{\infty}$ denotes the multiplicity of a prime $p$, then $v_p(x)$ equals $\max_i \min(v_p(a),v_p(b_i))$, and $v_p(y)$ equals $\min(v_p(a), \max_i v_p(b_i))$. Since our family is finite, there is some $i_0$ with $\max_i v_p(b_i) = v_p(b_{i_0})$. Then $v_p(x) \geq \min(v_p(a),v_p(b_{i_0})) = v_p(y)$. This proves $y \mid x$.'
+  - property: generalized direct
+    proof: >-
+      Let $\cdots \to a_2 \to a_1 \to a_0$ be a sequence of morphisms, i.e. $a_{n+1} \mid a_n$ for all $n \in \IN$. We show that one of them is an isomorphism. If $a_1 = 0$, then $a_0 = 0$ as well, so that $a_1 \to a_0$ is an isomorphism. Otherwise, all $a_n$ with $n \geq 1$ are non-zero, and hence $|a_{n+1}| \leq |a_n|$ for all $n \geq 1$. A sequence of positive integers cannot be strictly decreasing (cf. the <a href="/category/N?proof=direct">proof</a> that $(\IN,\leq)$ is direct), so there is some $n \geq 1$ with $|a_{n+1}| = |a_n|$. Then $a_{n+1} = \pm a_n$, so that $a_{n+1} \to a_n$ is an isomorphism.
 
-  - property: locally ℵ₁-presentable
-    proof: Every $\aleph_1$-directed diagram is eventually constant.
+  - property: coproducts
+    proof: >-
+      Let $(a_i)_{i \in I}$ be a family of integers. Since the category is thin, a coproduct is a common multiple $c$ of the $a_i$ such that every common multiple of the $a_i$ is a multiple of $c$. The common multiples of the $a_i$ form the ideal $\bigcap_{i \in I} \langle a_i \rangle$ of $\IZ$. Since $\IZ$ is a principal ideal domain, there is an integer $c$ with $\bigcap_{i \in I} \langle a_i \rangle = \langle c \rangle$, and this $c$ is a coproduct. Up to sign, $c$ is the least common multiple $\lcm_{i \in I} a_i$ of the $a_i$.
+    check_redundancy: false
+
+  - property: products
+    proof: >-
+      Let $(a_i)_{i \in I}$ be a family of integers. Since the category is thin, a product is a common divisor $d$ of the $a_i$ such that every common divisor of the $a_i$ divides $d$. An integer $t$ is a common divisor of the $a_i$ if and only if $\langle a_i \rangle \subseteq \langle t \rangle$ for all $i \in I$, i.e. $\sum_{i \in I} \langle a_i \rangle \subseteq \langle t \rangle$. Since $\IZ$ is a principal ideal domain, there is an integer $d$ with $\sum_{i \in I} \langle a_i \rangle = \langle d \rangle$. Hence, the common divisors of the $a_i$ are exactly the divisors of $d$, so $d$ is a product. Up to sign, $d$ is the greatest common divisor $\gcd_{i \in I} a_i$ of the $a_i$.
+    check_redundancy: false
+
+  - property: distributive
+    proof: >-
+      Finite coproducts are least common multiples (<a href="/category/Z_div?proof=coproducts">proof</a>), and finite products are greatest common divisors (<a href="/category/Z_div?proof=products">proof</a>). For a prime $p$, let $v_p : \IZ \to \IN \cup \{\infty\}$ denote the $p$-adic valuation, where $v_p(0) = \infty$. Let $P$ be the set of primes. The $p$-adic valuations define a fully faithful functor
+      $$\textstyle V : (\IZ,\mid) \to \prod_{p \in P} (\IN \cup \{\infty\},\leq), \quad a \mapsto (v_p(a))_{p \in P},$$
+      since $a \mid b$ holds if and only if $v_p(a) \leq v_p(b)$ for every prime $p$. It preserves finite products and finite coproducts, since $v_p$ turns greatest common divisors of finitely many integers into minima and least common multiples into maxima. Finite products and finite coproducts in a product of categories are computed component-wise. Since $(\IN \cup \{\infty\},\leq)$ is distributive (<a href="/category/N_oo?proof=distributive" data-allow-deduced>proof</a>), it follows that $\prod_{p \in P} (\IN \cup \{\infty\},\leq)$ is distributive as well. Since $V$ is fully faithful, it reflects isomorphisms, and hence $(\IZ,\mid)$ is distributive.
+
+      <strong>Remark.</strong> Since the category is thin, it is also codistributive, and it is deduced automatically that it is even infinitary codistributive (<a href="/category/Z_div?proof=infinitary_codistributive" data-allow-deduced>proof</a>). However, it is not countably distributive (<a href="/category/Z_div?proof=countably_distributive">proof</a>). In fact, the argument above does not apply to countable families, since $v_p$ does not preserve countable coproducts: for example, $\lcm_{n \in \IN} 3^n = 0$ and hence $v_2(\lcm_{n \in \IN} 3^n) = \infty$, but $\sup_{n \in \IN} v_2(3^n) = 0$.
 
 unsatisfied_properties:
   - property: skeletal
     proof: The integers $+1$ and $-1$ are isomorphic, but not equal.
 
-  - property: self-dual
-    proof: The only integer with infinitely many divisors (up to isomorphism) is $0$. But many integers have infinitely many multiples (up to isomorphism).
-
   - property: countably distributive
-    proof: We have $2 \times \coprod_n 3^n = \gcd(2,\lcm_n(3^n)) = \gcd(2,0) = 2$, but $\coprod_n (2 \times 3^n) = \lcm_n \gcd(2,3^n) = \lcm_n 1 = 1$.
-
-  - property: countably codistributive
-    proof: If $p$ runs through all odd primes, we have $2 \sqcup \prod_p p = \lcm(2,\gcd_p p) = \lcm(2,0) = 0$, but $\prod_p (2 \sqcup p) = \gcd_p (\lcm(2,p)) = \gcd_p (2 \cdot p) = 2$.
+    proof: >-
+      Coproducts are least common multiples (<a href="/category/Z_div?proof=coproducts">proof</a>), and binary products are greatest common divisors (<a href="/category/Z_div?proof=products">proof</a>). We have
+      $$\textstyle 2 \times \coprod_n 3^n = \gcd(2,\lcm_n(3^n)) = \gcd(2,0) = 2,$$
+      but
+      $$\textstyle \coprod_n (2 \times 3^n) = \lcm_n \gcd(2,3^n) = \lcm_n 1 = 1.$$
 
   - property: extremal generator
     proof: The category is equivalent to $(\IN,\mid)$, which has infinitely many non-minimal elements. Therefore, by <a href="/content/thin_extremal_generator#corollary">this corollary</a>, an extremal generator cannot exist.
@@ -56,11 +71,11 @@ universal_constructions:
   terminal object:
     description: $0$
   coproducts:
-    description: the least common multiple, can be $0$ for infinite families
+    description: the least common multiple
   products:
-    description: greatest common divisor
+    description: the greatest common divisor
 
 special_morphisms:
   isomorphism:
     description: 'the identities $(a,a) : a \to a$ and the isomorphisms $(a,-a) : a \to -a$ for $a \in \IZ$'
-    proof: This is trivial.
+    proof: 'Since the category is thin, a morphism $(a,b) : a \to b$ is an isomorphism if and only if $b \mid a$ as well, i.e. $b = \pm a$.'
