@@ -1,0 +1,139 @@
+id: Eff
+name: effective topos
+notation: $\Eff$
+objects: A set $X$ along with a subset $E_X \subseteq \IN \times X \times X$ giving an effective partial equivalence relation (see <a href="https://ncatlab.org/nlab/show/effective+topos">here</a> for precise definition)
+morphisms: A morphism $(X, E_X) \to (Y, E_Y)$ is a subset $f \subseteq \IN \times X \times Y$ giving an effective functional relation, modulo a certain equivalence relation (see <a href="https://ncatlab.org/nlab/show/effective+topos">here</a> for precise definitions)
+description: >-
+  The effective topos gives a "realizability" model of first-order intuitionistic logic roughly matching the principles of <a href="https://ncatlab.org/nlab/show/BHK+interpretation">the BHK interpretation of intuitionistic logic and constructive mathematics</a> &mdash; for example, that a proof of existence requires a computable function on the inputs whose output is a witness of the property, and similarly that a proof of a disjunction requires a computation (based on inputs from the context) of which branch of the disjunction holds. For instance, in this model, every total function $\IN \to \IN$ is (internally) recursive. Similarly, in the resulting model of constructive analysis, it turns out that every total function $\IR \to \IR$ on the constructive reals is continuous; and the Intermediate Value Theorem fails.
+
+  The effective topos can also be described as the <a href="https://ncatlab.org/nlab/show/regular+and+exact+completion#the_exreg_completion">ex/reg completion</a> of <a href="/category/omega-Set">$\omegaSet$</a>.
+
+  By a result <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>, the global sections functor $\Gamma \coloneqq \Hom(1, {-}) : \Eff \to \Set$ is isomorphic to the functor sending $(X, E_X)$ to the quotient of $X$ by the partial equivalence relation $(p_{2,3})_*(E_X)$ on $X$. This has a right adjoint $\nabla : \Set \to \Eff$ which sends a set $X$ to $(X, \mathbb{N} \times \Delta_X)$ where $\Delta_X \subseteq X \times X$ is the diagonal. (Given a function $f : \Gamma X \to Y$, the corresponding morphism $X \to \nabla Y$ is induced by the effective functional relation $\{ (n, x, f([x])) \mid n \Vdash x \equiv x \}$.) This right adjoint is in fact fully faithful, making $\Set$ into a reflective subcategory of $\Eff$.
+
+  In fact, these functors factor canonically through $\omegaSet$. Namely, given an object $(X, E_X)$ of $\Eff$, we can equip $\Gamma(X, E_X)$ with the realization relation that $n$ realizes an equivalence class $S$ if and only if there exists $x\in S$ such that $(n, x, x) \in E_X$. For its right adjoint, we can define $\nabla_{\omegaSet}^{\Eff} : \omegaSet \to \Eff$ to send $(X, R_X)$ to $X$ equipped with the effective PER $\{ (n, x, x) \mid (n, x) \in R_X \}$. Again, $\nabla_{\omegaSet}^{\Eff}$ is fully faithful, making $\omegaSet$ also into a reflective subcategory of $\Eff$.
+
+nlab_link: https://ncatlab.org/nlab/show/effective+topos
+
+tags:
+  - logic
+
+related:
+  - Set
+  - omega-Set
+
+satisfied_properties:
+  - property: locally small
+    proof: This is trivial.
+
+  - property: elementary topos
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+
+  - property: parametrized natural numbers object
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+
+  - property: semi-strongly connected
+    proof: Suppose we have two objects $(X, E_X)$ and $(Y, E_Y)$. If $E_Y$ is non-empty, then we can find $n_0\in \IN, y_0\in Y$ such that $n_0 \Vdash y_0 \equiv y_0$. Then $\{ (\langle n, m \rangle, x, y) \mid (n \Vdash x \equiv x) \land (m \Vdash y \equiv y_0) \}$ gives an effective functional relation which induces a morphism $(X, E_X) \to (Y, E_Y)$. (This represents a constant morphism with value $y_0$.) Otherwise, if $E_Y$ is empty, then $\varnothing$ induces a morphism $(Y, E_Y) \to (X, E_X)$.
+
+  - property: generating collection
+    proof: >-
+      We claim that the collection of all $(X, E_X)$ with $X \subseteq \IN$ forms a generating collection. To see this, suppose we have two effective functional relations $f, g$ between $(X, E_X)$ and $(Y, E_Y)$ such that $[f] \ne [g]$. Then there is no witness $e_{f,g}$ for the equivalence of $f$ and $g$. That means that for each unary partial recursive function $e : \IN \dashrightarrow \IN$, we can find $n_e \in \IN$ and $x_e \in X$, $y_e \in Y$ such that $n_e \Vdash x_e \xmapsto{f} y_e$ but either $e(n_e)$ is not defined or $e(n_e) \not\Vdash x_e \xmapsto{g} y_e$. In either case, make one such choice for each $e$, and let $X' \coloneqq \{ x_e \mid e : \IN \dashrightarrow \IN\mathrm{~partial~recursive} \}$, and $E_{X'} \coloneqq E_X \cap (\IN \times X' \times X')$. We can then check that $E_{X'}$ is an effective PER; and $i \coloneqq E_X \cap (\IN \times X' \times X)$ is an effective functional relation inducing a morphism $[i] : (X', E_{X'}) \to (X, E_X)$.
+
+      We now claim $[f] \circ [i] \ne [g] \circ [i]$. Suppose to the contrary that $f\circ i$ and $g\circ i$ were equivalent, with witness $e_{f\circ i, g\circ i}$. Then whenever $x' \in X'$, and $n \Vdash x' \xmapsto{f} y$, we have:
+
+      $$
+      \begin{align*}
+      & n_1 \Vdash x' \equiv x' & n_1 & \coloneqq d_f(n) \\
+      \implies & n_2 \Vdash x' \xmapsto{i} x' & n_2 & \coloneqq n_1 \\
+      \implies & n_3 \Vdash x' \xmapsto{f\circ i} y & n_3 & \coloneqq \langle n_2, n \rangle \\
+      \implies & n_4 \Vdash x' \xmapsto{g\circ i} y & n_4 & \coloneqq e_{f\circ i, g\circ i}(n_3) \\
+      \implies \exists x_2\in X, ~ & n_5 \Vdash x' \xmapsto{i} x_2, & n_5 & \coloneqq p_1(n_4) \\
+      & n_6 \Vdash x_2 \xmapsto{g} y & n_6 & \coloneqq p_2(n_4) \\
+      \implies & n_7 \Vdash x' \equiv x_2 & n_7 & \coloneqq n_5 \\
+      \implies & n_8 \Vdash x' \xmapsto{g} y & n_8 & \coloneqq r_g(n_6, s_X(n_7), c_f(n)).
+      \end{align*}
+      $$
+
+      Therefore, if we let $e$ be the partial recursive function representing the transformation from $n$ to $n_8$ in the right column, then $n_e \Vdash x_e \xmapsto{f} y_e$; $e(n_e)$ is defined; and $e(n_e) \Vdash x_e \xmapsto{g} y_e$. This contradicts the choice of $x_e$ and $y_e$.
+
+      On the other hand, $(X', E_{X'})$ is isomorphic to an object with $X' \subseteq \IN$ (in fact, structurally isomorphic, not just isomorphic in $\Eff$).
+
+      (Also, note that if $(X, E_X)$ is an object with $X \subseteq \IN$, then $(\IN, E_X)$ is also an object which is isomorphic to $(X, E_X)$; therefore, in the generating collection, we can in fact require that $X = \IN$.)
+
+unsatisfied_properties:
+  - property: skeletal
+    proof: >-
+      Consider $\nabla X = (X, \IN \times \Delta_X)$ and $\nabla Y = (Y, \IN \times \Delta_Y)$ for bijective but unequal sets $X, Y$.
+
+      In fact, for any two unequal sets $X, Y$, we can show $(X, \varnothing)$ and $(Y, \varnothing)$ are both initial objects and therefore isomorphic. Similarly, for any two unequal non-empty sets $X, Y$, we can show $(X, \IN \times X \times X)$ and $(Y, \IN \times Y \times Y)$ are both terminal objects and therefore isomorphic.
+
+  - property: countable copowers
+    proof: If there were an $\aleph_0$-indexed copower of the terminal object, it would be isomorphic to the natural numbers object $N$ by <a href="/category-implication/nno_criterion">this result</a>, and any function $\IN \to \IN$ would induce a morphism $N \to N$. However, every morphism $N \to N$ in fact induces a total recursive function $\IN \to \IN$ on the global sections (in fact, the function on global sections agrees with the witness $t$ of totality for a representative of the equivalence class). We therefore get a contradiction from the fact that not every function $\IN \to \IN$ is recursive.
+
+  - property: essentially small
+    proof: 'There is a fully faithful functor $\Set \to \Eff$ which sends $X$ to $(X, \IN \times \Delta_X)$, and which sends $f : X \to Y$ to the equivalence class of $\IN \times \Gamma_f$ where $\Gamma_f$ is the graph of $f$. Therefore, this functor induces an injection on the isomorphism classes, so if $\Eff$ were essentially small, $\Set$ would also be essentially small, which we know is not the case.'
+
+  - property: locally finite
+    proof: For example, $\Hom(1, N)$ is countably infinite where $N$ is the natural numbers object.
+
+  - property: ℵ₁-filtered colimits
+    proof: Suppose to the contrary that $\Eff$ had ℵ₁-filtered colimits. Then since <a href="/category/omega-Set">$\omegaSet$</a> is a reflective subcategory of $\Eff$, we would have that $\omegaSet$ also has ℵ₁-filtered colimits, contradicting the proof <a href="/category/omega-Set?proof=aleph1-filtered_colimits">here</a>.
+
+  - property: generator
+    proof: >-
+      Suppose to the contrary that $\Eff$ had a generator $(G, E_G)$. Now define $G'$ to be the natural domain of the PER $(p_{2,3})_*(E_G)$, i.e.
+
+      $$G' \coloneqq \{ x \in G \mid \exists n \in \IN, \, (n, x, x) \in E_G \}.$$
+
+      We can equip this set with a realization relation
+
+      $$R_{G'} \coloneqq \{ (n, x) \mid (n, x, x) \in E_G \} \subseteq \IN \times G'.$$
+
+      It is trivial to check that $(G', R_{G'})$ is an $\omega$-set. We can also define an effective functional relation $f$ between $\nabla (G', R_{G'})$ and $(G, E_G)$ such that for $x' \in G'$ and $x \in G$, $n \Vdash x' \xmapsto{f} x$ if and only if $n \Vdash x' \equiv x$. (The details of verifying this is a valid effective functional relation are similar to the proof that the identity morphisms in $\Eff$ are valid.) It is also easy to see that the morphism $[f]$ is an epimorphism, using the criterion below with $s$ being the identity function on $\IN$.
+
+      It follows that $\nabla (G', R_{G'})$ is also a generator. Since $\Eff$ is an elementary topos and therefore balanced, then $\nabla (G', R_{G'})$ is in fact an extremal generator (see the discussion in <a href="/category-implication/generator_balanced_consequence">this proof</a>). Since $\nabla : \omegaSet \to \Eff$ is fully faithful, this would imply that $(G', R_{G'})$ is an extremal generator of $\omegaSet$. However, this is a contradiction since we know that $\omegaSet$ does not have an extremal generator (<a href="/category/omega-Set?proof=extremal_generator">proof</a>).
+
+      <b>Remark:</b> The construction of $(G', R_{G'})$ above is <i>not</i> functorial in $(G, E_G)$.
+
+  # TODO: Refactor into "boolean" category property, implication "effective topos + all epimorphisms split -> boolean", and then show that the effective topos is not boolean using this argument
+  - property: all epimorphisms split
+    proof: >-
+      Suppose to the contrary that $\Eff$ had all epimorphisms split. Then all subobjects in $\Eff$ would be complemented by the corollary <a href="/content/complemented-subobjects-extensive">here</a> and the fact that $\Eff$ is epi-regular.
+
+      In particular, for a complementary pair of subobjects $X$ and $Y$ of the natural numbers object $N$, the isomorphism $N \simeq X + Y$ induces a morphism $f : N \to 1 + 1$ with a pullback square
+
+      $$
+      \begin{CD}
+      X @>>> N \\
+      @VVV @VV f V \\
+      1 @>> i_1 > 1+1.
+      \end{CD}
+      $$
+
+      Now, the image of $f$ under the factored global sections functor $\Eff \to \omegaSet$ is a morphism $N \to 1+1$, for which there exists a compatible realizer tracker $\varphi : \IN \dashrightarrow \IN$. This function $\varphi$ must be a total recursive function. Furthermore, $1+1 \simeq (\{ 0, 1 \}, \{ (2n, 0) \mid n \in \IN \} \cup \{ (2n+1, 1) \mid n \in \IN \}$. Therefore, the image of the function $\Hom(1, f) : \Hom(1, X) \to \IN$ is the set of $n$ such that $\varphi(n)$ is even, which must be a recursive subset of $\IN$.
+
+      On the other hand, for any subset $S \subseteq \IN$, we can define an object
+      $$K_S \coloneqq (S, \{ (n, n, n) \mid n \in S \})$$
+      of $\Eff$, along with an effective PER
+      $$f_S \coloneqq \{ (n, n, n) \mid n \in S \}$$
+      between $K_S$ and $N$. It is easy to see that $[f]$ is a monomorphism using the criterion below, and that the image of $[f]$ under the global sections functor $\Eff \to \Set$ is the inclusion map $S \hookrightarrow \IN$. Therefore, if $S$ is any non-recursive subset of $\IN$, then $K_S$ is a subobject of $N$ which is not complemented, giving a contradiction.
+
+universal_constructions:
+  initial object:
+    description: $(\varnothing, \varnothing)$
+  terminal object:
+    description: $(\{ * \}, \{ (n, *, *) \mid n \in \IN \})$
+  coproducts:
+    description: The binary coproduct of $(X, E_X)$ and $(Y, E_Y)$ is $X \sqcup Y$ with the PER given by $\{ (2n, x_1, x_2) \in \IN \times X \times X \mid (n, x_1, x_2) \in E_X \} \cup \{ (2n+1, y_1, y_2) \in \IN \times Y \times Y \mid (n, y_1, y_2) \in E_Y \}$.
+  products:
+    description: The binary product of $(X, E_X)$ and $(Y, E_Y)$ is $X \times Y$ with the PER given by $\{ (\langle n, m \rangle, (x_1, y_1), (x_2, y_2)) \mid (n, x_1, x_2) \in E_X \land (m, y_1, y_2) \in E_Y \}$.
+
+special_morphisms:
+  isomorphism:
+    description: For an effective functional relation $f \subseteq \IN \times X \times Y$, the equivalence class of $f$ is an isomorphism if and only if the inverse relation $f^{\dagger} \subseteq \IN \times Y \times X$ is also an effective functional relation; or equivalently, if $[f]$ is both a monomorphism and an epimorphism (see below).
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+  monomorphism:
+    description: 'For an effective functional relation $f \subseteq \IN \times X \times Y$, the equivalence class of $f$ is a monomorphism if and only if there is a partial recursive function $i : \IN^2 \dashrightarrow \IN$ such that whenever $n \Vdash x_1 \xmapsto{f} y$ and $m \Vdash x_2 \xmapsto{f} y$, then $i(n, m)$ is defined and $i(n, m) \Vdash x_1 \equiv x_2$.'
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+  epimorphism:
+    description: 'For an effective functional relation $f \subseteq \IN \times X \times Y$, the equivalence class of $f$ is an epimorphism if and only if there is a partial recursive function $s : \IN \dashrightarrow \IN$ such that whenever $n \Vdash y \equiv y$, then $s(n)$ is defined and there exists $x \in X$ such that $s(n) \Vdash x \xmapsto{f} y$.'
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
