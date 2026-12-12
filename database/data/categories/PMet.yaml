@@ -213,6 +213,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The singleton pseudo-metric space is projective (<a href="/category/PMet?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The set $\{0,1\}$ with the zero pseudo-metric is injective (<a href="/category/PMet?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: empty set with its unique pseudo-metric

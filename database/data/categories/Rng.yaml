@@ -40,6 +40,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the zero ring (<a href="/category/Rng?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the zero ring (<a href="/category/Rng?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero rngs with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
@@ -93,7 +96,7 @@ special_objects:
     proof: >-
       The zero rng is initial and hence projective. Conversely, let $P$ be a projective rng. The forgetful functor $\Ring \to \Rng$ preserves epimorphisms (<a href="/category/Rng?proof=product-stable_epimorphisms">proof</a>). By <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, its left adjoint preserves projective objects, so that $P^+$ is projective in $\Ring$. By the <a href="/category/Ring?proof=projective_objects" data-allow-deduced>classification</a> of projective objects in $\Ring$, $P^+$ is initial. Hence, the unique homomorphism $\IZ \to P^+$, $n \mapsto (n,0)$ is an isomorphism, so that $P$ is the zero rng.
   injective objects:
-    description: zero object
+    description: zero ring
     proof: >-
       The zero rng is terminal and hence injective. Conversely, let $Q$ be an injective rng. We first show that $Q$ has a unit. The injective homomorphism $Q \to Q^+$, $a \mapsto (0,a)$ is a monomorphism. Since $Q$ is injective, there is a homomorphism $r : Q^+ \to Q$ with $r(0,a) = a$ for all $a \in Q$. Let $e \coloneqq r(1,0)$. For every $a \in Q$, we have $(1,0) \cdot (0,a) = (0,a) = (0,a) \cdot (1,0)$, hence $e a = a = a e$. Thus, $e$ is a unit of $Q$.
 

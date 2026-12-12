@@ -163,6 +163,10 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The projective objects are the coproducts of representable presheaves (<a href="/category/cocompletion-discrete-pair-join?proof=projective_objects" data-allow-deduced>proof</a>). In particular, $\Hom(-,A)$ is projective. It is not initial, since $\Hom(A,A)$ is non-empty.'
 
+  - property: only terminal injectives
+    proof: >-
+      Let $Q$ be the presheaf with $Q(X) \coloneqq \{\ast\}$ for every set $X$, $Q(A) \coloneqq \{0,1\}$, $Q(B) \coloneqq \{0,1\} \times \{0,1\}$, $f^*(a,b) \coloneqq a$, and $g^*(a,b) \coloneqq b$. Then $Q(X)$ is a singleton for every set $X$, $Q(A)$ is non-empty, and $(f^*,g^*) : Q(B) \to Q(A) \times Q(A)$ is the identity, in particular surjective. Hence, $Q$ is injective (<a href="/category/cocompletion-discrete-pair-join?proof=injective_objects" data-allow-deduced>proof</a>). It is not terminal, since the terminal object is the constant presheaf with value $\{\ast\}$, and $Q(A)$ has two elements.
+
 universal_constructions:
   initial object:
     description: constant presheaf with value $\varnothing$

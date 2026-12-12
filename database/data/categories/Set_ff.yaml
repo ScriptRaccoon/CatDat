@@ -65,6 +65,9 @@ satisfied_properties:
   - property: ℵ₁-cofiltered limits
     proof: 'We derive this from the fact that $\FinSet$ is closed under $\aleph_1$-cofiltered limits in $\Set$ (<a href="/category/FinSet?proof=aleph1-cofiltered_limits">proof</a>). Let $D : \I \to \Set_\ff$ be an $\aleph_1$-cofiltered diagram. Let $(p_i : L \to D(i))_{i \in \I}$ be the limit cone in $\Set$. Each $p_i$ is finite-to-one, because the fiber over $d \in D(i)$ is the limit of the $\aleph_1$-cofiltered diagram $\tilde{D} : \I/i \to \FinSet$ which maps $j \to i$ to $D(j \to i)^*(\{d\})$. To verify the universal property, let $(f_i : T \to D(i))_{i \in \I}$ be a cone in $\Set_\ff$. There is a unique map $f : T \to L$ such that $p_i f = f_i$ for every $i \in \I$, and it remains to prove that $f$ is finite-to-one. Choose any $i \in \I$. Then for every $x \in L$ we have $f^*(\{x\}) \subseteq f_i^*(\{p_i(x)\})$, and the latter set is finite.'
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/Set_ff?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The category contains $\IB$ as a subcategory, which is not skeletal (<a href="/category/B?proof=skeletal" data-allow-deduced>proof</a>).

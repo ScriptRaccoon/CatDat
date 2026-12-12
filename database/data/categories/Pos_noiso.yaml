@@ -55,6 +55,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the empty poset (<a href="/category/Pos_noiso?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/Pos_noiso?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The posets $\{0 < 1\}$ and $\{2 < 3\}$ are isomorphic but not equal.

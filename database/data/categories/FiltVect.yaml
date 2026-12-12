@@ -105,6 +105,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The filtered vector space $(K,F)$ with $F^n(K) = 0$ for all $n \in \IZ$ is projective (<a href="/category/FiltVect?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The filtered vector space $(K,F)$ with $F^n(K) = K$ for all $n \in \IZ$ is injective (<a href="/category/FiltVect?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: the trivial vector space equipped with the unique filtration

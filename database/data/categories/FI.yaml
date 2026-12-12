@@ -50,6 +50,9 @@ satisfied_properties:
   - property: generalized direct
     proof: 'If $A \to B$ is a non-bijective injective map of finite sets, then $\card(A) < \card(B)$. Hence, an infinite sequence of non-isomorphisms $\cdots \to A_2 \to A_1 \to A_0$ would yield an infinite strictly decreasing sequence $\cdots < \card(A_2) < \card(A_1) < \card(A_0)$ of natural numbers, which is impossible.'
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/FI?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singletons is not small, since every set $X$ yields the singleton $\{X\}$.

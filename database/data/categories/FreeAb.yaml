@@ -71,6 +71,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the trivial group (<a href="/category/FreeAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the trivial group (<a href="/category/FreeAb?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: balanced
     proof: 'The homomorphism $2 : \IZ \to \IZ$ is a counterexample.'

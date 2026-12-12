@@ -85,6 +85,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the empty metric space (<a href="/category/Met_c?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the singleton metric space (<a href="/category/Met_c?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The metric spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

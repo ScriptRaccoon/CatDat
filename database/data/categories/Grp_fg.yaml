@@ -56,6 +56,9 @@ satisfied_properties:
     proof: >-
       Let $f : A \to B$ be a homomorphism of finitely generated groups and $C \coloneqq f(A)$. We already know that finite coproducts (<a href="/category/Grp_fg?proof=finite_coproducts">proof</a>) and coequalizers (<a href="/category/Grp_fg?proof=coequalizers">proof</a>) in $\Grp_\fg$ are computed as in $\Grp$. Hence, the cokernel pair $i_1,i_2 : B \rightrightarrows B \sqcup_A B$ of $f$ is computed as in $\Grp$. Since $A \to C$ is surjective, two homomorphisms $B \rightrightarrows T$ agree after composing with $f$ if and only if they agree on $C$. Therefore, $i_1,i_2$ is also the cokernel pair of the inclusion $C \hookrightarrow B$ in $\Grp$. Since $\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>), $C \hookrightarrow B$ is a regular monomorphism in $\Grp$, so it is the equalizer of its cokernel pair $i_1,i_2$ in $\Grp$ by <a href="/content/regular-epis-kernel-pairs">this lemma</a>. Since $C$ is finitely generated as a quotient of $A$, and $\Grp_\fg \hookrightarrow \Grp$ is fully faithful, $C \hookrightarrow B$ is also the equalizer of $i_1,i_2$ in $\Grp_\fg$.
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the trivial group (<a href="/category/Grp_fg?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

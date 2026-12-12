@@ -104,6 +104,9 @@ unsatisfied_properties:
 
       <strong>Remark.</strong> More generally, a long sequence $A$ is projective if and only if its transition homomorphisms are injective and $A_\beta / \sum_{\alpha < \beta} \im(A_{\alpha,\beta})$ is free abelian for every ordinal $\beta$ (<a href="/category/TransSeqAb?proof=projective_objects">proof</a>).
 
+  - property: only terminal injectives
+    proof: 'Let $A$ be the constant sequence with $A_\alpha \coloneqq \IQ$ and identities as transition homomorphisms. Its transition homomorphisms are surjective with trivial and hence divisible kernels, and $A_0 = \IQ$ is divisible. Hence, $A$ is injective (<a href="/category/TransSeqAb?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: sequence of trivial groups

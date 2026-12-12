@@ -54,6 +54,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the trivial group (<a href="/category/FinGrp?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the trivial group (<a href="/category/FinGrp?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of trivial groups is not small, since every set $X$ yields a trivial group with underlying set $\{X\}$.
@@ -63,9 +66,6 @@ unsatisfied_properties:
 
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
-
-  - property: all monomorphisms split
-    proof: The inclusion $\FinAb \hookrightarrow \FinGrp$ is fully faithful and preserves monomorphisms, since these are injective in $\FinAb$ (<a href="/category/FinAb?proof=monomorphism">proof</a>) and in $\FinGrp$ (<a href="/category/FinGrp?proof=monomorphism">proof</a>). Since $\FinAb$ does not have all monomorphisms split (<a href="/category/FinAb?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), neither does $\FinGrp$.
 
   - property: normal
     proof: Every non-normal subgroup of a finite group (such as $C_2 \hookrightarrow S_3$) provides a counterexample.

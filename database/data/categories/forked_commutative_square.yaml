@@ -57,6 +57,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the object $A$ (<a href="/category/forked_commutative_square?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/forked_commutative_square?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: semi-strongly connected
     proof: There is no morphism $B \to C$ and no morphism $C \to B$.

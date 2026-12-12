@@ -74,6 +74,9 @@ satisfied_properties:
     proof: >-
       Let $j_1, j_2 : X \rightrightarrows C$ be a cocongruence in $\Bin_{\irr}$. Then $(j_1;j_2) : X \sqcup X \to C$ is an epimorphism, i.e. surjective on underlying sets, and hence an epimorphism in $\Bin$. The pushout $C \sqcup_{j_2,X,j_1} C$ in $\Bin$ has no loops since, using the common retraction $C \to X$ of $j_1,j_2$ (the coreflexivity morphism), it admits a morphism to $X$. Therefore, we obtain coreflexivity, cosymmetry, and cotransitivity morphisms in $\Bin_{\irr}$, and these are also such morphisms in $\Bin$. Hence, $j_1, j_2 : X \rightrightarrows C$ is a cocongruence in $\Bin$. Since $\Bin$ has effective cocongruences (<a href="/category/Bin?proof=effective_cocongruences" data-allow-deduced>proof</a>), there is a morphism $T \to X$ whose cokernel pair is $X \rightrightarrows C$ in $\Bin$. Since $T$ admits a morphism to $X \in \Bin_{\irr}$, we have $T \in \Bin_{\irr}$. It follows that $T \to X$ also has cokernel pair $X \rightrightarrows C$ in $\Bin_{\irr}$.
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/Bin_irr?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The category contains $\Bin_{\symm,\irr}$ as a subcategory, which is not skeletal (<a href="/category/Bin_symm_irr?proof=skeletal" data-allow-deduced>proof</a>).

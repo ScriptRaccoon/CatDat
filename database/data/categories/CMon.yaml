@@ -33,6 +33,9 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the trivial monoid (<a href="/category/CMon?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: only terminal injectives
+    proof: 'The only injective object is the trivial monoid (<a href="/category/CMon?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial monoids with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

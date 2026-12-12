@@ -291,6 +291,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The terminal object is projective (<a href="/category/omega-Set?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
+  - property: only terminal injectives
+    proof: 'The $\omega$-set $\nabla \{0,1\}$ is injective (<a href="/category/omega-Set?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing, \varnothing)$

@@ -32,6 +32,9 @@ satisfied_properties:
   - property: multi-algebraic
     proof: An FPC-sketch that models fields is presented in <a href="http://www.tac.mta.ca/tac/volumes/8/n3/8-03abs.html">Adámek–Rosický</a>, Example 4.3(1).
 
+  - property: only terminal injectives
+    proof: 'There are no injective objects (<a href="/category/Fld?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The category contains $\Fld_0$ as a subcategory, which is not skeletal (<a href="/category/Fld_0?proof=skeletal" data-allow-deduced>proof</a>).
