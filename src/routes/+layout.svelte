@@ -64,14 +64,15 @@
 	/>
 </svelte:head>
 
-<div class="container">
-	<Header {open_mobile_nav} {selected_type} />
-	<Nav {selected_type} />
+<div class="layout">
+	<div class="page">
+		<Header {open_mobile_nav} {selected_type} />
+		<Nav {selected_type} />
 
-	<main>
-		{@render children()}
-	</main>
-
+		<main>
+			{@render children()}
+		</main>
+	</div>
 	<Footer />
 </div>
 
@@ -82,12 +83,16 @@
 </dialog>
 
 <style>
-	.container {
-		max-width: 800px;
-		margin: 0 auto;
+	.layout {
 		min-height: 100dvh;
 		display: grid;
-		grid-template-rows: auto auto 1fr auto;
+		grid-template-rows: 1fr auto; /* moves footer down */
+	}
+
+	.page {
+		max-width: 800px;
+		width: 100%;
+		margin: 0 auto;
 		padding-inline: 0.75rem;
 	}
 

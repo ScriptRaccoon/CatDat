@@ -78,7 +78,7 @@ satisfied_properties:
 
   - property: exact filtered colimits
     proof: >-
-      We already know that $\PMet$ is finitely complete (<a href="/category/PMet?proof=finitely_complete" data-allow-deduced>proof</a>) and has filtered colimits (<a href="/category/PMet?proof=filtered_colimits" data-allow-deduced>proof</a>). Now let $\I$ be a finite category and $\J$ be a small filtered category, w.l.o.g. a directed poset. Let $D : \I \times \J \to \PMet$ be a diagram. We need to show that the canonical map
+      We already know that $\PMet$ is finitely complete (<a href="/category/PMet?proof=finitely_complete" data-allow-deduced>proof</a>) and has filtered colimits (<a href="/category/PMet?proof=filtered_colimits" data-allow-deduced>proof</a>). Now let $\I$ be a finite category and $\J$ be a small filtered category, w.l.o.g. a directed poset (<a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Theorem 1.5). Let $D : \I \times \J \to \PMet$ be a diagram. We need to show that the canonical map
       $$\textstyle\colim_{j \in \J} \lim_{i \in \I} D(i,j) \to \lim_{i \in \I} \colim_{j \in \J} D(i,j)$$
       is an isomorphism. It is bijective since the forgetful functor to $\Set$ preserves finite limits and filtered colimits and since $\Set$ has exact filtered colimits (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>). That the map is isometric can easily be reduced to the following lemma: If $r_{i,j} \in \IR_{\geq 0}$ are numbers for $i \in \I$, $j \in \J$ with $j \leq k \implies r_{i,k} \leq r_{i,j}$, then $\inf_j \sup_i r_{i,j} = \sup_i \inf_j r_{i,j}$. This can be proven directly. Alternatively, use that the thin category $(\IR_{\geq 0} \cup \{\infty\},\leq)$ is isomorphic to $([0,1],\leq)$, and we already know that it has exact filtered colimits (<a href="/category/real_interval?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).
 
@@ -198,7 +198,7 @@ unsatisfied_properties:
 
   - property: coaccessible
     proof: >-
-      Apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $F : \Set \to \PMet$ that equips a set $X$ with the discrete metric $d_X$ given by $d_X(x,y) \coloneqq 1$ for $x \neq y$. Here, $F(\{\ast\})$ is not initial. Let $\kappa$ be a regular cardinal. The limit of the pseudo-metric spaces $F(\kappa_{\geq \alpha})$ is the empty space, which is initial: for every cone with vertex $(Y,d_Y)$, the underlying maps form a cone in $\Set$ over the sets $\kappa_{\geq \alpha}$, whose limit is $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$, so that $Y = \varnothing$.
+      Assume that $\PMet$ is coaccessible. Consider the functor $F : \Set \to \PMet$ that equips a set $X$ with the discrete metric $d_X$ given by $d_X(x,y) \coloneqq 1$ for $x \neq y$. Let $\kappa$ be a regular cardinal. The limit of the pseudo-metric spaces $F(\kappa_{\geq \alpha})$ is the empty space, which is initial: for every cone with vertex $(Y,d_Y)$, the underlying maps form a cone in $\Set$ over the sets $\kappa_{\geq \alpha}$, whose limit is $\bigcap_{\alpha < \kappa} \kappa_{\geq \alpha} = \varnothing$, so that $Y = \varnothing$. Hence, by <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a>, $F(\{\ast\})$ is initial, a contradiction.
 
   - property: finitely accessible
     proof: >-

@@ -70,18 +70,29 @@ unsatisfied_properties:
     proof: We already know that $\Set$ does not have this property (<a href="/category/Set?proof=cofiltered-limit-stable_epimorphisms" data-allow-deduced>proof</a>). The functor $\Set \to \SemiGrp$ that equips a set with the multiplication $a \cdot b \coloneqq a$ is faithful. It preserves limits and epimorphisms, since its composition with the forgetful functor $\SemiGrp \to \Set$ is the identity, and the forgetful functor reflects limits and epimorphisms. Hence, $\SemiGrp$ does not have the property either.
 
   - property: pushout-stable regular monomorphisms
-    # TODO: fill in the details why \iota is the equalizer.
     proof: >-
-      We will find a regular monomorphism $\iota : F \to M$ of semigroups and a homomorphism $F \to K$ such that $K \to K \sqcup_F M$ is not injective. It is similar to our <a href="/category/Mon?proof=pushout-stable_regular_monomorphisms">example</a> for $\Mon$. Consider these semigroups defined by generators and relations:
+      We will find a regular monomorphism $\iota : F \to M$ of semigroups and a homomorphism $F \to F'$ such that $F' \to F' \sqcup_F M$ is not injective. It is similar to our <a href="/category/Mon?proof=pushout-stable_regular_monomorphisms">example</a> for $\Mon$. Consider these semigroups defined by generators and relations:
       $$\begin{align*}
       F & \coloneqq \langle a,b,c,d \rangle \\
       M & \coloneqq \langle a,b,c,d,s : as = c, \, bs = d \rangle \cong \langle a,b,s \rangle \\
-      K & \coloneqq \langle x,c,d \rangle \\ N & \coloneqq \langle a,b,c,d,s_0,s_1 : as_i = c, \, bs_i = d \rangle \\
+      N & \coloneqq \langle a,b,c,d,s_0,s_1 : as_i = c, \, bs_i = d \rangle \\
       & \cong \langle a,b,s_0,s_1 : a s_0 = a s_1, \, b s_0 = b s_1 \rangle
       \end{align*}$$
-      There is a canonical homomorphism $\iota : F \to M$, which is the equalizer of the two canonical homomorphisms $M \rightrightarrows N$ defined by $s \mapsto s_i$. We define $F \to K$ by $a \mapsto x$, $b \mapsto x$, $c \mapsto c$, $d \mapsto d$. Then
-      $$K \sqcup_F M \cong \langle x,c,d,s : x s = c,\, x s = d \rangle$$
-      shows that $c,d \in K$ have the same image in the pushout.
+      There is a canonical homomorphism $\iota : F \to M$, and the two homomorphisms $f_0,f_1 : M \rightrightarrows N$ defined by $a \mapsto a$, $b \mapsto b$, $s \mapsto s_i$ satisfy $f_0 \circ \iota = f_1 \circ \iota$. We claim that $\iota$ is their equalizer.
+
+      We regard $M$ as the free semigroup on $a,b,s$, so that $\iota$ maps $a,b,c,d$ to $a,b,as,bs$. Let $E \subseteq M$ be the subsemigroup of all words in which every letter $s$ follows $a$ or $b$. Every word in $E$ is a unique product of the words $a,b,as,bs$, since each letter $s$ belongs to the letter in front of it. Hence, $\iota$ is injective with image $E$, and it remains to prove that every $w \in M \setminus E$ satisfies $f_0(w) \neq f_1(w)$.
+
+      To this end, we construct a semigroup $N'$ and a homomorphism $h : N \to N'$. For a word $x$ in the free semigroup $\langle a,b,s_0,s_1 \rangle$, let $r(x)$ be the word obtained from $x$ by replacing each $s_1$ that follows $a$ or $b$ by $s_0$. If a word $z'$ is obtained from a word $z$ by replacing some letters $s_1$ that follow $a$ or $b$ by $s_0$, then $r(z') = r(z)$. Indeed, at a position where $z$ and $z'$ differ, $z$ has a letter $s_1$ that follows $a$ or $b$, and $z'$ has $s_0$, so both $r(z)$ and $r(z')$ have $s_0$ there. At every other position, $z$ and $z'$ have the same letter, and $r$ replaces it in $z$ if and only if it replaces it in $z'$, since $z$ and $z'$ have the letters $a$ and $b$ at the same positions. For words $x,y$, both $r(x) \, y$ and $x \, r(y)$ are obtained from $xy$ in this way, so $r(xy) = r(r(x) \, y) = r(x \, r(y))$. Let $N'$ be the set of words of the form $r(x)$, with the multiplication $u \cdot v \coloneqq r(uv)$. It is associative, since
+      $$(u \cdot v) \cdot w = r(r(uv) \, w) = r(uvw) = r(u \, r(vw)) = u \cdot (v \cdot w).$$
+      Moreover, $r : \langle a,b,s_0,s_1 \rangle \to N'$ is a homomorphism, since
+      $$r(xy) = r(r(x) \, y) = r(r(x) \, r(y)) = r(x) \cdot r(y).$$
+      It maps $as_1$ and $as_0$ to $as_0$, and $bs_1$ and $bs_0$ to $bs_0$, so by the second presentation of $N$ it induces a homomorphism $h : N \to N'$ with $a \mapsto a$, $b \mapsto b$, $s_i \mapsto s_i$. (We will not need this, but $h$ is an isomorphism, since every element of $N$ is represented by a word in $N'$, which $h$ maps to itself. To see this, use the relations to replace each $s_1$ that follows $a$ or $b$ by $s_0$. In fact, this is how we found $N'$: as a concrete model of $N$ whose elements we can control.)
+
+      Now let $w \in M \setminus E$. Then $w$ contains a letter $s$ that does not follow $a$ or $b$. Replacing each $s$ in $w$ with $s_i$ gives a word $w_i \in \langle a,b,s_0,s_1 \rangle$, and $h(f_i(w)) = r(w_i)$. The word $r(w_0) = w_0$ does not contain $s_1$, but $r(w_1)$ contains $s_1$ at the position of the chosen letter $s$. Hence, $h(f_0(w)) \neq h(f_1(w))$, and therefore $f_0(w) \neq f_1(w)$. This proves the claim.
+
+      Consider the quotient $F' \coloneqq \langle a,b,c,d : a = b \rangle \cong \langle b,c,d \rangle$ of $F$, in which $c \neq d$. The pushout of $\iota$ along the quotient map $F \to F'$ is the corresponding quotient of $M$:
+      $$F' \sqcup_F M \cong \langle a,b,c,d,s : a = b,\, as = c,\, bs = d \rangle.$$
+      In it, we have $c = as = bs = d$, showing that $F' \to F' \sqcup_F M$ is not injective.
 
   - property: effective cocongruences
     proof: >-

@@ -7,7 +7,7 @@ description: >-
 
   This terminology does not seem to be common, but we have added it as a dual for the more commonly known property of being infinitary extensive.
 
-  Remark: If $\D$ has this property, $\C$ has products and pushouts along product projections, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves both, then $\C$ has this property as well.
+  <strong>Remark.</strong> If $\D$ has this property, $\C$ has products and pushouts along product projections, and $U : \C \to \D$ is a conservative (e.g. fully faithful) functor that preserves both, then $\C$ has this property as well.
 nlab_link: null
 dual: infinitary extensive
 invariant_under_equivalences: true

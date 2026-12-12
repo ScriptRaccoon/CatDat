@@ -1188,14 +1188,6 @@
 		},
 		{
 			"type": "category",
-			"id": "directed colimits"
-		},
-		{
-			"type": "category",
-			"id": "directed limits"
-		},
-		{
-			"type": "category",
 			"id": "discrete"
 		},
 		{

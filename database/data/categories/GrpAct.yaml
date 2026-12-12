@@ -110,11 +110,11 @@ unsatisfied_properties:
 
   - property: regular subobject classifier
     proof: >-
-      Apply the contrapositive of <a href="/content/subcategories#lemma_1">Lemma 1 on subcategories</a> to the fully faithful functor $L : \Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$, which is left adjoint to the forgetful functor $U : \GrpAct \to \Grp$. Since monomorphisms are injective in both components (<a href="/category/GrpAct?proof=monomorphism">proof</a>), every monomorphism into $(G,\varnothing)$ is, up to isomorphism, the image under $L$ of a subgroup inclusion $H \hookrightarrow G$, which is a regular monomorphism since $\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>). Here, we use that $\Grp$ does not have a regular subobject classifier (<a href="/category/Grp?proof=regular_subobject_classifier" data-allow-deduced>proof</a>).
+      Assume that $\GrpAct$ has a regular subobject classifier. The functor $L : \Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$ is fully faithful and left adjoint to the forgetful functor $U : \GrpAct \to \Grp$. Since monomorphisms are injective in both components (<a href="/category/GrpAct?proof=monomorphism">proof</a>), every monomorphism into $(G,\varnothing)$ is, up to isomorphism, the image under $L$ of a subgroup inclusion $H \hookrightarrow G$, which is a regular monomorphism since $\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>). Hence, by <a href="/content/subcategories#lemma_1">Lemma 1 on subcategories</a>, $\Grp$ has a regular subobject classifier as well. But this is not the case (<a href="/category/Grp?proof=regular_subobject_classifier" data-allow-deduced>proof</a>).
 
   - property: regular quotient object classifier
     proof: >-
-      Apply the contrapositive of the dual of <a href="/content/subcategories#lemma_1">Lemma 1 on subcategories</a> to the fully faithful functor $I : \Set \to \GrpAct$, $Y \mapsto (1,Y)$, which is right adjoint to the orbit functor. Every epimorphism $(1,X) \to (H,Y)$ is surjective in both components (<a href="/category/GrpAct?proof=epimorphism">proof</a>), so that $H = 1$. Hence, every epimorphism with domain $(1,X)$ is, up to isomorphism, the image of a surjective map $X \to Y$, which is a regular epimorphism in $\Set$. Here, we use that $\Set$ does not have a regular quotient object classifier (<a href="/category/Set?proof=regular_quotient_object_classifier" data-allow-deduced>proof</a>).
+      Assume that $\GrpAct$ has a regular quotient object classifier. The functor $I : \Set \to \GrpAct$, $Y \mapsto (1,Y)$ is fully faithful and right adjoint to the orbit functor. Every epimorphism $(1,X) \to (H,Y)$ is surjective in both components (<a href="/category/GrpAct?proof=epimorphism">proof</a>), so that $H = 1$. Hence, every epimorphism with domain $(1,X)$ is, up to isomorphism, the image of a surjective map $X \to Y$, which is a regular epimorphism in $\Set$. By the dual of <a href="/content/subcategories#lemma_1">Lemma 1 on subcategories</a>, $\Set$ has a regular quotient object classifier as well. But this is not the case (<a href="/category/Set?proof=regular_quotient_object_classifier" data-allow-deduced>proof</a>).
 
   - property: cofiltered-limit-stable epimorphisms
     proof: >-
@@ -126,7 +126,7 @@ unsatisfied_properties:
 
   - property: pushout-stable regular monomorphisms
     proof: >-
-      Apply the contrapositive of <a href="/content/subcategories#lemma_9">Lemma 9 on subcategories</a> to the fully faithful functor $L : \Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$. As a left adjoint, it preserves pushouts, and it preserves connected limits, in particular equalizers. Hence, it preserves regular monomorphisms. Here, we use that $\Grp$ does not have pushout-stable regular monomorphisms (<a href="/category/Grp?proof=pushout-stable_regular_monomorphisms" data-allow-deduced>proof</a>).
+      Assume that $\GrpAct$ has pushout-stable regular monomorphisms. The functor $L : \Grp \to \GrpAct$, $G \mapsto (G,\varnothing)$ is fully faithful. As a left adjoint, it preserves pushouts, and it preserves connected limits, in particular equalizers. Therefore, it preserves regular monomorphisms. Hence, by <a href="/content/subcategories#lemma_9">Lemma 9 on subcategories</a>, $\Grp$ has pushout-stable regular monomorphisms as well. But this is not the case (<a href="/category/Grp?proof=pushout-stable_regular_monomorphisms" data-allow-deduced>proof</a>).
 
   - property: parametrized natural numbers object
     proof: >-

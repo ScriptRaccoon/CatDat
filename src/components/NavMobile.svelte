@@ -32,10 +32,9 @@
 	</ul>
 
 	<ul class="secondary-list">
-		{#each get_footer_links() as { text, href, icon }}
+		{#each get_footer_links() as { text, href }}
 			<li>
 				<a {href}>{text}</a>
-				<Fa {icon} scale={0.875} />
 			</li>
 		{/each}
 	</ul>

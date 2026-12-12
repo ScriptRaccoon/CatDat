@@ -26,7 +26,6 @@ related:
 satisfied_properties:
   - property: preadditive
     proof: This is immediately inherited from the hypercategory $\Vect_K$. The sum of two linear maps is defined pointwise.
-    check_redundancy: false # the many redundancies are caused by "split abelian" which is not atomic yet
 
   - property: coproducts
     proof: The hypercategory $\Vect_K$ has large coproducts given by direct sums. The sub-hypercategory $\Vect^s_K$ is closed under coproducts because for a family of sets $(X_i)_{i \in I}$ also their disjoint union $S \coloneqq \coprod_{i \in I} X_i$ is a set and $\bigoplus_{i \in I} K^{\oplus X_i} \cong K^{\oplus S}$.
@@ -37,15 +36,11 @@ satisfied_properties:
   - property: equalizers
     proof: Since the hypercategory $\Vect_K$ has equalizers constructed just like in the small case, it suffices to prove that if $V \to W$ is an injective linear map in $\Vect_K$ and $W \in \Vect^s_K$, then also $V \in \Vect^s_K$. Choose a collection $X$ with $V \cong K^{\oplus X}$ and a set $Y$ with $W \cong K^{\oplus Y}$. By standard infinite-dimensional linear algebra (developed in the ZFC-model of collections), there is an injective map $X \to Y$. Hence, there is a subcollection $Y' \subseteq Y$ with $X \cong Y'$. Since $Y$ is a set, $Y'$ is also a set. Hence, $V \cong K^{\oplus Y'}$ lies in $\Vect^s_K$.
 
-  - property: normal
-    proof: 'A monomorphism $f : V \to W$ in $\Vect^s_K$ is an injective linear map, hence a kernel of $W \to W/\im(f)$ in $\Vect_K$. Since $W$ belongs to $\Vect^s_K$, also $W/\im(f)$ belongs to $\Vect^s_K$ (see our <a href="/category/Vect_large?proof=coequalizers">proof</a> for coequalizers).'
-
-  - property: conormal
-    proof: 'An epimorphism $f : V \to W$ in $\Vect^s_K$ is a surjective linear map, hence a cokernel of $\ker(f) \hookrightarrow V$ in $\Vect_K$. Since $V$ belongs to $\Vect^s_K$, also its subspace $\ker(f)$ belongs to $\Vect^s_K$ (see our <a href="/category/Vect_large?proof=equalizers">proof</a> for equalizers).'
-    check_redundancy: false
-
   - property: all epimorphisms split
     proof: The inclusion functor $\Vect^s_K \hookrightarrow \Vect_K$ is fully faithful and preserves epimorphisms, which are surjective linear maps in $\Vect^s_K$ (<a href="/category/Vect_large?proof=epimorphism">proof</a>) and in $\Vect_K$ (<a href="/category/Vect?proof=epimorphism" data-allow-deduced>proof</a>). All epimorphisms in $\Vect_K$ split; we know this in the small case (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), and therefore it also holds in the large case. Hence, the same is true in $\Vect^s_K$.
+
+  - property: all monomorphisms split
+    proof: The inclusion functor $\Vect^s_K \hookrightarrow \Vect_K$ is fully faithful and preserves monomorphisms, which are injective linear maps in $\Vect^s_K$ (<a href="/category/Vect_large?proof=monomorphism">proof</a>) and in $\Vect_K$ (<a href="/category/Vect?proof=monomorphism" data-allow-deduced>proof</a>). All monomorphisms in $\Vect_K$ split; we know this in the small case (<a href="/category/Vect?proof=all_monomorphisms_split">proof</a>), and therefore it also holds in the large case. Hence, the same is true in $\Vect^s_K$.
 
   - property: generator
     proof: Since $K$ is a generator of $\Vect_K$ that is contained in $\Vect^s_K$, it is a generator of $\Vect^s_K$.

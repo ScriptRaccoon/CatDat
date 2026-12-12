@@ -1,29 +1,28 @@
 import type { StructureType } from '#lib/commons/types.ts'
 import {
 	faArrowsSplitUpAndLeft,
-	faBook,
 	faChartBar,
-	faCog,
-	faCubes,
 	faDatabase,
-	faDownload,
 	faList,
-	faPenToSquare,
-	faPuzzlePiece,
 	faSearch,
 	type IconDefinition
 } from '@fortawesome/free-solid-svg-icons'
 import { capitalize } from '#shared/utils.ts'
 import { PLURALS } from '#shared/config.ts'
 
-type Link = {
+type NavItem = {
 	href: string
 	text: string
 	nested?: string[]
 	icon: IconDefinition
 }
 
-export function get_navigation_links(type: StructureType): Link[] {
+type FooterLink = {
+	href: string
+	text: string
+}
+
+export function get_navigation_links(type: StructureType): NavItem[] {
 	return [
 		{
 			href: `/${type}-list`,
@@ -58,37 +57,31 @@ export function get_navigation_links(type: StructureType): Link[] {
 	]
 }
 
-export function get_footer_links() {
+export function get_footer_links(): FooterLink[] {
 	return [
 		{
 			href: '/content/contribute',
-			text: 'Contribute',
-			icon: faPenToSquare
+			text: 'Contribute'
 		},
 		{
 			href: '/settings',
-			text: 'Settings',
-			icon: faCog
+			text: 'Settings'
 		},
 		{
 			href: '/missing',
-			text: 'Missing data',
-			icon: faPuzzlePiece
+			text: 'Missing data'
 		},
 		{
-			href: '/content/resources',
-			text: 'Resources',
-			icon: faBook
+			href: '/content/notation',
+			text: 'Notation'
 		},
 		{
 			href: '/content/foundations',
-			text: 'Foundations',
-			icon: faCubes
+			text: 'Foundations'
 		},
 		{
 			href: '/download',
-			text: 'Download',
-			icon: faDownload
+			text: 'Download'
 		}
 	]
 }

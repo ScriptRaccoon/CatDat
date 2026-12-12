@@ -9,7 +9,7 @@ description: >-
   Its name comes from the fact that a functor $\Span \to \C$ is the same as a <a href="https://ncatlab.org/nlab/show/span">span</a> in $\C$.
 nlab_link: https://ncatlab.org/nlab/show/span#the_walking_span
 tags:
-  - category theory
+  - diagram shape
 
 related:
   - walking_morphism
@@ -24,6 +24,7 @@ satisfied_properties:
 
   - property: thin
     proof: Between any two objects there is at most one morphism, since the only non-identity morphisms are $0 \to 1$ and $0 \to 2$.
+    check_redundancy: false
 
   - property: skeletal
     proof: The three objects are not isomorphic.
