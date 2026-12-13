@@ -56,6 +56,10 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the trivial group (<a href="/category/TorsFreeAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: enough injectives
+    proof: >-
+      Let $A$ be a torsion-free abelian group and $S \coloneqq \IZ \setminus \{0\}$. The localization $S^{-1} A$ is a $\IQ$-vector space, hence divisible and torsion-free, and therefore injective (<a href="/category/TorsFreeAb?proof=injective_objects" data-allow-deduced>proof</a>). The kernel of the homomorphism $A \to S^{-1} A$, $a \mapsto a/1$ consists of the elements $a \in A$ with $s \cdot a = 0$ for some $s \in S$, so it is trivial, since $A$ is torsion-free. Hence, this homomorphism is injective, hence a monomorphism.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
@@ -66,9 +70,6 @@ unsatisfied_properties:
   - property: product-stable epimorphisms
     proof: >-
       For $n \geq 1$ the homomorphism $f_n : \IZ \to \IZ$, $x \mapsto n x$ is an epimorphism, since $\IZ/n\IZ$ is torsion (<a href="/category/TorsFreeAb?proof=epimorphism">proof</a>). Their product is the homomorphism $f : \prod_{n \geq 1} \IZ \to \prod_{n \geq 1} \IZ$, $x \mapsto (n x_n)_{n \geq 1}$ with cokernel $\prod_{n \geq 1} \IZ/n\IZ$ in $\Ab$. This group is not torsion: for every $k \geq 1$, the element $k \cdot ([1],[1],\dotsc)$ has the non-zero component $[k] \in \IZ/(k+1)\IZ$. Hence, $f$ is not an epimorphism.
-
-  - property: only terminal injectives
-    proof: 'The group $\IQ$ is divisible and torsion-free, hence injective (<a href="/category/TorsFreeAb?proof=injective_objects" data-allow-deduced>proof</a>). But it is not terminal.'
 
 universal_constructions:
   initial object:

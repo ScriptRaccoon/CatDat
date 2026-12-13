@@ -102,6 +102,10 @@ unsatisfied_properties:
     proof: >-
       We show that the walking morphism does not admit an epimorphism from a projective object. The projective objects are the discrete categories (<a href="/category/Cat?proof=projective_objects" data-allow-deduced>proof</a>). Let $\C$ be a discrete category and $F : \C \to I$ a functor into the <a href="/category/walking_morphism">walking morphism</a> $I = \{0 \to 1\}$. Consider the <a href="/category/walking_pair">walking pair</a> $\Pair$ with two parallel morphisms $f,g : 0 \rightrightarrows 1$, and the functors $G,H : I \to \Pair$ that are the identity on objects and map $0 \to 1$ to $f$ and $g$, respectively. Since $F$ maps every morphism to an identity and $G,H$ agree on objects, we have $G \circ F = H \circ F$, but $G \neq H$. Hence, $F$ is not an epimorphism.
 
+  - property: enough injectives
+    proof: >-
+      The injective objects are the non-empty indiscrete categories (<a href="/category/Cat?proof=injective_objects" data-allow-deduced>proof</a>), and the monomorphisms are faithful (<a href="/category/Cat?proof=monomorphism" data-allow-deduced>proof</a>). Since an indiscrete category is <a href="/category-property/thin">thin</a>, every category with a faithful functor into it is thin as well. Hence, a small category that is not thin, such as the <a href="/category/walking_pair">walking pair</a> $\Pair$, admits no monomorphism into an injective object.
+
 universal_constructions:
   initial object:
     description: <a href="/category/0">empty category</a>

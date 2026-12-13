@@ -107,6 +107,10 @@ satisfied_properties:
     proof: >-
       Let $j_1,j_2 : (X,\leq) \rightrightarrows (C,\leq)$ be a cocongruence. In particular, each of $j_1,j_2$ is a split monomorphism, and there is an order-preserving map $s : (C,\leq) \to (C,\leq)$ with $s \circ j_1 = j_2$ and $s \circ j_2 = j_1$. Let $x \in X$. Since $j_1(x)$ and $j_2(x)$ are comparable and the situation is symmetric, we may assume $j_1(x) \leq j_2(x)$. Applying $s$ yields $j_2(x) \leq j_1(x)$, so that $j_1(x) = j_2(x)$. Hence, $j_1 = j_2$. Since the pair $j_1,j_2$ is jointly epimorphic, $j_1$ is an epimorphism, hence an isomorphism. Thus, the cocongruence is isomorphic to $\id_X, \id_X : (X,\leq) \rightrightarrows (X,\leq)$, which is the cokernel pair of $\id_X$.
 
+  - property: enough injectives
+    proof: >-
+      The injective objects are the ordered sets in which every subset has a supremum (<a href="/category/Ord?proof=injective_objects">proof</a>). Let $(X,\leq)$ be an ordered set, and let $L$ be the set of down-sets of $X$, ordered by inclusion. As in that proof, $L$ is totally ordered, and the map $X \to L$, $x \mapsto {\downarrow} x$ is injective and order-preserving, hence a monomorphism. Every subset of $L$ has a supremum, namely its union, which is a down-set. Hence, $L$ is injective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The ordered sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
@@ -136,9 +140,6 @@ unsatisfied_properties:
   - property: coaccessible
     proof: >-
       Assume that $\Ord$ is $\kappa$-coaccessible for a regular cardinal $\kappa$. For $\alpha < \kappa$ consider the set $X_\alpha \coloneqq \{\beta < \kappa : \beta \geq \alpha\}$ of ordinals with the usual order, and the inclusions $(X_{\alpha'},\leq) \hookrightarrow (X_\alpha,\leq)$ for $\alpha \leq \alpha'$. By the <a href="/category/Ord?proof=discretely_cofiltered_limits">proof</a> for discretely cofiltered limits, the limit of this diagram $D : (\kappa,\geq) \to \Ord$, $\alpha \mapsto (X_\alpha,\leq)$ is computed as in <a href="/category/Pos">$\Pos$</a>, hence on the underlying sets as in $\Set$. Thus, its underlying set is $\bigcap_{\alpha < \kappa} X_\alpha = \varnothing$, so it is the initial object. Every map $(X_\alpha,\leq) \to \{\ast\}$ is a split epimorphism, since $X_\alpha$ is non-empty. By <a href="/content/decreasing-chains-coaccessible#lemma">this lemma</a>, applied to the unique morphism $! : (X_0,\leq) \to \{\ast\}$, the ordered set $\{\ast\}$ is initial, a contradiction.
-
-  - property: only terminal injectives
-    proof: 'Every subset of the ordered set $\{0 < 1\}$ has a supremum. Hence, it is injective (<a href="/category/Ord?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:

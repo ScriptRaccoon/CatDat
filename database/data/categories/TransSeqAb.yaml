@@ -77,9 +77,6 @@ unsatisfied_properties:
   - property: skeletal
     proof: The constant sequences of the trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
 
-  - property: all epimorphisms split
-    proof: The diagonal functor $\Ab \hookrightarrow [\On,\Ab]$ is fully faithful and exact. Since $\Ab$ does not have all epimorphisms split (<a href="/category/Ab?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $[\On,\Ab]$.
-
   - property: well-powered
     proof: >-
       Consider the functor $G : \On \to \Ab$ defined by
@@ -104,6 +101,10 @@ unsatisfied_properties:
 
   - property: only terminal injectives
     proof: 'Let $A$ be the constant sequence with $A_\alpha \coloneqq \IQ$ and identities as transition homomorphisms. Its transition homomorphisms are surjective with trivial and hence divisible kernels, and $A_0 = \IQ$ is divisible. Hence, $A$ is injective (<a href="/category/TransSeqAb?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
+
+  - property: enough injectives
+    proof: >-
+      Let $G$ be the sequence of abelian groups with $G_\alpha \coloneqq \bigoplus_{\gamma \leq \alpha} \IZ$ and the inclusions as transition maps. Assume that there is a monomorphism from $G$ to an injective object $A$. For every ordinal $\alpha$, it yields an injective homomorphism $G_\alpha \to A_\alpha$ (<a href="/category/TransSeqAb?proof=monomorphism" data-allow-deduced>proof</a>), and the transition homomorphism $A_0 \to A_\alpha$ is surjective (<a href="/category/TransSeqAb?proof=injective_objects" data-allow-deduced>proof</a>). This implies $\card(\alpha) \leq \card(|G_\alpha|) \leq \card(|A_0|)$ for every ordinal $\alpha$, which is impossible.
 
 universal_constructions:
   initial object:
@@ -179,10 +180,6 @@ special_objects:
       & = d_i \cdot A_{\gamma_i,\alpha}(A_{\gamma,\gamma_i}(x_0)) = d_i \cdot A_{\gamma,\alpha}(x_0).
       \end{align*}$$
       This proves Claim 4 and completes the classification.
-
-      <strong>Remark.</strong> The category does not have enough injective objects, although it is Grothendieck abelian (<a href="/category/TransSeqAb?proof=Grothendieck_abelian" data-allow-deduced>proof</a>). To see this, let $G$ be the sequence of abelian groups with $G_\alpha \coloneqq \bigoplus_{\gamma \leq \alpha} \IZ$ and the inclusions as transition maps. If there were a monomorphism from $G$ to an injective object $A$, then for every ordinal $\alpha$ there would be an injective homomorphism $G_\alpha \to A_\alpha$ and a surjective homomorphism $A_0 \to A_\alpha$. This would imply $\card(\alpha) \leq \card(|G_\alpha|) \leq \card(|A_0|)$ for every ordinal $\alpha$, which is impossible.
-
-    # TODO: when adding the property "has enough injectives", convert this remark to an assignment
 
 special_morphisms:
   isomorphism:

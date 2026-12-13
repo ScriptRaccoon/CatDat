@@ -57,6 +57,10 @@ satisfied_properties:
   - property: coregular
     proof: This follows from the dual of <a href="/content/subcategories#lemma_5">Lemma 5 on subcategories</a> applied to the inclusion functor $\Set_\c \hookrightarrow \Set$ into the coregular category $\Set$ and the fact that the regular monomorphisms in $\Set_\c$ are the monomorphisms (<a href="/category/Set_c?proof=regular_monomorphism" data-allow-deduced>proof</a>).
 
+  - property: enough injectives
+    proof: >-
+      For every countable set $X$, the inclusion $X \hookrightarrow X \sqcup \{\ast\}$ is injective, hence a monomorphism, into a non-empty countable set, which is injective (<a href="/category/Set_c?proof=injective_objects" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singletons is not a set, since every set $X$ yields the singleton $\{X\}$.

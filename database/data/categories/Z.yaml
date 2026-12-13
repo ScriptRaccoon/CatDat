@@ -94,6 +94,20 @@ unsatisfied_properties:
       $$\Hom(F,Q) \cong \Hom(\colim(F),S) = \Hom(F(1),S).$$
       So $\Hom(-,Q)$ is isomorphic to the composition of the evaluation $F \mapsto F(1)$ and $\Hom(-,S) : \Set^{\op} \to \Set$. The evaluation preserves monomorphisms, since these are pointwise injective, and $S$ is injective in $\Set$, since it is non-empty (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Thus, $Q$ is injective. It is not terminal, since the terminal object is the constant functor with value $\{\ast\}$, and $S$ is not a singleton.
 
+  - property: enough injectives
+    proof: >-
+      We show that the functor $F$ constructed in the <a href="/category/Z?proof=enough_projectives">proof</a> that the category does not have enough projectives admits no monomorphism into an injective object. That is, for a non-zero commutative ring $R$, $F(R)$ is the set of infinite cardinals $\mu$ such that $R$ has a subfield of cardinality $\mu$, with inclusions as maps between non-zero rings, and $F(0) = \{\ast\}$ for the zero ring. The idea is to construct morphisms into $F$, indexed by the infinite cardinals, from subfunctors of the terminal object $T$. For an injective object $Q$, the morphisms $T \to Q$ form a set, and this will force every morphism $F \to Q$ to identify two distinct elements of $F$.
+
+      For an infinite cardinal $\mu$, let $T_\mu \subseteq T$ be the subfunctor with $T_\mu(R) \coloneqq \{\ast\}$ if $R$ is the zero ring or $\mu \in F(R)$, and $T_\mu(R) \coloneqq \varnothing$ otherwise. It is a subfunctor, since the maps of $F$ between non-zero rings are inclusions. For the same reason, there is a morphism $a_\mu : T_\mu \to F$ that maps $\ast$ to $\mu$ at non-zero rings and to $\ast$ at the zero ring.
+
+      Now let $i : F \to Q$ be a morphism into an injective object $Q$. For every infinite cardinal $\mu$, the morphism $i \circ a_\mu$ extends along the inclusion $T_\mu \hookrightarrow T$, which is a monomorphism, to a morphism $b_\mu : T \to Q$, so that the diagram
+      $$\begin{CD}
+      T_\mu @>{a_\mu}>> F \\
+      @V{\subseteq}VV @VV{i}V \\
+      T @>>{b_\mu}> Q
+      \end{CD}$$
+      commutes. Since $T \cong \Hom(\IZ,-)$, the collection of morphisms $T \to Q$ is isomorphic to the set $Q(\IZ)$ by the Yoneda lemma. Since the collection of infinite cardinals is not essentially small, there are infinite cardinals $\mu_1 < \mu_2$ with $b_{\mu_1} = b_{\mu_2}$. The field $K \coloneqq \IQ(X_\xi : \xi < \mu_2)$ has cardinality $\mu_2$ and contains the subfield $\IQ(X_\xi : \xi < \mu_1)$ of cardinality $\mu_1$. Hence, $\mu_1,\mu_2 \in F(K)$, so that $T_{\mu_1}(K) = T_{\mu_2}(K) = \{\ast\}$. Then $i$ maps the elements $\mu_1 = a_{\mu_1}(\ast)$ and $\mu_2 = a_{\mu_2}(\ast)$ of $F(K)$ to the same element $b_{\mu_1}(\ast) = b_{\mu_2}(\ast)$ of $Q(K)$. Hence, $i$ is not injective at $K$, so that it is not a monomorphism (<a href="/category/Z?proof=monomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: constant functor with value $\varnothing$

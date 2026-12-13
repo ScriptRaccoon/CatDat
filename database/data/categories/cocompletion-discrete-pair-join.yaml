@@ -22,6 +22,11 @@ description: >-
   In other words, $\C$ is the <a href="https://ncatlab.org/nlab/show/join+of+categories">join</a> of a large discrete category and the <a href="/category/walking_pair">walking parallel pair</a>.
   The category in this entry is the free cocompletion $\widehat{\C}$ consisting of <a href="https://ncatlab.org/nlab/show/small+presheaf">small presheaves</a> $\C^{\op} \to \Set$, i.e. those presheaves that can be written as a small colimit of representable functors. See <a href="/content/free-cocompletion#lemma_0">Lemma 0 on the free cocompletion</a> for equivalent characterizations of small presheaves for general $\C$, and <a href="/content/nice-and-small-presheaves#lemma_1">Lemma 1 on small presheaves</a> for a concrete description of small presheaves in this specific setting.
 nlab_link: null
+
+keywords:
+  - free cocompletion
+  - small presheaves
+
 tags:
   - category theory
 
@@ -167,6 +172,10 @@ unsatisfied_properties:
   - property: only terminal injectives
     proof: >-
       Let $Q$ be the presheaf with $Q(X) \coloneqq \{\ast\}$ for every set $X$, $Q(A) \coloneqq \{0,1\}$, $Q(B) \coloneqq \{0,1\} \times \{0,1\}$, $f^*(a,b) \coloneqq a$, and $g^*(a,b) \coloneqq b$. Then $Q(X)$ is a singleton for every set $X$, $Q(A)$ is non-empty, and $(f^*,g^*) : Q(B) \to Q(A) \times Q(A)$ is the identity, in particular surjective. Hence, $Q$ is injective (<a href="/category/cocompletion-discrete-pair-join?proof=injective_objects" data-allow-deduced>proof</a>). It is not terminal, since the terminal object is the constant presheaf with value $\{\ast\}$, and $Q(A)$ has two elements.
+
+  - property: enough injectives
+    proof: >-
+      Let $X$ be a set. Every injective presheaf $Q$ satisfies $\card(Q(X)) = 1$ (<a href="/category/cocompletion-discrete-pair-join?proof=injective_objects" data-allow-deduced>proof</a>), and the monomorphisms are injective at every object (<a href="/category/cocompletion-discrete-pair-join?proof=monomorphism" data-allow-deduced>proof</a>). The small presheaf $\Hom(-,X) \sqcup \Hom(-,X)$ has two elements at $X$. Hence, it admits no monomorphism into an injective object.
 
 universal_constructions:
   initial object:

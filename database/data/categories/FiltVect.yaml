@@ -96,6 +96,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \FiltVect \to \Vect$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/FiltVect?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which equips a vector space $V$ with the filtration $F$ given by $F^n(V) = 0$ for all $n \in \IZ$. Moreover, $\Vect$ has enough projectives (<a href="/category/Vect?proof=enough_projectives" data-allow-deduced>proof</a>).
 
+  - property: enough injectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \FiltVect_K \to \Vect_K$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/FiltVect?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a vector space $V$ with the filtration $F^n(V) \coloneqq V$. Moreover, $\Vect_K$ has enough injectives (<a href="/category/Vect?proof=enough_injectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero vector spaces with underlying sets $\{0\}$ and $\{1\}$, each equipped with the zero filtration, are zero objects, hence isomorphic, but not equal.
@@ -105,9 +109,6 @@ unsatisfied_properties:
 
   - property: CSP
     proof: The canonical filtered linear map $\bigoplus_{n \geq 0} (K,0) \to \prod_{n \geq 0} (K,0)$ is not an epimorphism, since its underlying linear map is the canonical map $\bigoplus_{n \geq 0} K \to \prod_{n \geq 0} K$, which is not surjective.
-
-  - property: only terminal injectives
-    proof: 'The filtered vector space $(K,F)$ with $F^n(K) = K$ for all $n \in \IZ$ is injective (<a href="/category/FiltVect?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:
