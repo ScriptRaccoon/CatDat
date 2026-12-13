@@ -66,6 +66,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \PreOrd \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/PreOrd?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which equips a set with the discrete preorder. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
 
+  - property: enough injectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \PreOrd \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/PreOrd?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a set with the chaotic preorder. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The preordered sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
@@ -75,9 +79,6 @@ unsatisfied_properties:
 
   - property: effective cocongruences
     proof: 'Consider the chaotic preordered set $(C,C \times C)$, where $C \coloneqq \{ a, b \}$. It represents the functor which sends a preordered set to the pairs of elements $x,y$ with $x \le y$ and $y \le x$. Therefore, it defines a cocongruence $\{\ast\} \rightrightarrows (C,C \times C)$, where the maps are the two possible functions. However, this cannot be effective: for any order-preserving map $h : (Z,\leq) \to \{\ast\}$ which equalizes the two functions, $Z$ must be empty. But that means the cokernel pair of $h$ is the discrete preordered set $(C,=)$.'
-
-  - property: only terminal injectives
-    proof: 'The preordered set $(\{0,1\},\{0,1\} \times \{0,1\})$ is injective because it is non-empty and chaotic (<a href="/category/PreOrd?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:

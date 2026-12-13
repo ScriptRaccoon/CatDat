@@ -71,6 +71,10 @@ satisfied_properties:
   - property: coquotients of cocongruences
     proof: We have just seen that every cocongruence in $\FinSet_{\even}$ is of the form $X \rightrightarrows X \sqcup_Y X$ for some subset $Y \subseteq X$ of even cardinality (<a href="/category/FinSet_even?proof=effective_cocongruences">proof</a>). The equalizer in $\Set$ is the inclusion $Y \hookrightarrow X$. Since this morphism lies in $\FinSet_{\even}$, it is also the equalizer in $\FinSet_{\even}$.
 
+  - property: enough injectives
+    proof: >-
+      For every finite set $X$ of even cardinality, the inclusion $X \hookrightarrow X \sqcup \{0,1\}$ is injective, hence a monomorphism, into a non-empty finite set of even cardinality, which is injective (<a href="/category/FinSet_even?proof=injective_objects" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The two sets $\{0,1\}$ and $\{2,3\}$ are isomorphic but not equal.
@@ -92,9 +96,6 @@ unsatisfied_properties:
       We will show that pullbacks along binary coproduct inclusions do not exist in general. First, we observe that the inclusion functor $\FinSet_{\even} \hookrightarrow \Set$ is continuous. This follows from the dual of <a href="/content/extremal-cogenerators-colimits">this lemma</a> since $\{0,1\}$ is an extremal generator of $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>) that belongs to $\FinSet_{\even}$. (For a similar reason the inclusion functor is cocontinuous since $\{0,1\}$ is also an extremal cogenerator of $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>).)
 
       Now consider the inclusion map $\{0,2\} \to \{0,1,2,3\} = \{0,1\} \sqcup \{2,3\}$. Assume that the pullback of this map along the coproduct inclusion from $\{0,1\}$ exists in $\FinSet_{\even}$. Since the inclusion functor to $\Set$ preserves pullbacks, we can compute it as the pullback in $\Set$, which is simply the intersection $\{0,2\} \cap \{0,1\} = \{0\}$. But this is not an object of $\FinSet_{\even}$.
-
-  - property: only terminal injectives
-    proof: 'The set $\{0,1\}$ is injective because it is non-empty (<a href="/category/FinSet_even?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal, since $\FinSet_{\even}$ has no terminal object at all (<a href="/category/FinSet_even?proof=terminal_object" data-allow-deduced>proof</a>).'
 
 universal_constructions:
   initial object:

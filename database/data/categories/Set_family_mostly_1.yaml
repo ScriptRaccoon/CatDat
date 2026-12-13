@@ -55,6 +55,10 @@ satisfied_properties:
   - property: effective cocongruences
     proof: Let $X \rightrightarrows C$ be a cocongruence in $\Set^{(I)}_1$. We claim that it is the cokernel pair of its equalizer $E \hookrightarrow X$. This holds in $\Set$, which has effective cocongruences (<a href="/category/Set?proof=effective_cocongruences" data-allow-deduced>proof</a>), and for every $i \in I$, the pair $X_i \rightrightarrows C_i$ is a cocongruence in $\Set$. Therefore, the claim follows since cokernel pairs (in fact, all connected colimits) and equalizers (in fact, all limits) are constructed pointwise.
 
+  - property: enough injectives
+    proof: >-
+      Let $X$ be an object. Let $Q$ be the family with $Q_i \coloneqq X_i$ if $X_i \neq \varnothing$ and $Q_i \coloneqq \{\ast\}$ if $X_i = \varnothing$. Then $S(Q) \subseteq S(X)$, so $Q$ belongs to $\Set^{(I)}_1$, and $Q$ is injective, since its members are non-empty (<a href="/category/Set_family_mostly_1?proof=injective_objects" data-allow-deduced>proof</a>). The family of inclusion maps $X_i \hookrightarrow Q_i$ is pointwise injective, hence a monomorphism.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant families $(\{0\})_{i \in I}$ and $(\{1\})_{i \in I}$ are terminal objects, hence isomorphic, but not equal.
@@ -101,9 +105,6 @@ unsatisfied_properties:
       In particular, if we define $V(X) \coloneqq \{i \in I : X_i = \varnothing\}$, then $V(X)=V(X')$ implies that the spans for $X$ and $X'$ are equivalent, i.e., they commute with the same cospans. The converse also holds. To prove this, assume that the spans for $X$ and $X'$ are equivalent and that $i \in V(X)$. To show that $i \in V(X')$, consider the family $Y$ defined by $Y_i = \{1,2\}$ and $Y_j = \{\ast\}$ for $j \neq i$. Define $u,v : T \rightrightarrows Y$ by $u_i = 1$ and $v_i = 2$, and by taking the unique value for all indices $j \neq i$. Since $X_i = \varnothing$ and $u_j = v_j$ for all $j \neq i$, we see that the span for $X$ commutes with the cospan $(u,v)$. By assumption, the span for $X'$ also commutes with that cospan. Since $u_i \neq v_i$, this implies that $X'_i = \varnothing$.
 
       We have thus fully characterized the equivalence classes of spans $T \leftarrow X \rightarrow T$. For every $i \in I$, there is a family $X^i$ with $V(X^i) = \{i\}$, for example, $X^i_i = \varnothing$ and $X^i_j = \{\ast\}$ for $j \neq i$. For $i \neq i'$, the spans for $X^i$ and $X^{i'}$ are not equivalent since $V(X^i) \neq V(X^{i'})$. We conclude that the collection of equivalence classes is not essentially small.
-
-  - property: only terminal injectives
-    proof: 'Choose an index $i \in I$. The family $X$ with $X_i \coloneqq \{0,1\}$ and $X_j \coloneqq \{\ast\}$ for $j \neq i$ is injective because its members are non-empty (<a href="/category/Set_family_mostly_1?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   terminal object:

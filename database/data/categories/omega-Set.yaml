@@ -174,6 +174,10 @@ satisfied_properties:
 
       Uniqueness of $\Phi$ follows from the uniqueness part of $\IN$ being a parametrized natural numbers object in $\Set$.
 
+  - property: enough injectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \omegaSet \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/omega-Set?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint $\nabla$. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: Consider $(X, \IN \times X)$ and $(Y, \IN \times Y)$ for $X$ and $Y$ bijective but unequal sets.
@@ -290,9 +294,6 @@ unsatisfied_properties:
 
   - property: only initial projectives
     proof: 'The terminal object is projective (<a href="/category/omega-Set?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
-
-  - property: only terminal injectives
-    proof: 'The $\omega$-set $\nabla \{0,1\}$ is injective (<a href="/category/omega-Set?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
   - property: enough projectives
     proof: 'The projective objects are finite coproducts of the terminal object (<a href="/category/omega-Set?proof=projective_objects" data-allow-deduced>proof</a>), so that their underlying sets are finite. Since every epimorphism is surjective (<a href="/category/omega-Set?proof=epimorphism" data-allow-deduced>proof</a>), the $\omega$-set $\nabla \IN = (\IN, \IN \times \IN)$ does not admit an epimorphism from a projective object.'

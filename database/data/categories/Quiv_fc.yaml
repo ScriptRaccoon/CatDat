@@ -96,6 +96,10 @@ unsatisfied_properties:
 
       Consider the path quiver $P_n$ with $n$ vertices and $n-1$ edges. It is finite, hence belongs to $\Quiv_{\fc}$, and there is a canonical embedding $P_n \hookrightarrow P_{n+1}$. The colimit of this sequence in $\Quiv$ is the path quiver $P_\infty$ with infinitely many vertices. It is connected but not finite, hence does not belong to $\Quiv_{\fc}$.
 
+  - property: enough injectives
+    proof: >-
+      Let $X$ be the quiver with vertex set $\IN$ and no edges. Its connected components are finite, so $X$ belongs to $\Quiv_{\fc}$. The injective objects are finite (<a href="/category/Quiv_fc?proof=injective_objects" data-allow-deduced>proof</a>), and the monomorphisms are injective on vertices (<a href="/category/Quiv_fc?proof=monomorphism" data-allow-deduced>proof</a>). Hence, $X$ admits no monomorphism into an injective object.
+
 universal_constructions:
   initial object:
     description: the quiver with no vertices and hence no edges

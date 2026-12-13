@@ -36,9 +36,10 @@
     - locally essentially small
   conclusions:
     - enough injectives
-  # TODO: once TransSeqAb is assigned "enough injectives" as unsatisfied, add a remark that the
-  # assumption "locally essentially small" is necessary, linking to /category/TransSeqAb?proof=enough_injectives
-  proof: See <a href="https://doi.org/10.2748/tmj/1178244839">Grothendieck</a>, Thm. 1.10.1, or <a href="https://stacks.math.columbia.edu/tag/079H">SP/079H</a>.
+  proof: >-
+    See <a href="https://doi.org/10.2748/tmj/1178244839">Grothendieck</a>, Thm. 1.10.1, or <a href="https://stacks.math.columbia.edu/tag/079H">SP/079H</a>.
+
+    <strong>Remark.</strong> The assumption that the category is locally essentially small cannot be dropped: the <a href="/category/TransSeqAb">category of long transfinite sequences of abelian groups</a> is Grothendieck abelian (<a href="/category/TransSeqAb?proof=Grothendieck_abelian" data-allow-deduced>proof</a>), but it does not have enough injectives (<a href="/category/TransSeqAb?proof=enough_injectives">proof</a>).
 
 - id: algebraic_epi-regular_enough_projectives
   assumptions:

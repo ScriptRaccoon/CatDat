@@ -75,6 +75,10 @@ satisfied_properties:
   - property: core-thin
     proof: 'Let $f : \{1 < \cdots < n \} \to \{1 < \cdots < n \}$ be an automorphism. Then $f(i)$ is the smallest element not contained in $\{f(j) : j < i\}$. From this one can deduce $f(i)=i$ by induction.'
 
+  - property: enough injectives
+    proof: >-
+      Let $(X,\leq)$ be a finite ordered set, and let $(X^+,\leq)$ be the ordered set obtained by adding a new maximal element to $X$. It is non-empty, hence injective (<a href="/category/FinOrd?proof=injective_objects" data-allow-deduced>proof</a>). The inclusion $(X,\leq) \hookrightarrow (X^+,\leq)$ is injective and order-preserving, hence a monomorphism.
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singleton ordered sets is not small, since every set $X$ yields the singleton ordered set $(\{X\},\leq)$.
@@ -96,9 +100,6 @@ unsatisfied_properties:
       Assume that the finite ordered set $(N,\leq)$ with an element $z \in N$ and an order-preserving map $s : (N,\leq) \to (N,\leq)$ is a natural numbers object. Let $d \coloneqq \card(N)$. Consider the set $X \coloneqq \{1,\dotsc,d+1\}$ with the usual order and the order-preserving map $g : (X,\leq) \to (X,\leq)$ defined by $g(k) \coloneqq k + 1$ for $k \leq d$ and $g(d+1) \coloneqq d+1$. By the universal property of the natural numbers object, there is a unique order-preserving map $\Phi : (N,\leq) \to (X,\leq)$ such that $\Phi(z) = 1$ and $\Phi(s(n)) = g(\Phi(n))$ for all $n \in N$. We then have $\Phi(s(z)) = 2$, $\Phi(s^2(z)) = 3$, and so on. Formally, an induction shows that $\Phi(s^n(z)) = n+1$ for every $0 \leq n \leq d$. Thus, $\Phi$ is surjective, contradicting $\card(N) < \card(X)$.
 
       Alternatively, the <a href="/category/Ord?proof=natural_numbers_object">proof</a> for $\Ord$ works verbatim, since it only uses the finite ordered set $\{0 < 1\}$.
-
-  - property: only terminal injectives
-    proof: 'The ordered set $\{0 < 1\}$ is injective because it is non-empty (<a href="/category/FinOrd?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:

@@ -230,6 +230,10 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the zero space (<a href="/category/SemiNormVect?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: enough injectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \SemiNormVect \to \Vect_{\IC}$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/SemiNormVect?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a vector space with the zero semi-norm. Moreover, $\Vect_{\IC}$ has enough injectives (<a href="/category/Vect?proof=enough_injectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial semi-normed vector spaces with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
@@ -275,9 +279,6 @@ unsatisfied_properties:
 
       If this cocongruence were effective, then by the dual of <a href="/content/effective-congruence-quotients">this result</a>, it would be the cokernel pair of the equalizer $e$ of $j_1$ and $j_2$.
       The equalizer of $j_1$ and $j_2$ is $e : \{0\} \to X$, and its cokernel pair is the coproduct $X \sqcup X$, i.e. $\IC^2$ with the sum norm and the evident inclusions. The comparison map $X \sqcup X \to E$ is the identity of $\IC^2$, which is not an isomorphism since $|(1,-1)|_E=0\neq 1+1$.
-
-  - property: only terminal injectives
-    proof: 'The vector space $\IC$ with the zero semi-norm is injective (<a href="/category/SemiNormVect?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:

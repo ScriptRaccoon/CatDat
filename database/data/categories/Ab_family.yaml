@@ -49,6 +49,10 @@ satisfied_properties:
     proof: >-
       This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has enough projectives (<a href="/category/Ab?proof=enough_projectives" data-allow-deduced>proof</a>).
 
+  - property: enough injectives
+    proof: >-
+      This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has enough injectives (<a href="/category/Ab?proof=enough_injectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant families of the trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
@@ -58,9 +62,6 @@ unsatisfied_properties:
 
   - property: well-powered
     proof: The collection of subobjects of the constant family $(\IZ/2)_{i \in I}$ identifies with the collection $P(I)$, which is not essentially small.
-
-  - property: only terminal injectives
-    proof: 'The family $(\IQ)_{i \in I}$ consists of divisible abelian groups, hence it is injective (<a href="/category/Ab_family?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:

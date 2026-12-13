@@ -197,6 +197,14 @@ unsatisfied_properties:
     proof: >-
       Let $\sigma : |\Spec(R)| \times \{0,1\} \to |\Spec(R)|$ be the projection. Since $\sigma$ is surjective, $\Spec(R)_\sigma$ is injective (<a href="/category/LRS_R?proof=injective_objects" data-allow-deduced>proof</a>). The unique morphism $\Spec(R)_\sigma \to \Spec(R)$ has the underlying map $\sigma$. Since $R \neq 0$, the space $|\Spec(R)|$ is non-empty, so that $\sigma$ is not bijective. Hence, this morphism is not an isomorphism, and $\Spec(R)_\sigma$ is not terminal.
 
+  - property: enough injectives
+    proof: >-
+      For a locally ringed space $X$, let $\pi_X : X \to \Spec(R)$ be the unique morphism. We show that $X$ admits a monomorphism into an injective object only if every stalk map of $\pi_X$ is an epimorphism in the category of local commutative rings and local homomorphisms, and then give a locally ringed space that violates this condition.
+
+      Let $f : X \to Q$ be a monomorphism into an injective object $Q$. We may assume that $Q = \Spec(R)_\sigma$ for a set $S$ and a surjective map of sets $\sigma : S \to |\Spec(R)|$ (<a href="/category/LRS_R?proof=injective_objects" data-allow-deduced>proof</a>). As shown in that proof, the stalk maps of $\pi_Q$ are identities. Since $\pi_X = \pi_Q \circ f$, the stalk maps of $\pi_X$ are those of $f$, which are epimorphisms of local commutative rings, since $f$ is a monomorphism (<a href="/category/LRS_R?proof=monomorphism" data-allow-deduced>proof</a>).
+
+      Now choose a field $K$ which is an $R$-algebra, for example a residue field of $R$, and let $F \coloneqq K(T)$ be the rational function field over $K$. Let $P_F$ be the locally ringed space with a single point whose stalk is $F$. The stalk map of $\pi_{P_F}$ is the canonical homomorphism $R_\p \to F$, where $\p \coloneqq \ker(R \to K)$, and its image lies in $K$. The identity of $F$ and the automorphism of $F$ over $K$ with $T \mapsto T + 1$ are distinct, but they agree on $K$, hence on the image of $R_\p \to F$. Thus, $R_\p \to F$ is not an epimorphism of local commutative rings, and $P_F$ admits no monomorphism into an injective object.
+
 undecidable_properties:
   - property: finite-product-stable epimorphisms
     proof: This depends on $R$. It fails for $R = \IZ$ by <a href="/content/LRS-product-stable-epis#proposition_1">Proposition 1 on locally ringed spaces</a>. For a field $R$, it holds if and only if $R$ is separably closed by <a href="/content/LRS-product-stable-epis#theorem_2">Theorem 2</a> and <a href="/content/LRS-product-stable-epis#theorem_8">Theorem 8</a> on locally ringed spaces.
