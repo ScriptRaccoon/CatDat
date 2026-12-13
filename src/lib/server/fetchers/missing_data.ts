@@ -5,6 +5,7 @@ import {
 	get_normalized_implications,
 	get_undecidable_implications
 } from '#shared/implications.ts'
+import { fetch_witness_check } from '#lib/server/fetchers/witnesses.ts'
 
 export function fetch_missing_data(type: StructureType) {
 	const structures_with_unknown_properties = db
@@ -59,24 +60,11 @@ export function fetch_missing_data(type: StructureType) {
 		)
 		.all(type)
 
-	const properties = db
-		.prepare<[StructureType], { id: string; dual_property_id: string | null }>(
-			`SELECT id, dual_property_id
-			FROM properties
-			WHERE type = ?
-			ORDER BY lower(id)`
+	const property_ids = db
+		.prepare<[StructureType], string>(
+			`SELECT id FROM properties WHERE type = ? ORDER BY lower(id)`
 		)
-		.all(type)
-
-	const assignments = db
-		.prepare<
-			[StructureType],
-			{ structure_id: string; property_id: string; is_satisfied: 0 | 1 }
-		>(
-			`SELECT structure_id, property_id, is_satisfied
-			FROM property_assignments
-			WHERE type = ? AND is_satisfied IS NOT NULL`
-		)
+		.pluck()
 		.all(type)
 
 	const total_unknown_property_pairs = structures_with_unknown_properties.reduce(
@@ -102,62 +90,25 @@ export function fetch_missing_data(type: StructureType) {
 		conclusions.add(conclusion)
 	}
 
-	const assignments_by_structure: Record<
-		string,
-		{ satisfied: string[]; unsatisfied: string[] }
-	> = {}
-
-	for (const { structure_id, property_id, is_satisfied } of assignments) {
-		assignments_by_structure[structure_id] ??= { satisfied: [], unsatisfied: [] }
-		const { satisfied, unsatisfied } = assignments_by_structure[structure_id]
-		if (is_satisfied) satisfied.push(property_id)
-		else unsatisfied.push(property_id)
-	}
-
-	// maps p to the set of all q such that some structure witnesses p ∧ ¬q
-	const witnessed_pairs = new Map<string, Set<string>>()
-
-	for (const { satisfied, unsatisfied } of Object.values(assignments_by_structure)) {
-		for (const p of satisfied) {
-			let witnessed_qs = witnessed_pairs.get(p)
-			if (!witnessed_qs) {
-				witnessed_qs = new Set()
-				witnessed_pairs.set(p, witnessed_qs)
-			}
-			for (const q of unsatisfied) witnessed_qs.add(q)
-		}
-	}
-
-	const is_witnessed = (p: string, q: string) => witnessed_pairs.get(p)?.has(q) ?? false
+	const is_witnessed = fetch_witness_check(type)
 
 	const missing_combinations: [string, string][] = []
 
-	for (const p of properties) {
+	for (const p of property_ids) {
 		// p ∧ ¬q is contradictory iff q can be deduced from p
 		const { deduced_satisfied_properties: deducible_properties } = deduce_properties(
-			new Set([p.id]),
+			new Set([p]),
 			implications,
 			() => ({ proof: null, stop: false })
 		)
 
-		for (const q of properties) {
-			if (p.id === q.id) continue
+		for (const q of property_ids) {
+			if (p === q) continue
+			if (is_witnessed(p, q)) continue
+			if (deducible_properties.has(q)) continue
+			if (undecidable_pairs.get(p)?.has(q)) continue
 
-			if (is_witnessed(p.id, q.id)) continue
-
-			if (
-				p.dual_property_id &&
-				q.dual_property_id &&
-				is_witnessed(p.dual_property_id, q.dual_property_id)
-			) {
-				continue
-			}
-
-			if (deducible_properties.has(q.id)) continue
-
-			if (undecidable_pairs.get(p.id)?.has(q.id)) continue
-
-			missing_combinations.push([p.id, q.id])
+			missing_combinations.push([p, q])
 		}
 	}
 
