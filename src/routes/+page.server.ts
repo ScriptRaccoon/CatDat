@@ -1,10 +1,11 @@
+import { error } from '@sveltejs/kit'
 import type { StructureType } from '#lib/commons/types.ts'
 import { db } from '#lib/server/db.ts'
 import { render_nested_text } from '#lib/server/text.ts'
-import { to_placeholders } from '#shared/utils.ts'
-import { error } from 'node:console'
 import { history } from '#shared/history.ts'
 import { get_property_url } from '#shared/property.utils.ts'
+import { count_witnessed_combinations } from '#lib/server/fetchers/witnesses.ts'
+import { STRUCTURE_TYPES } from '#shared/config.ts'
 
 const NUMBER_RECENT = 20
 
@@ -38,33 +39,75 @@ export const load = () => {
 		error(500, 'Could not load number of implications')
 	}
 
-	const proof_number = db
+	const property_proof_number = db
 		.prepare<never[], number>('SELECT COUNT(*) FROM property_assignments')
 		.pluck()
 		.get()!
 
-	if (!proof_number) {
+	if (!property_proof_number) {
 		error(500, 'Could not load number of proofs')
 	}
 
-	const automated_proof_number = db
+	const automated_property_proof_number = db
 		.prepare<never[], number>(
-			`SELECT COUNT(*) FROM property_assignments
-			WHERE is_deduced = TRUE`
+			`SELECT COUNT(*) FROM property_assignments WHERE is_deduced = TRUE`
 		)
 		.pluck()
 		.get()!
 
-	if (!automated_proof_number) {
+	if (!automated_property_proof_number) {
 		error(500, 'Could not load number of automated proofs')
 	}
 
+	const special_proof_number = db
+		.prepare<never[], number>(
+			`SELECT
+				(SELECT COUNT(*) FROM special_object_assignments) +
+				(SELECT COUNT(*) FROM special_morphism_assignments)`
+		)
+		.pluck()
+		.get()!
+
+	if (!special_proof_number) {
+		error(500, 'Could not load number of proofs of special objects and morphisms')
+	}
+
+	const automated_special_proof_number = db
+		.prepare<never[], number>(
+			`SELECT
+				(SELECT COUNT(*) FROM special_object_assignments WHERE is_deduced = TRUE) +
+				(SELECT COUNT(*) FROM special_morphism_assignments WHERE is_deduced = TRUE)`
+		)
+		.pluck()
+		.get()!
+
+	if (!automated_special_proof_number) {
+		error(
+			500,
+			'Could not load number of automated proofs of special objects and morphisms'
+		)
+	}
+
+	const combination_number = STRUCTURE_TYPES.reduce(
+		(total, type) => total + count_witnessed_combinations(type),
+		0
+	)
+
+	if (!combination_number) {
+		error(500, 'Could not load number of witnessed combinations')
+	}
+
+	const structure_query = db.prepare<
+		[string],
+		{ id: string; type: StructureType; name: string; notation: string }
+	>(`SELECT id, type, name, notation FROM structures WHERE id = ?`)
+
+	const get_structure = (id: string) => structure_query.get(id)!
+
 	const example_structure_ids = [
-		'Haus',
-		'FinAb',
 		'Set',
 		'Grp',
-		'CompHaus',
+		'Man',
 		'Delta',
 		'Met_oo',
 		'free_group',
@@ -73,26 +116,15 @@ export const load = () => {
 		'Ab_tensor'
 	]
 
-	const example_structures_db = db
-		.prepare<
-			string[],
-			{ id: string; type: StructureType; name: string; notation: string }
-		>(
-			`SELECT id, type, name, notation
-			FROM structures
-			WHERE id IN ${to_placeholders(example_structure_ids)}`
-		)
-		.all(...example_structure_ids)
-
-	const order = new Map(example_structure_ids.map((id, index) => [id, index]))
-
-	example_structures_db.sort((a, b) => order.get(a.id)! - order.get(b.id)!)
-
-	const example_structures = render_nested_text(example_structures_db.slice(2))
+	const example_structures = render_nested_text(
+		example_structure_ids.map(get_structure)
+	)
 
 	const selected_structures = render_nested_text({
-		Haus: example_structures_db[0],
-		FinAb: example_structures_db[1]
+		Haus: get_structure('Haus'),
+		FinAb: get_structure('FinAb'),
+		CompHaus: get_structure('CompHaus'),
+		Ban: get_structure('Ban')
 	})
 
 	const structure_name_query = db
@@ -114,13 +146,26 @@ export const load = () => {
 		.reverse()
 		.map(({ type, id }) => ({ href: get_property_url(id, type), label: id }))
 
+	const total_proof_number = property_proof_number + special_proof_number
+
+	const total_automated_proof_number =
+		automated_property_proof_number + automated_special_proof_number
+
+	const automated_proof_percentage = Math.round(
+		100 * (total_automated_proof_number / total_proof_number)
+	)
+
 	return {
 		stats: {
 			structure_number,
 			property_number,
 			implication_number,
-			proof_number,
-			automated_proof_number
+			property_proof_number,
+			special_proof_number,
+			combination_number,
+			total_proof_number,
+			total_automated_proof_number,
+			automated_proof_percentage
 		},
 		example_structures,
 		selected_structures,
