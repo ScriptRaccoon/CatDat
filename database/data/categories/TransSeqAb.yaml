@@ -69,6 +69,10 @@ satisfied_properties:
       & = f_\beta(G_{\alpha,\beta}(e_\gamma))
       \end{align*}$$
 
+  - property: enough projectives
+    proof: >-
+      Let $A$ be a long transfinite sequence of abelian groups. For an ordinal $\alpha$, let $P_\alpha \coloneqq \bigoplus_{\beta \leq \alpha} \IZ^{\oplus A_\beta}$, with the inclusions $P_\alpha \hookrightarrow P_\gamma$ for $\alpha \leq \gamma$ as transition homomorphisms. We write $e_{\beta,x}$ for the basis element of $\IZ^{\oplus A_\beta}$ corresponding to $x \in A_\beta$. The transition homomorphisms of $P$ are injective, and $P_\beta / \sum_{\alpha < \beta} \im(P_{\alpha,\beta}) \cong \IZ^{\oplus A_\beta}$ is free abelian for every ordinal $\beta$. Hence, $P$ is projective (<a href="/category/TransSeqAb?proof=projective_objects" data-allow-deduced>proof</a>). The homomorphisms $P_\alpha \to A_\alpha$, $e_{\beta,x} \mapsto A_{\beta,\alpha}(x)$ form a morphism $P \to A$, which is surjective in every degree, since $e_{\alpha,x} \mapsto x$. Hence, it is an epimorphism.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant sequences of the trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
@@ -97,12 +101,6 @@ unsatisfied_properties:
       Thus, $\alpha$ is the largest ordinal $\beta$ such that $C_{0,\beta}(c_\alpha) \neq 0$. Thus, $\alpha$ can be reconstructed from $c_\alpha$. We conclude that the map
       $$\OnColl \to |C_0|, \quad \alpha \mapsto c_\alpha$$
       is injective. This is impossible since $|C_0|$ is a set.
-
-  - property: only initial projectives
-    proof: >-
-      Let $A$ be the constant sequence with $A_\alpha \coloneqq \IZ$ and identities as transition homomorphisms. A morphism $f : A \to B$ is determined by $f_0(1) \in B_0$, since $f_\alpha = B_{0,\alpha} \circ f_0$ for every ordinal $\alpha$, and every element of $B_0$ arises in this way. Hence, $\Hom(A,-)$ is isomorphic to the evaluation at $0$, which preserves epimorphisms, since these are pointwise surjective (<a href="/category/TransSeqAb?proof=epimorphism">proof</a>). Thus, $A$ is projective, but it is not initial.
-
-      <strong>Remark.</strong> More generally, a long sequence $A$ is projective if and only if its transition homomorphisms are injective and $A_\beta / \sum_{\alpha < \beta} \im(A_{\alpha,\beta})$ is free abelian for every ordinal $\beta$ (<a href="/category/TransSeqAb?proof=projective_objects">proof</a>).
 
   - property: only terminal injectives
     proof: 'Let $A$ be the constant sequence with $A_\alpha \coloneqq \IQ$ and identities as transition homomorphisms. Its transition homomorphisms are surjective with trivial and hence divisible kernels, and $A_0 = \IQ$ is divisible. Hence, $A$ is injective (<a href="/category/TransSeqAb?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'

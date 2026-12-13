@@ -76,6 +76,10 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The field $\IQ$ is projective since it has characteristic $0$ (<a href="/category/Fld?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial, since $\Fld$ has no initial object at all (<a href="/category/Fld?proof=initial_object" data-allow-deduced>proof</a>).'
 
+  - property: enough projectives
+    proof: >-
+      Let $p$ be a prime number, and assume that there is an epimorphism $P \to \IF_p(T)$ from a projective field $P$. Every epimorphism is purely inseparable (<a href="/category/Fld?proof=epimorphism" data-allow-deduced>proof</a>), in particular algebraic. The projective fields are the fields of characteristic $0$ and the algebraic extensions of $\IF_p$ for primes $p$ (<a href="/category/Fld?proof=projective_objects" data-allow-deduced>proof</a>). Since homomorphisms preserve the characteristic, $P$ is algebraic over $\IF_p$, so that the composition $\IF_p \to P \to \IF_p(T)$ is algebraic. But $T$ is transcendental over $\IF_p$.
+
 universal_constructions: {}
 
 special_objects:

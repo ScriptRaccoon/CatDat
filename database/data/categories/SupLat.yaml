@@ -55,6 +55,10 @@ satisfied_properties:
 
       Conceptually, this is an instance of the fundamental theorem on homomorphisms, which holds in all infinitary algebraic categories.
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \SupLat \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/SupLat?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set $X$ to the power set $(P(X),\subseteq)$. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: Two distinct sets with one element, equipped with their unique order, are isomorphic, but not equal.
@@ -102,9 +106,6 @@ unsatisfied_properties:
       Assume that $\SupLat$ is coaccessible. We apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $F : \Set \to \SupLat$ that maps a set $A$ to $(P(A),\subseteq)$ and a map $h : A \to B$ to $h_* : P(A) \to P(B)$.
       To verify its assumption, let $\kappa$ be a regular cardinal such that the diagram $(\kappa,\geq) \to \SupLat$, $\alpha \mapsto F(\kappa_{\geq \alpha})$ has a limit. Since the forgetful functor $\SupLat \to \Set$ is representable (<a href="/category/SupLat?proof=generator">proof</a>), it preserves limits. Hence, the underlying set of the limit is $\bigcap_{\alpha < \kappa} P(\kappa_{\geq \alpha}) = \{\varnothing\}$, so that the limit is initial.
       The corollary now implies that $F(\{\ast\}) \cong \{0 < 1\}$ is initial, which is a contradiction.
-
-  - property: only initial projectives
-    proof: 'The completely distributive lattice $\{0 < 1\}$ is projective (<a href="/category/SupLat?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
 universal_constructions:
   initial object:

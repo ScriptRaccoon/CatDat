@@ -81,6 +81,10 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'There are no injective objects (<a href="/category/Bin_symm_irr?proof=injective_objects" data-allow-deduced>proof</a>).'
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Bin_{\symm,\irr} \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Bin_symm_irr?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set $X$ to $(X,\varnothing)$. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The objects $(\{0\},\varnothing)$ and $(\{1\},\varnothing)$ are isomorphic but not equal.
@@ -105,9 +109,6 @@ unsatisfied_properties:
 
   - property: cogenerating collection
     proof: We can copy the <a href="/category/Bin_irr?proof=cogenerating_collection">proof</a> for $\Bin_{\irr}$.
-
-  - property: only initial projectives
-    proof: 'The object $(\{\ast\},\varnothing)$ is projective (<a href="/category/Bin_symm_irr?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
 universal_constructions:
   initial object:

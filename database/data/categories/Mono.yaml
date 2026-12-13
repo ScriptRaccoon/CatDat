@@ -97,6 +97,10 @@ satisfied_properties:
   - property: product-stable epimorphisms
     proof: The forgetful functor $\Mono \to \Set$, $(X,X') \mapsto X$ is faithful and preserves products (<a href="/category/Mono?proof=complete">proof</a>) and epimorphisms (<a href="/category/Mono?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Mono$.
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Mono \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Mono?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set $X$ to $(X,\varnothing)$. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: Consider the objects $(X, X)$ and $(Y, Y)$ for isomorphic but non-equal sets $X$ and $Y$.
@@ -108,9 +112,6 @@ unsatisfied_properties:
       because both sides are singletons. On the other hand, if $G'$ is non-empty, then for either choice of morphism $(\{\ast\}, \varnothing) \to (\{0,1\}, \varnothing)$, the induced map
       $$\Hom((G, G'), (\{\ast\}, \varnothing)) \to \Hom((G, G'), (\{0,1\}, \varnothing))$$
       is bijective because both sides are empty. Thus, in either case, $(G,G')$ is not an extremal generator.
-
-  - property: only initial projectives
-    proof: 'The object $(\{\ast\},\varnothing)$ is projective (<a href="/category/Mono?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
   - property: only terminal injectives
     proof: 'The object $(\{0,1\},\{0,1\})$ is injective (<a href="/category/Mono?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'

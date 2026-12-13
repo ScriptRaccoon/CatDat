@@ -41,9 +41,6 @@ unsatisfied_properties:
   - property: skeletal
     proof: The constant functors with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
 
-  - property: all epimorphisms split
-    proof: Assume that all epimorphisms split. Then, by <a href="/content/split-epis-functor-categories">this lemma</a>, $\CRing$ is essentially discrete. But this is not the case (<a href="/category/CRing?proof=essentially_discrete" data-allow-deduced>proof</a>).
-
   - property: Malcev
     proof: 'The functor $\Set \to [\CRing,\Set]$ that maps a set to the constant functor with that value is fully faithful since $\CRing$ is connected, as it has a terminal object (<a href="/category/CRing?proof=terminal_object" data-allow-deduced>proof</a>), and it preserves limits since they are computed pointwise. Since $\Set$ is not Malcev (<a href="/category/Set?proof=Malcev" data-allow-deduced>proof</a>), neither is $[\CRing,\Set]$.'
 
@@ -74,6 +71,21 @@ unsatisfied_properties:
   # TODO: link to the classification of projective objects once it has been added (#533)
   - property: only initial projectives
     proof: 'The terminal object $\Hom(\IZ,-)$ is projective, since $\Hom(\Hom(\IZ,-),F) \cong F(\IZ)$ by the Yoneda lemma and epimorphisms are pointwise surjective (<a href="/category/Z?proof=epimorphism">proof</a>). But it is not initial, since $\Hom(\IZ,\IZ)$ is non-empty.'
+
+  - property: enough projectives
+    proof: >-
+      Let $F : \CRing \to \Set$ be the functor with $F(0) \coloneqq \{\ast\}$ for the zero ring, and, for a non-zero commutative ring $R$, let $F(R)$ be the set of infinite cardinals $\mu$ such that $R$ has a subfield of cardinality $\mu$. A homomorphism $f : R \to R'$ into a non-zero ring is injective on every subfield $K \subseteq R$, so that $f(K)$ is a subfield of $R'$ of the same cardinality. Hence, $F(R) \subseteq F(R')$, and we let $F(f)$ be the inclusion. For every commutative ring $R$, let $t_R : R \to 0$ be the unique homomorphism, and let $F(t_R)$ be the unique map into $\{\ast\}$. We show that $F$ does not admit an epimorphism from a projective object.
+
+      Assume that there is an epimorphism $e : P \to F$ from a projective object $P$. For every infinite cardinal $\mu$, let $K_\mu$ be a field of cardinality $\mu$, for example $\IQ(X_\xi : \xi < \mu)$. Since $e$ is pointwise surjective (<a href="/category/Z?proof=epimorphism" data-allow-deduced>proof</a>), there is an element $p_\mu \in P(K_\mu)$ with $e(p_\mu) = \mu$. Since $P(0)$ is a set and the collection of infinite cardinals is not essentially small, the map $\mu \mapsto P(t_{K_\mu})(p_\mu)$ from the infinite cardinals to $P(0)$ is not injective. So there are infinite cardinals $\mu_1 \neq \mu_2$ with $P(t_{K_{\mu_1}})(p_{\mu_1}) = P(t_{K_{\mu_2}})(p_{\mu_2})$.
+
+      Let $X : \CRing \to \Set$ be the functor that agrees with $F$ on non-zero rings and on homomorphisms between them, with $X(0) \coloneqq \{\ast,\mu_2\}$. For a non-zero ring $R$, let $X(t_R) : F(R) \to \{\ast,\mu_2\}$ be the map that sends $\mu_2$ to $\mu_2$ (if $\mu_2 \in F(R)$) and every cardinal $\mu \in F(R)$ with $\mu \neq \mu_2$ to $\ast$. Since there are no homomorphisms from the zero ring to a non-zero ring, the functoriality of $X$ only needs to be checked for the composition of homomorphisms $f : R \to R'$ and $t_{R'} : R' \to 0$ with non-zero rings $R,R'$. Since $X(f)$ is the inclusion $F(R) \subseteq F(R')$, it maps $\mu_2$ to $\mu_2$ and every $\mu \neq \mu_2$ to $\mu \neq \mu_2$. Hence, $X(t_{R'}) \circ X(f) = X(t_R)$, and $X$ is a functor.
+
+      The morphism $q : X \to F$ that is the identity at non-zero rings and the unique map $\{\ast,\mu_2\} \to \{\ast\}$ at the zero ring is pointwise surjective, hence an epimorphism. Since $P$ is projective, there is a morphism $s : P \to X$ with $q \circ s = e$. Since $s$ is natural and $q$ is the identity at non-zero rings, we get
+      $$\begin{align*}
+      s(P(t_{K_{\mu_1}})(p_{\mu_1})) & = X(t_{K_{\mu_1}})(s(p_{\mu_1})) = X(t_{K_{\mu_1}})(e(p_{\mu_1})) = X(t_{K_{\mu_1}})(\mu_1) = \ast, \\
+      s(P(t_{K_{\mu_2}})(p_{\mu_2})) & = X(t_{K_{\mu_2}})(s(p_{\mu_2})) = X(t_{K_{\mu_2}})(e(p_{\mu_2})) = X(t_{K_{\mu_2}})(\mu_2) = \mu_2,
+      \end{align*}$$
+      which contradicts $P(t_{K_{\mu_1}})(p_{\mu_1}) = P(t_{K_{\mu_2}})(p_{\mu_2})$.
 
   # TODO: link to the classification of injective objects once it has been added (#533)
   - property: only terminal injectives

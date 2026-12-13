@@ -71,6 +71,14 @@ satisfied_properties:
   - property: product-stable epimorphisms
     proof: The forgetful functor $\Top \to \Set$ is faithful and preserves products (<a href="/category/Top?proof=complete">proof</a>) and epimorphisms (<a href="/category/Top?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Top$.
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Top \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which equips a set with the discrete topology. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
+  - property: enough injectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Top \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/Top?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a set with the indiscrete topology. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
@@ -93,12 +101,6 @@ unsatisfied_properties:
       Suppose $S$ is any set of topological spaces, and let $\kappa$ be an infinite regular cardinal greater than $\card(G)$ for every $G \in S$. Equip ordinal numbers with the order topology as usual. We then claim that the canonical continuous bijection $\kappa \sqcup \{ \kappa \} \to \kappa + 1$, which is not a homeomorphism, induces a bijection $\Hom(G, \kappa \sqcup \{ \kappa \}) \to \Hom(G,  \kappa + 1)$ for every $G \in S$, showing that $S$ cannot be an extremal generating collection.
 
       To see this, suppose we have a continuous function $f : G \to \kappa + 1$, and consider $T \coloneqq \im(f) \cap \kappa$. Then $T \subseteq \kappa$ and $\card(T) \leq \card(G) < \kappa$. Since $\kappa$ is regular, this implies $\alpha \coloneqq \sup(T) < \kappa$. Therefore, $f^*(\{ \kappa \}) = f^*((\alpha, \kappa])$ is open, showing that $f$ is also continuous as a function $G \to \kappa \sqcup \{ \kappa \}$.
-
-  - property: only initial projectives
-    proof: 'The singleton space is discrete and hence projective (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
-
-  - property: only terminal injectives
-    proof: 'The indiscrete space with two points is injective (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
 universal_constructions:
   initial object:

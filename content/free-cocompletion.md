@@ -200,15 +200,21 @@ Therefore, every $a_i$ lies in $F_1(A_i)$. But the last element in this chain is
 :::
 
 ::: Lemma 13
-Let $\C$ be a locally small category. A small presheaf $P$ is projective in $\widehat{\C}$ if and only if it is a coproduct of retracts of representable presheaves. If idempotents split in $\C$, these retracts are representable.
+Let $\C$ be a locally small category.
+
+1. A small presheaf $P$ is projective in $\widehat{\C}$ if and only if it is a coproduct of retracts of representable presheaves. If idempotents split in $\C$, these retracts are representable.
+2. The category $\widehat{\C}$ has [enough projectives](/category-property/enough_projectives).
+
 :::
 
 ::: Proof
-By [Lemma 5](#lemma_5) above, the epimorphisms are the objectwise surjective morphisms.
+Every small presheaf $F$ is the colimit of a small diagram $I \to \widehat{\C}$, $i \mapsto \Hom(-,X_i)$. The canonical morphism
+$$\textstyle q : \coprod_{i \in I} \Hom(-,X_i) \to F$$
+is an epimorphism.
 
-($\impliedby$) By the Yoneda lemma, $\Hom(\Hom(-,X),-)$ is isomorphic to the evaluation at $X$, which preserves epimorphisms. Hence, representable presheaves are projective, and so are their retracts and coproducts of these.
+(1) ($\impliedby$) By [Lemma 5](#lemma_5) above, the epimorphisms are the objectwise surjective morphisms. By the Yoneda lemma, $\Hom(\Hom(-,X),-)$ is isomorphic to the evaluation at $X$, which preserves epimorphisms. Hence, representable presheaves are projective, and so are their retracts and coproducts of these.
 
-($\implies$) Let $P$ be projective. Since $P$ is small, it is the colimit of a small diagram $I \to \widehat{\C}$, $i \mapsto \Hom(-,X_i)$. Colimits are computed objectwise by [Lemma 3](#lemma_3), and every colimit of sets is a quotient of the coproduct. Hence, the canonical morphism
-$$\textstyle q : \coprod_{i \in I} \Hom(-,X_i) \to P$$
-is objectwise surjective, hence an epimorphism. Since $P$ is projective, there is a morphism $s$ in the other direction with $q \circ s = \id_P$. As in the proof of [Lemma 5 on projective objects](/content/projective-objects#lemma_5), every connected component of $P$ is a retract of a summand $\Hom(-,X_i)$, in particular small, and the image of this summand under $q$. Hence, $P$ has at most $\card(I)$ connected components and is their coproduct. If idempotents split in $\C$, every retract of a representable presheaf is representable, as in the proof of that lemma.
+($\implies$) Let $P$ be projective, and let $q : \coprod_{i \in I} \Hom(-,X_i) \to P$ be the epimorphism above. Since $P$ is projective, there is a morphism $s$ in the other direction with $q \circ s = \id_P$. As in the proof of [Lemma 5 on projective objects](/content/projective-objects#lemma_5), every connected component of $P$ is a retract of a summand $\Hom(-,X_i)$, in particular small, and the image of this summand under $q$. Hence, $P$ has at most $\card(I)$ connected components and is their coproduct. If idempotents split in $\C$, every retract of a representable presheaf is representable, as in the proof of that lemma.
+
+(2) For every small presheaf $F$, the domain of the epimorphism $q$ above is projective by (1).
 :::

@@ -56,12 +56,16 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'The only injective object is the singleton poset (<a href="/category/Pos?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Pos \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Pos?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which equips a set with the discrete partial order. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The posets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
 
   - property: balanced
-    proof: The identity map $(\{0,1\},=) \to \{0 < 1\}$ from the discrete order provides a counterexample.
+    proof: The identity map $(\{0,1\},=) \to \{0 < 1\}$ from the discrete partial order provides a counterexample.
 
   - property: Malcev
     proof: 'Consider the subposet $\{(a,b) \in \IN^2 : a \leq b \}$ of $(\IN,\leq)^2$.'
@@ -77,9 +81,6 @@ unsatisfied_properties:
       Consider $(\IR,\leq)$ with the standard order, and let $C \coloneqq \IR \times \{ 0, 1 \}$ with the partial order such that $(x, m) \le (y, n)$ if and only if $x < y$ or $(x, m) = (y, n)$. The two maps $(\IR,\leq) \rightrightarrows (C,\leq)$ will be $x \mapsto (x, 0)$ and $x \mapsto (x, 1)$ respectively. For any poset $(P, \leq)$, the induced equivalence relation on the set of order-preserving functions $(\IR,\leq) \to (P,\leq)$ is that $f \sim g$ if and only if $f(x) \le g(y)$ and $g(x) \le f(y)$ whenever $x < y$. This relation is clearly reflexive and symmetric; for transitivity, if $f \sim g$ and $g \sim h$, then whenever $x < y$, we have $f(x) \le g(\frac{x+y}{2}) \le h(y)$ and similarly $h(x) \le g(\frac{x+y}{2}) \le f(y)$, showing that $f \sim h$.
 
       On the other hand, if this cocongruence on $(\IR,\leq)$ were effective, i.e. the cokernel pair of some order-preserving map $(P,\leq) \to (\IR,\leq)$, then $P$ must be empty since the two maps $\IR \rightrightarrows C$ agree nowhere. So $(C,\leq)$ would have to be the coproduct $(\IR,\leq) \sqcup (\IR,\leq)$, giving a contradiction.
-
-  - property: only initial projectives
-    proof: 'The singleton poset is discrete and hence projective (<a href="/category/Pos?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
 universal_constructions:
   initial object:

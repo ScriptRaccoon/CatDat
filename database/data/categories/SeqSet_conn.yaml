@@ -131,15 +131,6 @@ unsatisfied_properties:
   - property: skeletal
     proof: The constant sequences with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
 
-  - property: all epimorphisms split
-    proof: >-
-      Consider the connected sequences
-      $$\begin{align*}
-      X & \coloneqq (\{0,1\} \xrightarrow{\id} \{0,1\} \to \{\ast\} \to \{\ast\} \to \cdots), \\
-      Y & \coloneqq (\{0,1\} \to \{\ast\} \to \{\ast\} \to \cdots)
-      \end{align*}$$
-      and the morphism $p : X \to Y$ with $p_0 = \id_{\{0,1\}}$ and $p_n$ the unique map for $n \geq 1$. It is an epimorphism, since every $p_n$ is surjective. If $s : Y \to X$ were a section, then $s_0 = \id_{\{0,1\}}$, and the commutative square in degree $0$ would give $\id_{\{0,1\}} = s_1 \circ {!}$ for the unique map $! : \{0,1\} \to \{\ast\}$, which is impossible.
-
   - property: all monomorphisms split
     proof: >-
       The morphism $(\varnothing \to \{\ast\} \to \{\ast\} \to \cdots) \to (\{\ast\} \to \{\ast\} \to \{\ast\} \to \cdots)$ between connected sequences is a monomorphism, since every component is injective. It has no retraction, since there is no map $\{\ast\} \to \varnothing$.
@@ -304,6 +295,10 @@ unsatisfied_properties:
 
   - property: only initial projectives
     proof: 'The terminal object $\{\ast\} \to \{\ast\} \to \cdots$ is projective (<a href="/category/SeqSet_conn?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial, since $[(\IN,\leq),\Set]_{\conn}$ has no initial object at all (<a href="/category/SeqSet_conn?proof=initial_object" data-allow-deduced>proof</a>).'
+
+  - property: enough projectives
+    proof: >-
+      Let $X$ be the sequence with $X_0 \coloneqq \{0,1\}$, $X_n \coloneqq \{\ast\}$ for $n \geq 1$, and the unique transition maps. It is connected, since its colimit is $\{\ast\}$. Every projective object $P$ is subterminal (<a href="/category/SeqSet_conn?proof=projective_objects" data-allow-deduced>proof</a>), hence satisfies $\card(P_0) \leq 1$, and every epimorphism is surjective in every degree (<a href="/category/SeqSet_conn?proof=epimorphism" data-allow-deduced>proof</a>). Hence, $X$ does not admit an epimorphism from a projective object.
 
 universal_constructions:
   terminal object:

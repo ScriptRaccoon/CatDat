@@ -50,6 +50,10 @@ undecidable_properties:
 
       If $X = \IR$, let $W \subseteq \IR$ be a non-empty open set and $I \subseteq W$ a connected component, which is an open interval. The covering of $W$ by the open intervals of length less than $1$ and less than the length of $I$ cannot be refined to a covering by pairwise disjoint open sets: since $I$ is connected, it would lie in a single member, which is contained in an interval shorter than $I$. Hence, the projective objects are the coproducts of copies of $y_\varnothing$, which are initial.
 
+  - property: enough projectives
+    proof: >-
+      This depends on the space $X$. If $X$ is the Sierpiński space, then $\Sh(X)$ is equivalent to $\Set^{\rightarrow}$, which has enough projectives (<a href="/category/Set_arrow?proof=enough_projectives" data-allow-deduced>proof</a>). Now let $X = \IR$, and for an open set $W \subseteq \IR$, let $y_W \coloneqq \Hom({-},W)$. The projective sheaves are initial (<a href="/category/Sh(X)?proof=only_initial_projectives" data-allow-deduced>proof</a>), that is, isomorphic to $y_\varnothing$, and every epimorphism is locally surjective (<a href="/category/Sh(X)?proof=epimorphism" data-allow-deduced>proof</a>). Since $y_\varnothing(W) = \varnothing$ for every non-empty open set $W$, and $\IR$ cannot be covered by empty open sets, a morphism $y_\varnothing \to y_\IR$ is not locally surjective. Hence, $y_\IR$ does not admit an epimorphism from a projective sheaf.
+
 universal_constructions:
   initial object:
     description: constant sheaf with value $\varnothing$, sending all non-empty open sets to $\varnothing$ and the empty set to a singleton

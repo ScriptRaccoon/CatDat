@@ -82,6 +82,10 @@ satisfied_properties:
   - property: product-stable epimorphisms
     proof: The forgetful functor $\Bin_{\symm} \to \Set$ is faithful and preserves products (<a href="/category/Bin_symm?proof=complete">proof</a>) and epimorphisms (<a href="/category/Bin_symm?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Bin_{\symm}$.
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Bin_{\symm} \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Bin_symm?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set $X$ to $(X,\varnothing)$. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The objects $(\{0\},\{(0,0)\})$ and $(\{1\},\{(1,1)\})$ are terminal objects, hence isomorphic, but not equal.
@@ -109,9 +113,6 @@ unsatisfied_properties:
       & a' & \longleftrightarrow & b' \\
       \end{array}$$
       There are two canonical morphisms $G \rightrightarrows C$. They are jointly epimorphic and have a common retraction $C \to G$ mapping $a,a' \mapsto a$ and $b,b' \mapsto b$. Thus, $G \rightrightarrows C$ is a coreflexive corelation. But it is not cosymmetric, since there is no edge $a' \leftrightarrow b$ in $C$.
-
-  - property: only initial projectives
-    proof: 'The object $(\{\ast\},\varnothing)$ is projective (<a href="/category/Bin_symm?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
   - property: only terminal injectives
     proof: 'The object $(\{0,1\},\{0,1\} \times \{0,1\})$ is injective (<a href="/category/Bin_symm?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
