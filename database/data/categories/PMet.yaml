@@ -216,6 +216,9 @@ unsatisfied_properties:
   - property: only terminal injectives
     proof: 'The set $\{0,1\}$ with the zero pseudo-metric is injective (<a href="/category/PMet?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
+  - property: enough projectives
+    proof: 'The projective objects are the pseudo-metric spaces with at most one point (<a href="/category/PMet?proof=projective_objects" data-allow-deduced>proof</a>), and every epimorphism is surjective (<a href="/category/PMet?proof=epimorphism" data-allow-deduced>proof</a>). Hence, a pseudo-metric space with two points does not admit an epimorphism from a projective object.'
+
 universal_constructions:
   initial object:
     description: empty set with its unique pseudo-metric

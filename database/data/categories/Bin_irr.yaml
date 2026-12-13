@@ -77,6 +77,10 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'There are no injective objects (<a href="/category/Bin_irr?proof=injective_objects" data-allow-deduced>proof</a>).'
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Bin_{\irr} \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Bin_irr?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set $X$ to $(X,\varnothing)$. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The category contains $\Bin_{\symm,\irr}$ as a subcategory, which is not skeletal (<a href="/category/Bin_symm_irr?proof=skeletal" data-allow-deduced>proof</a>).
@@ -109,9 +113,6 @@ unsatisfied_properties:
   - property: cogenerating collection
     proof: >-
       Assume that a cogenerating collection $S$ exists in $\Bin_{\irr}$. Let $\kappa \geq 2$ be a cardinal that is greater than all $\card(Y)$ for $(Y,R) \in S$. Let $X$ be a set of cardinality $\kappa$. Then $(X, (X \times X) \setminus \Delta_X)$ is a valid object of $\Bin_{\irr}$. Any non-trivial permutation of $X$ induces a non-trivial automorphism of it. In particular, there must be a morphism $(X, (X \times X) \setminus \Delta_X) \to (Y,R)$ for some $(Y,R) \in S$. This is a map of sets $f : X \to Y$ such that for all $x \neq x'$ the pair $(f(x),f(x'))$ belongs to $R$, which requires $f(x) \neq f(x')$. Therefore, $f : X \to Y$ is injective, and we obtain the contradiction $\card(X) \leq \card(Y) < \kappa$.
-
-  - property: only initial projectives
-    proof: 'The object $(\{\ast\},\varnothing)$ is projective (<a href="/category/Bin_irr?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
 universal_constructions:
   initial object:

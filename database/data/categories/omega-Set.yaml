@@ -294,6 +294,9 @@ unsatisfied_properties:
   - property: only terminal injectives
     proof: 'The $\omega$-set $\nabla \{0,1\}$ is injective (<a href="/category/omega-Set?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'
 
+  - property: enough projectives
+    proof: 'The projective objects are finite coproducts of the terminal object (<a href="/category/omega-Set?proof=projective_objects" data-allow-deduced>proof</a>), so that their underlying sets are finite. Since every epimorphism is surjective (<a href="/category/omega-Set?proof=epimorphism" data-allow-deduced>proof</a>), the $\omega$-set $\nabla \IN = (\IN, \IN \times \IN)$ does not admit an epimorphism from a projective object.'
+
 universal_constructions:
   initial object:
     description: $(\varnothing, \varnothing)$

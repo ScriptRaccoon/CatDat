@@ -58,19 +58,23 @@ We only prove (1) and (3), since (2) and (4) are dual.
 :::
 
 ::: Lemma 2
-Let $(\C_i)_{i \in I}$ be a family of categories, and let $P = (P_i)_{i \in I}$ be an object of $\prod_{i \in I} \C_i$.
+Let $(\C_i)_{i \in I}$ be a family of categories.
 
-1. $P$ is projective if and only if each $P_i$ is projective in $\C_i$.
-2. $P$ is injective if and only if each $P_i$ is injective in $\C_i$.
+1. An object $P = (P_i)_{i \in I}$ of $\prod_{i \in I} \C_i$ is projective if and only if each $P_i$ is projective in $\C_i$.
+2. An object $Q = (Q_i)_{i \in I}$ of $\prod_{i \in I} \C_i$ is injective if and only if each $Q_i$ is injective in $\C_i$.
+3. If each $\C_i$ has [enough projectives](/category-property/enough_projectives), then $\prod_{i \in I} \C_i$ has enough projectives.
+4. If each $\C_i$ has [enough injectives](/category-property/enough_injectives), then $\prod_{i \in I} \C_i$ has enough injectives.
 
 :::
 
 ::: Proof
-We only prove (1), since (2) is dual. We first observe that a morphism $e = (e_i)_{i \in I}$ is an epimorphism in $\prod_{i \in I} \C_i$ if and only if each $e_i$ is an epimorphism: For the non-trivial direction, let $e$ be an epimorphism with codomain $Y = (Y_i)_{i \in I}$, let $j \in I$, and let $a,b : Y_j \rightrightarrows Z$ be morphisms with $a \circ e_j = b \circ e_j$. Let $Y'$ be the object that agrees with $Y$ except at the index $j$, where it is $Z$, and let $a',b' : Y \rightrightarrows Y'$ be the morphisms that are $a$ and $b$ at the index $j$, respectively, and the identity elsewhere. Then $a' \circ e = b' \circ e$, hence $a' = b'$, and $a = b$.
+We only prove (1) and (3), since (2) and (4) are dual. We first observe that a morphism $e = (e_i)_{i \in I}$ is an epimorphism in $\prod_{i \in I} \C_i$ if and only if each $e_i$ is an epimorphism: For the non-trivial direction, let $e$ be an epimorphism with codomain $Y = (Y_i)_{i \in I}$, let $j \in I$, and let $a,b : Y_j \rightrightarrows Z$ be morphisms with $a \circ e_j = b \circ e_j$. Let $Y'$ be the object that agrees with $Y$ except at the index $j$, where it is $Z$, and let $a',b' : Y \rightrightarrows Y'$ be the morphisms that are $a$ and $b$ at the index $j$, respectively, and the identity elsewhere. Then $a' \circ e = b' \circ e$, hence $a' = b'$, and $a = b$.
 
-($\impliedby$) Let $e : X \to Y$ be an epimorphism in $\prod_{i \in I} \C_i$ and $f : P \to Y$ be a morphism. Since each $e_i$ is an epimorphism, there are morphisms $g_i : P_i \to X_i$ with $e_i \circ g_i = f_i$. Then $g \coloneqq (g_i)_{i \in I}$ satisfies $e \circ g = f$.
+(1) ($\impliedby$) Let $e : X \to Y$ be an epimorphism in $\prod_{i \in I} \C_i$ and $f : P \to Y$ be a morphism. Since each $e_i$ is an epimorphism, there are morphisms $g_i : P_i \to X_i$ with $e_i \circ g_i = f_i$. Then $g \coloneqq (g_i)_{i \in I}$ satisfies $e \circ g = f$.
 
 ($\implies$) Let $j \in I$, let $e_j : X_j \to Y_j$ be an epimorphism in $\C_j$, and let $f_j : P_j \to Y_j$ be a morphism. Let $X$ and $Y$ be the objects that agree with $P$ except at the index $j$, where they are $X_j$ and $Y_j$, respectively. The morphism $X \to Y$ that is $e_j$ at the index $j$ and the identity elsewhere is an epimorphism. Hence, the morphism $P \to Y$ that is $f_j$ at the index $j$ and the identity elsewhere lifts along it to a morphism $g : P \to X$. Its component $g_j$ satisfies $e_j \circ g_j = f_j$. Hence, $P_j$ is projective.
+
+(3) Let $X = (X_i)_{i \in I}$ be an object of $\prod_{i \in I} \C_i$. For each $i \in I$, choose an epimorphism $e_i : P_i \twoheadrightarrow X_i$ with $P_i$ projective. By (1), $P \coloneqq (P_i)_{i \in I}$ is projective, and $(e_i)_{i \in I} : P \to X$ is an epimorphism by the observation above.
 :::
 
 ::: Lemma 3
@@ -172,6 +176,18 @@ Finally, $F$ is fully faithful and, being a left adjoint, preserves epimorphisms
 :::
 
 ::: Lemma 9
+Let $U : \C \to \D$ be a faithful functor.
+
+1. If $U$ preserves epimorphisms and has a left adjoint, and $\D$ has [enough projectives](/category-property/enough_projectives), then $\C$ has enough projectives.
+2. If $U$ preserves monomorphisms and has a right adjoint, and $\D$ has [enough injectives](/category-property/enough_injectives), then $\C$ has enough injectives.
+
+:::
+
+::: Proof
+We only prove (1), since (2) is dual. Let $F : \D \to \C$ be the left adjoint of $U$ and $\eta : \id_\D \to U \circ F$ the unit of the adjunction. Let $X$ be an object of $\C$. Choose an epimorphism $e : P \twoheadrightarrow U(X)$ with $P$ projective. Then $F(P)$ is projective by [Lemma 1](#lemma_1). Let $\tilde{e} : F(P) \to X$ be the morphism corresponding to $e$ under the adjunction, so that $U(\tilde{e}) \circ \eta_P = e$. Since $e$ is an epimorphism, so is $U(\tilde{e})$. Since $U$ is faithful, it reflects epimorphisms, so that $\tilde{e}$ is an epimorphism.
+:::
+
+::: Lemma 10
 Let $\C$ be an [elementary topos](/category-property/elementary_topos) with subobject classifier $\Omega$. An object of $\C$ is injective if and only if it is a retract of $[X,\Omega]$ for some object $X$ of $\C$.
 :::
 

@@ -58,6 +58,10 @@ satisfied_properties:
   - property: locally ℵ₁-copresentable
     proof: This is <a href="/content/comphaus_copresentable#corollary_5">Corollary 5 on compact Hausdorff spaces</a>.
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \CompHaus \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/CompHaus?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set to the Stone-Čech compactification of the discrete space. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
@@ -93,12 +97,6 @@ unsatisfied_properties:
       is a singleton. We must show that for any $h : [0, r+s] \to T$ with $h\circ f = h\circ g$, $h$ is constant. To this end, we show by induction on $n$ that whenever $x \in [0, r+s]$ and $x \le ns$, we have $h(x) = h(0)$. The base case $n=0$ is trivial. For the inductive step, if $x \le s$, then $f(0,x) = 0$ and $g(0,x) = x$, so $h(0) = h(x)$. Otherwise, we have $x-s \in [0,r]$ and $x-s \le (n-1)s$, so by inductive hypothesis $h(x-s) = h(0)$. Also, $f(x-s, s) = x-s$ and $g(x-s, s) = x$, so $h(x-s) = h(x)$, completing the induction. With this established, the desired result follows from the case $n \coloneqq \lceil r/s \rceil + 1$.
 
       On the other hand, $\lim X_n \cong [0, 1] \times \{ 0 \}$; $\lim Y_n \cong [0, 1]$; and $\lim f_n = \lim g_n$, $(x, 0) \mapsto x$. Thus, the coequalizer of $\lim f_n$ and $\lim g_n$ is $[0, 1]$, showing that the limit does not preserve this coequalizer.
-
-  - property: only initial projectives
-    proof: >-
-      The singleton space is projective, since the epimorphisms are the surjective continuous maps (<a href="/category/CompHaus?proof=epimorphism">proof</a>). But it is not initial.
-
-      <strong>Remark.</strong> More generally, the projective objects are the extremally disconnected compact Hausdorff spaces (<a href="/category/CompHaus?proof=projective_objects">proof</a>).
 
   - property: only terminal injectives
     proof: 'The unit interval $[0,1]$ is injective (<a href="/category/CompHaus?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'

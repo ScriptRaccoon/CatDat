@@ -73,6 +73,10 @@ satisfied_properties:
   - property: effective cocongruences
     proof: More generally, let $G \rightrightarrows C$ be a coreflexive corelation in $\Quiv_{\fc}$. Since binary coproducts exist and the inclusion functor $\Quiv_{\fc} \hookrightarrow \Quiv$ preserves epimorphisms, since these are the morphisms with surjective components in $\Quiv_{\fc}$ (<a href="/category/Quiv_fc?proof=epimorphism">proof</a>) and in $\Quiv$ (<a href="/category/Quiv?proof=epimorphism">proof</a>), it is a coreflexive corelation in $\Quiv$. Since $\Quiv$ is co-Malcev (<a href="/category/Quiv?proof=co-Malcev" data-allow-deduced>proof</a>) and has effective cocongruences (by <a href="/category-implication/regular_epi-regular_extensive_consequences">this result</a>), the pair $G \rightrightarrows C$ is the cokernel pair of some morphism $E \to G$ in $\Quiv$, namely (since equalizers exist, by the dual of <a href="/content/effective-congruence-quotients">this lemma</a>) the equalizer of $G \rightrightarrows C$. Since $G$ belongs to $\Quiv_{\fc}$, also $E$ belongs to $\Quiv_{\fc}$. It follows that $G \rightrightarrows C$ is also the cokernel pair of $E \to G$ in $\Quiv_{\fc}$.
 
+  - property: enough projectives
+    proof: >-
+      Let $Q$ be a quiver whose connected components are finite. Let $P$ be the quiver that has a vertex $v'$ for every vertex $v$ of $Q$, and two vertices $s_e,t_e$ and an edge $e' : s_e \to t_e$ for every edge $e$ of $Q$. Its connected components have at most two vertices, it has no loops, and every vertex is incident to at most one edge. Hence, $P$ is projective (<a href="/category/Quiv_fc?proof=projective_objects" data-allow-deduced>proof</a>). The morphism $P \to Q$ that maps $v' \mapsto v$, $e' \mapsto e$, and $s_e, t_e$ to the source and target of $e$ is surjective on vertices and edges, hence an epimorphism.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.
@@ -91,9 +95,6 @@ unsatisfied_properties:
       First, note that the inclusion functor $\Quiv_{\fc} \to \Quiv$ preserves colimits. This is because $\Quiv$ is cocomplete (<a href="/category/Quiv?proof=cocomplete" data-allow-deduced>proof</a>), $\Quiv_{\fc}$ contains an extremal cogenerating collection of $\Quiv$ (by our <a href="/category/Quiv_fc?proof=extremal_cogenerating_collection">proof</a> that $\Quiv_{\fc}$ has one), and <a href="/content/extremal-cogenerators-colimits">this lemma</a>. Thus, it suffices to show that $\Quiv_{\fc}$ is not closed under sequential colimits in $\Quiv$.
 
       Consider the path quiver $P_n$ with $n$ vertices and $n-1$ edges. It is finite, hence belongs to $\Quiv_{\fc}$, and there is a canonical embedding $P_n \hookrightarrow P_{n+1}$. The colimit of this sequence in $\Quiv$ is the path quiver $P_\infty$ with infinitely many vertices. It is connected but not finite, hence does not belong to $\Quiv_{\fc}$.
-
-  - property: only initial projectives
-    proof: 'By the <a href="/category/Quiv_fc?proof=projective_objects" data-allow-deduced>classification</a> of projective objects, a quiver is projective if it has no loops and every vertex is incident to at most one edge. Hence, the quiver with one vertex and no edges is projective, but it is not initial.'
 
 universal_constructions:
   initial object:

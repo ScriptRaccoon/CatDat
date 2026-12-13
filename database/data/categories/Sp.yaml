@@ -32,6 +32,10 @@ satisfied_properties:
   - property: ℵ₁-coaccessible
     proof: We know that $\FinSet$ has $\aleph_1$-cofiltered limits (<a href="/category/FinSet?proof=aleph1-cofiltered_limits" data-allow-deduced>proof</a>) and that every object is $\aleph_1$-copresentable by the proof of <a href="/category-implication/dual_countably_accessible_criterion">this result</a>. It follows that for every $n \in \IN$ also $\Sigma_n{-}\FinSet$ has $\aleph_1$-cofiltered limits and that every object is $\aleph_1$-copresentable. From this it follows formally that $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$ also has these properties. In particular, $\Sp$ is $\aleph_1$-coaccessible.
 
+  - property: enough projectives
+    proof: >-
+      We use the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$. By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has enough projectives. For a finite $\Sigma_n$-set $Y$, let $\Sigma_n$ act on $\Sigma_n \times Y$ by multiplication on the first factor. This action is free, so that $\Sigma_n \times Y$ is projective by the claim in the classification of projective objects (<a href="/category/Sp?proof=projective_objects">proof</a>), and the equivariant map $\Sigma_n \times Y \to Y$, $(\sigma,y) \mapsto \sigma \cdot y$ is surjective, hence an epimorphism.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant species with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
@@ -59,9 +63,6 @@ unsatisfied_properties:
 
   - property: natural numbers object
     proof: By <a href="/content/natural_numbers_objects#lemma_2">Lemma 2 on natural numbers objects</a>, if $(N,z,s)$ is a natural numbers object, then $N \cong T \sqcup N$, where $T$ denotes the terminal species. But there is no combinatorial species $N$ with this property, since evaluating this isomorphism at, say, $\varnothing$, would yield a finite set $N$ with this property.
-
-  - property: only initial projectives
-    proof: 'By the <a href="/category/Sp?proof=projective_objects" data-allow-deduced>classification</a> of projective objects, a species $X$ is projective if every non-identity permutation of a finite set $A$ acts on $X(A)$ without fixed points. This holds for the species $X$ concentrated in degree $0$ with $X(\varnothing) \coloneqq \{\ast\}$, since the only permutation of $\varnothing$ is the identity. But $X$ is not initial.'
 
 universal_constructions:
   initial object:

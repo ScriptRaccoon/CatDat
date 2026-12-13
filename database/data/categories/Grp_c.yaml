@@ -69,6 +69,10 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'The only injective object is the trivial group (<a href="/category/Grp_c?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Grp_\c \to \Set_\c$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Grp_c?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a countable set to the free group on it, which is countable. Moreover, $\Set_\c$ has enough projectives (<a href="/category/Set_c?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
@@ -108,9 +112,6 @@ unsatisfied_properties:
       For $r \in R$ we define $\varepsilon(r) \in \lim(X)$ by
       $$\varepsilon(r)_C = \begin{cases} r & r \in C \\ 0 & r \notin C \end{cases}$$
       It is easily checked that this indeed lies in the limit. Moreover, $\varepsilon(r) = \varepsilon(r')$ implies $r=r'$, since evaluating at $C \coloneqq \{r\}$ yields $r = r'$. Hence, $\lim(X)$ is uncountable.
-
-  - property: only initial projectives
-    proof: 'The free group $\IZ$ is projective (<a href="/category/Grp_c?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
 universal_constructions:
   initial object:

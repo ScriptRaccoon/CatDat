@@ -92,6 +92,10 @@ satisfied_properties:
   - property: product-stable epimorphisms
     proof: The forgetful functor $\FiltVect_K \to \Set$ is faithful and preserves products (<a href="/category/FiltVect?proof=products">proof</a>) and epimorphisms (<a href="/category/FiltVect?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\FiltVect_K$.
 
+  - property: enough projectives
+    proof: >-
+      Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \FiltVect \to \Vect$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/FiltVect?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which equips a vector space $V$ with the filtration $F$ given by $F^n(V) = 0$ for all $n \in \IZ$. Moreover, $\Vect$ has enough projectives (<a href="/category/Vect?proof=enough_projectives" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero vector spaces with underlying sets $\{0\}$ and $\{1\}$, each equipped with the zero filtration, are zero objects, hence isomorphic, but not equal.
@@ -101,9 +105,6 @@ unsatisfied_properties:
 
   - property: CSP
     proof: The canonical filtered linear map $\bigoplus_{n \geq 0} (K,0) \to \prod_{n \geq 0} (K,0)$ is not an epimorphism, since its underlying linear map is the canonical map $\bigoplus_{n \geq 0} K \to \prod_{n \geq 0} K$, which is not surjective.
-
-  - property: only initial projectives
-    proof: 'The filtered vector space $(K,F)$ with $F^n(K) = 0$ for all $n \in \IZ$ is projective (<a href="/category/FiltVect?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial.'
 
   - property: only terminal injectives
     proof: 'The filtered vector space $(K,F)$ with $F^n(K) = K$ for all $n \in \IZ$ is injective (<a href="/category/FiltVect?proof=injective_objects" data-allow-deduced>proof</a>), but it is not terminal.'

@@ -97,6 +97,9 @@ unsatisfied_properties:
   - property: only initial projectives
     proof: 'The empty set is projective (<a href="/category/FS?proof=projective_objects" data-allow-deduced>proof</a>), but it is not initial, since $\FS$ has no initial object at all (<a href="/category/FS?proof=initial_object" data-allow-deduced>proof</a>).'
 
+  - property: enough projectives
+    proof: 'The only projective object is the empty set (<a href="/category/FS?proof=projective_objects" data-allow-deduced>proof</a>), but there is no morphism $\varnothing \to \{\ast\}$.'
+
 universal_constructions: {}
 
 special_objects:
