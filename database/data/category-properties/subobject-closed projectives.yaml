@@ -1,0 +1,19 @@
+id: subobject-closed projectives
+relation: has
+description: >-
+  A category <i>has subobject-closed projectives</i> if every subobject of a <a href="/content/projective-objects">projective</a> object is projective, i.e. for every monomorphism $A \hookrightarrow P$ with $P$ projective, $A$ is projective as well. An <a href="/category-property/abelian">abelian</a> category is usually called <i>hereditary</i> if $\Ext^2(X,Y) = 0$ for all objects $X,Y$. For abelian categories with enough projectives, this is equivalent to having subobject-closed projectives, since $\Ext^1(A,-) \cong \Ext^2(P/A,-)$ for every subobject $A$ of a projective object $P$.
+nlab_link: null
+dual: quotient-closed injectives
+invariant_under_equivalences: true
+
+# remove this keyword once the property "hereditary" (for abelian categories: Ext^2 = 0) is added
+keywords:
+  - hereditary
+
+related:
+  - enough projectives
+  - all epimorphisms split
+  - only initial projectives
+
+tags:
+  - object behavior

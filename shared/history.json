@@ -2309,6 +2309,14 @@
 		{
 			"type": "category",
 			"id": "enough projectives"
+		},
+		{
+			"type": "category",
+			"id": "quotient-closed injectives"
+		},
+		{
+			"type": "category",
+			"id": "subobject-closed projectives"
 		}
 	]
 }

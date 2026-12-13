@@ -64,17 +64,21 @@ Let $(\C_i)_{i \in I}$ be a family of categories.
 2. An object $Q = (Q_i)_{i \in I}$ of $\prod_{i \in I} \C_i$ is injective if and only if each $Q_i$ is injective in $\C_i$.
 3. If each $\C_i$ has [enough projectives](/category-property/enough_projectives), then $\prod_{i \in I} \C_i$ has enough projectives.
 4. If each $\C_i$ has [enough injectives](/category-property/enough_injectives), then $\prod_{i \in I} \C_i$ has enough injectives.
+5. If each $\C_i$ has [subobject-closed projectives](/category-property/subobject-closed_projectives), then $\prod_{i \in I} \C_i$ has subobject-closed projectives.
+6. If each $\C_i$ has [quotient-closed injectives](/category-property/quotient-closed_injectives), then $\prod_{i \in I} \C_i$ has quotient-closed injectives.
 
 :::
 
 ::: Proof
-We only prove (1) and (3), since (2) and (4) are dual. We first observe that a morphism $e = (e_i)_{i \in I}$ is an epimorphism in $\prod_{i \in I} \C_i$ if and only if each $e_i$ is an epimorphism: For the non-trivial direction, let $e$ be an epimorphism with codomain $Y = (Y_i)_{i \in I}$, let $j \in I$, and let $a,b : Y_j \rightrightarrows Z$ be morphisms with $a \circ e_j = b \circ e_j$. Let $Y'$ be the object that agrees with $Y$ except at the index $j$, where it is $Z$, and let $a',b' : Y \rightrightarrows Y'$ be the morphisms that are $a$ and $b$ at the index $j$, respectively, and the identity elsewhere. Then $a' \circ e = b' \circ e$, hence $a' = b'$, and $a = b$.
+We only prove (1), (3), and (5), since (2), (4), and (6) are dual. We first observe that a morphism $e = (e_i)_{i \in I}$ is an epimorphism in $\prod_{i \in I} \C_i$ if and only if each $e_i$ is an epimorphism: For the non-trivial direction, let $e$ be an epimorphism with codomain $Y = (Y_i)_{i \in I}$, let $j \in I$, and let $a,b : Y_j \rightrightarrows Z$ be morphisms with $a \circ e_j = b \circ e_j$. Let $Y'$ be the object that agrees with $Y$ except at the index $j$, where it is $Z$, and let $a',b' : Y \rightrightarrows Y'$ be the morphisms that are $a$ and $b$ at the index $j$, respectively, and the identity elsewhere. Then $a' \circ e = b' \circ e$, hence $a' = b'$, and $a = b$.
 
 (1) ($\impliedby$) Let $e : X \to Y$ be an epimorphism in $\prod_{i \in I} \C_i$ and $f : P \to Y$ be a morphism. Since each $e_i$ is an epimorphism, there are morphisms $g_i : P_i \to X_i$ with $e_i \circ g_i = f_i$. Then $g \coloneqq (g_i)_{i \in I}$ satisfies $e \circ g = f$.
 
 ($\implies$) Let $j \in I$, let $e_j : X_j \to Y_j$ be an epimorphism in $\C_j$, and let $f_j : P_j \to Y_j$ be a morphism. Let $X$ and $Y$ be the objects that agree with $P$ except at the index $j$, where they are $X_j$ and $Y_j$, respectively. The morphism $X \to Y$ that is $e_j$ at the index $j$ and the identity elsewhere is an epimorphism. Hence, the morphism $P \to Y$ that is $f_j$ at the index $j$ and the identity elsewhere lifts along it to a morphism $g : P \to X$. Its component $g_j$ satisfies $e_j \circ g_j = f_j$. Hence, $P_j$ is projective.
 
 (3) Let $X = (X_i)_{i \in I}$ be an object of $\prod_{i \in I} \C_i$. For each $i \in I$, choose an epimorphism $e_i : P_i \twoheadrightarrow X_i$ with $P_i$ projective. By (1), $P \coloneqq (P_i)_{i \in I}$ is projective, and $(e_i)_{i \in I} : P \to X$ is an epimorphism by the observation above.
+
+(5) Let $m : A \to P$ be a monomorphism in $\prod_{i \in I} \C_i$ with $P$ projective. By the dual of the observation above, each $m_i : A_i \to P_i$ is a monomorphism, and each $P_i$ is projective by (1). By assumption, each $A_i$ is projective, so that $A$ is projective by (1).
 :::
 
 ::: Lemma 3
@@ -193,4 +197,66 @@ Let $\C$ be an [elementary topos](/category-property/elementary_topos) with subo
 
 ::: Proof
 The object $P(X) = [X,\Omega]$ is injective by [Mac Lane–Moerdijk](https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic), Cor. IV.10.2. Hence, its retracts are injective as well. Conversely, let $Q$ be injective. By [Mac Lane–Moerdijk](https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic), Lemma IV.1.1, there is a monomorphism $Q \hookrightarrow [Q,\Omega]$, namely the morphism corresponding to the diagonal $Q \hookrightarrow Q \times Q$. Since $Q$ is injective, it splits, so that $Q$ is a retract of $[Q,\Omega]$.
+:::
+
+The next result shows that a functor category $[\C,\Set]$ usually does not have [subobject-closed projectives](/category-property/subobject-closed_projectives).
+
+::: Lemma 11
+Let $\C$ be a category such that $[\C,\Set]$ has subobject-closed projectives. Let $f : A \to B$ and $g : A \to B'$ be morphisms in $\C$ with $u \circ f = v \circ g$ for some morphisms $u : B \to D$ and $v : B' \to D$ (e.g. when $\C$ has pushouts). Then $f$ factors through $g$, or $g$ factors through $f$.
+:::
+
+::: Proof
+We construct an epimorphism onto a subobject of $\Hom(A,-)$ and show that a section of it yields the factorization. By the Yoneda lemma, $f$ and $g$ correspond to morphisms $\Hom(B,-) \to \Hom(A,-)$ and $\Hom(B',-) \to \Hom(A,-)$, given by precomposition with $f$ and $g$. Let $S \subseteq \Hom(A,-)$ be the image of the induced morphism $\Hom(B,-) \sqcup \Hom(B',-) \to \Hom(A,-)$, and let $e : \Hom(B,-) \sqcup \Hom(B',-) \to S$ be its corestriction. Since the representable functor $\Hom(A,-)$ is projective, $S$ is projective by assumption. Since $e$ is pointwise surjective, hence an epimorphism, it has a section $s$.
+
+Since coproducts are computed pointwise and $s$ is natural, $s(u \circ f) = u \circ s(f)$ lies in the same summand as $s(f)$, and $s(v \circ g) = v \circ s(g)$ lies in the same summand as $s(g)$. Since $u \circ f = v \circ g$, the elements $s(f)$ and $s(g)$ lie in the same summand. If this is $\Hom(B,-)$, then $s(g) : B \to B'$ satisfies $g = e(s(g)) = s(g) \circ f$, so that $g$ factors through $f$. Otherwise, $f$ factors through $g$ by the same argument.
+:::
+
+The next result shows that many concrete categories, such as $\Top$, $\Meas$, $\Unif$, $\PreOrd$, and $\Bin$, have [subobject-closed projectives](/category-property/subobject-closed_projectives) and [quotient-closed injectives](/category-property/quotient-closed_injectives).
+
+::: Lemma 12
+Let $U : \C \to \D$ be a faithful functor.
+
+1. Assume that $U$ preserves epimorphisms and has a fully faithful left adjoint. If, for every non-initial object $A$ of $\C$, every monomorphism in $\D$ with domain $U(A)$ splits, then $\C$ has subobject-closed projectives.
+2. Assume that $U$ preserves monomorphisms and has a fully faithful right adjoint. If, for every non-terminal object $A$ of $\C$, every epimorphism in $\D$ with codomain $U(A)$ splits, then $\C$ has quotient-closed injectives.
+
+In particular, if $\D = \Set$, the splitting condition in (2) holds automatically, and the splitting condition in (1) holds provided that every object $A$ of $\C$ for which $U(A)$ is empty is initial.
+:::
+
+::: Proof
+We only prove (1), since (2) is dual. The special case $\D = \Set$ follows, since every epimorphism in $\Set$ splits (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>) and every monomorphism in $\Set$ with non-empty domain splits (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>).
+
+Let $F : \D \to \C$ be the left adjoint of $U$, and let $\eta : \id_\D \to U \circ F$ and $\varepsilon : F \circ U \to \id_\C$ denote the unit and the counit of the adjunction. Since $F$ is fully faithful, $\eta$ is an isomorphism. By [Lemma 8](#lemma_8), the projective objects of $\C$ are the objects isomorphic to $F(X)$ for projective objects $X$ of $\D$. Let $X$ be a projective object of $\D$ and $m : A \hookrightarrow F(X)$ a monomorphism. If $A$ is initial, it is projective. Otherwise, we first show that $\varepsilon_A : F(U(A)) \to A$ is an isomorphism.
+
+By the triangle identity $U(\varepsilon_A) \circ \eta_{U(A)} = \id_{U(A)}$, the morphism $U(\varepsilon_A)$ is an isomorphism. Since $U$ is faithful, it reflects epimorphisms, so that $\varepsilon_A$ is an epimorphism.
+
+By the triangle identity $\varepsilon_{F(X)} \circ F(\eta_X) = \id_{F(X)}$, the morphism $\varepsilon_{F(X)}$ is an isomorphism with inverse $F(\eta_X)$. Since $U$ is a right adjoint, it preserves monomorphisms, so that $U(m) : U(A) \to U(F(X))$ is a monomorphism. By assumption, it has a retraction $r : U(F(X)) \to U(A)$. By the naturality of $\varepsilon$, we have
+
+$$
+\begin{align*}
+F(r) \circ F(\eta_X) \circ m \circ \varepsilon_A & = F(r) \circ F(\eta_X) \circ \varepsilon_{F(X)} \circ F(U(m)) \\
+& = F(r \circ U(m)) = \id_{F(U(A))}.
+\end{align*}
+$$
+
+Thus, $\varepsilon_A$ is a split monomorphism and an epimorphism, hence an isomorphism.
+
+Finally, the retraction $r$ shows that $U(A)$ is a retract of $U(F(X)) \cong X$, so that $U(A)$ is projective. Hence, $A \cong F(U(A))$ is projective.
+:::
+
+<!-- TODO: move this lemma after Lemma 6 and renumber the later lemmas and their links -->
+
+::: Lemma 13
+Let $\C$ be a small category and $A$ an object of $\C$.
+
+1. The evaluation functor $[\C,\Set] \to \Set$, $F \mapsto F(A)$ has a right adjoint, which maps a set $S$ to the functor $\Hom(\Hom(-,A),S) : \C \to \Set$.
+2. For every non-empty set $S$, the functor $\Hom(\Hom(-,A),S)$ is injective in $[\C,\Set]$.
+
+:::
+
+::: Proof
+(1) Let $F : \C \to \Set$ be a functor and $S$ a set. A morphism $\alpha : F \to \Hom(\Hom(-,A),S)$ is determined by the map $\varphi : F(A) \to S$, $\varphi(x) \coloneqq \alpha_A(x)(\id_A)$: for $x \in F(X)$ and $f : X \to A$, the naturality equation $\Hom(\Hom(f,A),S) \circ \alpha_X = \alpha_A \circ F(f)$, applied to $x$ and evaluated at $\id_A$, yields
+$$\alpha_X(x)(f) = \alpha_X(x)(\id_A \circ f) = \alpha_A(F(f)(x))(\id_A) = \varphi(F(f)(x)).$$
+Conversely, by functoriality of $F$, this formula defines a morphism for every map $\varphi : F(A) \to S$. This bijection is natural in $F$ and $S$. The right adjoint is a special case of the right Kan extension along the functor $\1 \to \C$ that picks out $A$.
+
+(2) Since pullbacks in $[\C,\Set]$ are computed pointwise, the monomorphisms are the pointwise injective morphisms, so that the evaluation at $A$ preserves monomorphisms. Since $S$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), the claim follows from (1) and [Lemma 1](#lemma_1).
 :::

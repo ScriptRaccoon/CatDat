@@ -77,3 +77,63 @@
     Let $\top : 1 \to \Omega$ be the subobject classifier. We claim that $\Omega$ is injective (see also <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Prop. IV.10.1). Let $m : A \hookrightarrow B$ be a monomorphism and $\chi : A \to \Omega$ a morphism, which classifies a monomorphism $n : S \hookrightarrow A$. Since $m$ is a monomorphism, $n$ is a pullback of $m \circ n$ along $m$. Hence, $\chi_{m \circ n} \circ m$ classifies $n$ as well, so that $\chi_{m \circ n} \circ m = \chi$. This proves the claim.
 
     By assumption, $\Omega$ is terminal, so that $\top$ is an isomorphism. Since every monomorphism is a pullback of $\top$, it is an isomorphism as well.
+
+- id: all_epis_split_subobject-closed_projectives
+  assumptions:
+    - all epimorphisms split
+  conclusions:
+    - subobject-closed projectives
+  proof: This is trivial, since every object is projective.
+
+- id: all_epis_split_quotient-closed_injectives
+  assumptions:
+    - all epimorphisms split
+  conclusions:
+    - quotient-closed injectives
+  proof: Let $Q$ be an injective object and $Q \twoheadrightarrow B$ an epimorphism. Since it splits, $B$ is a retract of $Q$ and hence injective.
+
+- id: only_initial_projectives_subobject-closed
+  assumptions:
+    - only initial projectives
+  conclusions:
+    - subobject-closed projectives
+  proof: >-
+    It suffices to show that every subobject of an initial object $0$ is initial. Let $i : A \hookrightarrow 0$ be a monomorphism, and let $u : 0 \to A$ be the unique morphism. Since $0$ is initial, $i \circ u = \id_0$. Hence, $i$ is a split epimorphism and a monomorphism, hence an isomorphism. Thus, $A$ is initial.
+
+- id: thin_subobject-closed_projectives
+  assumptions:
+    - thin
+  conclusions:
+    - subobject-closed projectives
+  proof: >-
+    Let $A \to P$ be a morphism with $P$ projective. By <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, $P$ is initial in its connected component, which contains $A$. Hence, there is a morphism $P \to A$. Since the category is thin, the two morphisms are inverse to each other, so that $A$ is isomorphic to $P$ and hence projective.
+
+- id: abelian_subobject-closed_projectives_quotient-closed_injectives
+  assumptions:
+    - abelian
+    - enough projectives
+    - subobject-closed projectives
+  conclusions:
+    - quotient-closed injectives
+  proof: >-
+    Let $Q$ be an injective object and $e : Q \twoheadrightarrow Q'$ an epimorphism. We show that $Q'$ is injective.
+
+    <strong>Claim.</strong> If for every monomorphism $j : K \hookrightarrow P$ with $P$ projective, every morphism $K \to Q'$ extends along $j$ to a morphism $P \to Q'$, then $Q'$ is injective.
+
+    Let $i : A \hookrightarrow B$ be a monomorphism and $f : A \to Q'$ a morphism. Choose an epimorphism $p : P \twoheadrightarrow B$ with $P$ projective. Choose a pullback, given by the square in the following diagram, whose remaining morphisms we construct below:
+    $$\begin{CD}
+    \ker(p) @>{k'}>> K @>{j}>> P \\
+    @. @V{q}VV @VV{p}V \\
+    @. A @>{i}>> B @. \hspace{-1em} \smash{\left\downarrow \rule[-3.4em]{0pt}{6.8em} \right.} {\scriptstyle h} \\
+    @. @V{f}VV @VV{\tilde{f}}V \\
+    @. Q' @= Q'
+    \end{CD}$$
+    The morphism $j$ is a monomorphism as a pullback of $i$, and $q$ is an epimorphism as a pullback of $p$, since epimorphisms are stable under pullbacks in abelian categories (<a href="/category-implication/abelian_implies_regular">proof</a>). By assumption, $f \circ q$ extends along $j$ to a morphism $h : P \to Q'$, i.e. $h \circ j = f \circ q$. Let $k : \ker(p) \hookrightarrow P$ be the kernel of $p$. Since $p \circ k = 0 = i \circ 0$, there is a morphism $k' : \ker(p) \to K$ with $j \circ k' = k$ and $q \circ k' = 0$. Hence,
+    $$h \circ k = h \circ j \circ k' = f \circ q \circ k' = 0.$$
+    Since $p$ is a cokernel of $k$, there is a morphism $\tilde{f} : B \to Q'$ with $\tilde{f} \circ p = h$. Then
+    $$\tilde{f} \circ i \circ q = \tilde{f} \circ p \circ j = h \circ j = f \circ q,$$
+    and since $q$ is an epimorphism, $\tilde{f} \circ i = f$. This proves the claim.
+
+    It remains to verify the condition of the claim. Let $j : K \hookrightarrow P$ be a monomorphism with $P$ projective and $f : K \to Q'$ a morphism. Since projectives are closed under subobjects, $K$ is projective, so that there is a morphism $f' : K \to Q$ with $e \circ f' = f$. Since $Q$ is injective, $f'$ extends along $j$ to a morphism $h : P \to Q$. Then $e \circ h$ extends $f$ along $j$.
+
+    <strong>Alternative proof.</strong> Every object is isomorphic to $P/A$ for a projective object $P$ and a subobject $A \subseteq P$. Since $A$ is projective by assumption, the long exact Ext sequence gives $\Ext^2(P/A,-) \cong \Ext^1(A,-) = 0$. Hence, $\Ext^2 = 0$. If $K$ is the kernel of $e$, the long exact Ext sequence also gives $\Ext^1(-,Q') \cong \Ext^2(-,K) = 0$, so that $Q'$ is injective. This proof is shorter, but it relies on the construction of Ext functors and their long exact sequences, while the proof above only uses the definitions.
