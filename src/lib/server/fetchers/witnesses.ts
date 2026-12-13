@@ -62,3 +62,26 @@ export function fetch_witness_check(type: StructureType) {
 		return !!dual_p && !!dual_q && is_directly_witnessed(dual_p, dual_q)
 	}
 }
+
+/**
+ * Counts the combinations p ∧ ¬q that are witnessed by a structure
+ * of the given type in the database or its dual.
+ */
+export function count_witnessed_combinations(type: StructureType) {
+	const property_ids = db
+		.prepare<[StructureType], string>(`SELECT id FROM properties WHERE type = ?`)
+		.pluck()
+		.all(type)
+
+	const is_witnessed = fetch_witness_check(type)
+
+	let count = 0
+
+	for (const p of property_ids) {
+		for (const q of property_ids) {
+			if (is_witnessed(p, q)) count++
+		}
+	}
+
+	return count
+}

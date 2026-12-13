@@ -44,7 +44,7 @@
 		<a href="/functor-property/fully_faithful">fully faithful</a> ...
 	</StatsCard>
 
-	<StatsCard number={data.stats.proof_number} title="Proofs of properties">
+	<StatsCard number={data.stats.property_proof_number} title="Proofs of properties">
 		e.g. <a href="/category/Haus" aria-label={data.selected_structures.Haus.name}>
 			{@html data.selected_structures.Haus.notation}
 		</a>
@@ -62,6 +62,37 @@
 		>,
 		<a href="/category-implication/algebraic_implies_lfp"
 			>finitary algebraic {@html get_operator_html('implies')} lfp</a
+		> ...
+	</StatsCard>
+
+	<StatsCard number={data.stats.special_proof_number} title="Classifications">
+		<span class="example">
+			e.g. injective objects in
+			<a
+				href="/category/CompHaus"
+				aria-label={data.selected_structures.CompHaus.name}
+			>
+				{@html data.selected_structures.CompHaus.notation}
+			</a>,
+		</span>
+		<span class="example">
+			regular epimorphisms in
+			<a href="/category/Ban" aria-label={data.selected_structures.Ban.name}>
+				{@html data.selected_structures.Ban.notation}
+			</a> ...
+		</span>
+	</StatsCard>
+
+	<StatsCard number={data.stats.combination_number} title="Witnessed combinations">
+		e.g. <a
+			href="/category-search/results?satisfied=subobject_classifier&unsatisfied=initial_object"
+			>subobject classifier {@html get_operator_html('and')}
+			{@html get_operator_html('not')}initial object</a
+		>,
+		<a
+			href="/functor-search/results?satisfied=reflector&unsatisfied=preserves_binary_products"
+			>reflector {@html get_operator_html('and')}
+			{@html get_operator_html('not')}preserves binary products</a
 		> ...
 	</StatsCard>
 </section>
@@ -101,10 +132,9 @@
 		<a class="accent" href="/functor-implications">functor implications</a>, each with
 		a detailed proof. They form the basis of a powerful deduction system that deduces,
 		for every structure, new properties from given ones. Of the {data.stats
-			.proof_number} proofs of properties in the database,
-		{data.stats.automated_proof_number} have been automated ({Math.round(
-			100 * (data.stats.automated_proof_number / data.stats.proof_number)
-		)}%).
+			.total_proof_number} proofs of properties, special objects, and special morphisms
+		in the database, {data.stats.total_automated_proof_number} have been automated ({data
+			.stats.automated_proof_percentage}%).
 	</p>
 </section>
 

@@ -80,7 +80,7 @@ test('user sees the stats card with properties', async ({ page }) => {
 	).toBeVisible()
 })
 
-test('user sees the stats card with proofs', async ({ page }) => {
+test('user sees the stats card with proofs of properties', async ({ page }) => {
 	await page.goto('/')
 
 	const card = page.locator('article').filter({
@@ -128,6 +128,62 @@ test('user sees the stats card with implications', async ({ page }) => {
 	)
 
 	expect(number).toBeGreaterThan(500)
+})
+
+test('user sees the stats card with classifications', async ({ page }) => {
+	await page.goto('/')
+
+	const card = page.locator('article').filter({
+		has: page.locator('.title').getByText('Classifications', { exact: true })
+	})
+
+	await expect(card).toHaveCount(1)
+
+	const number_element = card.locator('.number')
+
+	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
+
+	const number = Number(
+		(await number_element
+			.locator('span[aria-hidden="true"]')
+			.textContent())!.replaceAll(',', '')
+	)
+
+	expect(number).toBeGreaterThan(500)
+
+	await expect(
+		card.getByRole('link', {
+			name: 'category of compact Hausdorff spaces'
+		})
+	).toBeVisible()
+})
+
+test('user sees the stats card with witnessed combinations', async ({ page }) => {
+	await page.goto('/')
+
+	const card = page.locator('article').filter({
+		has: page.locator('.title').getByText('Witnessed combinations', { exact: true })
+	})
+
+	await expect(card).toHaveCount(1)
+
+	const number_element = card.locator('.number')
+
+	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
+
+	const number = Number(
+		(await number_element
+			.locator('span[aria-hidden="true"]')
+			.textContent())!.replaceAll(',', '')
+	)
+
+	expect(number).toBeGreaterThan(10_000)
+
+	await expect(
+		card.locator(
+			'a[href="/category-search/results?satisfied=subobject_classifier&unsatisfied=initial_object"]'
+		)
+	).toBeVisible()
 })
 
 const recent_sections = [
