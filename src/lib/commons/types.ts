@@ -22,6 +22,8 @@ export type StructureLookupItem = StructureShort & { status: AssignmentStatus }
 
 export type RelatedStructure = StructureShort & { notation: string }
 
+export type ExampleStructure = StructureShort & { notation: string; type: StructureType }
+
 export type AssociatedStructure = RelatedStructure & {
 	label: string
 	type: StructureType

@@ -25,8 +25,8 @@
 <section class="stats" aria-label="Statistics">
 	<StatsCard number={data.stats.structure_number} title="Categorical structures">
 		e.g.
-		{#each data.example_structures as structure, index (structure.id)}
-			{@const last = index === data.example_structures.length - 1}
+		{#each data.examples as structure, index (structure.id)}
+			{@const last = index === data.examples.length - 1}
 			<span class="example">
 				<a href="/{structure.type}/{structure.id}" aria-label={structure.name}>
 					{@html structure.notation}
@@ -45,12 +45,12 @@
 	</StatsCard>
 
 	<StatsCard number={data.stats.property_proof_number} title="Proofs of properties">
-		e.g. <a href="/category/Haus" aria-label={data.selected_structures.Haus.name}>
-			{@html data.selected_structures.Haus.notation}
+		e.g. <a href="/category/Haus" aria-label={data.selected.Haus.name}>
+			{@html data.selected.Haus.notation}
 		</a>
 		is extensive,
-		<a href="/category/FinAb" aria-label={data.selected_structures.FinAb.name}>
-			{@html data.selected_structures.FinAb.notation}
+		<a href="/category/FinAb" aria-label={data.selected.FinAb.name}>
+			{@html data.selected.FinAb.notation}
 		</a> is ℵ₁-accessible ...
 	</StatsCard>
 
@@ -68,17 +68,14 @@
 	<StatsCard number={data.stats.special_proof_number} title="Classifications">
 		<span class="example">
 			e.g. injective objects in
-			<a
-				href="/category/CompHaus"
-				aria-label={data.selected_structures.CompHaus.name}
-			>
-				{@html data.selected_structures.CompHaus.notation}
+			<a href="/category/CompHaus" aria-label={data.selected.CompHaus.name}>
+				{@html data.selected.CompHaus.notation}
 			</a>,
 		</span>
 		<span class="example">
 			regular epimorphisms in
-			<a href="/category/Ban" aria-label={data.selected_structures.Ban.name}>
-				{@html data.selected_structures.Ban.notation}
+			<a href="/category/Ban" aria-label={data.selected.Ban.name}>
+				{@html data.selected.Ban.notation}
 			</a> ...
 		</span>
 	</StatsCard>
@@ -97,9 +94,9 @@
 	</StatsCard>
 </section>
 
-<RecentlyAdded title="Recently added structures" items={data.recent_structures} />
+<RecentlyAdded title="Recently added structures" items={data.recent.structures} />
 
-<RecentlyAdded title="Recently added properties" items={data.recent_properties} />
+<RecentlyAdded title="Recently added properties" items={data.recent.properties} />
 
 <section>
 	<h2>Structures, properties, implications</h2>
