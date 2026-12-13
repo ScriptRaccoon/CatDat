@@ -16,8 +16,9 @@ related:
   - epi-regular
   - retract-trivial
   - split abelian
-  - only initial projectives
   - enough projectives
+  - subobject-closed projectives
+  - only initial projectives
 
 tags:
   - morphism behavior

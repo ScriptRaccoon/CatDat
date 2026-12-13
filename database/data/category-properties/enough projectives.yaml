@@ -7,6 +7,7 @@ invariant_under_equivalences: true
 
 related:
   - all epimorphisms split
+  - subobject-closed projectives
   - only initial projectives
 
 tags:

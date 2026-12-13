@@ -15,8 +15,9 @@ related:
   - mono-regular
   - retract-trivial
   - split abelian
-  - only terminal injectives
   - enough injectives
+  - quotient-closed injectives
+  - only terminal injectives
 
 tags:
   - morphism behavior

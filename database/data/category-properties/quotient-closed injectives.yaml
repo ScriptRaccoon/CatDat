@@ -1,0 +1,19 @@
+id: quotient-closed injectives
+relation: has
+description: >-
+  A category <i>has quotient-closed injectives</i> if every quotient of an <a href="/content/projective-objects">injective</a> object is injective, i.e. for every epimorphism $Q \twoheadrightarrow B$ with $Q$ injective, $B$ is injective as well. An <a href="/category-property/abelian">abelian</a> category is usually called <i>hereditary</i> if $\Ext^2(X,Y) = 0$ for all objects $X,Y$. For abelian categories with enough injectives, this is equivalent to having quotient-closed injectives, since $\Ext^1(-,B) \cong \Ext^2(-,K)$ for every epimorphism $Q \twoheadrightarrow B$ with kernel $K$ and $Q$ injective.
+nlab_link: null
+dual: subobject-closed projectives
+invariant_under_equivalences: true
+
+# remove this keyword once the property "hereditary" (for abelian categories: Ext^2 = 0) is added
+keywords:
+  - hereditary
+
+related:
+  - enough injectives
+  - all monomorphisms split
+  - only terminal injectives
+
+tags:
+  - object behavior
