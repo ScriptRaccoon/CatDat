@@ -1,14 +1,15 @@
 <script lang="ts">
 	import { browser } from '$app/env'
-	import type { Snippet } from 'svelte'
+	import type { StatsExample } from '#lib/commons/types.ts'
 
 	type Props = {
 		number: number
 		title: string
-		children: Snippet
+		examples: StatsExample[]
+		nowrap?: boolean
 	}
 
-	let { number, title, children }: Props = $props()
+	let { number, title, examples, nowrap = false }: Props = $props()
 
 	const storage_key = 'has_shown_stats_animation'
 	const animation_duration = 1500
@@ -57,7 +58,16 @@
 		{title}
 	</span>
 	<span class="description hint">
-		{@render children()}
+		e.g.
+		{#each examples as example, index}
+			{@const last = index === examples.length - 1}
+			<span class:nowrap>
+				<a href={example.href} aria-label={example.aria_label}>
+					{@html example.label}
+				</a>{#if !last},{/if}
+			</span>{' '}
+		{/each}
+		...
 	</span>
 </article>
 
@@ -88,8 +98,12 @@
 	.description {
 		margin-top: 0.5rem;
 
-		:global(a) {
+		a {
 			text-decoration: none;
 		}
+	}
+
+	.nowrap {
+		white-space: nowrap;
 	}
 </style>

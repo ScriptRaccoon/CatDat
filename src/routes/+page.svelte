@@ -1,7 +1,6 @@
 <script lang="ts">
 	import MetaData from '#components/MetaData.svelte'
 	import StatsCard from '#components/StatsCard.svelte'
-	import { get_operator_html } from '#lib/commons/operator.utils.ts'
 	import RecentlyAdded from '#components/RecentlyAdded.svelte'
 
 	let { data } = $props()
@@ -23,98 +22,43 @@
 </p>
 
 <section class="stats" aria-label="Statistics">
-	<StatsCard number={data.stats.structure_number} title="Categorical structures">
-		e.g.
-		{#each data.examples as structure, index (structure.id)}
-			{@const last = index === data.examples.length - 1}
-			<span class="example">
-				<a href="/{structure.type}/{structure.id}" aria-label={structure.name}>
-					{@html structure.notation}
-				</a>{#if !last},{/if}
-			</span>{' '}
-		{/each}
-		...
-	</StatsCard>
+	<StatsCard
+		number={data.stats.structure_number}
+		title="Categorical structures"
+		examples={data.examples.structures}
+		nowrap
+	/>
 
-	<StatsCard number={data.stats.property_number} title="Properties">
-		e.g. <a href="/category-property/cocomplete">cocomplete</a>,
-		<a href="/category-property/Barr-exact">Barr-exact</a>,
-		<a href="/category-property/cartesian_closed">cartesian closed</a>,
-		<a href="/functor-property/left_adjoint">left adjoint</a>,
-		<a href="/functor-property/fully_faithful">fully faithful</a> ...
-	</StatsCard>
+	<StatsCard
+		number={data.stats.property_number}
+		title="Properties"
+		examples={data.examples.properties}
+	/>
 
-	<StatsCard number={data.stats.property_proof_number} title="Proofs of properties">
-		e.g.
-		<a
-			href="/category/Ab_fg?proof=aleph1-coaccessible"
-			aria-label="{data.selected.Ab_fg.name} is ℵ₁-coaccessible"
-		>
-			{@html data.selected.Ab_fg.notation} is ℵ₁-coaccessible
-		</a>,
-		<a
-			href="/category/Unif?proof=co-Malcev"
-			aria-label="{data.selected.Unif.name} is co-Malcev"
-		>
-			{@html data.selected.Unif.notation} is co-Malcev
-		</a>,
-		<a
-			href="/category/CAlg(R)?proof=product-stable_epimorphisms"
-			aria-label="{data.selected['CAlg(R)']
-				.name} does not have product-stable epimorphisms"
-		>
-			{@html data.selected['CAlg(R)'].notation} does not have product-stable epimorphisms
-		</a> ...
-	</StatsCard>
+	<StatsCard
+		number={data.stats.property_proof_number}
+		title="Proofs of properties"
+		examples={data.examples.proofs}
+	/>
 
-	<StatsCard number={data.stats.implication_number} title="Implications">
-		e.g. <a href="/category-implication/pullback_implies_Cauchy_complete"
-			>pullbacks {@html get_operator_html('implies')} Cauchy complete</a
-		>,
-		<a href="/category-implication/regular_balanced_epi-regular"
-			>regular {@html get_operator_html('and')} balanced {@html get_operator_html(
-				'implies'
-			)} epi-regular</a
-		>,
-		<a href="/functor-implication/reflector_conservative"
-			>conservative {@html get_operator_html('and')} reflector {@html get_operator_html(
-				'implies'
-			)} equivalence</a
-		> ...
-	</StatsCard>
+	<StatsCard
+		number={data.stats.implication_number}
+		title="Implications"
+		examples={data.examples.implications}
+	/>
 
-	<StatsCard number={data.stats.special_proof_number} title="Classifications">
-		<span class="example">
-			e.g.
-			<a
-				href="/category/CompHaus?proof=injective_objects"
-				aria-label="injective objects in the {data.selected.CompHaus.name}"
-			>
-				injective objects in {@html data.selected.CompHaus.notation}
-			</a>,
-		</span>
-		<span class="example">
-			<a
-				href="/category/Ban?proof=regular_epimorphism"
-				aria-label="regular epimorphisms in the {data.selected.Ban.name}"
-			>
-				regular epimorphisms in {@html data.selected.Ban.notation}
-			</a> ...
-		</span>
-	</StatsCard>
+	<StatsCard
+		number={data.stats.classification_number}
+		title="Classifications"
+		examples={data.examples.classifications}
+		nowrap
+	/>
 
-	<StatsCard number={data.stats.combination_number} title="Witnessed combinations">
-		e.g. <a
-			href="/category-search/results?satisfied=subobject_classifier&unsatisfied=initial_object"
-			>subobject classifier {@html get_operator_html('and')}
-			{@html get_operator_html('not')}initial object</a
-		>,
-		<a
-			href="/functor-search/results?satisfied=reflector&unsatisfied=preserves_binary_products"
-			>reflector {@html get_operator_html('and')}
-			{@html get_operator_html('not')}preserves binary products</a
-		> ...
-	</StatsCard>
+	<StatsCard
+		number={data.stats.combination_number}
+		title="Witnessed combinations"
+		examples={data.examples.combinations}
+	/>
 </section>
 
 <RecentlyAdded title="Recently added structures" items={data.recent.structures} />
@@ -144,17 +88,16 @@
 	</p>
 
 	<p>
-		For each type, there is a collection of implications, such as <a
-			class="accent"
-			href="/category-implications">category implications</a
-		>
+		For each type, there is a collection of implications, such as
+		<a class="accent" href="/category-implications">category implications</a>
 		and
 		<a class="accent" href="/functor-implications">functor implications</a>, each with
 		a detailed proof. They form the basis of a powerful deduction system that deduces,
-		for every structure, new properties from given ones. Of the {data.stats
-			.total_proof_number} proofs of properties, special objects, and special morphisms
-		in the database, {data.stats.total_automated_proof_number} have been automated ({data
-			.stats.automated_proof_percentage}%).
+		for every structure, new properties from given ones. Of the
+		{data.stats.total_proof_number}
+		proofs of properties, special objects, and special morphisms in the database,
+		{data.stats.total_automated_proof_number} have been automated ({data.stats
+			.automated_proof_percentage}%).
 	</p>
 </section>
 
@@ -268,9 +211,5 @@
 		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 		gap: 1rem;
 		margin-block: 2rem;
-	}
-
-	.example {
-		white-space: nowrap;
 	}
 </style>
