@@ -27,6 +27,10 @@ undecidable_properties:
     proof: >-
       This depends on the ring $R$. The rings $\IZ$ and $\IZ/4$ are not semisimple, and the property holds for $R = \IZ$, but not for $R = \IZ/4$ (<a href="/category/R-Mod?proof=subobject-closed_projectives">proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      This depends on the ring $R$. The rings $\IZ$ and $\IZ/4$ are not semisimple, and the property holds for $R = \IZ$, but not for $R = \IZ/4$ (<a href="/category/R-Mod?proof=quotient-closed_injectives">proof</a>).
+
 universal_constructions: {}
 
 special_objects: {}

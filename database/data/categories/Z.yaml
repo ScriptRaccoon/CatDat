@@ -88,13 +88,6 @@ unsatisfied_properties:
     proof: >-
       The homomorphisms $\IZ \to \IZ[1/2]$ and $\IZ \to \IZ[1/3]$ do not factor through each other: there is no homomorphism $\IZ[1/3] \to \IZ[1/2]$, since $3$ is not invertible in $\IZ[1/2]$, and likewise no homomorphism $\IZ[1/2] \to \IZ[1/3]$. Since $\CRing$ is cocomplete, <a href="/content/projective-objects#lemma_11">Lemma 11 on projective objects</a> shows that $[\CRing,\Set]$ does not have subobject-closed projectives.
 
-  # TODO: link to the classification of injective objects once it has been added (#533)
-  - property: only terminal injectives
-    proof: >-
-      More generally, let $\C$ be a category with a terminal object $1$, let $S$ be a set with at least two elements, and let $Q : \C \to \Set$ be the constant functor with value $S$. We claim that $Q$ is injective in the functor category $[\C,\Set]$, but not terminal. Since $1$ is terminal, every functor $F : \C \to \Set$ satisfies $\colim(F) = F(1)$. Hence, naturally in $F$, we have
-      $$\Hom(F,Q) \cong \Hom(\colim(F),S) = \Hom(F(1),S).$$
-      So $\Hom(-,Q)$ is isomorphic to the composition of the evaluation $F \mapsto F(1)$ and $\Hom(-,S) : \Set^{\op} \to \Set$. The evaluation preserves monomorphisms, since these are pointwise injective, and $S$ is injective in $\Set$, since it is non-empty (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Thus, $Q$ is injective. It is not terminal, since the terminal object is the constant functor with value $\{\ast\}$, and $S$ is not a singleton.
-
   - property: enough injectives
     proof: >-
       We show that the functor $F$ constructed in the <a href="/category/Z?proof=enough_projectives">proof</a> that the category does not have enough projectives admits no monomorphism into an injective object. That is, for a non-zero commutative ring $R$, $F(R)$ is the set of infinite cardinals $\mu$ such that $R$ has a subfield of cardinality $\mu$, with inclusions as maps between non-zero rings, and $F(0) = \{\ast\}$ for the zero ring. The idea is to construct morphisms into $F$, indexed by the infinite cardinals, from subfunctors of the terminal object $T$. For an injective object $Q$, the morphisms $T \to Q$ form a set, and this will force every morphism $F \to Q$ to identify two distinct elements of $F$.
@@ -108,6 +101,17 @@ unsatisfied_properties:
       T @>>{b_\mu}> Q
       \end{CD}$$
       commutes. Since $T \cong \Hom(\IZ,-)$, the collection of morphisms $T \to Q$ is isomorphic to the set $Q(\IZ)$ by the Yoneda lemma. Since the collection of infinite cardinals is not essentially small, there are infinite cardinals $\mu_1 < \mu_2$ with $b_{\mu_1} = b_{\mu_2}$. The field $K \coloneqq \IQ(X_\xi : \xi < \mu_2)$ has cardinality $\mu_2$ and contains the subfield $\IQ(X_\xi : \xi < \mu_1)$ of cardinality $\mu_1$. Hence, $\mu_1,\mu_2 \in F(K)$, so that $T_{\mu_1}(K) = T_{\mu_2}(K) = \{\ast\}$. Then $i$ maps the elements $\mu_1 = a_{\mu_1}(\ast)$ and $\mu_2 = a_{\mu_2}(\ast)$ of $F(K)$ to the same element $b_{\mu_1}(\ast) = b_{\mu_2}(\ast)$ of $Q(K)$. Hence, $i$ is not injective at $K$, so that it is not a monomorphism (<a href="/category/Z?proof=monomorphism" data-allow-deduced>proof</a>).
+
+  # TODO: link to the classification of injective objects once it has been added (#533)
+  - property: quotient-closed injectives
+    proof: >-
+      Let $Q : \CRing \to \Set$ be the constant functor with value $\{0,1\}$. We first show that $Q$ is injective. Since the zero ring $0$ is terminal in $\CRing$, every functor $F : \CRing \to \Set$ satisfies $\colim(F) = F(0)$. Hence, naturally in $F$, we have
+      $$\Hom(F,Q) \cong \Hom(\colim(F),\{0,1\}) = \Hom(F(0),\{0,1\}).$$
+      So $\Hom(-,Q)$ is isomorphic to the composition of the evaluation $F \mapsto F(0)$ and $\Hom(-,\{0,1\}) : \Set^{\op} \to \Set$. The evaluation preserves monomorphisms, since these are pointwise injective (<a href="/category/Z?proof=monomorphism">proof</a>), and $\{0,1\}$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Thus, $Q$ is injective.
+
+      Let $Q' : \CRing \to \Set$ be the functor with $Q'(R) \coloneqq \{0,1\}$ for $R \neq 0$ and $Q'(0) \coloneqq \{\ast\}$, which maps homomorphisms between non-zero rings to the identity and homomorphisms into the zero ring to the unique map into $\{\ast\}$. It is a functor, since there are no homomorphisms from the zero ring to a non-zero ring. Let $e : Q \to Q'$ be the morphism that is the identity at non-zero rings. It is natural, since $Q$ and $Q'$ map homomorphisms between non-zero rings to the identity, and every map into $\{\ast\}$ is unique. It is pointwise surjective, hence an epimorphism (<a href="/category/Z?proof=epimorphism" data-allow-deduced>proof</a>). We show that $Q'$ is not injective.
+
+      Let $T \cong \Hom(\IZ,-)$ be the terminal object, the constant functor with value $\{\ast\}$, and let $A \subseteq T$ be the image of the unique morphism $\Hom(\IZ/2,-) + \Hom(\IZ/3,-) \to T$. Thus, $A(R) = \{\ast\}$ if $2 = 0$ or $3 = 0$ in $R$, and $A(R) = \varnothing$ otherwise. No non-zero ring satisfies both equations, since then $1 = 3 - 2 = 0$. Hence, there is a morphism $g : A \to Q'$ that maps $\ast$ to $0$ at non-zero rings with $2 = 0$, to $1$ at non-zero rings with $3 = 0$, and to $\ast$ at the zero ring. It is natural, since homomorphisms between non-zero rings preserve the equations and $Q'$ maps them to the identity, and every map into $Q'(0) = \{\ast\}$ is unique. Since $Q'$ maps the homomorphisms $\IZ \to \IF_2$ and $\IZ \to \IF_3$ to the identity, every morphism $f : T \to Q'$ satisfies $f_{\IF_2}(\ast) = f_{\IZ}(\ast) = f_{\IF_3}(\ast)$. But $g_{\IF_2}(\ast) = 0$ and $g_{\IF_3}(\ast) = 1$. Hence, $g$ does not extend along the monomorphism $A \hookrightarrow T$.
 
 universal_constructions:
   initial object:

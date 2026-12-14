@@ -45,6 +45,10 @@ undecidable_properties:
     proof: >-
       This depends on the choice of the graded ring $R$ and the monoid $G$. For example, $\grAb$ has subobject-closed projectives (<a href="/category/grAb?proof=subobject-closed_projectives">proof</a>), while $\Ch(\Ab)$ does not (<a href="/category/Ch(Ab)?proof=subobject-closed_projectives">proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      This depends on the choice of the graded ring $R$ and the monoid $G$. For example, $\grAb$ has quotient-closed injectives (<a href="/category/grAb?proof=quotient-closed_injectives" data-allow-deduced>proof</a>), while $\Ch(\Ab)$ does not (<a href="/category/Ch(Ab)?proof=quotient-closed_injectives" data-allow-deduced>proof</a>).
+
   - property: split abelian
     proof: Since the category is abelian (<a href="/category/grMod_G(R)?proof=abelian" data-allow-deduced>proof</a>), this is equivalent to having all epimorphisms split, which is undecidable (<a href="/category/grMod_G(R)?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 

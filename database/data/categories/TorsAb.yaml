@@ -41,6 +41,10 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The only projective object is the trivial group (<a href="/category/TorsAb?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the divisible torsion abelian groups (<a href="/category/TorsAb?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the surjective homomorphisms (<a href="/category/TorsAb?proof=epimorphism" data-allow-deduced>proof</a>). Hence, the <a href="/category/Ab?proof=quotient-closed_injectives">proof</a> for $\Ab$ applies.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

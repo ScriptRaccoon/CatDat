@@ -4,6 +4,11 @@ notation: $\Sh(X,\Ab)$
 objects: sheaves of abelian groups on a topological space $X$
 morphisms: morphisms of sheaves
 description: Here, we assume that the topological space $X$ is neither discrete nor indiscrete, since otherwise this category is just a product of copies of $\Ab$.
+# TODO: this assumption does not exclude products: for X = {0,1,2} with the open sets
+# {}, {0,1}, {2}, X, we get Sh(X,Ab) = Ab x Ab. The category only depends on the frame O(X)
+# of open sets, and it is a product of copies of Ab if O(X) is isomorphic to a
+# power set. Replace the assumption by: O(X) is not isomorphic to a power set (this also
+# excludes discrete and indiscrete spaces). The same applies to Sh(X).
 nlab_link: https://ncatlab.org/nlab/show/sheaf+of+abelian+groups
 keywords:
   - sheaves of abelian groups
@@ -55,6 +60,12 @@ undecidable_properties:
       This depends on the space $X$. If $X = \IR$, only the trivial abelian sheaf is projective (see the comments), and its only subobject is itself.
 
       If $X$ is the Sierpiński space, then $\Sh(X,\Ab)$ is equivalent to the category $\Ab^{\rightarrow}$ of homomorphisms, and $\id_{\IZ}$ is projective in $\Ab^{\rightarrow}$ (<a href="/category/Sh(X,Ab)?proof=enough_projectives">proof</a>). Let $g : \IZ \to \IZ$ be multiplication by $2$. The morphism $g \to \id_{\IZ}$ with components $g$ and $\id_{\IZ}$ is pointwise injective and hence a monomorphism. We show that $g$ is not projective. Consider the object $h : \IZ \to \IZ^2$, $x \mapsto (x,0)$, and the morphism $e : h \to g$ with components $\id_{\IZ}$ and $\IZ^2 \to \IZ$, $(x,y) \mapsto 2x + y$. It is pointwise surjective and hence an epimorphism. Assume that $e$ has a section $s$ with components $s_0 : \IZ \to \IZ$ and $s_1 : \IZ \to \IZ^2$. Then $s_0 = \id_{\IZ}$, so that $s_1(2) = s_1(g(1)) = h(s_0(1)) = (1,0)$. But $(1,0)$ is not divisible by $2$ in $\IZ^2$.
+
+  - property: quotient-closed injectives
+    proof: >-
+      This depends on the space $X$. If $X = \{0,1,2\}$ with the open sets $\varnothing, \{0,1\}, \{2\}, X$, then an abelian sheaf $F$ on $X$ is determined by $F(\{0,1\})$ and $F(\{2\})$, so that $\Sh(X,\Ab) \simeq \Ab \times \Ab$. By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it has quotient-closed injectives, since $\Ab$ does (<a href="/category/Ab?proof=quotient-closed_injectives" data-allow-deduced>proof</a>).
+
+      If $X$ is the Sierpiński space, then $\Sh(X,\Ab)$ is equivalent to the category $\Ab^{\rightarrow}$ of homomorphisms. By the classification of injective objects (<a href="/category/Sh(X,Ab)?proof=injective_objects" data-allow-deduced>proof</a>), the injective objects of $\Ab^{\rightarrow}$ are the split epimorphisms between divisible abelian groups. In particular, $\id_\IQ$ is injective in $\Ab^{\rightarrow}$. Let $\pi : \IQ \to \IQ/\IZ$ be the projection. The morphism $\id_\IQ \to \pi$ with components $\id_\IQ$ and $\pi$ is pointwise surjective and hence an epimorphism. But $\pi$ is not a split epimorphism, since every homomorphism $\IQ/\IZ \to \IQ$ is trivial. Hence, $\pi$ is not injective in $\Ab^{\rightarrow}$.
 
 universal_constructions:
   initial object:

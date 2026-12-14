@@ -234,6 +234,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \SemiNormVect \to \Vect_{\IC}$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/SemiNormVect?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a vector space with the zero semi-norm. Moreover, $\Vect_{\IC}$ has enough injectives (<a href="/category/Vect?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \SemiNormVect \to \Vect_{\IC}$. It is faithful, it preserves monomorphisms, since these are the injective linear contractions (<a href="/category/SemiNormVect?proof=monomorphism" data-allow-deduced>proof</a>), and it has the fully faithful right adjoint $\Vect_{\IC} \to \SemiNormVect$ that equips a vector space with the zero semi-norm. Every epimorphism in $\Vect_{\IC}$ splits (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial semi-normed vector spaces with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

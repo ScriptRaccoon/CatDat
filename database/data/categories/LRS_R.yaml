@@ -80,6 +80,14 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The projective objects are the initial objects (<a href="/category/LRS_R?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the locally ringed spaces isomorphic to $\Spec(R)_\sigma$ for a surjective map of sets $\sigma : S \to |\Spec(R)|$ (<a href="/category/LRS_R?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f$ such that $|f|$ is surjective and $f^\sharp$ is a monomorphism of sheaves (<a href="/category/LRS_R?proof=epimorphism" data-allow-deduced>proof</a>). We use the notation of the classification of injective objects. Let $f : \Spec(R)_\sigma \to Y$ be an epimorphism, and let $\pi_Y : Y \to \Spec(R)$ be the unique morphism, so that $\pi_Y \circ f = \hat{\sigma}$. Let $\tau \coloneqq |\pi_Y|$, which is surjective, since $\tau \circ |f| = \sigma$ is surjective. We show that $Y \cong \Spec(R)_\tau$.
+
+      Let $V \subseteq |Y|$ be an open subset. Then $|f|^*(V) = \sigma^*(U)$ for some open subset $U \subseteq |\Spec(R)|$. Since $\sigma^*(U) = |f|^*(\tau^*(U))$ and $|f|$ is surjective, we get $V = \tau^*(U)$. Hence, the open subsets of $|Y|$ are the sets $\tau^*(U)$, so that $|Y|$ and $|\Spec(R)_\tau|$ have the same topology. For every open subset $U \subseteq |\Spec(R)|$, the composite
+      $$\O_{\Spec(R)}(U) \xrightarrow{\pi_Y^\sharp} \O_Y(\tau^*(U)) \xrightarrow{f^\sharp} \O_{\Spec(R)_\sigma}(\sigma^*(U)) = \O_{\Spec(R)}(U)$$
+      is the identity, since $\pi_Y \circ f = \hat{\sigma}$. Since $f^\sharp$ is a monomorphism of sheaves, it is injective on sections, so that both maps are bijective. Hence, the morphism $Y \to \Spec(R)_\tau$ corresponding to $\id_{|Y|}$ by the Claim in the classification, whose sheaf component is $\pi_Y^\sharp$, is an isomorphism.
+
 unsatisfied_properties:
   - property: skeletal
     proof: For $c \in \{0,1\}$, let $E_c$ be the empty space equipped with the sheaf whose value on $\varnothing$ is the zero $R$-algebra with underlying set $\{c\}$. Then $E_0$ and $E_1$ are initial objects, hence isomorphic, but not equal.

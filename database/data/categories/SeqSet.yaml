@@ -37,6 +37,10 @@ satisfied_properties:
     proof: >-
       The projective objects are the sequences of injective maps (<a href="/category/SeqSet?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is injective (<a href="/category/SeqSet?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Y \to X$ be such a morphism with $X$ projective. Then $f_{n+1} \circ Y_{n,n+1} = X_{n,n+1} \circ f_n$ is injective, so that $Y_{n,n+1}$ is injective.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the sequences of surjective maps $X$ with $X_0 \neq \varnothing$ (<a href="/category/SeqSet?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is surjective (<a href="/category/SeqSet?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : X \to Y$ be such a morphism with $X$ injective. Then $Y_0 \neq \varnothing$, and $Y_{n,n+1} \circ f_n = f_{n+1} \circ X_{n,n+1}$ is surjective, so that $Y_{n,n+1}$ is surjective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant sequences with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

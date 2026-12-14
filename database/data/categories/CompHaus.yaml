@@ -111,6 +111,10 @@ unsatisfied_properties:
 
       Choose pairwise disjoint infinite subsets $A_n \subseteq \IN$ for $n \in \IN$, and let $W \coloneqq \bigcup_{n \in \IN} A_n^*$, which is open in $\IN^*$. Assume that the closure $\overline{W}$ of $W$ in $\IN^*$ is open. Being open, $\overline{W}$ is a union of basic open sets $A^*$. Being closed in the compact space $\IN^*$, it is compact, so that finitely many of these sets suffice. Since $(A \cup A')^* = A^* \cup A'^*$ for $A, A' \subseteq \IN$, we get $\overline{W} = B^*$ for some $B \subseteq \IN$. Since $A_n^* \subseteq B^*$, the set $A_n \setminus B$ is finite, so that we may choose $a_n \in A_n \cap B$ for every $n \in \IN$. Let $C \coloneqq B \setminus \{a_n : n \in \IN\}$. Since $A_n \setminus C \subseteq (A_n \setminus B) \cup \{a_n\}$ is finite, we have $A_n^* \subseteq C^*$ for all $n$, so that $W \subseteq C^*$. Since $C^*$ is closed, we get $B^* = \overline{W} \subseteq C^*$, so that $B \setminus C = \{a_n : n \in \IN\}$ is finite. But the $a_n$ are pairwise distinct, since the $A_n$ are pairwise disjoint. Thus, $\IN^*$ is not extremally disconnected.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the retracts of powers of $[0,1]$ (<a href="/category/CompHaus?proof=injective_objects" data-allow-deduced>proof</a>). The circle $S^1$ is a quotient of the injective object $[0,1]$. But it is not injective, since every retract of a power of $[0,1]$ is contractible, while $S^1$ is not.
+
 universal_constructions:
   initial object:
     description: empty space

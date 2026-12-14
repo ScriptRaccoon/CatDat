@@ -74,6 +74,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \PreOrd \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/PreOrd?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a set with the chaotic preorder. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \PreOrd \to \Set$. It is faithful, it preserves monomorphisms, since these are the injective order-preserving functions (<a href="/category/PreOrd?proof=monomorphism" data-allow-deduced>proof</a>), and it has the fully faithful right adjoint $\Set \to \PreOrd$ that equips a set with the chaotic preorder.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The preordered sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

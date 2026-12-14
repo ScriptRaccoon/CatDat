@@ -80,6 +80,10 @@ satisfied_properties:
   - property: subobject-closed projectives
     proof: The projective objects (<a href="/category/Quiv_fc?proof=projective_objects" data-allow-deduced>proof</a>) and the monomorphisms (<a href="/category/Quiv_fc?proof=monomorphism" data-allow-deduced>proof</a>) have the same description as in $\Quiv$, so that the proof for $\Quiv$ applies verbatim (<a href="/category/Quiv?proof=subobject-closed_projectives">proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the finite quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv_fc?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv_fc?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Then $B$ is finite, since $f_V$ and $f_E$ are surjective. The rest of the proof is as for $\Quiv$ (<a href="/category/Quiv?proof=quotient-closed_injectives">proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.

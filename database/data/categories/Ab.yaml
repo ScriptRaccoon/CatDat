@@ -28,8 +28,18 @@ related:
 
 satisfied_properties:
   - property: subobject-closed projectives
+    # This and quotient-closed injectives can be deduced from each other, so at least one of
+    # them must be assigned. We keep both, since the direct proofs are simple.
     proof: >-
       The projective objects are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective homomorphisms (<a href="/category/Ab?proof=monomorphism" data-allow-deduced>proof</a>). Every subgroup of a free abelian group is free.
+    check_redundancy: false
+
+  - property: quotient-closed injectives
+    # This and subobject-closed projectives can be deduced from each other, so at least one of
+    # them must be assigned. We keep both, since the direct proofs are simple.
+    proof: >-
+      The injective objects are the divisible abelian groups (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the surjective homomorphisms (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>). Every quotient of a divisible abelian group is divisible.
+    check_redundancy: false
 
 unsatisfied_properties:
   - property: all epimorphisms split

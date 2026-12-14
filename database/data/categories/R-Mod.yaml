@@ -44,6 +44,10 @@ undecidable_properties:
     proof: >-
       This depends on the ring $R$. For $R = \IZ$, the property holds (<a href="/category/Ab?proof=subobject-closed_projectives">proof</a>). Now let $R = \IZ/4$. The projective modules are the direct summands of free modules (<a href="/category/R-Mod?proof=projective_objects" data-allow-deduced>proof</a>). If $F$ is a free $\IZ/4$-module, every $x \in F$ with $2x = 0$ lies in $2F$, and this passes to every direct summand $M$ of $F$. The ideal $M \coloneqq \{0,2\} \subseteq \IZ/4$ does not have this property, since $2 \cdot 2 = 0$, but $2M = 0$. Hence, the projective module $\IZ/4$ has a submodule that is not projective.
 
+  - property: quotient-closed injectives
+    proof: >-
+      This depends on the ring $R$. For $R = \IZ$, the property holds (<a href="/category/Ab?proof=quotient-closed_injectives" data-allow-deduced>proof</a>). Now let $R = \IZ/4$. By Baer's criterion (<a href="/category/R-Mod?proof=injective_objects" data-allow-deduced>proof</a>), the injective modules are the modules $Q$ such that every $R$-linear map $I \to Q$ on a left ideal $I \subseteq R$ extends to $R$. Since the ideals of $\IZ/4$ are $\{0\}$, $\{0,2\}$, and $\IZ/4$, it suffices to check this for $I = \{0,2\}$. A linear map $\{0,2\} \to \IZ/4$ maps $2$ to an element $y$ with $2y = 0$, i.e. $y \in \{0,2\}$, so that it is the restriction of the zero map or the identity. Hence, $\IZ/4$ is injective. The projection $\IZ/4 \to \IZ/2$ is surjective, hence an epimorphism. But $\IZ/2$ is not injective: the linear map $\{0,2\} \to \IZ/2$, $2 \mapsto 1$ does not extend to $\IZ/4$, since every linear map $h : \IZ/4 \to \IZ/2$ satisfies $h(2) = 2 \cdot h(1) = 0$.
+
   - property: split abelian
     proof: Since the category is abelian (<a href="/category/R-Mod?proof=abelian" data-allow-deduced>proof</a>), this is equivalent to having all epimorphisms split, which is undecidable (<a href="/category/R-Mod?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
