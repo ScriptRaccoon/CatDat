@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 test('user sees the heading', async ({ page }) => {
 	await page.goto('/')
@@ -126,3 +126,108 @@ for (const { title, kind } of recent_sections) {
 		}
 	})
 }
+
+test('user can open every proof linked on the homepage', async ({ page }) => {
+	await page.goto('/')
+
+	const hrefs = await page
+		.locator('a[href*="?proof="]')
+		.evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+
+	for (const href of hrefs) {
+		await page.goto('/')
+		await page.locator(`a[href="${href}"]`).click()
+
+		const popup = page.locator('.popup')
+		await expect(popup, href).toBeVisible()
+		await expect(popup, href).toContainText('Proof.')
+	}
+})
+
+test('user can open every implication linked on the homepage', async ({ page }) => {
+	await page.goto('/')
+
+	const hrefs = await page
+		.locator('a[href*="-implication/"]')
+		.evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+
+	for (const href of hrefs) {
+		await page.goto('/')
+		await page.locator(`a[href="${href}"]`).click()
+
+		await expect(
+			page.getByRole('heading', { name: 'Implication details' }),
+			href
+		).toBeVisible()
+		await expect(page.locator('main'), href).toContainText('Proof.')
+	}
+})
+
+async function expect_search_results(page: Page, hrefs: string[]) {
+	for (const href of hrefs) {
+		await page.goto('/')
+		await page.locator(`a[href="${href}"]`).click()
+
+		await expect(page.getByText(/^Found [1-9]\d* /), href).toBeVisible()
+	}
+}
+
+test('user finds results for every combination on the homepage', async ({ page }) => {
+	await page.goto('/')
+
+	const card = page.locator('article').filter({
+		has: page.locator('.title').getByText('Witnessed combinations', { exact: true })
+	})
+
+	const hrefs = await card
+		.getByRole('link')
+		.evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+
+	await expect_search_results(page, hrefs)
+})
+
+test('user finds results for every search example on the homepage', async ({ page }) => {
+	await page.goto('/')
+
+	const section = page.locator('section', {
+		has: page.getByRole('heading', { name: 'Search', exact: true })
+	})
+
+	const hrefs = await section
+		.getByRole('listitem')
+		.getByRole('link')
+		.evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+
+	await expect_search_results(page, hrefs)
+})
+
+test('user sees the inconsistency linked on the homepage', async ({ page }) => {
+	await page.goto('/')
+
+	await page
+		.locator('a[href^="/category-search/results?"]')
+		.getByText('example', { exact: true })
+		.click()
+
+	await expect(page.getByRole('heading', { name: 'Inconsistency proof' })).toBeVisible()
+})
+
+test('user can open every comparison linked on the homepage', async ({ page }) => {
+	await page.goto('/')
+
+	const hrefs = await page
+		.locator('a[href*="-comparison/"]')
+		.evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+
+	for (const href of hrefs) {
+		await page.goto('/')
+		await page.locator(`a[href="${href}"]`).click()
+
+		const ids = href.split('/').slice(2)
+		const table = page.getByRole('table')
+
+		for (const id of ids) {
+			await expect(table.locator(`a[href$="/${id}"]`), href).toBeVisible()
+		}
+	}
+})
