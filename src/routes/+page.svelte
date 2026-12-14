@@ -95,9 +95,9 @@
 		a detailed proof. They form the basis of a powerful deduction system that deduces,
 		for every structure, new properties from given ones. Of the
 		{data.stats.total_proof_number}
-		proofs of properties, special objects, and special morphisms in the database,
-		{data.stats.total_automated_proof_number} have been automated ({data.stats
-			.automated_proof_percentage}%).
+		proofs in the database,
+		{data.stats.total_automated_proof_number}
+		have been automated ({data.stats.automated_proof_percentage}%).
 	</p>
 </section>
 
