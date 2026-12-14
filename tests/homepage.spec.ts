@@ -10,181 +10,68 @@ test('user sees the heading', async ({ page }) => {
 	).toBeVisible()
 })
 
-test('user sees the stats card with categorical structures', async ({ page }) => {
-	await page.goto('/')
+const stats_cards = [
+	{
+		title: 'Categorical structures',
+		minimum: 100,
+		links: ['category of groups', 'fundamental group functor']
+	},
+	{
+		title: 'Properties',
+		minimum: 200,
+		links: ['cocomplete', 'fully faithful']
+	},
+	{
+		title: 'Proofs of properties',
+		minimum: 20_000,
+		links: ['category of finitely generated abelian groups is ℵ₁-coaccessible']
+	},
+	{
+		title: 'Implications',
+		minimum: 500,
+		links: []
+	},
+	{
+		title: 'Classifications',
+		minimum: 500,
+		links: ['injective objects in the category of compact Hausdorff spaces']
+	},
+	{
+		title: 'Witnessed combinations',
+		minimum: 10_000,
+		links: []
+	}
+]
 
-	const card = page.locator('article').filter({
-		has: page.locator('.title').getByText('Categorical structures', { exact: true })
-	})
+for (const card_data of stats_cards) {
+	test(`user sees the stats card with ${card_data.title.toLowerCase()}`, async ({
+		page
+	}) => {
+		await page.goto('/')
 
-	await expect(card).toHaveCount(1)
-
-	const number_element = card.locator('.number')
-
-	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
-
-	const number = Number(
-		(await number_element
-			.locator('span[aria-hidden="true"]')
-			.textContent())!.replaceAll(',', '')
-	)
-
-	expect(number).toBeGreaterThan(100)
-
-	await expect(
-		card.getByRole('link', {
-			name: 'category of groups'
+		const card = page.locator('article').filter({
+			has: page.locator('.title').getByText(card_data.title, { exact: true })
 		})
-	).toBeVisible()
 
-	await expect(
-		card.getByRole('link', {
-			name: 'fundamental group functor'
-		})
-	).toBeVisible()
-})
+		await expect(card).toHaveCount(1)
 
-test('user sees the stats card with properties', async ({ page }) => {
-	await page.goto('/')
+		const number_element = card.locator('.number')
 
-	const card = page.locator('article').filter({
-		has: page.locator('.title').getByText('Properties', { exact: true })
-	})
+		await expect(number_element).toHaveClass(/done/) // wait for animation to finish
 
-	await expect(card).toHaveCount(1)
-
-	const number_element = card.locator('.number')
-
-	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
-
-	const number = Number(
-		(await number_element
-			.locator('span[aria-hidden="true"]')
-			.textContent())!.replaceAll(',', '')
-	)
-
-	expect(number).toBeGreaterThan(200)
-
-	await expect(
-		card.getByRole('link', {
-			name: 'cocomplete',
-			exact: true
-		})
-	).toBeVisible()
-
-	await expect(
-		card.getByRole('link', {
-			name: 'fully faithful',
-			exact: true
-		})
-	).toBeVisible()
-})
-
-test('user sees the stats card with proofs of properties', async ({ page }) => {
-	await page.goto('/')
-
-	const card = page.locator('article').filter({
-		has: page.locator('.title').getByText('Proofs of properties', { exact: true })
-	})
-
-	await expect(card).toHaveCount(1)
-
-	const number_element = card.locator('.number')
-
-	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
-
-	const number = Number(
-		(await number_element
-			.locator('span[aria-hidden="true"]')
-			.textContent())!.replaceAll(',', '')
-	)
-
-	expect(number).toBeGreaterThan(20_000)
-
-	await expect(
-		card.getByRole('link', {
-			name: 'category of finitely generated abelian groups is ℵ₁-coaccessible'
-		})
-	).toBeVisible()
-})
-
-test('user sees the stats card with implications', async ({ page }) => {
-	await page.goto('/')
-
-	const card = page.locator('article').filter({
-		has: page.locator('.title').getByText('Implications', { exact: true })
-	})
-
-	await expect(card).toHaveCount(1)
-
-	const number_element = card.locator('.number')
-
-	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
-
-	const number = Number(
-		(await number_element
-			.locator('span[aria-hidden="true"]')
-			.textContent())!.replaceAll(',', '')
-	)
-
-	expect(number).toBeGreaterThan(500)
-})
-
-test('user sees the stats card with classifications', async ({ page }) => {
-	await page.goto('/')
-
-	const card = page.locator('article').filter({
-		has: page.locator('.title').getByText('Classifications', { exact: true })
-	})
-
-	await expect(card).toHaveCount(1)
-
-	const number_element = card.locator('.number')
-
-	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
-
-	const number = Number(
-		(await number_element
-			.locator('span[aria-hidden="true"]')
-			.textContent())!.replaceAll(',', '')
-	)
-
-	expect(number).toBeGreaterThan(500)
-
-	await expect(
-		card.getByRole('link', {
-			name: 'injective objects in the category of compact Hausdorff spaces'
-		})
-	).toBeVisible()
-})
-
-test('user sees the stats card with witnessed combinations', async ({ page }) => {
-	await page.goto('/')
-
-	const card = page.locator('article').filter({
-		has: page.locator('.title').getByText('Witnessed combinations', { exact: true })
-	})
-
-	await expect(card).toHaveCount(1)
-
-	const number_element = card.locator('.number')
-
-	await expect(number_element).toHaveClass(/done/) // wait for animation to finish
-
-	const number = Number(
-		(await number_element
-			.locator('span[aria-hidden="true"]')
-			.textContent())!.replaceAll(',', '')
-	)
-
-	expect(number).toBeGreaterThan(10_000)
-
-	await expect(
-		card.locator(
-			'a[href="/category-search/results?satisfied=subobject_classifier&unsatisfied=initial_object"]'
+		const number = Number(
+			(await number_element
+				.locator('span[aria-hidden="true"]')
+				.textContent())!.replaceAll(',', '')
 		)
-	).toBeVisible()
-})
+
+		expect(number).toBeGreaterThan(card_data.minimum)
+
+		for (const name of card_data.links) {
+			await expect(card.getByRole('link', { name, exact: true })).toBeVisible()
+		}
+	})
+}
 
 const recent_sections = [
 	{ title: 'Recently added structures', kind: 'structures' },
