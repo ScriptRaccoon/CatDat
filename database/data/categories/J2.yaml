@@ -37,6 +37,12 @@ satisfied_properties:
     proof: >-
       The projective objects are the free algebras, and every subalgebra of a free algebra is free (<a href="/category/J2?proof=projective_objects" data-allow-deduced>proof</a>). Since the monomorphisms are injective (<a href="/category/J2?proof=monomorphism" data-allow-deduced>proof</a>), every subobject of a free algebra is isomorphic to a subalgebra and hence free.
 
+  - property: quotient-closed injectives
+    proof: >-
+      Let $M$ be the free monoid on $\{l,r\}$. By the <a href="/category/J2?proof=Grothendieck_topos">proof</a> that $\J_2$ is a Grothendieck topos, $\J_2$ is a full subcategory of the category of right $M$-sets, and the inclusion functor $U$ has a left adjoint that preserves finite limits, in particular monomorphisms. The functor $U$ preserves monomorphisms, since these are injective in $\J_2$ (<a href="/category/J2?proof=monomorphism" data-allow-deduced>proof</a>). Hence, by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, $U$ preserves and reflects injective objects. The category of right $M$-sets has quotient-closed injectives by <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+
+      Now let $e : Q \to Q'$ be an epimorphism in $\J_2$ with $Q$ injective. Then $U(Q)$ is injective, and $U(e)$ is an epimorphism, since $e$ is surjective (<a href="/category/J2?proof=epimorphism">proof</a>). Hence, $U(Q')$ is injective. Therefore, $Q'$ is injective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The algebras $(\{0\},!)$ and $(\{1\},!)$ are terminal objects, hence isomorphic, but not equal.

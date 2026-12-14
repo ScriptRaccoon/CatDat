@@ -45,6 +45,10 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The projective objects are the initial objects (<a href="/category/Z-FinSet?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the finite $\IZ$-sets $(X,\sigma)$ with a fixed point (<a href="/category/Z-FinSet?proof=injective_objects" data-allow-deduced>proof</a>). Let $f : (X,\sigma) \to (Y,\tau)$ be a morphism. If $x \in X$ is a fixed point, then so is $f(x)$, since $\tau(f(x)) = f(\sigma(x)) = f(x)$. Hence, every quotient of an injective object is injective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The two terminal objects $(\{0\},\id)$ and $(\{1\},\id)$ are isomorphic, but not equal.

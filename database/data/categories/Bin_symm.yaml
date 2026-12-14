@@ -94,6 +94,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Bin_{\symm} \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/Bin_symm?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which maps a set $X$ to $(X,X \times X)$. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \Bin_{\symm} \to \Set$, $(X,R) \mapsto X$. It is faithful, it preserves monomorphisms, since these are the injective relation-preserving maps (<a href="/category/Bin_symm?proof=monomorphism" data-allow-deduced>proof</a>), and it has the fully faithful right adjoint $\Set \to \Bin_{\symm}$, $X \mapsto (X,X \times X)$.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The objects $(\{0\},\{(0,0)\})$ and $(\{1\},\{(1,1)\})$ are terminal objects, hence isomorphic, but not equal.

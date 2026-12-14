@@ -134,6 +134,10 @@ satisfied_properties:
       $$s_n(m,x) \coloneqq \begin{cases} (n+1,X_{n,n+1}(x)) & \text{if } m = n, \\ (m,x) & \text{if } m > n. \end{cases}$$
       It is surjective, since $(m,x) = s_n(m,x)$ for $m > n$. The maps $i_n : X_n \to Q_n$, $x \mapsto (n,x)$ satisfy $s_n \circ i_n = i_{n+1} \circ X_{n,n+1}$, so they form a morphism $i : X \to Q$. It is a monomorphism, since it is injective in every degree.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the connected sequences of surjective maps (<a href="/category/SeqSet_conn?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_n)_{n \geq 0}$ for which every $f_n$ is surjective (<a href="/category/SeqSet_conn?proof=epimorphism" data-allow-deduced>proof</a>). As in the <a href="/category/SeqSet?proof=quotient-closed_injectives">proof</a> for $[(\IN,\leq),\Set]$, every quotient of a sequence of surjective maps is a sequence of surjective maps.
+
       It remains to show that $Q$ is connected. We verify the two conditions in the description. (1) Choose $n \geq 0$ with $X_n \neq \varnothing$. Then $Q_0 \supseteq \{n\} \times X_n$ is non-empty. (2) Let $n \geq 0$ and $(k,x),(l,y) \in Q_n$. By the definition of the transition maps, $(k,x)$ is mapped to itself until degree $k$, and from then on it moves along the transition maps of $X$: for $p \geq k$, the image of $(k,x)$ in $Q_p$ is $(p,x_p)$, where $x_p \coloneqq X_{k,p}(x)$. Likewise, for $p \geq l$, the image of $(l,y)$ in $Q_p$ is $(p,y_p)$. Let $m \coloneqq \max(k,l)$. Since $X$ is connected, $x_m$ and $y_m$ map to the same element of $X_p$ for some $p \geq m$, i.e. $x_p = y_p$. Hence, $(k,x)$ and $(l,y)$ map to the same element of $Q_p$.
 
   - property: subobject-closed projectives

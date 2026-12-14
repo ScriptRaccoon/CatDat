@@ -40,6 +40,10 @@ satisfied_properties:
     proof: >-
       The projective objects are the species $X$ such that for every finite set $A$, every non-identity permutation of $A$ acts on $X(A)$ without fixed points (<a href="/category/Sp?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the pointwise injective natural transformations (<a href="/category/Sp?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Y \to X$ be such a transformation with $X$ projective. If a permutation $\sigma$ of a finite set $A$ fixes $y \in Y(A)$, then $\sigma$ fixes $f_A(y) \in X(A)$ by naturality, so that $\sigma$ is the identity.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the species $X$ such that for every finite set $A$, some element of $X(A)$ is fixed by all permutations of $A$ (<a href="/category/Sp?proof=injective_objects" data-allow-deduced>proof</a>). Let $f : X \to Y$ be a natural transformation. If $x \in X(A)$ is fixed by all permutations of $A$, then so is $f_A(x) \in Y(A)$ by naturality. Hence, every quotient of an injective object is injective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant species with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

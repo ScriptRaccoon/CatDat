@@ -37,6 +37,12 @@ satisfied_properties:
     proof: >-
       The projective objects are the quivers without loops in which every vertex is incident to at most one edge (<a href="/category/Quiv?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the morphisms $f = (f_V, f_E)$ such that $f_V$ and $f_E$ are injective (<a href="/category/Quiv?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Q \to P$ be such a morphism with $P$ projective. Since $f$ maps loops to loops, $Q$ has no loops. Let $v$ be a vertex of $Q$ that is incident to edges $e$ and $e'$. Then $f_V(v)$ is incident to the edges $f_E(e)$ and $f_E(e')$. Since $P$ is projective, they are equal, and since $f_E$ is injective, we get $e = e'$. Hence, $Q$ is projective.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Since $f_V$ is surjective, $B$ has a vertex. For vertices $v,w$ of $B$, choose $v',w'$ with $f_V(v') = v$ and $f_V(w') = w$, and an edge $e$ from $v'$ to $w'$. Then $f_E(e)$ is an edge from $v$ to $w$.
+
+      Alternatively, $\Quiv$ is the functor category $[\Pair,\Set]$ for the <a href="/category/walking_pair">walking pair</a> $\Pair$, which is the free category on the quiver with two vertices and two parallel edges. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.

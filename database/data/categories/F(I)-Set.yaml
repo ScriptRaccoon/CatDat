@@ -52,6 +52,10 @@ satisfied_properties:
   - property: only initial projectives
     proof: 'The projective objects are the initial objects (<a href="/category/F(I)-Set?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the $F(I)$-sets $(X,\sigma)$ with a fixed point (<a href="/category/F(I)-Set?proof=injective_objects" data-allow-deduced>proof</a>). Let $f : (X,\sigma) \to (Y,\tau)$ be a morphism. If $x \in X$ is a fixed point, then so is $f(x)$, since $\tau_i(f(x)) = f(\sigma_i(x)) = f(x)$ for all $i \in I$. Hence, every quotient of an injective object is injective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The $F(I)$-sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

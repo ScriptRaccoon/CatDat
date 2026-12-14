@@ -60,6 +60,10 @@ satisfied_properties:
     proof: >-
       Let $A$ be a torsion-free abelian group and $S \coloneqq \IZ \setminus \{0\}$. The localization $S^{-1} A$ is a $\IQ$-vector space, hence divisible and torsion-free, and therefore injective (<a href="/category/TorsFreeAb?proof=injective_objects" data-allow-deduced>proof</a>). The kernel of the homomorphism $A \to S^{-1} A$, $a \mapsto a/1$ consists of the elements $a \in A$ with $s \cdot a = 0$ for some $s \in S$, so it is trivial, since $A$ is torsion-free. Hence, this homomorphism is injective, hence a monomorphism.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the divisible torsion-free abelian groups (<a href="/category/TorsFreeAb?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the homomorphisms $e : Q \to B$ such that $B/e(Q)$ is a torsion group (<a href="/category/TorsFreeAb?proof=epimorphism" data-allow-deduced>proof</a>). Let $e : Q \to B$ be such a homomorphism with $Q$ divisible. We show that $e$ is surjective, so that $B$ is divisible as a quotient of $Q$. Let $b \in B$. Choose $n \geq 1$ and $q \in Q$ with $nb = e(q)$, and choose $q' \in Q$ with $q = nq'$. Then $nb = n e(q')$, so that $b = e(q')$, since $B$ is torsion-free.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

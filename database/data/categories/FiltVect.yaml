@@ -104,6 +104,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \FiltVect_K \to \Vect_K$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/FiltVect?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a vector space $V$ with the filtration $F^n(V) \coloneqq V$. Moreover, $\Vect_K$ has enough injectives (<a href="/category/Vect?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \FiltVect_K \to \Vect_K$, $(V,F) \mapsto V$. It is faithful, it preserves monomorphisms, since these are the injective filtered linear maps (<a href="/category/FiltVect?proof=monomorphism" data-allow-deduced>proof</a>), and it has the fully faithful right adjoint $\Vect_K \to \FiltVect_K$ that maps $V$ to $(V,F)$ with $F^n(V) = V$ for all $n \in \IZ$. Every epimorphism in $\Vect_K$ splits (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The zero vector spaces with underlying sets $\{0\}$ and $\{1\}$, each equipped with the zero filtration, are zero objects, hence isomorphic, but not equal.

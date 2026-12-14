@@ -4,6 +4,8 @@ notation: $\Sh(X)$
 objects: sheaves of sets on a topological space $X$
 morphisms: morphisms of sheaves
 description: Here, we assume that the topological space $X$ is neither discrete nor indiscrete, since otherwise this category is just a product of copies of $\Set$. Another valid notation is $\Sh(X,\Set)$.
+# TODO: replace the assumption by: O(X) is not isomorphic to a power set.
+# See the TODO in Sh(X,Ab).yaml for the details.
 nlab_link: https://ncatlab.org/nlab/show/category+of+sheaves
 keywords:
   - sheaf
@@ -57,6 +59,16 @@ undecidable_properties:
   - property: subobject-closed projectives
     proof: >-
       This depends on the space $X$. If $X$ is the Sierpiński space, then $\Sh(X)$ is equivalent to $\Set^{\rightarrow}$, which has subobject-closed projectives (<a href="/category/Set_arrow?proof=subobject-closed_projectives">proof</a>). Now let $X = \{0,1,2,3\}$ with the open sets $\varnothing$, $\{2\}$, $\{0,2\}$, $\{1,2\}$, $\{0,1,2\}$, $X$, and for an open set $W \subseteq X$, let $y_W \coloneqq \Hom({-},W)$. By Claim 2 in the classification of projective objects (<a href="/category/Sh(X)?proof=projective_objects" data-allow-deduced>proof</a>), $y_W$ is projective if and only if every open covering of $W$ can be refined to a covering of $W$ by pairwise disjoint open sets. Since $X$ is the only open set containing $3$, every open covering of $X$ contains $X$, so that $y_X$ is projective. Its subobject $y_{\{0,1,2\}}$ is not projective: the open covering of $\{0,1,2\}$ by $\{0,2\}$ and $\{1,2\}$ cannot be refined to a covering by pairwise disjoint open sets, since the only open subsets of $\{0,2\}$ or $\{1,2\}$ containing $0$ or $1$ are $\{0,2\}$ and $\{1,2\}$, which intersect.
+
+  - property: quotient-closed injectives
+    proof: >-
+      This depends on the space $X$. If $X$ is the Sierpiński space, then $\Sh(X)$ is equivalent to $\Set^{\rightarrow}$, which has quotient-closed injectives (<a href="/category/Set_arrow?proof=quotient-closed_injectives">proof</a>). Now let $X = \{0,1,2,3\}$ with the open sets $\varnothing$, $\{2\}$, $\{0,2\}$, $\{1,2\}$, $\{0,1,2\}$, $X$. The injective objects are the flasque sheaves (<a href="/category/Sh(X)?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the locally surjective morphisms (<a href="/category/Sh(X)?proof=epimorphism" data-allow-deduced>proof</a>). Every open covering of an open set $U$ contains $U$, unless $U = \{0,1,2\}$ and the covering contains $\{0,2\}$ and $\{1,2\}$. Hence, a presheaf $H$ on $X$ is a sheaf if and only if $H(\varnothing)$ is a singleton and the map $H(\{0,1,2\}) \to H(\{0,2\}) \times_{H(\{2\})} H(\{1,2\})$ is bijective.
+
+      Let $F$ be the presheaf with $F(\varnothing) = \{\ast\}$ and $F(U) = \{0,1\}$ for $U \neq \varnothing$, whose restriction maps between non-empty open sets are identities. It is a sheaf, and it is flasque, hence injective.
+
+      Let $G$ be the presheaf with $G(\varnothing) = G(\{2\}) = \{\ast\}$, $G(\{0,2\}) = G(\{1,2\}) = G(X) = \{0,1\}$, and $G(\{0,1,2\}) = \{0,1\}^2$, whose restriction maps from $\{0,1,2\}$ to $\{0,2\}$ and $\{1,2\}$ are the projections, from $X$ to $\{0,1,2\}$ is the diagonal, and from $X$ to $\{0,2\}$ and $\{1,2\}$ are identities. It is a sheaf, and it is not flasque, since the restriction map $G(X) \to G(\{0,1,2\})$ is not surjective.
+
+      There is a morphism $\varphi : F \to G$ that is the diagonal on $\{0,1,2\}$ and the identity on $\{0,2\}$, $\{1,2\}$, $X$. It is locally surjective: $\varphi_U$ is surjective for $U \neq \{0,1,2\}$, and $\{0,1,2\}$ is covered by $\{0,2\}$ and $\{1,2\}$, on which $\varphi$ is surjective. Hence, $\varphi$ is an epimorphism from an injective sheaf to a sheaf that is not injective.
 
 universal_constructions:
   initial object:

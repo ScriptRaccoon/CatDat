@@ -162,6 +162,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \PMet \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/PMet?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a set with the zero pseudo-metric. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \PMet \to \Set$. It is faithful, it preserves monomorphisms, since these are the injective non-expansive maps (<a href="/category/PMet?proof=monomorphism" data-allow-deduced>proof</a>), and it has the fully faithful right adjoint $\Set \to \PMet$ that equips a set with the zero pseudo-metric.
+
   - property: subobject-closed projectives
     proof: >-
       The projective objects are the pseudo-metric spaces with at most one point (<a href="/category/PMet?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective non-expansive maps (<a href="/category/PMet?proof=monomorphism" data-allow-deduced>proof</a>). The domain of an injective map into a set with at most one element has at most one element.

@@ -36,14 +36,32 @@ unsatisfied_properties:
   - property: skeletal
     proof: The constant simplicial sets with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
 
+  - property: one-sorted finitary algebraic
+    proof: A one-sorted finitary algebraic category has an object $F$ (the free algebra on one generator) such that $F$ is finitely presentable and every object $X$ admits an epimorphism $\coprod_{s \in S} F \to X$ for some index set $S$. Assume that such a simplicial set $F$ exists. By using the sequence of $n$-skeletons of $F$, we see that there is some $n$ such that every $n$-simplex in $F$ is degenerate. Now take $X = \Delta^n$, which has a non-degenerate $n$-simplex. Then there cannot be an epimorphism $\coprod_{s \in S} F \to X$.
+
   - property: subobject-closed projectives
     proof: >-
       Since $\sSet = [\Delta^{\op},\Set]$, we apply <a href="/content/projective-objects#lemma_11">Lemma 11 on projective objects</a>. Let $\delta^0, \delta^2 : [1] \to [2]$ be the maps with images $\{1,2\}$ and $\{0,1\}$, and let $c_0, c_1 : [0] \to [1]$ be the maps with values $0$ and $1$. Then $\delta^0 \circ c_0 = \delta^2 \circ c_1$, since both maps have value $1$. In $\Delta^{\op}$, this means that $\delta^0$ and $\delta^2$ have a common composite. But neither of them factors through the other in $\Delta^{\op}$, since neither of their images in $[2]$ contains the other. Hence, $\sSet$ does not have subobject-closed projectives.
 
       Alternatively, the projective objects are the coproducts of standard simplices (<a href="/category/sSet?proof=projective_objects" data-allow-deduced>proof</a>). The horn $\Lambda^2_1 \subseteq \Delta^2$ is not of this form.
 
-  - property: one-sorted finitary algebraic
-    proof: A one-sorted finitary algebraic category has an object $F$ (the free algebra on one generator) such that $F$ is finitely presentable and every object $X$ admits an epimorphism $\coprod_{s \in S} F \to X$ for some index set $S$. Assume that such a simplicial set $F$ exists. By using the sequence of $n$-skeletons of $F$, we see that there is some $n$ such that every $n$-simplex in $F$ is degenerate. Now take $X = \Delta^n$, which has a non-degenerate $n$-simplex. Then there cannot be an epimorphism $\coprod_{s \in S} F \to X$.
+  - property: quotient-closed injectives
+    proof: >-
+      We apply the <a href="/functor/nerve">nerve functor</a> $N : \Cat \to \sSet$ to the epimorphism $e : \{0,1\}_{\indisc} \to B(C_2)$ from the <a href="/category/Cat?proof=quotient-closed_injectives">proof</a> that $\Cat$ does not have quotient-closed injectives. Here, $C_2 = \langle a \rangle$ is the cyclic group of order $2$, and $e$ maps the morphism $x \to y$ of $\{0,1\}_{\indisc}$ to $a^{x+y}$. Recall that $N$ maps a small category $\C$ to the functor $\Delta^{\op} \to \Set$, $[n] \mapsto \Hom([n],\C)$, where the ordered set $[n] = \{0 < \dotsb < n\}$ is regarded as a category.
+
+      <strong>Claim 1.</strong> $N(\{0,1\}_{\indisc})$ is injective.
+
+      Since $\{0,1\}_{\indisc}$ is indiscrete, a functor $[n] \to \{0,1\}_{\indisc}$ is the same as a map from the set of objects of $[n]$ to $\{0,1\}$, that is, a map $\Hom([0],[n]) \to \{0,1\}$. This identification is natural in $[n]$, so that $N(\{0,1\}_{\indisc}) \cong \Hom(\Hom([0],-),\{0,1\})$ as functors $\Delta^{\op} \to \Set$. This functor is injective by <a href="/content/projective-objects#lemma_13">Lemma 13 on projective objects</a>, applied to the object $[0]$ of $\Delta^{\op}$. This proves Claim 1.
+
+      <strong>Claim 2.</strong> $N(e)$ is an epimorphism.
+
+      We show that $N(e)$ is pointwise surjective. A functor $F : [n] \to B(C_2)$ is determined by the elements $g_i \in C_2$ that it assigns to the morphisms $i - 1 \to i$ for $1 \leq i \leq n$. Define a functor $H : [n] \to \{0,1\}_{\indisc}$ on objects recursively by $H(0) \coloneqq 0$, $H(i) \coloneqq H(i-1)$ if $g_i = 1$, and $H(i) \coloneqq 1 - H(i-1)$ if $g_i = a$. Then $H(i-1) + H(i)$ is even if and only if $g_i = 1$, so that $e$ maps the morphism $H(i-1) \to H(i)$ to $g_i$. Hence, $e \circ H = F$. This proves Claim 2.
+
+      <strong>Claim 3.</strong> $N(B(C_2))$ is not injective.
+
+      The nerve functor is fully faithful (<a href="/functor/nerve?proof=fully_faithful">proof</a>) and preserves monomorphisms, since it is a right adjoint (<a href="/functor/nerve?proof=right_adjoint">proof</a>) (or by the descriptions of monomorphisms in $\Cat$ and $\sSet$). Since $B(C_2)$ is not injective in $\Cat$ (<a href="/category/Cat?proof=quotient-closed_injectives">proof</a>), $N(B(C_2))$ is not injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>. This proves Claim 3.
+
+      By the three claims, $N(e)$ is an epimorphism from an injective simplicial set to a non-injective one.
 
 universal_constructions:
   initial object:

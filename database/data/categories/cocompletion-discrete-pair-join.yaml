@@ -89,6 +89,12 @@ satisfied_properties:
 
       <strong>Case 3.</strong> $C = B$. If $\id_B \in Q(B)$, then $Q = \Hom(-,B)$. Otherwise, $Q(B) = \varnothing$, so that $Q(A) \to Q(X)$ is bijective for $X \notin S$. Since $f$ and $g$ are both mapped to $v_X$, this shows that $Q(A) \subseteq \{f,g\}$ has at most one element. If $Q(A) = \{f\}$, then $Q(X) = \{v_X\}$ for every set $X$, so that $f$ induces an isomorphism $\Hom(-,A) \cong Q$, and likewise for $g$. If $Q(A) = \varnothing$, then $Q$ is a coproduct of representable presheaves as in Case 2.
 
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the presheaves $Q$ such that $Q(X)$ is a singleton for every set $X$, $Q(A)$ is non-empty, and the map $(Q(f),Q(g)) : Q(B) \to Q(A) \times Q(A)$ is surjective (<a href="/category/cocompletion-discrete-pair-join?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the natural transformations that are surjective at every object (<a href="/category/cocompletion-discrete-pair-join?proof=epimorphism" data-allow-deduced>proof</a>). Let $e : Q \to Q'$ be such a transformation with $Q$ injective. For every set $X$, the set $Q'(X)$ is the image of a singleton, hence a singleton. The set $Q'(A)$ is the image of a non-empty set, hence non-empty. Finally,
+      $$(Q'(f),Q'(g)) \circ e_B = (e_A \times e_A) \circ (Q(f),Q(g))$$
+      is surjective, so that $(Q'(f),Q'(g)) : Q'(B) \to Q'(A) \times Q'(A)$ is surjective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: We already know that the terminal presheaf is small (<a href="/category/cocompletion-discrete-pair-join?proof=terminal_object">proof</a>). Thus, the constant presheaves with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

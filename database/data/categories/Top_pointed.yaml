@@ -83,6 +83,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Top_* \to \Set_*$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/Top_*?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint, which equips a pointed set with the indiscrete topology. Moreover, $\Set_*$ has enough injectives (<a href="/category/Set_*?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: quotient-closed injectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \Top_* \to \Set_*$. It is faithful, it preserves monomorphisms, since these are the injective pointed continuous maps (<a href="/category/Top_*?proof=monomorphism" data-allow-deduced>proof</a>), and it has the fully faithful right adjoint $\Set_* \to \Top_*$ that equips a pointed set with the indiscrete topology. Every epimorphism in $\Set_*$ splits (<a href="/category/Set_*?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The pointed one-point spaces $(\{0\},0)$ and $(\{1\},1)$ are zero objects, hence isomorphic, but not equal.

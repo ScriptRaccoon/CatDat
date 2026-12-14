@@ -254,9 +254,60 @@ Let $\C$ be a small category and $A$ an object of $\C$.
 :::
 
 ::: Proof
-(1) Let $F : \C \to \Set$ be a functor and $S$ a set. A morphism $\alpha : F \to \Hom(\Hom(-,A),S)$ is determined by the map $\varphi : F(A) \to S$, $\varphi(x) \coloneqq \alpha_A(x)(\id_A)$: for $x \in F(X)$ and $f : X \to A$, the naturality equation $\Hom(\Hom(f,A),S) \circ \alpha_X = \alpha_A \circ F(f)$, applied to $x$ and evaluated at $\id_A$, yields
-$$\alpha_X(x)(f) = \alpha_X(x)(\id_A \circ f) = \alpha_A(F(f)(x))(\id_A) = \varphi(F(f)(x)).$$
-Conversely, by functoriality of $F$, this formula defines a morphism for every map $\varphi : F(A) \to S$. This bijection is natural in $F$ and $S$. The right adjoint is a special case of the right Kan extension along the functor $\1 \to \C$ that picks out $A$.
+(1) The right adjoint is the right Kan extension along the functor $\1 \to \C$ that picks out $A$. Since the general formula for right Kan extensions expresses it as a limit, which would have to be computed first, we give a direct proof.
+
+Let $F : \C \to \Set$ be a functor and $S$ a set. The functor $\Hom(\Hom(-,A),S)$ maps a morphism $g : X \to Y$ to the map $\Hom(\Hom(X,A),S) \to \Hom(\Hom(Y,A),S)$, $\psi \mapsto \bigl(f \mapsto \psi(f \circ g)\bigr)$. Hence, a family of maps $\alpha_X : F(X) \to \Hom(\Hom(X,A),S)$ is natural if and only if
+$$\alpha_Y(F(g)(x))(f) = \alpha_X(x)(f \circ g)$$
+for all morphisms $g : X \to Y$ and $f : Y \to A$ and all $x \in F(X)$.
+
+Let $\alpha : F \to \Hom(\Hom(-,A),S)$ be a morphism, and define $\varphi : F(A) \to S$ by $\varphi(x) \coloneqq \alpha_A(x)(\id_A)$. For $Y = A$ and $f = \id_A$, the naturality equation yields $\alpha_X(x)(g) = \varphi(F(g)(x))$ for all $g : X \to A$ and $x \in F(X)$. Hence, $\alpha$ is determined by $\varphi$.
+
+Conversely, let $\varphi : F(A) \to S$ be a map, and define $\alpha_X(x)(g) \coloneqq \varphi(F(g)(x))$ for $g : X \to A$ and $x \in F(X)$. Then $\alpha$ is natural, since the functoriality of $F$ yields
+$$\alpha_Y(F(g)(x))(f) = \varphi(F(f)(F(g)(x))) = \varphi(F(f \circ g)(x)) = \alpha_X(x)(f \circ g).$$
+Moreover, $\alpha_A(x)(\id_A) = \varphi(F(\id_A)(x)) = \varphi(x)$, so that the two constructions are inverse to each other.
+
+The bijection $\alpha \mapsto \varphi$ is natural in $F$ and $S$: for morphisms $\beta : F' \to F$ and $\sigma : S \to S'$, the morphism $\Hom(\Hom(-,A),\sigma) \circ \alpha \circ \beta$ corresponds to $\sigma \circ \varphi \circ \beta_A$, since
+$$\sigma\bigl(\alpha_A(\beta_A(x))(\id_A)\bigr) = \sigma(\varphi(\beta_A(x)))$$
+for all $x \in F'(A)$.
 
 (2) Since pullbacks in $[\C,\Set]$ are computed pointwise, the monomorphisms are the pointwise injective morphisms, so that the evaluation at $A$ preserves monomorphisms. Since $S$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), the claim follows from (1) and [Lemma 1](#lemma_1).
+:::
+
+::: Lemma 14
+Let $\C$ be a free category, i.e. the free category on a quiver. Then $[\C,\Set]$ has [quotient-closed injectives](/category-property/quotient-closed_injectives). In particular, for a free monoid $M$, the categories of left and right $M$-sets have quotient-closed injectives.
+:::
+
+::: Proof
+Since pullbacks and pushouts in $[\C,\Set]$ are computed pointwise, the monomorphisms are the pointwise injective morphisms, and the epimorphisms are the pointwise surjective morphisms. Choose a quiver with set of vertices $V$ and set of edges $E$ such that $\C$ is the free category on it. Then a functor $F : \C \to \Set$ is given by sets $F(X)$ for $X \in V$ and maps $F(e) : F(X) \to F(Y)$ for edges $e \in E$ from $X$ to $Y$, which are not subject to any compatibility condition, and a morphism of such functors is natural if it is natural with respect to every $e \in E$.
+
+Let $Q$ be an injective functor and $p : Q \to Q'$ a pointwise surjective morphism. It suffices to show that for every subfunctor $A \subseteq B$ of a functor $B$, every morphism $g : A \to Q'$ extends to $B$. The idea is to lift $g$ along $p$ on the free functor $A'$ on the elements of $A$, i.e. to construct the square below, where $A' \to A$ is the canonical morphism, to extend $h$ by the injectivity of $Q$, and to compose the extension with $p$.
+
+$$
+\begin{CD}
+A' @>{h}>> Q \\
+@VVV @VV{p}V \\
+A @>>{g}> Q'
+\end{CD}
+$$
+
+For every $X \in V$ and every $a \in A(X)$, choose $q_a \in Q(X)$ with $p_X(q_a) = g_X(a)$. Consider the free functor
+$$\textstyle A' \coloneqq \coprod_{X \in V} \coprod_{a \in A(X)} \Hom(X,-)$$
+on the elements of $A$. For every $X \in V$ and every $a \in A(X)$, we write $\hat{a} \in A'(X)$ for the element $\id_X$ in the summand indexed by $a$. The canonical morphism $A' \to A$ maps $\hat{a}$ to $a$. By the Yoneda lemma, there is a morphism $h : A' \to Q$ with $h_X(\hat{a}) = q_a$. The square above commutes by the Yoneda lemma, since both composites map $\hat{a}$ to $p_X(q_a) = g_X(a)$.
+
+Let $B' : \C \to \Set$ be the functor with $B'(X) \coloneqq (B(X) \setminus A(X)) \sqcup A'(X)$ that contains $A'$ as a subfunctor and, for every edge $e \in E$ from $X$ to $Y$ and every $b \in B(X) \setminus A(X)$, satisfies
+$$B'(e)(b) \coloneqq \begin{cases} B(e)(b) & B(e)(b) \notin A(Y), \\ \hat{a} & B(e)(b) = a \in A(Y). \end{cases}$$
+Since $Q$ is injective, $h$ extends along the inclusion $A' \hookrightarrow B'$ to a morphism $\tilde{h} : B' \to Q$.
+
+Define $f : B \to Q'$ by $f_X(a) \coloneqq g_X(a)$ for $a \in A(X)$ and $f_X(b) \coloneqq p_X(\tilde{h}_X(b))$ for $b \in B(X) \setminus A(X)$. Then $f$ extends $g$, and it remains to show that $f$ is natural with respect to every edge $e \in E$ from $X$ to $Y$, i.e. that $f_Y(B(e)(b)) = Q'(e)(f_X(b))$ for all $b \in B(X)$.
+
+For $b \in A(X)$, we have $B(e)(b) = A(e)(b) \in A(Y)$, since $A$ is a subfunctor of $B$. Hence, the naturality of $g$ yields
+$$f_Y(B(e)(b)) = g_Y(A(e)(b)) = Q'(e)(g_X(b)) = Q'(e)(f_X(b)).$$
+
+Now let $b \in B(X) \setminus A(X)$. We first show that
+$$f_Y(B(e)(b)) = p_Y(\tilde{h}_Y(B'(e)(b))).$$
+If $B(e)(b) \notin A(Y)$, then $B'(e)(b) = B(e)(b)$, and the equation holds by the definition of $f$. If $B(e)(b) = a \in A(Y)$, then $B'(e)(b) = \hat{a}$, and since $\tilde{h}$ extends $h$, we get
+$$f_Y(a) = g_Y(a) = p_Y(q_a) = p_Y(h_Y(\hat{a})) = p_Y(\tilde{h}_Y(\hat{a})).$$
+Using this equation, the naturality of $\tilde{h}$ and of $p$, and the definition of $f$, we obtain
+$$f_Y(B(e)(b)) = p_Y(\tilde{h}_Y(B'(e)(b))) = Q'(e)(p_X(\tilde{h}_X(b))) = Q'(e)(f_X(b)).$$
+The statement about $M$-sets follows, since left and right $M$-sets are functors $BM \to \Set$ and $BM^{\op} \to \Set$, and $BM$ and $BM^{\op}$ are free categories on the quiver with a single vertex and a loop for each element of a basis of $M$.
 :::
