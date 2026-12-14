@@ -1,37 +1,8 @@
 import type { StructureType } from './config'
-
-const ENCODE_MAP: Record<string, string> = {
-	' ': '_',
-	'ℵ₀': 'aleph0',
-	'ℵ₁': 'aleph1',
-	'ℵ₂': 'aleph2'
-}
-
-const DECODE_MAP: Record<string, string> = {
-	_: ' ',
-	aleph0: 'ℵ₀',
-	aleph1: 'ℵ₁',
-	aleph2: 'ℵ₂'
-}
-
-export function encode_property_ID(id: string): string {
-	let encoded = id
-	for (const key in ENCODE_MAP) {
-		encoded = encoded.replaceAll(key, ENCODE_MAP[key])
-	}
-	return encoded
-}
-
-export function decode_property_ID(str: string): string {
-	let decoded = str
-	for (const key in DECODE_MAP) {
-		decoded = decoded.replaceAll(key, DECODE_MAP[key])
-	}
-	return decoded
-}
+import { encode_url_ID } from './utils'
 
 export function get_property_url(id: string, type: StructureType) {
-	return `/${type}-property/${encode_property_ID(id)}`
+	return `/${type}-property/${encode_url_ID(id)}`
 }
 
 /**
@@ -40,7 +11,7 @@ export function get_property_url(id: string, type: StructureType) {
  * so the proof may be deduced.
  */
 export function get_proof_link(type: StructureType, structure_id: string, key: string) {
-	return `<a href="/${type}/${structure_id}?proof=${encode_property_ID(key)}" data-allow-deduced>proof</a>`
+	return `<a href="/${type}/${structure_id}?proof=${encode_url_ID(key)}" data-allow-deduced>proof</a>`
 }
 
 export function get_property_label(id: string) {

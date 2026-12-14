@@ -2,7 +2,7 @@ import path from 'node:path'
 import { get_property_assignments, seed_file, seed_files } from './utils/seed.helpers'
 import { get_client } from '#shared/db.ts'
 import { STRUCTURE_TYPES, type StructureType, PLURALS } from '#shared/config.ts'
-import { capitalize, devlog } from '#shared/utils.ts'
+import { capitalize, devlog, encode_url_ID } from '#shared/utils.ts'
 import {
 	category_yaml_schema,
 	config_yaml_schema,
@@ -18,7 +18,6 @@ import { check_schema } from './utils/schema'
 import { DATA_FOLDER, get_data_folders } from './utils/folders'
 import { REQUIREMENT_PROOF } from './utils/implications'
 import { record_addition, save_history } from '#shared/history.ts'
-import { encode_property_ID } from '#shared/property.utils.ts'
 
 const db = get_client({ readonly: false })
 
@@ -449,7 +448,7 @@ function seed_properties(type: StructureType) {
 		}
 
 		if (property.requires) {
-			const impl_id = `requirements_${type}_${encode_property_ID(property.id)}`
+			const impl_id = `requirements_${type}_${encode_url_ID(property.id)}`
 			requirement_insert.run(impl_id, type, REQUIREMENT_PROOF)
 			assumption_insert.run(impl_id, property.id, type)
 

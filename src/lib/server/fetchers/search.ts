@@ -1,4 +1,3 @@
-import { decode_property_ID } from '#shared/property.utils.ts'
 import { db } from '#lib/server/db.ts'
 import { error } from '@sveltejs/kit'
 import { SEARCH_SEPARATOR } from '#lib/commons/search.config.ts'
@@ -8,7 +7,7 @@ import type {
 	StructureShort,
 	StructureType
 } from '#lib/commons/types.ts'
-import { to_placeholders } from '#shared/utils.ts'
+import { to_placeholders, decode_url_ID } from '#shared/utils.ts'
 import { find_deduction } from '#shared/deduction.utils.ts'
 import { get_normalized_implications } from '#shared/implications.ts'
 
@@ -38,7 +37,7 @@ export function fetch_search_results(
 	}
 
 	const satisfied_properties = satisfied_query
-		? satisfied_query.split(SEARCH_SEPARATOR).map(decode_property_ID)
+		? satisfied_query.split(SEARCH_SEPARATOR).map(decode_url_ID)
 		: []
 
 	const invalid_satisfied_property = satisfied_properties.find(
@@ -50,7 +49,7 @@ export function fetch_search_results(
 	}
 
 	const unsatisfied_properties = unsatisfied_query
-		? unsatisfied_query.split(SEARCH_SEPARATOR).map(decode_property_ID)
+		? unsatisfied_query.split(SEARCH_SEPARATOR).map(decode_url_ID)
 		: []
 
 	const invalid_unsatisfied_property = unsatisfied_properties.find(
