@@ -34,6 +34,11 @@ export function fetch_stats() {
 		'automated proofs'
 	)
 
+	const automated_implication_number = fetch_count(
+		'SELECT COUNT(*) FROM implications WHERE is_requirement = FALSE AND is_deduced = TRUE',
+		'automated implications'
+	)
+
 	const classification_number = fetch_count(
 		`SELECT
 			(SELECT COUNT(*) FROM special_object_assignments) +
@@ -57,10 +62,13 @@ export function fetch_stats() {
 		error(500, 'Found no witnessed combinations in the database')
 	}
 
-	const total_proof_number = property_proof_number + classification_number
+	const total_proof_number =
+		property_proof_number + implication_number + classification_number
 
 	const total_automated_proof_number =
-		automated_property_proof_number + automated_classification_number
+		automated_property_proof_number +
+		automated_implication_number +
+		automated_classification_number
 
 	const automated_proof_percentage = Math.round(
 		100 * (total_automated_proof_number / total_proof_number)
