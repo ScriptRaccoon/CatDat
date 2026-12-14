@@ -103,7 +103,7 @@ test('user sees the stats card with proofs of properties', async ({ page }) => {
 
 	await expect(
 		card.getByRole('link', {
-			name: 'category of Hausdorff spaces'
+			name: 'category of finitely generated abelian groups is ℵ₁-coaccessible'
 		})
 	).toBeVisible()
 })
@@ -153,7 +153,7 @@ test('user sees the stats card with classifications', async ({ page }) => {
 
 	await expect(
 		card.getByRole('link', {
-			name: 'category of compact Hausdorff spaces'
+			name: 'injective objects in the category of compact Hausdorff spaces'
 		})
 	).toBeVisible()
 })
