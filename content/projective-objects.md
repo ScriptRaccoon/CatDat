@@ -119,6 +119,8 @@ which corresponds to $x$ on the summand indexed by $x$, is pointwise surjective,
 If idempotents split in $\C$, every retract of a representable functor is representable, since the Yoneda embedding is fully faithful and splittings of an idempotent are unique up to isomorphism.
 :::
 
+**Remark.** For the projective objects of a functor category $[\C,\Set]$ whose domain $\C$ is not essentially small, see the page on [projective objects in functor categories with a large domain](/content/projective-objects-large-domain).
+
 ::: Lemma 6
 Let $\C$ be a small category. A functor $Q : \C \to \Set$ is injective in $[\C,\Set]$ if and only if, for every quotient $B$ of a representable functor and every subfunctor $A \subseteq B$, every morphism $A \to Q$ extends to $B$.
 :::
