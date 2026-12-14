@@ -24,6 +24,12 @@ export type RelatedStructure = StructureShort & { notation: string }
 
 export type ExampleStructure = StructureShort & { notation: string; type: StructureType }
 
+export type StatsExample = {
+	href: string
+	label: string
+	aria_label: string | null
+}
+
 export type AssociatedStructure = RelatedStructure & {
 	label: string
 	type: StructureType
