@@ -84,6 +84,10 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'The injective objects are the terminal objects (<a href="/category/GrpAct?proof=injective_objects" data-allow-deduced>proof</a>).'
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the objects $(G,X)$ such that $G$ is a free group acting freely on $X$ (<a href="/category/GrpAct?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the morphisms $(\varphi,f)$ such that $\varphi$ and $f$ are injective (<a href="/category/GrpAct?proof=monomorphism" data-allow-deduced>proof</a>). Let $(\varphi,f) : (H,Y) \to (G,X)$ be such a morphism with $(G,X)$ projective. By the Nielsen–Schreier theorem, $H \cong \varphi_*(H)$ is free. If $h \in H$ and $y \in Y$ satisfy $h \cdot y = y$, then $\varphi(h) \cdot f(y) = f(y)$, so that $\varphi(h) = 1$ and hence $h = 1$. Thus, $H$ acts freely on $Y$.
+
 unsatisfied_properties:
   - property: skeletal
     proof: 'The objects $(\IZ,\varnothing)$ and $(2\IZ,\varnothing)$ are distinct but isomorphic.'

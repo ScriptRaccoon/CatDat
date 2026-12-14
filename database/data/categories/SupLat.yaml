@@ -66,24 +66,6 @@ unsatisfied_properties:
   - property: Malcev
     proof: 'If $(X,\leq)$ is a suplattice, then $\{(x,y) \in X^2 : x \leq y\} \subseteq X^2$ is closed under suprema. Hence, it is a reflexive relation on $(X,\leq)$ in $\SupLat$. It is not symmetric when $X$ has more than one element. For example, for $\{0 < 1\}$ it contains $(0,1)$, but not $(1,0)$.'
 
-  - property: all epimorphisms split
-    proof: >-
-      Let $(X,\leq)$ be the suplattice with the following Hasse diagram:
-      $$\begin{array}{ccccc}
-      & & \top & & \\
-      & \diagup & \vert & \diagdown & \\
-      a \!\!\! & & b & & \!\!\! c \\
-      & \diagdown & \vert & \diagup & \\
-      & & \bot & &
-      \end{array}$$
-      The morphism
-      $$\textstyle p : (P(X),\subseteq) \to (X,\leq),\, S \mapsto \bigvee S$$
-      is surjective, hence an epimorphism. Assume that it has a section $s : (X,\leq) \to (P(X),\subseteq)$. The equation $p \circ s = \id_X$ means that $\bigvee s(y) = y$ for all $y \in X$. In particular, every $x \in s(y)$ satisfies $x \leq y$. Since $s$ preserves suprema and $c \leq a \vee b$, we have $s(c) \subseteq s(a \vee b) = s(a) \cup s(b)$. Let $x \in s(c)$. Then $x \leq c$. Since also $x \in s(a)$ or $x \in s(b)$, we have $x \leq a$ or $x \leq b$. It follows that $x = \bot$. This shows $s(c) \subseteq \{\bot\}$. Hence, $c = \bigvee s(c) = \bot$, a contradiction.
-
-      <strong>Remark.</strong> The <a href="/category/SupLat?proof=projective_objects">classification</a> of projective objects gives another proof: $(X,\leq)$ is not distributive, since
-      $$a \wedge (b \vee c) = a \wedge \top = a \neq \bot = \bot \vee \bot = (a \wedge b) \vee (a \wedge c).$$
-      Hence, $(X,\leq)$ is not completely distributive, hence not projective. If $p$ had a section, then $(X,\leq)$ would be a retract of $(P(X),\subseteq)$, hence projective.
-
   - property: normal
     proof: 'The kernel of a morphism $f : (X,\leq) \to (Y,\leq)$ is the inclusion of the subset $\{x \in X : f(x) = \bot\}$, which is downward closed. But the image of the diagonal monomorphism $\{0 < 1\} \to \{0 < 1\}^2$ is $\{(0,0),(1,1)\}$, which is not downward closed. Hence, it is not a kernel.'
 
@@ -106,6 +88,12 @@ unsatisfied_properties:
       Assume that $\SupLat$ is coaccessible. We apply <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a> to the functor $F : \Set \to \SupLat$ that maps a set $A$ to $(P(A),\subseteq)$ and a map $h : A \to B$ to $h_* : P(A) \to P(B)$.
       To verify its assumption, let $\kappa$ be a regular cardinal such that the diagram $(\kappa,\geq) \to \SupLat$, $\alpha \mapsto F(\kappa_{\geq \alpha})$ has a limit. Since the forgetful functor $\SupLat \to \Set$ is representable (<a href="/category/SupLat?proof=generator">proof</a>), it preserves limits. Hence, the underlying set of the limit is $\bigcap_{\alpha < \kappa} P(\kappa_{\geq \alpha}) = \{\varnothing\}$, so that the limit is initial.
       The corollary now implies that $F(\{\ast\}) \cong \{0 < 1\}$ is initial, which is a contradiction.
+
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the completely distributive lattices (<a href="/category/SupLat?proof=projective_objects" data-allow-deduced>proof</a>). Let $(X,\leq)$ be a suplattice that is not completely distributive, e.g. the <a href="https://en.wikipedia.org/wiki/Distributive_lattice#/media/File:M3_1xyz0.svg">diamond lattice</a> $M_3$, which is not even distributive. The map
+      $$\varphi : X \to P(X), \quad x \mapsto \{y \in X : x \not\leq y\}$$
+      preserves suprema: for a subset $S \subseteq X$, we have $\bigvee S \not\leq y$ if and only if $s \not\leq y$ for some $s \in S$, so that $\varphi(\bigvee S) = \bigcup_{s \in S} \varphi(s)$. It is injective: if $x \neq x'$, we may assume $x \not\leq x'$, and then $x' \in \varphi(x) \setminus \varphi(x')$. Hence, $\varphi$ is a monomorphism. The power set $P(X)$ is completely distributive and hence projective, while $(X,\leq)$ is not.
 
 universal_constructions:
   initial object:

@@ -77,6 +77,18 @@ satisfied_properties:
     proof: >-
       This holds for the free cocompletion of every locally small category. See <a href="/content/free-cocompletion#lemma_13">Lemma 13 on the free cocompletion</a>.
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the coproducts of representable presheaves (<a href="/category/cocompletion-discrete-pair-join?proof=projective_objects" data-allow-deduced>proof</a>). Since $\widehat{\C}$ is infinitary extensive (<a href="/category/cocompletion-discrete-pair-join?proof=infinitary_extensive" data-allow-deduced>proof</a>), every subobject of $\coprod_{i \in I} \Hom(-,C_i)$ is of the form $\coprod_{i \in I} Q_i$ for subobjects $Q_i$ of $\Hom(-,C_i)$. Hence, it suffices to show that every subobject of a representable presheaf $\Hom(-,C)$ is a coproduct of representable presheaves. Since the monomorphisms are the objectwise injective morphisms (<a href="/category/cocompletion-discrete-pair-join?proof=monomorphism" data-allow-deduced>proof</a>), we may assume that the subobject is a small subfunctor $Q \subseteq \Hom(-,C)$.
+
+      By <a href="/content/nice-and-small-presheaves#lemma_1">Lemma 1 on small presheaves</a>, there is a set $S$ of sets such that $Q(B) \rightrightarrows Q(A) \to Q(X)$ is a coequalizer diagram for every set $X \notin S$.
+
+      <strong>Case 1.</strong> $C$ is a set $Y$. Since $\Hom(-,Y)$ has the single element $\id_Y$, we see that $Q$ is empty or $Q = \Hom(-,Y)$.
+
+      <strong>Case 2.</strong> $C = A$. If $\id_A \in Q(A)$, then $Q = \Hom(-,A)$. Otherwise, $Q(A) = \varnothing$, and hence $Q(B) = \varnothing$. Since $Q(A) \to Q(X)$ is surjective for $X \notin S$, we get $Q(X) = \varnothing$ for $X \notin S$, so that $Q$ is the coproduct of the presheaves $\Hom(-,X)$ for the sets $X \in S$ with $Q(X) \neq \varnothing$.
+
+      <strong>Case 3.</strong> $C = B$. If $\id_B \in Q(B)$, then $Q = \Hom(-,B)$. Otherwise, $Q(B) = \varnothing$, so that $Q(A) \to Q(X)$ is bijective for $X \notin S$. Since $f$ and $g$ are both mapped to $v_X$, this shows that $Q(A) \subseteq \{f,g\}$ has at most one element. If $Q(A) = \{f\}$, then $Q(X) = \{v_X\}$ for every set $X$, so that $f$ induces an isomorphism $\Hom(-,A) \cong Q$, and likewise for $g$. If $Q(A) = \varnothing$, then $Q$ is a coproduct of representable presheaves as in Case 2.
+
 unsatisfied_properties:
   - property: skeletal
     proof: We already know that the terminal presheaf is small (<a href="/category/cocompletion-discrete-pair-join?proof=terminal_object">proof</a>). Thus, the constant presheaves with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

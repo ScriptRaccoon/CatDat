@@ -81,6 +81,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Bin_{\irr} \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Bin_irr?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which maps a set $X$ to $(X,\varnothing)$. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
 
+  - property: subobject-closed projectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \Bin_{\irr} \to \Set$, $(X,R) \mapsto X$. It is faithful, it preserves epimorphisms, since these are the surjective relation-preserving maps (<a href="/category/Bin_irr?proof=epimorphism" data-allow-deduced>proof</a>), and it has the fully faithful left adjoint $\Set \to \Bin_{\irr}$, $X \mapsto (X,\varnothing)$. The only object with empty underlying set is initial.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The category contains $\Bin_{\symm,\irr}$ as a subcategory, which is not skeletal (<a href="/category/Bin_symm_irr?proof=skeletal" data-allow-deduced>proof</a>).

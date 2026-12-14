@@ -60,6 +60,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \Pos \to \Set$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/Pos?proof=epimorphism" data-allow-deduced>proof</a>), and it has a left adjoint, which equips a set with the discrete partial order. Moreover, $\Set$ has enough projectives (<a href="/category/Set?proof=enough_projectives" data-allow-deduced>proof</a>).
 
+  - property: subobject-closed projectives
+    proof: >-
+      We apply <a href="/content/projective-objects#lemma_12">Lemma 12 on projective objects</a> to the forgetful functor $U : \Pos \to \Set$. It is faithful, it preserves epimorphisms, since these are the surjective order-preserving functions (<a href="/category/Pos?proof=epimorphism" data-allow-deduced>proof</a>), and it has the fully faithful left adjoint $\Set \to \Pos$ that equips a set with the discrete order. The only poset with empty underlying set is initial.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The posets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

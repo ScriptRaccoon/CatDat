@@ -8,6 +8,7 @@ description: >-
   $$X_0 \to X_1 \to X_2 \to \cdots$$
   whose colimit is a singleton set. Equivalently, the following two conditions are satisfied: (1) There is some $n \geq 0$ such that $X_n \neq \varnothing$. (2) For all $n \geq 0$ and all $x,y \in X_n$, there is some $m \geq n$ such that $x$ and $y$ map to the same element of $X_m$.
 
+  For a sequence $X$, we write $X_{n,n+1} : X_n \to X_{n+1}$ for its transition maps and, more generally, $X_{n,m} : X_n \to X_m$ for their composites, where $n \leq m$.
   In the proofs of properties, we use the representable functors $H_n \coloneqq \Hom(n,-) : (\IN,\leq) \to \Set$ for $n \geq 0$, i.e. the connected sequences
   $$\varnothing \to \cdots \to \varnothing \to \{\ast\} \to \{\ast\} \to \cdots,$$
   where $\{\ast\}$ starts at index $n$. By the Yoneda lemma, we have $\Hom(H_n,X) \cong X_n$ for every sequence $X$.
@@ -129,11 +130,15 @@ satisfied_properties:
 
   - property: enough injectives
     proof: >-
-      The injective objects are the connected sequences of surjective maps (<a href="/category/SeqSet_conn?proof=injective_objects" data-allow-deduced>proof</a>). So we need to embed every connected sequence into a connected sequence of surjective maps. Let $X$ be a connected sequence with transition maps $t_n : X_n \to X_{n+1}$. For $n \geq 0$, let $Q_n$ be the set of pairs $(m,x)$ with $m \geq n$ and $x \in X_m$, i.e. $Q_n = \coprod_{m \geq n} X_m$. We define the transition map $s_n : Q_n \to Q_{n+1}$ by
-      $$s_n(m,x) \coloneqq \begin{cases} (n+1,t_n(x)) & \text{if } m = n, \\ (m,x) & \text{if } m > n. \end{cases}$$
-      It is surjective, since $(m,x) = s_n(m,x)$ for $m > n$. The maps $i_n : X_n \to Q_n$, $x \mapsto (n,x)$ satisfy $s_n \circ i_n = i_{n+1} \circ t_n$, so they form a morphism $i : X \to Q$. It is a monomorphism, since it is injective in every degree.
+      The injective objects are the connected sequences of surjective maps (<a href="/category/SeqSet_conn?proof=injective_objects" data-allow-deduced>proof</a>). So we need to embed every connected sequence into a connected sequence of surjective maps. Let $X$ be a connected sequence. For $n \geq 0$, let $Q_n$ be the set of pairs $(m,x)$ with $m \geq n$ and $x \in X_m$, i.e. $Q_n = \coprod_{m \geq n} X_m$. We define the transition map $s_n : Q_n \to Q_{n+1}$ by
+      $$s_n(m,x) \coloneqq \begin{cases} (n+1,X_{n,n+1}(x)) & \text{if } m = n, \\ (m,x) & \text{if } m > n. \end{cases}$$
+      It is surjective, since $(m,x) = s_n(m,x)$ for $m > n$. The maps $i_n : X_n \to Q_n$, $x \mapsto (n,x)$ satisfy $s_n \circ i_n = i_{n+1} \circ X_{n,n+1}$, so they form a morphism $i : X \to Q$. It is a monomorphism, since it is injective in every degree.
 
-      It remains to show that $Q$ is connected. We verify the two conditions in the description. (1) Choose $n \geq 0$ with $X_n \neq \varnothing$. Then $Q_0 \supseteq \{n\} \times X_n$ is non-empty. (2) Let $n \geq 0$ and $(k,x),(l,y) \in Q_n$. By the definition of the transition maps, $(k,x)$ is mapped to itself until degree $k$, and from then on it moves along the transition maps of $X$: for $p \geq k$, the image of $(k,x)$ in $Q_p$ is $(p,x_p)$, where $x_p \in X_p$ is the image of $x$ under the composite transition map $X_k \to X_p$. Likewise, for $p \geq l$, the image of $(l,y)$ in $Q_p$ is $(p,y_p)$. Let $m \coloneqq \max(k,l)$. Since $X$ is connected, $x_m$ and $y_m$ map to the same element of $X_p$ for some $p \geq m$, i.e. $x_p = y_p$. Hence, $(k,x)$ and $(l,y)$ map to the same element of $Q_p$.
+      It remains to show that $Q$ is connected. We verify the two conditions in the description. (1) Choose $n \geq 0$ with $X_n \neq \varnothing$. Then $Q_0 \supseteq \{n\} \times X_n$ is non-empty. (2) Let $n \geq 0$ and $(k,x),(l,y) \in Q_n$. By the definition of the transition maps, $(k,x)$ is mapped to itself until degree $k$, and from then on it moves along the transition maps of $X$: for $p \geq k$, the image of $(k,x)$ in $Q_p$ is $(p,x_p)$, where $x_p \coloneqq X_{k,p}(x)$. Likewise, for $p \geq l$, the image of $(l,y)$ in $Q_p$ is $(p,y_p)$. Let $m \coloneqq \max(k,l)$. Since $X$ is connected, $x_m$ and $y_m$ map to the same element of $X_p$ for some $p \geq m$, i.e. $x_p = y_p$. Hence, $(k,x)$ and $(l,y)$ map to the same element of $Q_p$.
+
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the subterminal objects (<a href="/category/SeqSet_conn?proof=projective_objects" data-allow-deduced>proof</a>). Every subobject of a subterminal object is subterminal.
 
 unsatisfied_properties:
   - property: skeletal
@@ -243,7 +248,7 @@ unsatisfied_properties:
     proof: >-
       First, we will show that every strongly finitely presentable object $X$ of $[(\IN,\leq),\Set]_{\conn}$ has injective transition maps (and hence is subterminal). The proof is rather long but elementary.
 
-      Suppose that $X \in [(\IN,\leq),\Set]_{\conn}$ is strongly finitely presentable, meaning that $\Hom(X,-)$ preserves sifted colimits. For ease of exposition, we will only show that the second transition map $t : X_1 \to X_2$ is injective; evident modifications of the sequences $A,B$ below show that every transition map $X_k \to X_{k+1}$ is injective.
+      Suppose that $X \in [(\IN,\leq),\Set]_{\conn}$ is strongly finitely presentable, meaning that $\Hom(X,-)$ preserves sifted colimits. For ease of exposition, we will only show that the second transition map $X_{1,2}$ is injective; evident modifications of the sequences $A,B$ below show that every transition map $X_{k,k+1}$ is injective.
 
       Define $A$ to be the connected sequence
       $$\begin{CD}
@@ -283,21 +288,21 @@ unsatisfied_properties:
       \end{CD}$$
       Morphisms $X \to A$ can be identified with commutative squares
       $$\begin{CD}
-      X_1 @>{t}>> X_2 \\
+      X_1 @>{X_{1,2}}>> X_2 \\
       @VVV @VVV \\
       \{u,u',v\} @>>> \{u,v\}.
       \end{CD}$$
-      The map $X_2 \to \{u,v\}$ corresponds to a subset $V \subseteq X_2$ by taking the fiber over $u$, and the map $X_1 \to \{u,u',v\}$ corresponds to a pair of subsets $U \subseteq U' \subseteq X_1$ by taking the preimages of $\{u\}$ and $\{u,u'\}$, respectively. The commutativity of the diagram means that $t^*(V) = U'$. Thus, the data of a morphism $X \to A$ can be identified with a pair of subsets $U \subseteq X_1$, $V \subseteq X_2$ satisfying $U \subseteq t^*(V)$, i.e. $t_*(U) \subseteq V$.
+      The map $X_2 \to \{u,v\}$ corresponds to a subset $V \subseteq X_2$ by taking the fiber over $u$, and the map $X_1 \to \{u,u',v\}$ corresponds to a pair of subsets $U \subseteq U' \subseteq X_1$ by taking the preimages of $\{u\}$ and $\{u,u'\}$, respectively. The commutativity of the diagram means that $X_{1,2}^*(V) = U'$. Thus, the data of a morphism $X \to A$ can be identified with a pair of subsets $U \subseteq X_1$, $V \subseteq X_2$ satisfying $U \subseteq X_{1,2}^*(V)$, i.e. $(X_{1,2})_*(U) \subseteq V$.
 
-      Under these identifications, one can easily check that $\Hom(X,f)$ sends a pair $(U,V)$ to $U \cup (X_1 \setminus t^*(V))$, while $\Hom(X,g)$ sends this pair to $U$. Hence, the coequalizer of $\Hom(X,f)$ and $\Hom(X,g)$ is the quotient of the power set $P(X_1)$ by the equivalence relation $\sim$ generated by
-      $$U \sim U \cup (X_1 \setminus t^*(V))$$
-      for all $U \subseteq X_1$ and $V \subseteq X_2$ satisfying $U \subseteq t^*(V)$. By replacing $V$ with $X_2 \setminus V$, this can also be described as the equivalence relation generated by
-      $$U \sim U \cup t^*(V)$$
-      whenever $U \cap t^*(V) = \varnothing$.
+      Under these identifications, one can easily check that $\Hom(X,f)$ sends a pair $(U,V)$ to $U \cup (X_1 \setminus X_{1,2}^*(V))$, while $\Hom(X,g)$ sends this pair to $U$. Hence, the coequalizer of $\Hom(X,f)$ and $\Hom(X,g)$ is the quotient of the power set $P(X_1)$ by the equivalence relation $\sim$ generated by
+      $$U \sim U \cup (X_1 \setminus X_{1,2}^*(V))$$
+      for all $U \subseteq X_1$ and $V \subseteq X_2$ satisfying $U \subseteq X_{1,2}^*(V)$. By replacing $V$ with $X_2 \setminus V$, this can also be described as the equivalence relation generated by
+      $$U \sim U \cup X_{1,2}^*(V)$$
+      whenever $U \cap X_{1,2}^*(V) = \varnothing$.
 
-      Consider the following property of a subset $U \subseteq X_1$: there is some fiber $t^*(\{y\})$ such that $U \cap t^*(\{y\})$ is a non-empty proper subset of $t^*(\{y\})$. We claim that this property is invariant under $\sim$, i.e. that, for equivalent sets $U$ and $U' \coloneqq U \cup t^*(V)$ as above, $U$ satisfies this property if and only if $U'$ does. Assume first that $U$ has the property. Then $U' \cap t^*(\{y\})$ is non-empty since $U \subseteq U'$. Choose $x \in t^*(\{y\}) \setminus U$. If $x \in U'$, then $x \in t^*(V)$, so $y \in V$, but then $U \cap t^*(\{y\}) \subseteq U \cap t^*(V) = \varnothing$, a contradiction. Thus, $x \notin U'$, showing that $U' \cap t^*(\{y\})$ is a proper subset of $t^*(\{y\})$, and hence $U'$ has the property. Conversely, assume that $U'$ has the property. Then $U \cap t^*(\{y\})$ is a proper subset of $t^*(\{y\})$ since $U \subseteq U'$. Choose $x \in U' \cap t^*(\{y\})$. Since $x \in U'$, either $x \in U$, in which case we are done, or $x \in t^*(V)$. In the latter case, $y \in V$, and hence $t^*(\{y\}) \subseteq t^*(V) \subseteq U'$, contradicting the assumption on $U'$. Thus, $U$ has the property.
+      Consider the following property of a subset $U \subseteq X_1$: there is some fiber $X_{1,2}^*(\{y\})$ such that $U \cap X_{1,2}^*(\{y\})$ is a non-empty proper subset of $X_{1,2}^*(\{y\})$. We claim that this property is invariant under $\sim$, i.e. that, for equivalent sets $U$ and $U' \coloneqq U \cup X_{1,2}^*(V)$ as above, $U$ satisfies this property if and only if $U'$ does. Assume first that $U$ has the property. Then $U' \cap X_{1,2}^*(\{y\})$ is non-empty since $U \subseteq U'$. Choose $x \in X_{1,2}^*(\{y\}) \setminus U$. If $x \in U'$, then $x \in X_{1,2}^*(V)$, so $y \in V$, but then $U \cap X_{1,2}^*(\{y\}) \subseteq U \cap X_{1,2}^*(V) = \varnothing$, a contradiction. Thus, $x \notin U'$, showing that $U' \cap X_{1,2}^*(\{y\})$ is a proper subset of $X_{1,2}^*(\{y\})$, and hence $U'$ has the property. Conversely, assume that $U'$ has the property. Then $U \cap X_{1,2}^*(\{y\})$ is a proper subset of $X_{1,2}^*(\{y\})$ since $U \subseteq U'$. Choose $x \in U' \cap X_{1,2}^*(\{y\})$. Since $x \in U'$, either $x \in U$, in which case we are done, or $x \in X_{1,2}^*(V)$. In the latter case, $y \in V$, and hence $X_{1,2}^*(\{y\}) \subseteq X_{1,2}^*(V) \subseteq U'$, contradicting the assumption on $U'$. Thus, $U$ has the property.
 
-      Since the coequalizer of $\Hom(X,f)$ and $\Hom(X,g)$ is a singleton set, all pairs of subsets of $X_1$ are equivalent. Moreover, the subset $\varnothing$ does not have the property discussed above. It follows that no subset of $X_1$ has the property. In particular, if $x \in X_1$, then $\{x\}$ does not have the property for $y=t(x)$, i.e. $\{x\} \cap t^*(\{y\}) = t^*(\{y\})$, so $t^*(\{y\}) = \{x\}$. Therefore, $t$ is injective.
+      Since the coequalizer of $\Hom(X,f)$ and $\Hom(X,g)$ is a singleton set, all pairs of subsets of $X_1$ are equivalent. Moreover, the subset $\varnothing$ does not have the property discussed above. It follows that no subset of $X_1$ has the property. In particular, if $x \in X_1$, then $\{x\}$ does not have the property for $y=X_{1,2}(x)$, i.e. $\{x\} \cap X_{1,2}^*(\{y\}) = X_{1,2}^*(\{y\})$, so $X_{1,2}^*(\{y\}) = \{x\}$. Therefore, $X_{1,2}$ is injective.
 
       This finishes the proof that every strongly finitely presentable object $X$ has injective transition maps. Then each $X_n$ embeds into $\colim(X)$, which is a singleton. Thus, each set $X_n$ is subterminal, and it follows easily that $X$ is isomorphic to some $H_n$. In $\Set$, a connected colimit of subterminal sets is again subterminal. It follows that the strongly finitely presentable objects of $[(\IN,\leq),\Set]_{\conn}$ are closed under connected colimits, and hence also under sifted colimits. Since not every connected sequence is of this form, $[(\IN,\leq),\Set]_{\conn}$ cannot be a generalized variety.
 
@@ -320,11 +325,11 @@ special_objects:
     proof: >-
       The inclusion functor $[(\IN,\leq),\Set]_{\conn} \hookrightarrow [(\IN,\leq),\Set]$ is fully faithful and preserves epimorphisms, since they are surjective in every degree (<a href="/category/SeqSet_conn?proof=epimorphism" data-allow-deduced>proof</a>). Thus, by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, it reflects projective objects. The sequences of the stated form have injective transition maps, so they are projective in $[(\IN,\leq),\Set]$ (<a href="/category/SeqSet?proof=projective_objects" data-allow-deduced>proof</a>), and hence in $[(\IN,\leq),\Set]_{\conn}$.
 
-      Conversely, let $X$ be a projective object. We first show that every transition map $t : X_k \to X_{k+1}$ is injective. Let $Y$ be the sequence
+      Conversely, let $X$ be a projective object. We first show that every transition map $X_{k,k+1}$ is injective. Let $Y$ be the sequence
       $$X_0 \to \cdots \to X_k \xrightarrow{i} X_k \sqcup X_{k+1} \to X_{k+2} \to X_{k+3} \to \cdots,$$
-      where $i$ is the inclusion, the map $X_k \sqcup X_{k+1} \to X_{k+2}$ is induced by the transition maps of $X$, and all other maps are transition maps of $X$. Since $Y$ agrees with $X$ in the degrees $\geq k+2$, it is connected. Let $e : Y \to X$ be the morphism that is the identity in the degrees $\neq k+1$ and that is induced by $t$ and $\id_{X_{k+1}}$ in degree $k+1$. It is surjective in every degree, hence an epimorphism. Since $X$ is projective, there is a morphism $s : X \to Y$ with $e \circ s = \id_X$. Since $e_k = \id_{X_k}$, we have $s_k = \id_{X_k}$. Thus,
-      $$s_{k+1} \circ t = i \circ s_k = i$$
-      is injective, so that $t$ is injective.
+      where $i$ is the inclusion, the map $X_k \sqcup X_{k+1} \to X_{k+2}$ is induced by the transition maps of $X$, and all other maps are transition maps of $X$. Since $Y$ agrees with $X$ in the degrees $\geq k+2$, it is connected. Let $e : Y \to X$ be the morphism that is the identity in the degrees $\neq k+1$ and that is induced by $X_{k,k+1}$ and $\id_{X_{k+1}}$ in degree $k+1$. It is surjective in every degree, hence an epimorphism. Since $X$ is projective, there is a morphism $s : X \to Y$ with $e \circ s = \id_X$. Since $e_k = \id_{X_k}$, we have $s_k = \id_{X_k}$. Thus,
+      $$s_{k+1} \circ X_{k,k+1} = i \circ s_k = i$$
+      is injective, so that $X_{k,k+1}$ is injective.
 
       It follows that each map $X_n \to \colim_{m \geq 0} X_m$ is injective. Since $X$ is connected, the colimit is a singleton, so each $X_n$ has at most one element. Moreover, there is some $n \geq 0$ with $X_n \neq \varnothing$. Choose $n$ minimal. Then $X_m \neq \varnothing$ for all $m \geq n$, so $X \cong H_n$.
   injective objects:

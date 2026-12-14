@@ -112,6 +112,10 @@ satisfied_properties:
   - property: enough projectives
     proof: 'Every finitely generated abelian group $A$ admits a surjective homomorphism $\IZ^n \to A$ for some $n \in \IN$, which is an epimorphism, and $\IZ^n$ is projective (<a href="/category/Ab_fg?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the finitely generated free abelian groups (<a href="/category/Ab_fg?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective homomorphisms (<a href="/category/Ab_fg?proof=monomorphism" data-allow-deduced>proof</a>). Every subgroup of a finitely generated free abelian group is finitely generated and free.
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of trivial groups is not small, since every set $X$ yields a trivial group with underlying set $\{X\}$.

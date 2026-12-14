@@ -49,6 +49,9 @@ satisfied_properties:
     proof: >-
       This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has enough projectives (<a href="/category/Ab?proof=enough_projectives" data-allow-deduced>proof</a>).
 
+  - property: subobject-closed projectives
+    proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has subobject-closed projectives (<a href="/category/Ab?proof=subobject-closed_projectives">proof</a>).
+
   - property: enough injectives
     proof: >-
       This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has enough injectives (<a href="/category/Ab?proof=enough_injectives" data-allow-deduced>proof</a>).

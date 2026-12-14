@@ -77,6 +77,9 @@ satisfied_properties:
     proof: >-
       Let $Q$ be a quiver whose connected components are finite. Let $P$ be the quiver that has a vertex $v'$ for every vertex $v$ of $Q$, and two vertices $s_e,t_e$ and an edge $e' : s_e \to t_e$ for every edge $e$ of $Q$. Its connected components have at most two vertices, it has no loops, and every vertex is incident to at most one edge. Hence, $P$ is projective (<a href="/category/Quiv_fc?proof=projective_objects" data-allow-deduced>proof</a>). The morphism $P \to Q$ that maps $v' \mapsto v$, $e' \mapsto e$, and $s_e, t_e$ to the source and target of $e$ is surjective on vertices and edges, hence an epimorphism.
 
+  - property: subobject-closed projectives
+    proof: The projective objects (<a href="/category/Quiv_fc?proof=projective_objects" data-allow-deduced>proof</a>) and the monomorphisms (<a href="/category/Quiv_fc?proof=monomorphism" data-allow-deduced>proof</a>) have the same description as in $\Quiv$, so that the proof for $\Quiv$ applies verbatim (<a href="/category/Quiv?proof=subobject-closed_projectives">proof</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.

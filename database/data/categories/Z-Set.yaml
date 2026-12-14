@@ -21,7 +21,10 @@ related:
   - R-Mod
   - GrpAct
 
-satisfied_properties: []
+satisfied_properties:
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the $\IZ$-sets on which $\IZ$ acts freely (<a href="/category/Z-Set?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective morphisms (<a href="/category/Z-Set?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : (Y,\tau) \to (X,\sigma)$ be such a morphism with $(X,\sigma)$ projective. If $\tau^n(y) = y$ for some $y \in Y$ and $n \in \IZ$, then $\sigma^n(f(y)) = f(\tau^n(y)) = f(y)$, so that $n = 0$.
 
 unsatisfied_properties:
   - property: semi-strongly connected

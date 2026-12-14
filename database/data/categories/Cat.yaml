@@ -38,6 +38,10 @@ satisfied_properties:
   - property: infinitary extensive
     proof: 'We have just seen that the walking morphism is an extremal generator (<a href="/category/Cat?proof=extremal_generator">proof</a>), which means that the functor $\Mor : \Cat \to \Set$ is faithful and conservative. Moreover, $\Cat$ has coproducts and pullbacks, since it is locally finitely presentable (<a href="/category/Cat?proof=locally_finitely_presentable" data-allow-deduced>proof</a>). The functor $\Mor$ preserves coproducts by their concrete description and, being representable, also preserves pullbacks. Since $\Set$ is infinitary extensive (<a href="/category/Set?proof=infinitary_extensive" data-allow-deduced>proof</a>), so is $\Cat$.'
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the discrete categories (<a href="/category/Cat?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the faithful functors that are injective on objects (<a href="/category/Cat?proof=monomorphism" data-allow-deduced>proof</a>). Let $F : \C \to \D$ be such a functor into a discrete category $\D$. For objects $A,B$ of $\C$, the map $\Hom(A,B) \to \Hom(F(A),F(B))$ is injective. If $A \neq B$, then $F(A) \neq F(B)$, so that the codomain is empty, and hence $\Hom(A,B) = \varnothing$. If $A = B$, the codomain is a singleton, and hence $\Hom(A,A) = \{\id_A\}$. Thus, $\C$ is discrete.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The categories with a single object $0$, respectively $1$, and only the identity morphism are terminal objects, hence isomorphic, but not equal.

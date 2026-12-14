@@ -33,6 +33,10 @@ satisfied_properties:
       $$X \xrightarrow{\alpha} T(X) \xrightarrow{T(\alpha)} T^2(X) \xrightarrow{T^2(\alpha)} \cdots.$$
       By <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, Corollary C2.1.11, it follows that $\J_2$ is equivalent to the category of sheaves for a Grothendieck topology on $M$.
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the free algebras, and every subalgebra of a free algebra is free (<a href="/category/J2?proof=projective_objects" data-allow-deduced>proof</a>). Since the monomorphisms are injective (<a href="/category/J2?proof=monomorphism" data-allow-deduced>proof</a>), every subobject of a free algebra is isomorphic to a subalgebra and hence free.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The algebras $(\{0\},!)$ and $(\{1\},!)$ are terminal objects, hence isomorphic, but not equal.

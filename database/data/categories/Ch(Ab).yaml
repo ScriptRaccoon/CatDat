@@ -18,8 +18,9 @@ related:
 satisfied_properties: []
 
 unsatisfied_properties:
-  - property: all epimorphisms split
-    proof: The functor $\Ab \to \Ch(\Ab)$ that maps an abelian group to the complex concentrated in degree $0$ is fully faithful and exact. Since $\Ab$ does not have all epimorphisms split (<a href="/category/Ab?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $\Ch(\Ab)$.
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the exact complexes of free abelian groups (<a href="/category/Ch(Ab)?proof=projective_objects" data-allow-deduced>proof</a>). Let $P$ be the complex with $P_0 = P_1 = \IZ$, $d_0 = \id_{\IZ}$, and $P_n = 0$ for $n \neq 0,1$. It is an exact complex of free abelian groups and hence projective. Let $S$ be the complex with $S_1 = \IZ$ and $S_n = 0$ for $n \neq 1$. The morphism $S \to P$ that is the identity in degree $1$ is injective in each degree, hence a monomorphism. But $S$ is not exact and hence not projective.
 
   - property: one-sorted finitary algebraic
     proof: The argument is very similar to the <a href="/category/grAb?proof=one-sorted_finitary_algebraic">proof</a> for $\grAb$, which is the special case in which all differentials are zero. Every finitely presentable complex is concentrated in finitely many degrees and therefore cannot be a generator.

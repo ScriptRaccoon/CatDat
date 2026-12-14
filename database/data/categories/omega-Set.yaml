@@ -178,6 +178,10 @@ satisfied_properties:
     proof: >-
       Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : \omegaSet \to \Set$. It is faithful, it preserves monomorphisms, since these are injective (<a href="/category/omega-Set?proof=monomorphism" data-allow-deduced>proof</a>), and it has a right adjoint $\nabla$. Moreover, $\Set$ has enough injectives (<a href="/category/Set?proof=enough_injectives" data-allow-deduced>proof</a>).
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the finite coproducts of the terminal object $1 = (\{\ast\}, \IN \times \{\ast\})$ (<a href="/category/omega-Set?proof=projective_objects" data-allow-deduced>proof</a>). Since $\omegaSet$ is extensive (<a href="/category/omega-Set?proof=extensive" data-allow-deduced>proof</a>), every subobject of $\coprod_{i=1}^k 1$ is of the form $\coprod_{i=1}^k U_i$ for subobjects $U_i$ of $1$. Hence, it suffices to show that every subobject of $1$ is initial or terminal. Since monomorphisms are injective (<a href="/category/omega-Set?proof=monomorphism" data-allow-deduced>proof</a>), every subobject of $1$ is isomorphic to the initial object $(\varnothing, \varnothing)$ or to $(\{\ast\}, R)$ for a non-empty subset $R \subseteq \IN \times \{\ast\}$. In the latter case, choose $(n,\ast) \in R$. The identity map defines a morphism $1 \to (\{\ast\}, R)$, because the constant map with value $n$ is a compatible realizer tracker. Hence, $(\{\ast\}, R) \cong 1$.
+
 unsatisfied_properties:
   - property: skeletal
     proof: Consider $(X, \IN \times X)$ and $(Y, \IN \times Y)$ for $X$ and $Y$ bijective but unequal sets.

@@ -62,6 +62,10 @@ satisfied_properties:
   - property: enough projectives
     proof: 'Every finitely generated group $G$ admits a surjective homomorphism from a free group of finite rank, which is an epimorphism from a projective object (<a href="/category/Grp_fg?proof=projective_objects" data-allow-deduced>proof</a>).'
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the free groups of finite rank (<a href="/category/Grp_fg?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective homomorphisms (<a href="/category/Grp_fg?proof=monomorphism" data-allow-deduced>proof</a>). Let $G$ be a finitely generated group that is isomorphic to a subgroup of a free group. By the Nielsen–Schreier theorem, $G$ is free, and its rank is finite, since $G$ is finitely generated.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
