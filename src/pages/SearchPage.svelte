@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation'
 	import Selection from '#components/Selection.svelte'
-	import { encode_property_ID } from '#shared/property.utils.ts'
+	import { encode_url_ID } from '#shared/utils.ts'
 	import MetaData from '#components/MetaData.svelte'
 	import { SEARCH_SEPARATOR } from '#lib/commons/search.config.ts'
 	import { navigating } from '$app/state'
@@ -47,11 +47,11 @@
 		if (!is_valid_search) return
 
 		const satisfied_query = satisfied_properties
-			.map(encode_property_ID)
+			.map(encode_url_ID)
 			.join(SEARCH_SEPARATOR)
 
 		const unsatisfied_query = unsatisfied_properties
-			.map(encode_property_ID)
+			.map(encode_url_ID)
 			.join(SEARCH_SEPARATOR)
 
 		const url = new URL(`/${type}-search/results`, window.location.origin)

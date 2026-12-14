@@ -3,11 +3,10 @@
 	import type { StructureDetails, CategorySpecificDisplay } from '#lib/commons/types.ts'
 	import StructurePage from '#pages/StructurePage.svelte'
 	import {
-		encode_property_ID,
 		get_property_url,
 		get_special_morphism_plural
 	} from '#shared/property.utils.ts'
-	import { capitalize } from '#shared/utils.ts'
+	import { capitalize, encode_url_ID } from '#shared/utils.ts'
 	import { faQuestion } from '@fortawesome/free-solid-svg-icons'
 	import Fa from 'svelte-fa'
 
@@ -51,7 +50,7 @@
 								claim="{capitalize(object.kind)} in {data.structure
 									.notation_with_condition}"
 								proof={object.proof}
-								proof_key={encode_property_ID(object.kind)}
+								proof_key={encode_url_ID(object.kind)}
 								is_deduced={object.is_deduced}
 							>
 								{object.kind}: {@html object.description}
@@ -77,7 +76,7 @@
 									get_special_morphism_plural(morphism.kind)
 								)} in {data.structure.notation_with_condition}"
 								proof={morphism.proof}
-								proof_key={encode_property_ID(morphism.kind)}
+								proof_key={encode_url_ID(morphism.kind)}
 								is_deduced={morphism.is_deduced}
 							>
 								<a href={get_property_url(morphism.kind, 'morphism')}>

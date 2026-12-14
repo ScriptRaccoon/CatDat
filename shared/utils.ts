@@ -106,3 +106,35 @@ export function add_math(s: string) {
 export function devlog(msg: string) {
 	if (!process.env.CI) console.info(msg)
 }
+
+/**
+ * Pairs [original, encoded] of the replacements in URL IDs.
+ */
+const URL_ID_REPLACEMENTS: [string, string][] = [
+	[' ', '_'],
+	['ℵ₀', 'aleph0'],
+	['ℵ₁', 'aleph1'],
+	['ℵ₂', 'aleph2']
+]
+
+/**
+ * Encodes an ID (of a property, special object, special morphism, ...) for use in a URL.
+ */
+export function encode_url_ID(id: string): string {
+	let encoded = id
+	for (const [original, replacement] of URL_ID_REPLACEMENTS) {
+		encoded = encoded.replaceAll(original, replacement)
+	}
+	return encoded
+}
+
+/**
+ * Decodes an ID that was encoded with encode_url_ID.
+ */
+export function decode_url_ID(str: string): string {
+	let decoded = str
+	for (const [original, replacement] of URL_ID_REPLACEMENTS) {
+		decoded = decoded.replaceAll(replacement, original)
+	}
+	return decoded
+}

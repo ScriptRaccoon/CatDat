@@ -3,10 +3,10 @@
 	import ImplicationList from '#components/ImplicationList.svelte'
 	import StructureList from '#components/StructureList.svelte'
 	import InlinePropertyList from '#components/InlinePropertyList.svelte'
-	import { encode_property_ID, get_property_url } from '#shared/property.utils.ts'
+	import { get_property_url } from '#shared/property.utils.ts'
 	import MetaData from '#components/MetaData.svelte'
 	import { SEARCH_SEPARATOR } from '#lib/commons/search.config.ts'
-	import { pluralize, remove_underscores } from '#shared/utils.ts'
+	import { pluralize, remove_underscores, encode_url_ID } from '#shared/utils.ts'
 	import Fa from 'svelte-fa'
 	import { faWarning } from '@fortawesome/free-solid-svg-icons'
 	import type { SearchResults, StructureType } from '#lib/commons/types.ts'
@@ -34,11 +34,11 @@
 		if (!dual_search_available || !browser) return '/'
 
 		const satisfied_query = (dual_satisfied_properties as string[])
-			.map(encode_property_ID)
+			.map(encode_url_ID)
 			.join(SEARCH_SEPARATOR)
 
 		const unsatisfied_query = (dual_unsatisfied_properties as string[])
-			.map(encode_property_ID)
+			.map(encode_url_ID)
 			.join(SEARCH_SEPARATOR)
 
 		const url = new URL(`/${type}-search/results`, window.location.origin)

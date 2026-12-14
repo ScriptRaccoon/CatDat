@@ -8,14 +8,13 @@
 		StructureType
 	} from '#lib/commons/types.ts'
 	import {
-		encode_property_ID,
 		get_claim,
 		get_property_label,
 		get_property_url
 	} from '#shared/property.utils.ts'
 	import { to_property_lookup_item } from '#lib/client/utils.ts'
 	import { create_search } from '#lib/client/search.ts'
-	import { pluralize } from '#shared/utils.ts'
+	import { pluralize, encode_url_ID } from '#shared/utils.ts'
 
 	type Props = {
 		type: StructureType
@@ -88,7 +87,7 @@
 									status === 'undecidable'
 								)}
 								{proof}
-								proof_key={encode_property_ID(id)}
+								proof_key={encode_url_ID(id)}
 								{is_deduced}
 								is_duplicate={true}
 							>

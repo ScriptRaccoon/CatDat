@@ -1,7 +1,6 @@
-import { devlog, format_row } from '#shared/utils.ts'
+import { devlog, format_row, decode_url_ID } from '#shared/utils.ts'
 import { get_anchor_ids } from '#shared/content.ts'
 import { STRUCTURE_TYPES, type StructureType } from '#shared/config.ts'
-import { decode_property_ID } from '#shared/property.utils.ts'
 import MarkdownIt from 'markdown-it'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -71,7 +70,7 @@ export function check_link_targets_exist() {
 						? 'properties'
 						: 'structures'
 
-			const decoded_id = sort === 'properties' ? decode_property_ID(id) : id
+			const decoded_id = sort === 'properties' ? decode_url_ID(id) : id
 
 			const exists = get_entry[sort].get(decoded_id, type)
 
@@ -152,7 +151,7 @@ function check_proof_link_target(
 		)
 	}
 
-	const proof_key = decode_property_ID(params.get('proof')!)
+	const proof_key = decode_url_ID(params.get('proof')!)
 
 	const assignment = get_assignment_status.get(structure_id, proof_key, type)
 
