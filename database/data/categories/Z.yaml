@@ -69,9 +69,6 @@ unsatisfied_properties:
     proof: 'Assume that $Q$ is a cogenerator. Let $U : \CRing \to \Set$ denote the forgetful functor. For infinite cardinals $\kappa$ let $E_\kappa \subseteq U \times U$ be the following congruence: If $R \in \CRing$ has a homomorphism from a field of cardinality at least $\kappa$, then $E_\kappa(R) = U(R) \times U(R)$ is the maximal congruence. Otherwise, $E_\kappa(R) = \Delta_{U(R)}$ is the minimal congruence. The quotient functor $U/E_\kappa$ maps $R \in \CRing$ in the first case to a singleton, and in the second case to $U(R)$. The collection of morphisms $U \to Q$ is essentially small, since by the Yoneda lemma it is isomorphic to the set $Q(\IZ[T])$. In particular, the collection of morphisms $U \to Q$ that factor through $U \to U/E_\kappa$ is essentially small. Since the collection of infinite cardinals is not essentially small, there are infinite cardinals $\kappa < \lambda$ such that a morphism $U \to Q$ factors through $U \to U/E_\kappa$ if and only if it factors through $U \to U/E_\lambda$. Now choose a field $K$ of cardinality $\kappa$. Then $(U/E_\lambda)(K) = U(K)$ has two distinct elements $0,1$, which correspond to two distinct morphisms $\Hom(K,-) \rightrightarrows U \to U/E_\lambda$. Since $Q$ is a cogenerator, there is a morphism $U/E_\lambda \to Q$ that distinguishes these, i.e. the two morphisms $\Hom(K,-) \rightrightarrows Q$ are distinct. The composition $U \to U/E_\lambda \to Q$ factors through $U \to U/E_\kappa$ (by our choice of $\kappa$ and $\lambda$). But then the two morphisms to $Q$ factor as $\Hom(K,-) \rightrightarrows U \to U/E_\kappa \to Q$, which cannot be distinct since $(U/E_\kappa)(K)$ is a singleton.'
 
   # TODO: link to the classification of projective objects once it has been added (#533)
-  - property: only initial projectives
-    proof: 'The terminal object $\Hom(\IZ,-)$ is projective, since $\Hom(\Hom(\IZ,-),F) \cong F(\IZ)$ by the Yoneda lemma and epimorphisms are pointwise surjective (<a href="/category/Z?proof=epimorphism">proof</a>). But it is not initial, since $\Hom(\IZ,\IZ)$ is non-empty.'
-
   - property: enough projectives
     proof: >-
       Let $F : \CRing \to \Set$ be the functor with $F(0) \coloneqq \{\ast\}$ for the zero ring, and, for a non-zero commutative ring $R$, let $F(R)$ be the set of infinite cardinals $\mu$ such that $R$ has a subfield of cardinality $\mu$. A homomorphism $f : R \to R'$ into a non-zero ring is injective on every subfield $K \subseteq R$, so that $f(K)$ is a subfield of $R'$ of the same cardinality. Hence, $F(R) \subseteq F(R')$, and we let $F(f)$ be the inclusion. For every commutative ring $R$, let $t_R : R \to 0$ be the unique homomorphism, and let $F(t_R)$ be the unique map into $\{\ast\}$. We show that $F$ does not admit an epimorphism from a projective object.
@@ -86,6 +83,10 @@ unsatisfied_properties:
       s(P(t_{K_{\mu_2}})(p_{\mu_2})) & = X(t_{K_{\mu_2}})(s(p_{\mu_2})) = X(t_{K_{\mu_2}})(e(p_{\mu_2})) = X(t_{K_{\mu_2}})(\mu_2) = \mu_2,
       \end{align*}$$
       which contradicts $P(t_{K_{\mu_1}})(p_{\mu_1}) = P(t_{K_{\mu_2}})(p_{\mu_2})$.
+
+  - property: subobject-closed projectives
+    proof: >-
+      The homomorphisms $\IZ \to \IZ[1/2]$ and $\IZ \to \IZ[1/3]$ do not factor through each other: there is no homomorphism $\IZ[1/3] \to \IZ[1/2]$, since $3$ is not invertible in $\IZ[1/2]$, and likewise no homomorphism $\IZ[1/2] \to \IZ[1/3]$. Since $\CRing$ is cocomplete, <a href="/content/projective-objects#lemma_11">Lemma 11 on projective objects</a> shows that $[\CRing,\Set]$ does not have subobject-closed projectives.
 
   # TODO: link to the classification of injective objects once it has been added (#533)
   - property: only terminal injectives

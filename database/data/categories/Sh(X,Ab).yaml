@@ -50,6 +50,12 @@ undecidable_properties:
       If $X = \IR$, only the trivial abelian sheaf is projective (see the comments), and the constant sheaf $\underline{\IZ}$ is not a quotient of it.
   # TODO: update this proof when separate entries are created
 
+  - property: subobject-closed projectives
+    proof: >-
+      This depends on the space $X$. If $X = \IR$, only the trivial abelian sheaf is projective (see the comments), and its only subobject is itself.
+
+      If $X$ is the Sierpiński space, then $\Sh(X,\Ab)$ is equivalent to the category $\Ab^{\rightarrow}$ of homomorphisms, and $\id_{\IZ}$ is projective in $\Ab^{\rightarrow}$ (<a href="/category/Sh(X,Ab)?proof=enough_projectives">proof</a>). Let $g : \IZ \to \IZ$ be multiplication by $2$. The morphism $g \to \id_{\IZ}$ with components $g$ and $\id_{\IZ}$ is pointwise injective and hence a monomorphism. We show that $g$ is not projective. Consider the object $h : \IZ \to \IZ^2$, $x \mapsto (x,0)$, and the morphism $e : h \to g$ with components $\id_{\IZ}$ and $\IZ^2 \to \IZ$, $(x,y) \mapsto 2x + y$. It is pointwise surjective and hence an epimorphism. Assume that $e$ has a section $s$ with components $s_0 : \IZ \to \IZ$ and $s_1 : \IZ \to \IZ^2$. Then $s_0 = \id_{\IZ}$, so that $s_1(2) = s_1(g(1)) = h(s_0(1)) = (1,0)$. But $(1,0)$ is not divisible by $2$ in $\IZ^2$.
+
 universal_constructions:
   initial object:
     description: trivial abelian sheaf

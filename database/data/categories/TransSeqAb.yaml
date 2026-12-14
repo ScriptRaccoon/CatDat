@@ -106,6 +106,10 @@ unsatisfied_properties:
     proof: >-
       Let $G$ be the sequence of abelian groups with $G_\alpha \coloneqq \bigoplus_{\gamma \leq \alpha} \IZ$ and the inclusions as transition maps. Assume that there is a monomorphism from $G$ to an injective object $A$. For every ordinal $\alpha$, it yields an injective homomorphism $G_\alpha \to A_\alpha$ (<a href="/category/TransSeqAb?proof=monomorphism" data-allow-deduced>proof</a>), and the transition homomorphism $A_0 \to A_\alpha$ is surjective (<a href="/category/TransSeqAb?proof=injective_objects" data-allow-deduced>proof</a>). This implies $\card(\alpha) \leq \card(|G_\alpha|) \leq \card(|A_0|)$ for every ordinal $\alpha$, which is impossible.
 
+  - property: subobject-closed projectives
+    proof: >-
+      The counterexample is similar to the <a href="/category/SeqAb?proof=subobject-closed_projectives">counterexample</a> for $[(\IN,\leq),\Ab]$. The projective objects are the long transfinite sequences $A$ of injective homomorphisms such that $A_\beta / \sum_{\alpha < \beta} \im(A_{\alpha,\beta})$ is free abelian for every ordinal $\beta$ (<a href="/category/TransSeqAb?proof=projective_objects" data-allow-deduced>proof</a>). Let $P$ be the long transfinite sequence with $P_\alpha = \IZ$ for every ordinal $\alpha$ and identity maps as transition homomorphisms. It is projective, since $P_0 = \IZ$ is free and $P_\beta / \sum_{\alpha < \beta} \im(P_{\alpha,\beta}) = 0$ for $\beta > 0$. Let $S \subseteq P$ be the subsequence with $S_0 = 2\IZ$ and $S_\alpha = \IZ$ for $\alpha \geq 1$. The inclusion $S \hookrightarrow P$ is pointwise injective, hence a monomorphism. But $S_1 / \im(S_{0,1}) = \IZ/2$ is not free, so that $S$ is not projective.
+
 universal_constructions:
   initial object:
     description: sequence of trivial groups

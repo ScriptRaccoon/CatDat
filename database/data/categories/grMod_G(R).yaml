@@ -41,6 +41,10 @@ undecidable_properties:
   - property: all epimorphisms split
     proof: This depends on the choice of the graded ring $R$ and the monoid $G$. For a trivial example, when $G = 0$, $R$ is just a ring and $\grMod_G(R) = \Mod(R)$ has all epimorphisms split if and only if $R$ is semisimple. For a slightly more interesting example, let $G = \IZ$, let $k$ be a ring, and consider the $\IZ$-graded ring $R \coloneqq (k)_{n \in \IZ}$ with multiplication induced by the multiplication on $k$ (that is, the associated ring is the Laurent polynomial ring $k[T,T^{-1}]$). Then $\grMod_G(R) \simeq \Mod(k)$ has all epimorphisms split if and only if $k$ is semisimple.
 
+  - property: subobject-closed projectives
+    proof: >-
+      This depends on the choice of the graded ring $R$ and the monoid $G$. For example, $\grAb$ has subobject-closed projectives (<a href="/category/grAb?proof=subobject-closed_projectives">proof</a>), while $\Ch(\Ab)$ does not (<a href="/category/Ch(Ab)?proof=subobject-closed_projectives">proof</a>).
+
   - property: split abelian
     proof: Since the category is abelian (<a href="/category/grMod_G(R)?proof=abelian" data-allow-deduced>proof</a>), this is equivalent to having all epimorphisms split, which is undecidable (<a href="/category/grMod_G(R)?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 

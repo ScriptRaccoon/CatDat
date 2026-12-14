@@ -17,7 +17,9 @@ related:
   - Ch(Ab)
   - Ab_family
 
-satisfied_properties: []
+satisfied_properties:
+  - property: subobject-closed projectives
+    proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has subobject-closed projectives (<a href="/category/Ab?proof=subobject-closed_projectives">proof</a>).
 
 unsatisfied_properties:
   - property: all epimorphisms split

@@ -3,7 +3,9 @@ name: category of sequences of sets
 notation: $[(\IN,\leq),\Set]$
 objects: sequences of sets $X_0 \to X_1 \to X_2 \to \cdots$
 morphisms: commutative diagrams
-description: As a functor category of $\Set$, most properties are inherited from $\Set$, but a notable difference is that it has no generator.
+description: >-
+  As a functor category of $\Set$, most properties are inherited from $\Set$, but a notable difference is that it has no generator.
+  For a sequence $X$, we write $X_{n,n+1} : X_n \to X_{n+1}$ for its transition maps and, more generally, $X_{n,m} : X_n \to X_m$ for their composites, where $n \leq m$.
 nlab_link: null
 
 tags:
@@ -30,6 +32,10 @@ satisfied_properties:
   - property: semi-strongly connected
     proof: >-
       Let $X,Y$ be two sequences. If $X_n = \varnothing$ for every $n \geq 0$, there is a unique morphism $X \to Y$. Likewise, if $Y_m = \varnothing$ for every $m \geq 0$, there is a unique morphism $Y \to X$. Otherwise, choose $n \geq 0$ minimal with $X_n \neq \varnothing$, and choose $m \geq 0$ minimal with $Y_m \neq \varnothing$. Assume without loss of generality that $n \leq m$. Choose an element $x_n \in X_n$. For $k \geq n$, let $x_k \in X_k$ denote its image under the map $X_n \to X_k$, and consider the constant map $Y_k \to X_k$ with value $x_k$. For $k < n \leq m$, define $\varnothing = Y_k \to X_k$ to be the unique map. This defines a morphism of sequences $Y \to X$.
+
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the sequences of injective maps (<a href="/category/SeqSet?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is injective (<a href="/category/SeqSet?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Y \to X$ be such a morphism with $X$ projective. Then $f_{n+1} \circ Y_{n,n+1} = X_{n,n+1} \circ f_n$ is injective, so that $Y_{n,n+1}$ is injective.
 
 unsatisfied_properties:
   - property: skeletal
@@ -60,7 +66,7 @@ special_objects:
   injective objects:
     description: sequences $X_0 \to X_1 \to \cdots$ of surjective maps with $X_0 \neq \varnothing$
     proof: >-
-      For a sequence $X$ and $n \leq m$ we write $X_{n,m} : X_n \to X_m$ for the transition map. We apply <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a>. The representable functors are the sequences $H_n$ with $(H_n)_m = \varnothing$ for $m < n$ and $(H_n)_m = \{\ast\}$ for $m \geq n$. Since their components have at most one element, every quotient of $H_n$ is isomorphic to $H_n$, and the subsequences of $H_n$ are $\varnothing$ and $H_k$ for $k \geq n$. Hence, a sequence $Q$ is injective if and only if every morphism extends along the inclusions $\varnothing \subseteq H_n$ and $H_k \subseteq H_n$ for $k \geq n$. By the Yoneda lemma, a morphism $H_n \to Q$ corresponds to an element of $Q_n$, and the restriction along $H_k \subseteq H_n$ corresponds to $Q_{n,k} : Q_n \to Q_k$. Thus, $Q$ is injective if and only if each $Q_n$ is non-empty and each $Q_{n,k}$ is surjective, which means that $Q_0$ is non-empty and each $Q_{n,n+1}$ is surjective.
+      We apply <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a>. The representable functors are the sequences $H_n$ with $(H_n)_m = \varnothing$ for $m < n$ and $(H_n)_m = \{\ast\}$ for $m \geq n$. Since their components have at most one element, every quotient of $H_n$ is isomorphic to $H_n$, and the subsequences of $H_n$ are $\varnothing$ and $H_k$ for $k \geq n$. Hence, a sequence $Q$ is injective if and only if every morphism extends along the inclusions $\varnothing \subseteq H_n$ and $H_k \subseteq H_n$ for $k \geq n$. By the Yoneda lemma, a morphism $H_n \to Q$ corresponds to an element of $Q_n$, and the restriction along $H_k \subseteq H_n$ corresponds to $Q_{n,k} : Q_n \to Q_k$. Thus, $Q$ is injective if and only if each $Q_n$ is non-empty and each $Q_{n,k}$ is surjective, which means that $Q_0$ is non-empty and each $Q_{n,n+1}$ is surjective.
 
 special_morphisms:
   isomorphism:

@@ -26,7 +26,10 @@ related:
   - Ab_family
   - TransSeqAb
 
-satisfied_properties: []
+satisfied_properties:
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective homomorphisms (<a href="/category/Ab?proof=monomorphism" data-allow-deduced>proof</a>). Every subgroup of a free abelian group is free.
 
 unsatisfied_properties:
   - property: all epimorphisms split

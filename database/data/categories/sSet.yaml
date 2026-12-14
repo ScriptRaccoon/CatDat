@@ -36,8 +36,11 @@ unsatisfied_properties:
   - property: skeletal
     proof: The constant simplicial sets with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
 
-  - property: all epimorphisms split
-    proof: Assume that all epimorphisms split. Then, by <a href="/content/split-epis-functor-categories">this lemma</a>, $\Delta^{\op}$ is essentially discrete. But $\Delta$, and hence $\Delta^{\op}$, is not essentially discrete (<a href="/category/Delta?proof=essentially_discrete" data-allow-deduced>proof</a>).
+  - property: subobject-closed projectives
+    proof: >-
+      Since $\sSet = [\Delta^{\op},\Set]$, we apply <a href="/content/projective-objects#lemma_11">Lemma 11 on projective objects</a>. Let $\delta^0, \delta^2 : [1] \to [2]$ be the maps with images $\{1,2\}$ and $\{0,1\}$, and let $c_0, c_1 : [0] \to [1]$ be the maps with values $0$ and $1$. Then $\delta^0 \circ c_0 = \delta^2 \circ c_1$, since both maps have value $1$. In $\Delta^{\op}$, this means that $\delta^0$ and $\delta^2$ have a common composite. But neither of them factors through the other in $\Delta^{\op}$, since neither of their images in $[2]$ contains the other. Hence, $\sSet$ does not have subobject-closed projectives.
+
+      Alternatively, the projective objects are the coproducts of standard simplices (<a href="/category/sSet?proof=projective_objects" data-allow-deduced>proof</a>). The horn $\Lambda^2_1 \subseteq \Delta^2$ is not of this form.
 
   - property: one-sorted finitary algebraic
     proof: A one-sorted finitary algebraic category has an object $F$ (the free algebra on one generator) such that $F$ is finitely presentable and every object $X$ admits an epimorphism $\coprod_{s \in S} F \to X$ for some index set $S$. Assume that such a simplicial set $F$ exists. By using the sequence of $n$-skeletons of $F$, we see that there is some $n$ such that every $n$-simplex in $F$ is degenerate. Now take $X = \Delta^n$, which has a non-degenerate $n$-simplex. Then there cannot be an epimorphism $\coprod_{s \in S} F \to X$.

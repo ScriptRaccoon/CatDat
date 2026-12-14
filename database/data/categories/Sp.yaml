@@ -36,6 +36,10 @@ satisfied_properties:
     proof: >-
       We use the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$. By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has enough projectives. For a finite $\Sigma_n$-set $Y$, let $\Sigma_n$ act on $\Sigma_n \times Y$ by multiplication on the first factor. This action is free, so that $\Sigma_n \times Y$ is projective by the claim in the classification of projective objects (<a href="/category/Sp?proof=projective_objects">proof</a>), and the equivariant map $\Sigma_n \times Y \to Y$, $(\sigma,y) \mapsto \sigma \cdot y$ is surjective, hence an epimorphism.
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the species $X$ such that for every finite set $A$, every non-identity permutation of $A$ acts on $X(A)$ without fixed points (<a href="/category/Sp?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the pointwise injective natural transformations (<a href="/category/Sp?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Y \to X$ be such a transformation with $X$ projective. If a permutation $\sigma$ of a finite set $A$ fixes $y \in Y(A)$, then $\sigma$ fixes $f_A(y) \in X(A)$ by naturality, so that $\sigma$ is the identity.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant species with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

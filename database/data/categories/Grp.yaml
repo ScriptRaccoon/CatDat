@@ -57,6 +57,10 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'The only injective object is the trivial group (<a href="/category/Grp?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the free groups (<a href="/category/Grp?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective homomorphisms (<a href="/category/Grp?proof=monomorphism" data-allow-deduced>proof</a>). By the Nielsen–Schreier theorem, every subgroup of a free group is free.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.

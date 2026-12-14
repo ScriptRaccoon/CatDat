@@ -33,6 +33,10 @@ satisfied_properties:
   - property: finitary algebraic
     proof: 'Consider the algebraic theory with two sorts $V,E$ and two unary operations $s,t : E \rightrightarrows V$. The models of this theory are precisely quivers, and the morphisms of the theory coincide with quiver morphisms.'
 
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the quivers without loops in which every vertex is incident to at most one edge (<a href="/category/Quiv?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the morphisms $f = (f_V, f_E)$ such that $f_V$ and $f_E$ are injective (<a href="/category/Quiv?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Q \to P$ be such a morphism with $P$ projective. Since $f$ maps loops to loops, $Q$ has no loops. Let $v$ be a vertex of $Q$ that is incident to edges $e$ and $e'$. Then $f_V(v)$ is incident to the edges $f_E(e)$ and $f_E(e')$. Since $P$ is projective, they are equal, and since $f_E$ is injective, we get $e = e'$. Hence, $Q$ is projective.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.
