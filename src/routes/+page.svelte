@@ -45,37 +45,60 @@
 	</StatsCard>
 
 	<StatsCard number={data.stats.property_proof_number} title="Proofs of properties">
-		e.g. <a href="/category/Haus" aria-label={data.selected.Haus.name}>
-			{@html data.selected.Haus.notation}
-		</a>
-		is extensive,
-		<a href="/category/FinAb" aria-label={data.selected.FinAb.name}>
-			{@html data.selected.FinAb.notation}
-		</a> is ℵ₁-accessible ...
+		e.g.
+		<a
+			href="/category/Ab_fg?proof=aleph1-coaccessible"
+			aria-label="{data.selected.Ab_fg.name} is ℵ₁-coaccessible"
+		>
+			{@html data.selected.Ab_fg.notation} is ℵ₁-coaccessible
+		</a>,
+		<a
+			href="/category/Unif?proof=co-Malcev"
+			aria-label="{data.selected.Unif.name} is co-Malcev"
+		>
+			{@html data.selected.Unif.notation} is co-Malcev
+		</a>,
+		<a
+			href="/category/CAlg(R)?proof=product-stable_epimorphisms"
+			aria-label="{data.selected['CAlg(R)']
+				.name} does not have product-stable epimorphisms"
+		>
+			{@html data.selected['CAlg(R)'].notation} does not have product-stable epimorphisms
+		</a> ...
 	</StatsCard>
 
 	<StatsCard number={data.stats.implication_number} title="Implications">
-		e.g. <a href="/category-implication/pullbacks_criterion"
-			>binary products {@html get_operator_html('and')} equalizers {@html get_operator_html(
-				'implies'
-			)} pullbacks</a
+		e.g. <a href="/category-implication/pullback_implies_Cauchy_complete"
+			>pullbacks {@html get_operator_html('implies')} Cauchy complete</a
 		>,
-		<a href="/category-implication/algebraic_implies_lfp"
-			>finitary algebraic {@html get_operator_html('implies')} lfp</a
+		<a href="/category-implication/regular_balanced_epi-regular"
+			>regular {@html get_operator_html('and')} balanced {@html get_operator_html(
+				'implies'
+			)} epi-regular</a
+		>,
+		<a href="/functor-implication/reflector_conservative"
+			>conservative {@html get_operator_html('and')} reflector {@html get_operator_html(
+				'implies'
+			)} equivalence</a
 		> ...
 	</StatsCard>
 
 	<StatsCard number={data.stats.special_proof_number} title="Classifications">
 		<span class="example">
-			e.g. injective objects in
-			<a href="/category/CompHaus" aria-label={data.selected.CompHaus.name}>
-				{@html data.selected.CompHaus.notation}
+			e.g.
+			<a
+				href="/category/CompHaus?proof=injective_objects"
+				aria-label="injective objects in the {data.selected.CompHaus.name}"
+			>
+				injective objects in {@html data.selected.CompHaus.notation}
 			</a>,
 		</span>
 		<span class="example">
-			regular epimorphisms in
-			<a href="/category/Ban" aria-label={data.selected.Ban.name}>
-				{@html data.selected.Ban.notation}
+			<a
+				href="/category/Ban?proof=regular_epimorphism"
+				aria-label="regular epimorphisms in the {data.selected.Ban.name}"
+			>
+				regular epimorphisms in {@html data.selected.Ban.notation}
 			</a> ...
 		</span>
 	</StatsCard>

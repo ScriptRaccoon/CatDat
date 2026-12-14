@@ -12,7 +12,6 @@ const example_structure_ids = [
 	'Set',
 	'Grp',
 	'Man',
-	'Delta',
 	'Met_oo',
 	'free_group',
 	'pi_1',
@@ -20,7 +19,7 @@ const example_structure_ids = [
 	'Ab_tensor'
 ]
 
-const selected_structure_ids = ['Haus', 'FinAb', 'CompHaus', 'Ban'] as const
+const selected_structure_ids = ['Ab_fg', 'Unif', 'CAlg(R)', 'CompHaus', 'Ban'] as const
 
 const structure_query = db.prepare<[string], ExampleStructure>(
 	`SELECT id, type, name, notation FROM structures WHERE id = ?`
