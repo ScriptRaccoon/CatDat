@@ -5,7 +5,7 @@ objects: >-
   quivers (aka directed pseudographs), meaning tuples $(V,E,s,t)$, where $V$ is a set of vertices, $E$ is a set of edges, and $s,t : E \rightrightarrows V$ are two maps (the source and target maps); we often abbreviate this tuple as $(V,E)$
 morphisms: >-
   A morphism $f : (V,E) \to (V',E')$ is a pair of maps $f_V : V \to V'$ and $f_E : E \to E'$ satisfying $s \circ f_E = f_V \circ s$ and $t \circ f_E = f_V \circ t$.
-description: This category can also be described as the functor category $[\Pair,\Set]$, where $\Pair$ denotes the <a href="/category/walking_pair">walking pair</a>.
+description: This category can also be described as the functor category $[\Pair,\Set]$, where $\Pair$ denotes the <a href="/category/walking_parallel_pair">walking parallel pair</a>.
 nlab_link: https://ncatlab.org/nlab/show/Quiv
 keywords:
   - directed multigraphs
@@ -19,7 +19,7 @@ related:
   - Quiv_fc
   - Bin
   - SetxSet
-  - walking_pair
+  - walking_parallel_pair
   - Cat
   - Set_arrow
 
@@ -41,14 +41,14 @@ satisfied_properties:
     proof: >-
       The injective objects are the quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Since $f_V$ is surjective, $B$ has a vertex. For vertices $v,w$ of $B$, choose $v',w'$ with $f_V(v') = v$ and $f_V(w') = w$, and an edge $e$ from $v'$ to $w'$. Then $f_E(e)$ is an edge from $v$ to $w$.
 
-      Alternatively, $\Quiv$ is the functor category $[\Pair,\Set]$ for the <a href="/category/walking_pair">walking pair</a> $\Pair$, which is the free category on the quiver with two vertices and two parallel edges. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+      Alternatively, $\Quiv$ is the functor category $[\Pair,\Set]$ for the <a href="/category/walking_parallel_pair">walking parallel pair</a> $\Pair$, which is the free category on the quiver with two vertices and two parallel edges. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
 
 unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.
 
   - property: all epimorphisms split
-    proof: Assume that all epimorphisms split. Then, by <a href="/content/split-epis-functor-categories">this lemma</a>, $\Pair$ is essentially discrete. But this is not the case (<a href="/category/walking_pair?proof=essentially_discrete" data-allow-deduced>proof</a>).
+    proof: Assume that all epimorphisms split. Then, by <a href="/content/split-epis-functor-categories">this lemma</a>, $\Pair$ is essentially discrete. But this is not the case (<a href="/category/walking_parallel_pair?proof=essentially_discrete" data-allow-deduced>proof</a>).
 
   - property: generator
     proof: >-
@@ -73,7 +73,7 @@ special_objects:
   projective objects:
     description: quivers without loops in which every vertex is incident to at most one edge
     proof: >-
-      Since $\Quiv = [\Pair,\Set]$, this follows from <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a>: the only idempotents of <a href="/category/walking_pair">$\Pair$</a> are the identities, and $\Hom(0,-)$ corresponds to the quiver $(\{a,b\},\{\ast\})$ whose edge goes from $a$ to $b$, and $\Hom(1,-)$ corresponds to the quiver $(\{\ast\},\varnothing)$. The coproducts of these are exactly the quivers as described, for example:
+      Since $\Quiv = [\Pair,\Set]$, this follows from <a href="/content/projective-objects#lemma_5">Lemma 5 on projective objects</a>: the only idempotents of <a href="/category/walking_parallel_pair">$\Pair$</a> are the identities, and $\Hom(0,-)$ corresponds to the quiver $(\{a,b\},\{\ast\})$ whose edge goes from $a$ to $b$, and $\Hom(1,-)$ corresponds to the quiver $(\{\ast\},\varnothing)$. The coproducts of these are exactly the quivers as described, for example:
       $$\bullet \longrightarrow \bullet \quad \bullet \quad \bullet \longrightarrow \bullet \quad \bullet \longrightarrow \bullet \quad \bullet$$
   injective objects:
     description: quivers with at least one vertex in which for all vertices $v,w$ (not necessarily distinct) there is an edge from $v$ to $w$

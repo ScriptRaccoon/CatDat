@@ -39,7 +39,7 @@
 			"Top_op",
 			"Vect",
 			"walking_morphism",
-			"walking_pair"
+			"walking_parallel_pair"
 		],
 		"positive_structures": ["1"],
 		"properties_without_dual": []

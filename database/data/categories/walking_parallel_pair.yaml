@@ -1,4 +1,4 @@
-id: walking_pair
+id: walking_parallel_pair
 name: walking parallel pair
 notation: $\Pair$
 objects: two objects $0$ and $1$
@@ -16,6 +16,7 @@ related:
   - walking_coreflexive_pair
   - walking_fork
   - walking_morphism
+  - walking_composable_pair
   - forked_commutative_square
   - Quiv
 
@@ -45,7 +46,7 @@ satisfied_properties:
     proof: The two morphisms $0 \rightrightarrows 1$ are clearly monomorphisms.
 
   - property: only initial projectives
-    proof: 'There are no projective objects (<a href="/category/walking_pair?proof=projective_objects" data-allow-deduced>proof</a>).'
+    proof: 'There are no projective objects (<a href="/category/walking_parallel_pair?proof=projective_objects" data-allow-deduced>proof</a>).'
 
 unsatisfied_properties:
   - property: strongly connected
@@ -60,9 +61,9 @@ special_objects:
   projective objects:
     description: none
     proof: >-
-      Let $a,b : 0 \rightrightarrows 1$ be the two non-identity morphisms. They are epimorphisms (<a href="/category/walking_pair?proof=epimorphism" data-allow-deduced>proof</a>). The object $0$ is not projective, since $b$ does not lift along $a$: the only morphism $0 \to 0$ is $\id_0$, and $a \neq b$. The object $1$ is not projective, since $\id_1$ does not lift along $a$, as there is no morphism $1 \to 0$.
+      Let $a,b : 0 \rightrightarrows 1$ be the two non-identity morphisms. They are epimorphisms (<a href="/category/walking_parallel_pair?proof=epimorphism" data-allow-deduced>proof</a>). The object $0$ is not projective, since $b$ does not lift along $a$: the only morphism $0 \to 0$ is $\id_0$, and $a \neq b$. The object $1$ is not projective, since $\id_1$ does not lift along $a$, as there is no morphism $1 \to 0$.
   injective objects:
     description: none
-    proof: Since $\Pair$ has no projective objects (<a href="/category/walking_pair?proof=projective_objects" data-allow-deduced>proof</a>) and is self-dual (<a href="/category/walking_pair?proof=self-dual" data-allow-deduced>proof</a>), it has no injective objects.
+    proof: Since $\Pair$ has no projective objects (<a href="/category/walking_parallel_pair?proof=projective_objects" data-allow-deduced>proof</a>) and is self-dual (<a href="/category/walking_parallel_pair?proof=self-dual" data-allow-deduced>proof</a>), it has no injective objects.
 
 special_morphisms: {}
