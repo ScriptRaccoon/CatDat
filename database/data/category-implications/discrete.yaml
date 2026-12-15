@@ -19,7 +19,6 @@
   conclusions:
     - direct
     - essentially discrete
-    - locally small
   proof: This is trivial.
 
 - id: essentially_discrete_characterization

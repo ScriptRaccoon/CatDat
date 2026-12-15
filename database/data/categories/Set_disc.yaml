@@ -3,7 +3,7 @@ name: discrete category of sets
 notation: $\Set_{\disc}$
 objects: sets
 morphisms: only the identity morphisms
-description: This category provides an example of a large discrete category. More generally, every collection $I$ yields a discrete category $I_{\disc}$, and it shares the same properties as this one as long as $I$ is not essentially small.
+description: This category provides an example of a large discrete category. More generally, every collection $I$ yields a discrete category $I_{\disc}$, and it has mainly the same properties as this one as long as $I$ is not essentially small.
 nlab_link: null
 
 tags:
@@ -17,6 +17,9 @@ related:
 satisfied_properties:
   - property: discrete
     proof: The only morphisms are the identities.
+
+  - property: locally small
+    proof: By definition, $\Hom(X,Y)$ is empty for $X \neq Y$, and $\Hom(X,X)$ is the set $\{\id_X\}$, where $\id_X$ is the identity map of $X$.
 
   - property: inhabited
     proof: For example, $\varnothing$ is an object.
