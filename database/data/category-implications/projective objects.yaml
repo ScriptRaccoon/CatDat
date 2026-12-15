@@ -100,13 +100,35 @@
   proof: >-
     It suffices to show that every subobject of an initial object $0$ is initial. Let $i : A \hookrightarrow 0$ be a monomorphism, and let $u : 0 \to A$ be the unique morphism. Since $0$ is initial, $i \circ u = \id_0$. Hence, $i$ is a split epimorphism and a monomorphism, hence an isomorphism. Thus, $A$ is initial.
 
-- id: thin_subobject-closed_projectives
+- id: right_cancellative_subobject-closed_projectives
   assumptions:
-    - thin
+    - right cancellative
   conclusions:
     - subobject-closed projectives
   proof: >-
-    Let $A \to P$ be a morphism with $P$ projective. By <a href="/content/projective-objects#lemma_3">Lemma 3 on projective objects</a>, $P$ is initial in its connected component, which contains $A$. Hence, there is a morphism $P \to A$. Since the category is thin, the two morphisms are inverse to each other, so that $A$ is isomorphic to $P$ and hence projective.
+    Let $m : A \hookrightarrow P$ be a monomorphism with $P$ projective. Since the category is right cancellative, $m$ is an epimorphism, which splits since $P$ is projective. Being a split epimorphism and a monomorphism, $m$ is an isomorphism. Hence, $A$ is projective.
+
+- id: core-connected_subobject-closed_projectives
+  assumptions:
+    - core-connected
+  conclusions:
+    - subobject-closed projectives
+  proof: Since all objects are isomorphic, every object is projective as soon as one object is projective.
+
+- id: generalized_inverse_one-way_subobject-closed_projectives
+  assumptions:
+    - generalized inverse
+    - one-way
+  conclusions:
+    - subobject-closed projectives
+  proof: >-
+    Let $m : A \hookrightarrow P$ be a monomorphism with $P$ projective. We show that $m$ is an isomorphism, so that $A$ is projective.
+
+    We first show that there is a morphism $f : P \to B$ such that $f \circ m$ is an epimorphism. Assume that this is not the case. We recursively construct an infinite sequence of non-isomorphisms
+    $$P = B_0 \to B_1 \to B_2 \to \cdots,$$
+    which contradicts the assumption that the category is generalized inverse. Assume that the sequence is already constructed up to $B_n$, and let $f_n : P \to B_n$ be the composite morphism, where $f_0 = \id_P$. Since $f_n \circ m$ is not an epimorphism, there are two different morphisms $g,h : B_n \rightrightarrows B_{n+1}$ with $g \circ f_n \circ m = h \circ f_n \circ m$. If $g$ were an isomorphism, $g^{-1} \circ h$ would be an endomorphism of $B_n$, hence the identity, so that $g = h$. Thus, $g$ is not an isomorphism, and we extend the sequence by $g : B_n \to B_{n+1}$.
+
+    Since $P$ is projective, $f : P \to B$ lifts along the epimorphism $f \circ m : A \to B$ to a morphism $s : P \to A$. Since every endomorphism is the identity, $m \circ s = \id_P$ and $s \circ m = \id_A$. Hence, $m$ is an isomorphism.
 
 - id: abelian_subobject-closed_projectives_quotient-closed_injectives
   assumptions:
