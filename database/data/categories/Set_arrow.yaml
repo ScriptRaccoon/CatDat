@@ -11,8 +11,9 @@ morphisms: >-
   @V{\ell}VV @VV{r}V \\
   X' @>>{f'}> Y'
   \end{CD}$$
-description: This category is an example of the <a href="https://ncatlab.org/nlab/show/arrow+category">arrow category</a> $\Arr(\C)$, where $\C$ is the category of sets. It is also known as the Sierpiński topos, since it is equivalent to the category of sheaves on the Sierpiński space.
+description: This category is an example of the <a href="https://ncatlab.org/nlab/show/arrow+category">arrow category</a> $\Arr(\C) = [I,\C]$, where $I$ is the <a href="/category/walking_morphism">walking morphism</a> and $\C$ is the category of sets. It is also known as the Sierpiński topos, since it is equivalent to the <a href="/category/Sh(X)">category of sheaves</a> $\Sh(S)$ on the <a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_space">Sierpiński space</a> $S$.
 nlab_link: https://ncatlab.org/nlab/show/Sierpiński+topos
+parent: Sh(X)
 keywords:
   - morphism category
   - Sierpinski topos
@@ -25,22 +26,14 @@ related:
   - Set
   - Ab_arrow
   - SetxSet
-  - Sh(X)
   - Mono
   - SeqSet
   - Quiv
 
 satisfied_properties:
-  - property: locally small
-    proof: >-
-      The collection of morphisms $(X,Y,f) \to (X',Y',f')$ is a subcollection of $\Hom(X,X') \times \Hom(Y,Y')$, which is a set since $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
-
   - property: semi-strongly connected
     proof: >-
       Consider two objects $(X, Y, f)$ and $(X', Y', f')$. If $X'$ is non-empty with element $x'$, we can construct a morphism $(\ell, r) : (X, Y, f) \to (X', Y', f')$ where $\ell$ is the constant function with value $x'$, and $r$ is the constant function with value $f'(x')$; and similarly if $X$ is non-empty we can construct a morphism $(X', Y', f') \to (X, Y, f)$. Otherwise, if $X$ and $X'$ are both empty, we can reduce to the fact that $\Set$ is semi-strongly connected (<a href="/category/Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>) to find $r$ in one direction, and fill in $\ell$ as the unique function $\varnothing \to \varnothing$.
-
-  - property: Grothendieck topos
-    proof: It is equivalent to the category of presheaves on <a href="/category/walking_morphism">the walking morphism</a>.
 
   - property: finitary algebraic
     proof: It is equivalent to the category of models of the algebraic theory with two sorts, and a single unary operation from one sort to the other.
@@ -56,17 +49,11 @@ satisfied_properties:
       Alternatively, $\Set^{\rightarrow}$ is the functor category $[I,\Set]$ for the <a href="/category/walking_morphism">walking morphism</a> $I$, which is the free category on the quiver with a single edge. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
 
 unsatisfied_properties:
-  - property: skeletal
-    proof: 'Consider $\id_X : X \to X$ and $\id_Y : Y \to Y$ for isomorphic but non-equal sets $X$ and $Y$.'
-
   - property: all epimorphisms split
     proof: Assume that all epimorphisms split. Then, by <a href="/content/split-epis-functor-categories">this lemma</a>, $\{0 \to 1\}$ is essentially discrete. But this is not the case (<a href="/category/walking_morphism?proof=essentially_discrete" data-allow-deduced>proof</a>).
 
-  - property: generator
-    proof: >-
-      Suppose $\Set^{\rightarrow}$ had a generator. Then by <a href="/content/topos-with-generator">this result</a>, every subterminal object would be either initial or terminal. However, in fact, $\varnothing \to \{\ast\}$ is a subterminal object which is isomorphic to neither the initial object $\varnothing \to \varnothing$ nor the terminal object $\{\ast\} \to \{\ast\}$.
-
 universal_constructions:
+  # we override the descriptions from the parent Sh(X)
   initial object:
     description: the unique function $\varnothing \to \varnothing$
   terminal object:
@@ -77,6 +64,7 @@ universal_constructions:
     description: component-wise defined cartesian product, equipped with the product function
 
 special_objects:
+  # we override the descriptions from the parent Sh(X)
   projective objects:
     description: triples $(X,Y,f)$ with $f$ injective
     proof: >-
@@ -93,6 +81,7 @@ special_objects:
       By the Yoneda lemma, a morphism $(\varnothing,\{\ast\},!) \to (X,Y,f)$ corresponds to an element $y \in Y$, a morphism $(\{\ast\},\{\ast\},\id_{\{\ast\}}) \to (X,Y,f)$ corresponds to an element $x \in X$, and its restriction corresponds to $f(x)$. Thus, the three conditions mean that $Y$ is non-empty, that $X$ is non-empty, and that $f$ is surjective. The first condition follows from the other two.
 
 special_morphisms:
+  # we override the descriptions from the parent Sh(X)
   isomorphism:
     description: pairs $(\ell, r)$ where $\ell$ and $r$ are both bijections
     proof: This is easy.
