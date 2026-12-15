@@ -23,12 +23,37 @@
     - enough injectives
   proof: This is trivial, since every object is injective.
 
-- id: topos_enough_injectives
+- id: quasitopos_enough_injectives
   assumptions:
-    - elementary topos
+    - quasitopos
   conclusions:
     - enough injectives
-  proof: For every object $X$, the power object $[X,\Omega]$ is injective, and there is a monomorphism $X \hookrightarrow [X,\Omega]$; see the proof of <a href="/content/projective-objects#lemma_10">Lemma 10 on projective objects</a>.
+  proof: >-
+    The proof is an extension of the proof for elementary topoi, cf. <a href="/content/projective-objects#lemma_10">Lemma 10 on projective objects</a>. Let $\Omega$ be the regular subobject classifier.
+
+    <strong>Claim 1.</strong> $\Omega$ is injective.
+
+    Since $\Hom(-,\Omega) \cong \Sub_{\reg}$, we need to show that for every monomorphism $m : A \hookrightarrow B$ the pullback map $m^* : \Sub_{\reg}(B) \to \Sub_{\reg}(A)$ is surjective. Let $n : S \hookrightarrow A$ be a regular monomorphism. Since every quasitopos is coregular by <a href="/category-implication/topos_implies_coregular">this result</a>, there are an epimorphism $e : S \twoheadrightarrow S'$ and a regular monomorphism $n' : S' \hookrightarrow B$ with $m \circ n = n' \circ e$. We claim that $m^*(S') = S$.
+
+    Consider the commutative diagram
+    $$\begin{CD} S @>{e'}>> m^*(S') @>{k}>> A \\ @V{\id_S}VV @VVV @VV{m}V \\ S @>>{e}> S' @>>{n'}> B, \end{CD}$$
+    where the right square is a pullback, and $e'$ is the unique morphism with $k \circ e' = n$ for which the left square commutes. Since $m$ is a monomorphism, the outer rectangle
+    $$\begin{CD} S @>{n}>> A \\ @V{\id_S}VV @VV{m}V \\ S @>>{m \circ n}> B \end{CD}$$
+    is a pullback. Hence, the left square is a pullback as well. Epimorphisms are stable under pullbacks, since the category is locally cartesian closed, so that pullback functors are left adjoints. Hence, $e'$ is an epimorphism. Since $n = k \circ e'$ is a regular monomorphism, hence an extremal monomorphism, $e'$ is an isomorphism. This proves Claim 1.
+
+    <strong>Claim 2.</strong> For every object $X$ there is a monomorphism $X \hookrightarrow [X,\Omega]$.
+
+    For an object $T$ we have natural bijections
+    $$\Hom(T,[X,\Omega]) \cong \Hom(T \times X,\Omega) \cong \Sub_{\reg}(T \times X).$$
+    Hence, by the Yoneda lemma, it suffices to find injective maps
+    $$\Hom(T,X) \to \Sub_{\reg}(T \times X)$$
+    that are natural in $T$. We map $f : T \to X$ to its graph $(\id_T,f) : T \to T \times X$, which is a regular monomorphism, namely the equalizer of $f \circ p_1$ and $p_2$, where $p_1 : T \times X \to T$ and $p_2 : T \times X \to X$ are the projections. This is natural in $T$, since for every morphism $t : T' \to T$ the square
+    $$\begin{CD} T' @>{t}>> T \\ @V{(\id_{T'},f \circ t)}VV @VV{(\id_T,f)}V \\ T' \times X @>>{t \times \id_X}> T \times X \end{CD}$$
+    is a pullback.
+
+    To show injectivity, let $f,g : T \rightrightarrows X$ be morphisms whose graphs are the same regular subobject of $T \times X$. Then there is an isomorphism $\vartheta : T \to T$ with $(\id_T,g) \circ \vartheta = (\id_T,f)$. The first components yield $\vartheta = \id_T$, and hence the second components yield $f = g$. This proves Claim 2.
+
+    For every object $X$, the functor $[X,-]$ has the left adjoint $- \times X$, which preserves monomorphisms. Hence, $[X,\Omega]$ is injective by Claim 1 and <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, so that Claim 2 shows that there are enough injectives.
 
 - id: grothendieck_abelian_enough_injectives
   assumptions:
