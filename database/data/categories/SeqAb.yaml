@@ -48,12 +48,14 @@ unsatisfied_properties:
       Since $P[N+1] \neq 0$, it follows that $A$ is not a generator.
 
 universal_constructions:
+  # we override the descriptions from the parent grMod_G(R)
   initial object:
     description: the zero sequence $0 \to 0 \to \cdots$
   terminal object:
     description: the zero sequence $0 \to 0 \to \cdots$
 
 special_objects:
+  # we override the descriptions from the parent grMod_G(R)
   projective objects:
     description: sequences $A_0 \to A_1 \to \cdots$ of injective homomorphisms such that $A_0$ and all cokernels of $A_n \to A_{n+1}$ are free
     proof: >-

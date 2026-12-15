@@ -35,9 +35,15 @@ unsatisfied_properties:
   - property: one-sorted finitary algebraic
     proof: From the description of $\grAb$ using a $\IZ$-sorted algebraic theory and <a href="https://ncatlab.org/nlab/show/Locally+Presentable+and+Accessible+Categories">Adámek–Rosický</a>, Theorem 3.12, we see that a finitely presentable object of $\grAb \cong \Ab^{\IZ}$ is a graded abelian group $(A_n)_{n \in \IZ}$ such that each $A_n$ is finitely presentable and $A_n = 0$ for all but finitely many degrees $n$. Thus, it cannot be a generator, since it cannot distinguish homomorphisms concentrated in degrees outside the finite set of degrees. However, every one-sorted finitary algebraic category has a finitely presentable generator, namely the free algebra on one generator.
 
-universal_constructions: {}
+universal_constructions:
+  # we override the descriptions from the parent grMod_G(R)
+  initial object:
+    description: the trivial graded abelian group
+  terminal object:
+    description: the trivial graded abelian group
 
 special_objects:
+  # we override the descriptions from the parent grMod_G(R)
   projective objects:
     description: graded abelian groups whose components are free abelian
     proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\grAb = \Ab^{\IZ}$ and the projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>).

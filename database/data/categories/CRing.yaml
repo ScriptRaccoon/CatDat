@@ -45,6 +45,7 @@ unsatisfied_properties:
     proof: 'The ring homomorphisms $\IZ \to \IQ$ and $\id : \IZ/2 \to \IZ/2$ are injective, but their coproduct is a ring homomorphism $\IZ/2 \to \IQ \sqcup \IZ/2 = 0$, which is not injective.'
 
 universal_constructions:
+  # we override the descriptions from the parent CAlg(R)
   initial object:
     description: ring of integers
   terminal object:
@@ -57,6 +58,7 @@ universal_constructions:
 special_objects: {}
 
 special_morphisms:
+  # we override the descriptions from the parent CAlg(R)
   epimorphism:
     description: 'A ring map $f : R \to S$ is an epimorphism iff $S$ equals the <i>dominion</i> of $f(R) \subseteq S$, meaning that for every $s \in S$ there is some matrix factorization $(s) = Y X Z$ with $X \in M_{n \times n}(f(R))$, $Y \in M_{1 \times n}(S)$, $Z \in M_{n \times 1}(S)$ such that $YX \in M_{1 \times n}(f(R))$ and $XZ \in M_{n \times 1}(f(R))$.'
     proof: See <a href="https://stacks.math.columbia.edu/tag/04VM">Stacks Project</a>, or, for many more results, <a href="https://www.numdam.org/issues/SAC_1967-1968__2_/">Séminaire Samuel</a>. See also <a href="https://mathoverflow.net/questions/109/">MO/109</a> for some results.
