@@ -40,6 +40,7 @@ satisfied_properties:
 unsatisfied_properties: []
 
 universal_constructions:
+  # we override the descriptions from the parent R-Mod_div
   initial object:
     description: trivial vector space
   terminal object:

@@ -80,4 +80,4 @@ special_objects:
 special_morphisms:
   epimorphism:
     description: surjective morphisms
-    proof: The forgetful functor to abelian groups is faithful and preserves colimits, hence reflects and preserves epimorphisms. Alternatively, use the same proof as for abelian groups.
+    proof: 'For the non-trivial direction, if $f : M \to N$ is an epimorphism, then $p \circ f = 0$ for the projection $p : N \to N/f_*(M)$ implies that $p = 0$, so that $N = f_*(M)$.'

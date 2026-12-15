@@ -55,6 +55,7 @@ unsatisfied_properties:
     check_redundancy: false
 
 universal_constructions:
+  # we override the descriptions from the parent R-Mod_non_ss
   initial object:
     description: trivial group
   terminal object:
@@ -65,10 +66,11 @@ universal_constructions:
     description: direct products with pointwise operations
 
 special_objects:
+  # we override the descriptions from the parent R-Mod_non_ss
   projective objects:
     description: free abelian groups
     proof: >-
-      Since the epimorphisms are the surjective homomorphisms (<a href="/category/Ab?proof=epimorphism">proof</a>), the forgetful functor $U : \Ab \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free abelian group $\IZ^{\oplus X}$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+      Since the epimorphisms are the surjective homomorphisms (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>), the forgetful functor $U : \Ab \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free abelian group $\IZ^{\oplus X}$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
 
       Conversely, let $P$ be a projective abelian group. The surjective homomorphism $p : \IZ^{\oplus P} \to P$ that maps each basis element to the corresponding element of $P$ is an epimorphism. Since $P$ is projective, there is a homomorphism $s : P \to \IZ^{\oplus P}$ with $p \circ s = \id_P$. Thus, $P$ is isomorphic to a subgroup of a free abelian group and therefore free.
   injective objects:
@@ -80,7 +82,4 @@ special_objects:
 
       Conversely, let $E$ be a divisible abelian group. By Baer's criterion (<a href="/category/R-Mod?proof=injective_objects" data-allow-deduced>proof</a>), it suffices to show that every homomorphism $f : I \to E$ on an ideal $I \subseteq \IZ$ extends to $\IZ$. If $I = 0$, take the zero homomorphism. Otherwise, $I = n \IZ$ for some $n \geq 1$. Choose $e \in E$ with $n \cdot e = f(n)$. Then the homomorphism $\IZ \to E$, $1 \mapsto e$ extends $f$.
 
-special_morphisms:
-  epimorphism:
-    description: surjective morphisms
-    proof: 'For the non-trivial direction, if $f : A \to B$ is an epimorphism, then $p \circ f = 0$ for the projection $p : B \to B/f(A)$ implies that $p = 0$, so that $B = f(A)$.'
+special_morphisms: {}

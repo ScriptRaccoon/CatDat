@@ -34,12 +34,14 @@ unsatisfied_properties:
     proof: The same <a href="/category/CRing?proof=finite-coproduct-stable_monomorphisms">counterexample</a> as for $\CRing$ works.
 
 universal_constructions:
+  # we override the descriptions from the parent Alg(R)
   initial object:
     description: ring of integers
   terminal object:
     description: zero ring
   coproducts:
     description: see <a href="https://math.stackexchange.com/questions/625874">MSE/625874</a>
+    # TODO: give self-contained description
   products:
     description: direct products with pointwise operations
 

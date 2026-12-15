@@ -38,6 +38,7 @@ unsatisfied_properties:
 universal_constructions: {}
 
 special_objects:
+  # we override the descriptions from the parent M-Set
   projective objects:
     description: '$\IZ$-sets $(X,\sigma)$ on which $\IZ$ acts freely, i.e. $\sigma^n(x) \neq x$ for all $x \in X$ and $n \neq 0$'
     proof: >-
