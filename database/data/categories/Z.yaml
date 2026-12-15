@@ -31,9 +31,6 @@ satisfied_properties:
   - property: regular
     proof: This follows immediately from the fact that $\Set$ is regular (<a href="/category/Set?proof=regular" data-allow-deduced>proof</a>).
 
-  - property: coregular
-    proof: This follows immediately from the fact that $\Set$ is coregular (<a href="/category/Set?proof=coregular" data-allow-deduced>proof</a>).
-
   - property: effective congruences
     proof: 'If we have a congruence $R \rightrightarrows X$ in $[\CRing, \Set]$, then evaluating at any commutative ring gives a congruence in $\Set$. Defining $Y$ pointwise to be the quotient of this congruence, we get a morphism of functors $h : X \to Y$, and by <a href="/content/effective-congruence-quotients">this result</a> applied pointwise, the kernel pair of $h$ is $R$.'
 
