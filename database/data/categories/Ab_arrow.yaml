@@ -1,0 +1,86 @@
+id: Ab_arrow
+name: arrow category of abelian groups
+notation: $\Ab^{\rightarrow}$
+alternative_notation: $\Arr(\Ab)$
+objects: >-
+  triples $(A, B, f)$ where $A$ and $B$ are abelian groups, and $f : A \to B$ is a homomorphism
+morphisms: >-
+  a morphism $(A, B, f) \to (A', B', f')$ is a pair of homomorphisms $\ell : A \to A'$ and $r : B \to B'$ making a commutative square
+  $$\begin{CD}
+  A @>{f}>> B \\
+  @V{\ell}VV @VV{r}V \\
+  A' @>>{f'}> B'
+  \end{CD}$$
+description: This category is an example of the <a href="https://ncatlab.org/nlab/show/arrow+category">arrow category</a> $\Arr(\C) = [I,\C]$, where $I$ is the <a href="/category/walking_morphism">walking morphism</a> and $\C$ is the category of abelian groups. It is also equivalent to the <a href="/category/Sh(X,Ab)">category of abelian sheaves</a> $\Sh(S,\Ab)$ on the <a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski_space">Sierpiński space</a> $S$. The variant for sets is <a href="/category/Set_arrow">$\Set^{\rightarrow}$</a>.
+nlab_link: https://ncatlab.org/nlab/show/arrow+category
+# R-Mod_non_ss would also work as the parent: see the remark in the proof of
+# one-sorted finitary algebraic
+parent: Sh(X,Ab)
+keywords:
+  - morphism category
+  - sheaves on the Sierpinski space
+
+tags:
+  - algebra
+  - functor category
+
+related:
+  - Ab
+  - Set_arrow
+  - SeqAb
+  - Ch(Ab)
+
+satisfied_properties:
+  - property: one-sorted finitary algebraic
+    proof: >-
+      Since $\Ab^{\rightarrow} = [I,\Ab]$ and the category $I$ is finite, this follows from <a href="/content/functor-categories-modules#corollary_2">Corollary 2 on functor categories</a>.
+
+      <strong>Remark.</strong> More precisely, $\Ab^{\rightarrow}$ is equivalent to the category of left modules over the category algebra $\IZ[I]$. This ring is isomorphic to the ring of lower triangular $2 \times 2$-matrices over $\IZ$. The matrix units $e_{11}$, $e_{22}$, and $e_{21}$ correspond to $\id_0$, $\id_1$, and the morphism $0 \to 1$ of $I$.
+
+unsatisfied_properties:
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the triples $(A,B,f)$ where $A$ and $B$ are free abelian groups and $f$ is a split monomorphism (<a href="/category/Ab_arrow?proof=projective_objects" data-allow-deduced>proof</a>). In particular, $(\IZ,\IZ,\id_{\IZ})$ is projective. Let $g : \IZ \to \IZ$ be the multiplication by $2$. The morphism $(g,\id_{\IZ}) : (\IZ,\IZ,g) \to (\IZ,\IZ,\id_{\IZ})$ is a monomorphism, since both components are injective. But $(\IZ,\IZ,g)$ is not projective, since $g$ is not a split monomorphism.
+
+universal_constructions:
+  # we override the descriptions from the parent Sh(X,Ab)
+  initial object:
+    description: the trivial homomorphism $0 \to 0$
+  terminal object:
+    description: the trivial homomorphism $0 \to 0$
+  coproducts:
+    description: component-wise defined direct sum, equipped with the direct sum of the homomorphisms
+  products:
+    description: component-wise defined direct product, equipped with the product homomorphism
+
+special_objects:
+  # we override the descriptions from the parent Sh(X,Ab)
+  projective objects:
+    description: triples $(A,B,f)$ where $A$ and $B$ are free abelian groups and $f$ is a split monomorphism
+    proof: >-
+      We use that the projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>), and that the epimorphisms of $\Ab^{\rightarrow}$ are the pairs $(\ell,r)$ where $\ell$ and $r$ are both surjective (<a href="/category/Ab_arrow?proof=epimorphism" data-allow-deduced>proof</a>). In particular, the functors $\Ab^{\rightarrow} \to \Ab$ defined by $(A,B,f) \mapsto A$ and $(A,B,f) \mapsto B$ preserve epimorphisms. Their left adjoints are given by $A \mapsto (A,A,\id_A)$ and $B \mapsto (0,B,0)$, respectively, which therefore preserve projective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+
+      ($\impliedby$) Let $A$ and $B$ be free abelian groups and $f : A \to B$ a split monomorphism. Choose a subgroup $C \subseteq B$ with $B = f_*(A) \oplus C$. Then $(A,B,f)$ is isomorphic to $(A,A,\id_A) \oplus (0,C,0)$. Since $C$ is a subgroup of a free abelian group, it is free. By the preliminary remarks, both summands are projective, and so is $(A,B,f)$.
+
+      ($\implies$) Let $(A,B,f)$ be projective. The functor $\Ab^{\rightarrow} \to \Ab$, $(X,Y,h) \mapsto Y$ is left adjoint to the functor $Y \mapsto (Y,Y,\id_Y)$, which preserves epimorphisms. By the same lemma, $B$ is projective in $\Ab$, i.e. free. Let $i : A \to A \oplus B$ be the inclusion, and define $q : A \oplus B \to B$ by $q(a,b) \coloneqq f(a) + b$. Since $q \circ i = f$, we have a morphism
+      $$(\id_A,q) : (A,A \oplus B,i) \to (A,B,f).$$
+      It is an epimorphism, since $\id_A$ and $q$ are surjective. Since $(A,B,f)$ is projective, it has a section $(\ell,s)$. From $\id_A \circ \ell = \id_A$ we get $\ell = \id_A$, so that $s \circ f = i \circ \ell = i$. Since $i$ is a split monomorphism, so is $f$. Hence, $A$ is isomorphic to a subgroup of $B$ and therefore free.
+  injective objects:
+    description: triples $(A,B,f)$ where $A$ and $B$ are divisible abelian groups and $f$ is a split epimorphism
+    proof: >-
+      Let $S$ be the Sierpiński space with underlying set $\{0,1\}$ and open point $1$. Under the equivalence between $\Ab^{\rightarrow}$ and $\Sh(S,\Ab)$, a triple $(A,B,f)$ corresponds to the abelian sheaf $Q$ with $Q(\{0,1\}) = A$, $Q(\{1\}) = B$, $Q(\varnothing) = 0$, and the restriction map $f : Q(\{0,1\}) \to Q(\{1\})$. By the classification for $\Sh(X,\Ab)$ (<a href="/category/Sh(X,Ab)?proof=injective_objects" data-allow-deduced>proof</a>), $Q$ is injective if and only if all its restriction maps are split epimorphisms between divisible abelian groups. The restriction maps are $f$, the identities, and the homomorphisms to $0$, so this means that $A$ and $B$ are divisible and $f$ is a split epimorphism.
+
+special_morphisms:
+  # we override the descriptions from the parent Sh(X,Ab)
+  isomorphism:
+    description: pairs $(\ell,r)$ where $\ell$ and $r$ are both bijective
+    proof: This is easy.
+  monomorphism:
+    description: pairs $(\ell,r)$ where $\ell$ and $r$ are both injective
+    proof: For the non-trivial direction, use that kernels in $\Ab^{\rightarrow}$ are computed component-wise, and that the kernel of a monomorphism is trivial.
+  epimorphism:
+    description: pairs $(\ell,r)$ where $\ell$ and $r$ are both surjective
+    proof: For the non-trivial direction, use that cokernels in $\Ab^{\rightarrow}$ are computed component-wise, and that the cokernel of an epimorphism is trivial.
+  regular epimorphism:
+    description: same as epimorphisms
+    proof: The category is epi-regular (<a href="/category/Ab_arrow?proof=epi-regular" data-allow-deduced>proof</a>).
