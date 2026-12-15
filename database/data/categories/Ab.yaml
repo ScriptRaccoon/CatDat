@@ -6,6 +6,7 @@ morphisms: group homomorphisms
 description: This category is the prototype of an abelian category. It is the special case of <a href="/category/R-Mod_non_ss">$R{-}\Mod$</a> where $R = \IZ$.
 nlab_link: https://ncatlab.org/nlab/show/Ab
 parent: R-Mod_non_ss
+has_strict_parent: false
 keywords:
   - Z-modules
 dual: Ab_op
@@ -28,6 +29,9 @@ related:
   - TransSeqAb
 
 satisfied_properties:
+  - property: locally small
+    proof: There is a forgetful functor $\Ab \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
+
   - property: subobject-closed projectives
     # This and quotient-closed injectives can be deduced from each other, so at least one of
     # them must be assigned. We keep both, since the direct proofs are simple.
@@ -43,6 +47,9 @@ satisfied_properties:
     check_redundancy: false
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
+
   - property: all epimorphisms split
     proof: The quotient homomorphism $\IZ \to \IZ/2$ does not split, since every homomorphism $\IZ/2 \to \IZ$ is trivial.
     check_redundancy: false

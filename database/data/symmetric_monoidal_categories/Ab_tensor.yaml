@@ -6,6 +6,7 @@ associated:
 description: This is the category of abelian groups equipped with the usual tensor product of abelian groups and the monoidal unit $\IZ$. It is the special case of <a href="/symmetric_monoidal_category/R-Mod_tensor_naf">$(R{-}\Mod,\otimes,R)$</a> where $R = \IZ$.
 nlab_link: https://ncatlab.org/nlab/show/tensor+product+of+abelian+groups
 parent: R-Mod_tensor_naf
+has_strict_parent: false
 keywords:
   - Z-modules
 
@@ -18,6 +19,9 @@ related:
 satisfied_properties: []
 
 unsatisfied_properties:
+  - property: strict
+    proof: 'For $A \coloneqq \IZ^2$ with the standard basis $e_1,e_2$, the symmetry $\sigma_{A,A} : A \otimes A \to A \otimes A$ maps $e_1 \otimes e_2$ to $e_2 \otimes e_1 \neq e_1 \otimes e_2$, and is therefore not the identity.'
+
   - property: finitely complete
     proof: 'The functor $\IZ/2\IZ \otimes - : \Ab \to \Ab$ does not preserve monomorphisms (<a href="/functor/modulo-p?proof=preserves_monomorphisms" data-allow-deduced>proof</a>). For example, the injective homomorphism $2 : \IZ \to \IZ$ is mapped to the zero homomorphism $0 : \IZ/2\IZ \to \IZ/2\IZ$.'
     check_redundancy: false

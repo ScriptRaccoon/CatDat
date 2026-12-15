@@ -6,6 +6,7 @@ morphisms: ring homomorphisms
 description: This category is the special case of <a href="/category/CAlg(R)">$\CAlg(R)$</a> where $R = \IZ$.
 nlab_link: https://ncatlab.org/nlab/show/CRing
 parent: CAlg(R)
+has_strict_parent: false
 keywords:
   - commutative Z-algebras
 
@@ -20,9 +21,14 @@ related:
 comments:
   - Regular monomorphisms are discussed in <a href="https://math.stackexchange.com/questions/695685">MSE/695685</a>, but probably they cannot be classified.
 
-satisfied_properties: []
+satisfied_properties:
+  - property: locally small
+    proof: There is a forgetful functor $\CRing \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The zero rings with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
+
   - property: semi-strongly connected
     # This can be deduced from the parent CAlg(R), but we keep it because
     # the proof for general R is more complicated.

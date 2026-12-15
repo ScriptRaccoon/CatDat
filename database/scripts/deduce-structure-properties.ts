@@ -15,7 +15,7 @@ import {
 import { get_contradiction_string, get_proof_string } from './utils/implications'
 import { type StructureType, STRUCTURE_TYPES_WITH_DUALS } from '#shared/config.ts'
 import {
-	get_structure_parent_map,
+	get_structure_ancestors,
 	get_structures,
 	is_dual_structure,
 	type StructureMeta
@@ -262,17 +262,24 @@ function delete_deduced_properties(db: Database, type: StructureType) {
 
 /**
  * Inherits satisfied/unsatisfied properties from parent structures.
+ * All properties are inherited from strict parents. Otherwise, the child is
+ * only isomorphic or equivalent to a special case of its parent. Therefore,
+ * only properties that are invariant under equivalences are inherited.
  */
 function inherit_properties_from_parents(db: Database, type: StructureType) {
 	type PropertyAssignment = { property_id: string; is_satisfied: 0 | 1 }
 
-	const parent_map = get_structure_parent_map(db, type)
+	const ancestors_map = get_structure_ancestors(db, type)
 
-	const get_assignments = db.prepare<[string], PropertyAssignment>(
-		`SELECT property_id, is_satisfied
-		FROM property_assignments
-		WHERE structure_id = ? AND is_satisfied IS NOT NULL
-		ORDER BY id`
+	const get_assignments = db.prepare<[string, number], PropertyAssignment>(
+		`SELECT pa.property_id, pa.is_satisfied
+		FROM property_assignments pa
+		INNER JOIN properties p ON p.id = pa.property_id AND p.type = pa.type
+		WHERE
+			pa.structure_id = ?
+			AND pa.is_satisfied IS NOT NULL
+			AND (p.invariant_under_equivalences = TRUE OR ? = TRUE)
+		ORDER BY pa.id`
 	)
 
 	const property_insert = db.prepare(
@@ -285,22 +292,20 @@ function inherit_properties_from_parents(db: Database, type: StructureType) {
 
 	let inherited_count = 0
 
-	for (const [structure_id, parent_id] of parent_map) {
-		if (!parent_id) continue
+	for (const [structure_id, ancestors] of ancestors_map) {
+		if (ancestors.length === 0) continue
 
+		const parent_id = ancestors[0].id
 		const inherited_properties = new Map<string, PropertyAssignment>()
-		let current_id: string | null = parent_id
 
-		while (current_id) {
-			const parent_assignments = get_assignments.all(current_id)
+		for (const { id, is_strict } of ancestors) {
+			const assignments = get_assignments.all(id, Number(is_strict))
 
-			for (const assignment of parent_assignments) {
+			for (const assignment of assignments) {
 				if (!inherited_properties.has(assignment.property_id)) {
 					inherited_properties.set(assignment.property_id, assignment)
 				}
 			}
-
-			current_id = parent_map.get(current_id) ?? null
 		}
 
 		for (const [property_id, assignment] of inherited_properties) {

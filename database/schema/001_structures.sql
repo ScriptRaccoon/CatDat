@@ -22,6 +22,9 @@ CREATE TABLE structures (
     nlab_link TEXT CHECK (nlab_link IS NULL OR nlab_link like 'https://%'),
     dual_structure_id TEXT,
     parent_structure_id TEXT,
+    has_strict_parent INTEGER NOT NULL DEFAULT FALSE
+        CHECK (has_strict_parent in (TRUE, FALSE)),
+    CHECK (NOT has_strict_parent OR parent_structure_id IS NOT NULL),
     UNIQUE (id, type),
     FOREIGN KEY (type) REFERENCES structure_types (type) ON DELETE RESTRICT,
     FOREIGN KEY (dual_structure_id, type) REFERENCES structures (id, type) ON DELETE RESTRICT,

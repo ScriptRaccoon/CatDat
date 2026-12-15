@@ -131,3 +131,52 @@ export function get_structure_parent_map(db: Database, type: StructureType) {
 		structures.map((structure) => [structure.id, structure.parent_structure_id])
 	)
 }
+
+/**
+ * An ancestor of a structure is strict if the structure is literally a special
+ * case of it, i.e. if all parents up to this ancestor are strict.
+ */
+type Ancestor = { id: string; is_strict: boolean }
+
+/**
+ * Returns a map that assigns to each structure the list of its ancestors,
+ * starting with the parent.
+ */
+export function get_structure_ancestors(
+	db: Database,
+	type: StructureType
+): Map<string, Ancestor[]> {
+	const structures = db
+		.prepare<
+			[StructureType],
+			{
+				id: string
+				parent_structure_id: string | null
+				has_strict_parent: 0 | 1
+			}
+		>(
+			`SELECT id, parent_structure_id, has_strict_parent
+			FROM structures WHERE type = ?`
+		)
+		.all(type)
+
+	const structures_by_id = new Map(structures.map((s) => [s.id, s]))
+
+	const ancestors_map = new Map<string, Ancestor[]>()
+
+	for (const structure of structures) {
+		const ancestors: Ancestor[] = []
+		let current = structure
+		let is_strict = true
+
+		while (current.parent_structure_id) {
+			is_strict = is_strict && Boolean(current.has_strict_parent)
+			ancestors.push({ id: current.parent_structure_id, is_strict })
+			current = structures_by_id.get(current.parent_structure_id)!
+		}
+
+		ancestors_map.set(structure.id, ancestors)
+	}
+
+	return ancestors_map
+}

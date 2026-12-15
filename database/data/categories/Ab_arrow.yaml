@@ -16,6 +16,7 @@ nlab_link: https://ncatlab.org/nlab/show/arrow+category
 # R-Mod_non_ss would also work as the parent: see the remark in the proof of
 # one-sorted finitary algebraic
 parent: Sh(X,Ab)
+has_strict_parent: false
 keywords:
   - morphism category
   - sheaves on the Sierpinski space
@@ -31,6 +32,9 @@ related:
   - Ch(Ab)
 
 satisfied_properties:
+  - property: locally small
+    proof: The collection of morphisms $(A,B,f) \to (A',B',f')$ is a subcollection of $\Hom(A,A') \times \Hom(B,B')$, which is a set since $\Ab$ is locally small (<a href="/category/Ab?proof=locally_small" data-allow-deduced>proof</a>).
+
   - property: one-sorted finitary algebraic
     proof: >-
       Since $\Ab^{\rightarrow} = [I,\Ab]$ and the category $I$ is finite, this follows from <a href="/content/functor-categories-modules#corollary_2">Corollary 2 on functor categories</a>.
@@ -38,6 +42,9 @@ satisfied_properties:
       <strong>Remark.</strong> More precisely, $\Ab^{\rightarrow}$ is equivalent to the category of left modules over the category algebra $\IZ[I]$. This ring is isomorphic to the ring of lower triangular $2 \times 2$-matrices over $\IZ$. The matrix units $e_{11}$, $e_{22}$, and $e_{21}$ correspond to $\id_0$, $\id_1$, and the morphism $0 \to 1$ of $I$.
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The objects $(\{0\},\{0\},\id)$ and $(\{1\},\{1\},\id)$, where $\{0\}$ and $\{1\}$ carry the trivial group structure, are zero objects, hence isomorphic, but not equal.
+
   - property: subobject-closed projectives
     proof: >-
       The projective objects are the triples $(A,B,f)$ where $A$ and $B$ are free abelian groups and $f$ is a split monomorphism (<a href="/category/Ab_arrow?proof=projective_objects" data-allow-deduced>proof</a>). In particular, $(\IZ,\IZ,\id_{\IZ})$ is projective. Let $g : \IZ \to \IZ$ be the multiplication by $2$. The morphism $(g,\id_{\IZ}) : (\IZ,\IZ,g) \to (\IZ,\IZ,\id_{\IZ})$ is a monomorphism, since both components are injective. But $(\IZ,\IZ,g)$ is not projective, since $g$ is not a split monomorphism.

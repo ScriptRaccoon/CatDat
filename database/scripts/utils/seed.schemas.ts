@@ -85,6 +85,7 @@ export const structure_yaml_schema = v.pipe(
 		related: distinct_strings_schema,
 		dual: v.optional(v.string()),
 		parent: v.optional(v.string()),
+		has_strict_parent: v.optional(v.boolean()),
 		associated: v.optional(v.record(v.string(), v.nullable(v.string()))),
 		satisfied_properties: v.array(property_entry_schema),
 		unsatisfied_properties: v.array(property_entry_schema),
@@ -102,6 +103,12 @@ export const structure_yaml_schema = v.pipe(
 				(entry) => entry.property
 			),
 		'Satisfied, unsatisfied, and undecidable properties must be disjoint.'
+	),
+	v.check(
+		(structure) =>
+			(structure.parent === undefined) ===
+			(structure.has_strict_parent === undefined),
+		'"parent" and "has_strict_parent" must be specified together.'
 	)
 )
 

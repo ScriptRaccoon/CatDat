@@ -7,6 +7,7 @@ morphisms: graded linear maps
 description: This is the special case of the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ$ concentrated in degree $0$. It can also be viewed as the product category $\Ab^{\IZ}$. It provides an example of a finitary algebraic Grothendieck abelian category that is, unlike $\Ab$, not one-sorted finitary algebraic. In particular, contrary to popular belief, it is not equivalent to the category of modules over a ring. It is only equivalent to a full subcategory of the category of non-unital modules over a ring without unit; see <a href="/content/functor-categories-modules#proposition_4">Proposition 4 on functor categories</a>.
 nlab_link: https://ncatlab.org/nlab/show/graded+abelian+group
 parent: grMod_G(R)
+has_strict_parent: false
 tags:
   - algebra
   - functor category
@@ -18,10 +19,16 @@ related:
   - Ab_family
 
 satisfied_properties:
+  - property: locally small
+    proof: The collection of morphisms $A \to B$ is $\prod_{n \in \IZ} \Hom(A_n,B_n)$, which is a set since $\Ab$ is locally small (<a href="/category/Ab?proof=locally_small" data-allow-deduced>proof</a>).
+
   - property: subobject-closed projectives
     proof: This follows from <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, since $\Ab$ has subobject-closed projectives (<a href="/category/Ab?proof=subobject-closed_projectives">proof</a>).
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The two graded abelian groups whose components are all equal to the trivial group with underlying set $\{0\}$, respectively $\{1\}$, are zero objects, hence isomorphic, but not equal.
+
   - property: all epimorphisms split
     proof: The functor $\Ab \to \grAb$ that maps an abelian group to the graded abelian group concentrated in degree $0$ is fully faithful and exact. Since $\Ab$ does not have all epimorphisms split (<a href="/category/Ab?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $\grAb$.
 

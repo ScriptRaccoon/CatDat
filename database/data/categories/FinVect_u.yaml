@@ -7,6 +7,7 @@ morphisms: linear maps
 description: This is the special case of <a href="/category/FinVect">$\FinVect_K$</a> where $K$ is an uncountable field (e.g. $K = \IR$). We use this assumption in order to determine all properties of this category.
 nlab_link: https://ncatlab.org/nlab/show/FinDimVect
 parent: FinVect
+has_strict_parent: true
 
 tags:
   - algebra
