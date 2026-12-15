@@ -46,9 +46,6 @@ satisfied_properties:
   - property: extensive
     proof: $\Top$ is extensive, even infinitary extensive (<a href="/category/Top?proof=infinitary_extensive" data-allow-deduced>proof</a>), and extensivity is inherited by its full subcategory $\CompHaus$, since it is closed under pullbacks and finite coproducts in $\Top$.
 
-  - property: pushout-stable regular monomorphisms
-    proof: The unit interval $[0,1]$ is a cogenerator (<a href="/category/CompHaus?proof=cogenerator">proof</a>) and injective (<a href="/category/CompHaus?proof=injective_objects" data-allow-deduced>proof</a>). Hence, by <a href="/content/injective-cogenerators#lemma_2">Lemma 2 on injective cogenerators</a>, pushouts of monomorphisms are monomorphisms. Since $\CompHaus$ is mono-regular (<a href="/category/CompHaus?proof=mono-regular" data-allow-deduced>proof</a>), this means that regular monomorphisms are stable under pushouts.
-
   - property: coproduct-stable monomorphisms
     proof: The unit interval $[0,1]$ is a cogenerator (<a href="/category/CompHaus?proof=cogenerator">proof</a>) and injective (<a href="/category/CompHaus?proof=injective_objects" data-allow-deduced>proof</a>). Now apply <a href="/content/injective-cogenerators#lemma_1">Lemma 1 on injective cogenerators</a>.
 
