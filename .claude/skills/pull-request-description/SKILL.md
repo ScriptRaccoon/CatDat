@@ -27,10 +27,19 @@ The description says **what** has changed, not **how**. The "Files changed" tab 
 - Describe changes as a user, contributor, or maintainer of CatDat experiences them: new or changed pages and UI, new data and mathematical results, new or changed scripts and commands, changed conventions or YAML format, changed tests and checks, fixed bugs.
 - Leave out renamed variables, refactored functions, moved or extracted components, internal helpers, type changes, and similar details, unless the refactoring is the point of the PR. In that case, state its purpose and effect in a sentence or two.
 - Name files, commands, folders, or settings only when the reader needs them, e.g. a new `pnpm` script, a new folder contributors must use, or a new YAML field.
-- For data changes, list what was added (structures, properties, implications) and the notable new results, e.g. which properties are now decided for which structures, or which redundant assignments were removed. Use the structures' notations in bold (`**Set**`) or their IDs in code formatting.
+- For data changes, list what was added (structures, properties, implications) and the notable new results, e.g. which properties are now decided for which structures, or which redundant assignments were removed. Write structures as described in "Notation of structures" below.
 - Never prove or sketch mathematical results in the description, and do not say how they are derived (no "by the dual of Corollary 3", "since it is finitely coaccessible and thin", "via cardinalities"). Proofs are part of the changes. State results only: "every direct category has cosifted limits", "**FI** is a dual generalized variety, but not a generalized variety".
 - Do not mention documentation updates (`CLAUDE.md`, `CONTRIBUTING.md`, `DATABASE.md`, ...) that merely describe the PR's own changes, since new features are always documented. Mention documentation only when it is the point of the PR or states a new rule or convention.
 - For UI changes, add a placeholder `<!-- screenshots -->` where screenshots would help, since the user adds them manually.
+
+## Notation of structures
+
+Use one form for all structures in the whole description, including tables and lists: the notation shown on the page, never the ID. Do not mix `` `Set_arrow` `` with `**Sh**(X)`.
+
+- Names of categories are bold, variables and other symbols are plain text, and sub- and superscripts use HTML: `**Set**<sup>&rarr;</sup>`, `**Ab**<sub>fg</sub>`, `**Vect**<sub>K</sub>`, `**Sh**(X,**Ab**)`, `R-**Mod**`, `BG`, `(**Ab**, ⊗, Z)`.
+- If a structure has a `condition`, add it in words: "BG for finite G", "R-**Mod** for a division ring R".
+- Write an ID in code formatting only when the ID itself is the subject, e.g. when it was renamed.
+- Before printing the description, check every structure in it against these rules.
 
 ## Style
 
