@@ -6,6 +6,7 @@ morphisms: ring homomorphisms
 description: Here, rings always have a unit, and homomorphisms preserve them. This category is the special case of <a href="/category/Alg(R)">$\Alg(R)$</a> where $R = \IZ$.
 nlab_link: https://ncatlab.org/nlab/show/Ring
 parent: Alg(R)
+has_strict_parent: false
 keywords:
   - Z-algebras
   - unital rings
@@ -21,9 +22,14 @@ related:
 comments:
   - It is likely that the epimorphisms can be described as for <a href="/category/CRing">$\CRing$</a>.
 
-satisfied_properties: []
+satisfied_properties:
+  - property: locally small
+    proof: There is a forgetful functor $\Ring \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The zero rings with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
+
   - property: finite-coproduct-stable monomorphisms
     proof: The same <a href="/category/CRing?proof=finite-coproduct-stable_monomorphisms">counterexample</a> as for $\CRing$ works.
 

@@ -6,6 +6,7 @@ morphisms: commutative diagrams
 description: This is the special case of the <a href="/category/grMod_G(R)">category of $\IN$-graded modules</a> over the $\IN$-graded ring $\IZ[T]$ with $\deg(T)=1$. It can also be viewed as the category of functors from the <a href="/category/N">category of natural numbers $(\IN,\leq)$</a> to $\Ab$. Thus, most (but not all) properties are inherited from <a href="/category/Ab">$\Ab$</a>. A notable difference is that $[(\IN,\leq),\Ab]$ is not one-sorted finitary algebraic.
 nlab_link: null
 parent: grMod_G(R)
+has_strict_parent: false
 
 tags:
   - algebra
@@ -20,9 +21,14 @@ related:
   - TransSeqAb
   - SeqSet
 
-satisfied_properties: []
+satisfied_properties:
+  - property: locally small
+    proof: The collection of morphisms $A \to B$ is a subcollection of $\prod_{n \in \IN} \Hom(A_n,B_n)$, which is a set since $\Ab$ is locally small (<a href="/category/Ab?proof=locally_small" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The two constant sequences whose terms are all equal to the trivial group with underlying set $\{0\}$, respectively $\{1\}$, are zero objects, hence isomorphic, but not equal.
+
   - property: subobject-closed projectives
     proof: >-
       The projective objects are the sequences $A_0 \to A_1 \to \cdots$ of injective homomorphisms such that $A_0$ and all cokernels of $A_n \to A_{n+1}$ are free (<a href="/category/SeqAb?proof=projective_objects" data-allow-deduced>proof</a>). Hence, the sequence $P$ of identity maps $\IZ \to \IZ \to \cdots$ is projective. Let $S \subseteq P$ be the subsequence $2\IZ \to \IZ \to \IZ \to \cdots$. The inclusion $S \hookrightarrow P$ is injective in each degree, hence a monomorphism. But the cokernel $\IZ/2$ of $2\IZ \to \IZ$ is not free, so that $S$ is not projective.

@@ -6,6 +6,7 @@ associated:
 description: This is the special case of <a href="/symmetric_monoidal_category/R-Mod_tensor_af">$(R{-}\Mod,\otimes,R)$</a> where $R$ is a field $K$.
 nlab_link: null
 parent: R-Mod_tensor_af
+has_strict_parent: true
 keywords:
   - K-vector spaces
 

@@ -6,6 +6,7 @@ morphisms: commutative diagrams
 description: For every category $\A$ with zero morphisms, we can construct the category $\Ch(\A)$ of cochain complexes in $\A$. In this entry, $\A$ is the <a href="/category/Ab">category of abelian groups</a>. The category $\Ch(\Ab)$ is isomorphic to the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ[T]/\langle T^2 \rangle$, with the grading concentrated in degrees $0$ and $1$. In the proofs, we write $d$ for each $d_n$, so that $d^2 = 0$ is a shorthand for $d_{n+1} \circ d_n = 0$.
 nlab_link: https://ncatlab.org/nlab/show/cochain+complex
 parent: grMod_G(R)
+has_strict_parent: false
 
 tags:
   - algebra
@@ -16,9 +17,14 @@ related:
   - SeqAb
   - Ab_arrow
 
-satisfied_properties: []
+satisfied_properties:
+  - property: locally small
+    proof: The collection of morphisms $A \to B$ is a subcollection of $\prod_{n \in \IZ} \Hom(A_n,B_n)$, which is a set since $\Ab$ is locally small (<a href="/category/Ab?proof=locally_small" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
+  - property: skeletal
+    proof: The two complexes whose terms are all equal to the trivial group with underlying set $\{0\}$, respectively $\{1\}$, are zero objects, hence isomorphic, but not equal.
+
   - property: subobject-closed projectives
     proof: >-
       The projective objects are the exact complexes of free abelian groups (<a href="/category/Ch(Ab)?proof=projective_objects" data-allow-deduced>proof</a>). Let $P$ be the complex with $P_0 = P_1 = \IZ$, $d_0 = \id_{\IZ}$, and $P_n = 0$ for $n \neq 0,1$. It is an exact complex of free abelian groups and hence projective. Let $S$ be the complex with $S_1 = \IZ$ and $S_n = 0$ for $n \neq 1$. The morphism $S \to P$ that is the identity in degree $1$ is injective in each degree, hence a monomorphism. But $S$ is not exact and hence not projective.

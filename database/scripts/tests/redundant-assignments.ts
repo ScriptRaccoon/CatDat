@@ -7,7 +7,7 @@ import {
 } from '#shared/implications.ts'
 import { deduce_properties, refute_properties } from '#shared/deduction.utils.ts'
 import { stringify_implication } from '../utils/implications'
-import { get_structure_parent_map, get_structures } from '../utils/structures'
+import { get_structure_ancestors, get_structures } from '../utils/structures'
 import { capitalize, devlog, remove_underscores } from '#shared/utils.ts'
 
 /**
@@ -207,45 +207,50 @@ function get_ignored_redundant_assignments(type: StructureType) {
 
 /**
  * Returns a dictionary mapping a structure to the satisfied and unsatisfied
- * properties assigned (not deduced) to any of its ancestors.
+ * properties assigned to any of its ancestors. Deduced properties are excluded,
+ * since the deduction runs for the children anyway, with the same rules.
+ * Like in the deduction, all properties are inherited from strict ancestors,
+ * but only those that are invariant under equivalences from the other ones.
  */
 function get_inherited_assignments(type: StructureType) {
-	const parent_map = get_structure_parent_map(db, type)
+	const ancestors_map = get_structure_ancestors(db, type)
 
 	const get_assignments = db.prepare<
-		[string],
+		[string, number],
 		{ property_id: string; is_satisfied: 0 | 1 }
 	>(
-		`SELECT property_id, is_satisfied
-		FROM property_assignments
-		WHERE structure_id = ? AND is_deduced = FALSE AND is_satisfied IS NOT NULL`
+		`SELECT pa.property_id, pa.is_satisfied
+		FROM property_assignments pa
+		INNER JOIN properties p ON p.id = pa.property_id AND p.type = pa.type
+		WHERE
+			pa.structure_id = ?
+			AND pa.is_deduced = FALSE
+			AND pa.is_satisfied IS NOT NULL
+			AND (p.invariant_under_equivalences = TRUE OR ? = TRUE)`
 	)
-
-	const own_cache = new Map<string, { property_id: string; is_satisfied: 0 | 1 }[]>()
 
 	const inherited: Record<
 		string,
 		{ satisfied: Set<string>; unsatisfied: Set<string> }
 	> = {}
 
-	for (const [id, parent_id] of parent_map) {
-		if (!parent_id) continue
+	for (const [structure_id, ancestors] of ancestors_map) {
+		if (ancestors.length === 0) continue
 
-		inherited[id] = { satisfied: new Set(), unsatisfied: new Set() }
-
-		let ancestor_id: string | null = parent_id
-
-		while (ancestor_id) {
-			if (!own_cache.has(ancestor_id)) {
-				own_cache.set(ancestor_id, get_assignments.all(ancestor_id))
-			}
-
-			for (const { property_id, is_satisfied } of own_cache.get(ancestor_id)!) {
-				inherited[id][is_satisfied ? 'satisfied' : 'unsatisfied'].add(property_id)
-			}
-
-			ancestor_id = parent_map.get(ancestor_id) ?? null
+		const properties = {
+			satisfied: new Set<string>(),
+			unsatisfied: new Set<string>()
 		}
+
+		for (const { id, is_strict } of ancestors) {
+			const assignments = get_assignments.all(id, Number(is_strict))
+
+			for (const { property_id, is_satisfied } of assignments) {
+				properties[is_satisfied ? 'satisfied' : 'unsatisfied'].add(property_id)
+			}
+		}
+
+		inherited[structure_id] = properties
 	}
 
 	return inherited

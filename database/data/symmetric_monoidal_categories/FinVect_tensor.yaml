@@ -27,7 +27,7 @@ satisfied_properties:
 
 unsatisfied_properties:
   - property: strict
-    proof: 'Whether the underlying monoidal category is strict depends on the specific construction of vector spaces and their tensor products, but the symmetries cannot be identities. In fact, if $V$ is a finite-dimensional vector space, then the symmetry $\sigma_{V,V} : V \otimes V \to V \otimes V$ is the identity if and only if $V$ has dimension $\leq 1$.'
+    proof: 'For $V \coloneqq K^2$ with the standard basis $e_1,e_2$, the symmetry $\sigma_{V,V} : V \otimes V \to V \otimes V$ maps $e_1 \otimes e_2$ to $e_2 \otimes e_1 \neq e_1 \otimes e_2$, and is therefore not the identity.'
 
   - property: infinitary distributive
     # TODO: automate this with category_conclusions
