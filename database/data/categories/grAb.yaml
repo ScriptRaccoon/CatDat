@@ -4,7 +4,7 @@ notation: $\grAb$
 alternative_notation: $\Ab^{\IZ}$
 objects: $\IZ$-graded abelian groups
 morphisms: graded linear maps
-description: This is the special case of the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ$ concentrated in degree $0$. It can also be viewed as the product category $\Ab^{\IZ}$. It provides an example of a finitary algebraic Grothendieck abelian category that is, unlike $\Ab$, not one-sorted finitary algebraic.
+description: This is the special case of the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ$ concentrated in degree $0$. It can also be viewed as the product category $\Ab^{\IZ}$. It provides an example of a finitary algebraic Grothendieck abelian category that is, unlike $\Ab$, not one-sorted finitary algebraic. In particular, contrary to popular belief, it is not equivalent to the category of modules over a ring. It is only equivalent to a full subcategory of the category of non-unital modules over a ring without unit; see <a href="/content/functor-categories-modules#proposition_4">Proposition 4 on functor categories</a>.
 nlab_link: https://ncatlab.org/nlab/show/graded+abelian+group
 parent: grMod_G(R)
 tags:
