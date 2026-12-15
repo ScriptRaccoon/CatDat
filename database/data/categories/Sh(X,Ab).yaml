@@ -25,9 +25,6 @@ related:
 comments:
   # TODO: maybe create separate entries for specific spaces X
   - It is likely that none of the currently remaining unknown properties (finitary algebraic, locally finitely presentable, etc.) are satisfied for a <i>generic</i> space $X$, but we need to make this precise by adding additional requirements to $X$. Maybe we need to create separate entries for specific spaces $X$.
-  # TODO: add separate entries for specific spaces X to decide the projective objects there
-  - >-
-    The projective objects depend on $X$. For example, if $X$ is a locally connected $T_1$-space, an abelian sheaf is projective if and only if all of its stalks are free abelian groups and its stalks at the non-isolated points are trivial. In particular, for $X = \IR$, only the trivial abelian sheaf is projective. In contrast, if $X$ is a totally disconnected compact Hausdorff space, the constant sheaf $\underline{\IZ}$ is projective.
 
 satisfied_properties:
   - property: locally small
@@ -45,19 +42,19 @@ unsatisfied_properties:
 
 undecidable_properties:
   - property: only initial projectives
-    proof: 'This depends on the space $X$. If $X = \IR$, only the trivial abelian sheaf is projective. In contrast, if $X$ is the Cantor set, the constant sheaf $\underline{\IZ}$ is projective, but it is not initial. See the comments for more details.'
+    proof: 'This depends on the space $X$. If $X = \IR$, only the trivial abelian sheaf is projective by <a href="/content/projective-abelian-sheaves#proposition_2">Proposition 2 on projective abelian sheaves</a>. In contrast, if $X$ is the Cantor set, the constant sheaf $\underline{\IZ}$ is projective by <a href="/content/projective-abelian-sheaves#proposition_3">Proposition 3 on projective abelian sheaves</a>, but it is not initial.'
   # TODO: update this proof when separate entries are created
 
   - property: enough projectives
     proof: >-
       This depends on the space $X$. Let $X$ be the Sierpiński space with underlying set $\{0,1\}$ and open point $1$. An abelian sheaf $F$ on $X$ is determined by the restriction homomorphism $F(\{0,1\}) \to F(\{1\})$, so that $\Sh(X,\Ab)$ is equivalent to the category $\Ab^{\rightarrow}$ of homomorphisms $f : A \to B$, whose morphisms are commutative squares. Since cokernels in $\Ab^{\rightarrow}$ are computed pointwise, its epimorphisms are pointwise surjective. The functor $\Hom(\id_{\IZ},-)$ is isomorphic to the functor $(f : A \to B) \mapsto A$, and $\Hom(0 \to \IZ,-)$ is isomorphic to the functor $(f : A \to B) \mapsto B$. Both preserve epimorphisms, so that $\id_{\IZ}$ and $0 \to \IZ$ are projective, and so is the direct sum $P$ of copies of $\id_{\IZ}$ indexed by $A$ and copies of $0 \to \IZ$ indexed by $B$. The induced morphism $P \to f$ is pointwise surjective, hence an epimorphism. So $\Sh(X,\Ab) \simeq \Ab^{\rightarrow}$ has enough projectives.
 
-      If $X = \IR$, only the trivial abelian sheaf is projective (see the comments), and the constant sheaf $\underline{\IZ}$ is not a quotient of it.
+      If $X = \IR$, only the trivial abelian sheaf is projective by <a href="/content/projective-abelian-sheaves#proposition_2">Proposition 2 on projective abelian sheaves</a>, and the constant sheaf $\underline{\IZ}$ is not a quotient of it.
   # TODO: update this proof when separate entries are created
 
   - property: subobject-closed projectives
     proof: >-
-      This depends on the space $X$. If $X = \IR$, only the trivial abelian sheaf is projective (see the comments), and its only subobject is itself.
+      This depends on the space $X$. If $X = \IR$, only the trivial abelian sheaf is projective by <a href="/content/projective-abelian-sheaves#proposition_2">Proposition 2 on projective abelian sheaves</a>, and its only subobject is itself.
 
       If $X$ is the Sierpiński space, then $\Sh(X,\Ab)$ is equivalent to the category $\Ab^{\rightarrow}$ of homomorphisms, and $\id_{\IZ}$ is projective in $\Ab^{\rightarrow}$ (<a href="/category/Sh(X,Ab)?proof=enough_projectives">proof</a>). Let $g : \IZ \to \IZ$ be multiplication by $2$. The morphism $g \to \id_{\IZ}$ with components $g$ and $\id_{\IZ}$ is pointwise injective and hence a monomorphism. We show that $g$ is not projective. Consider the object $h : \IZ \to \IZ^2$, $x \mapsto (x,0)$, and the morphism $e : h \to g$ with components $\id_{\IZ}$ and $\IZ^2 \to \IZ$, $(x,y) \mapsto 2x + y$. It is pointwise surjective and hence an epimorphism. Assume that $e$ has a section $s$ with components $s_0 : \IZ \to \IZ$ and $s_1 : \IZ \to \IZ^2$. Then $s_0 = \id_{\IZ}$, so that $s_1(2) = s_1(g(1)) = h(s_0(1)) = (1,0)$. But $(1,0)$ is not divisible by $2$ in $\IZ^2$.
 
