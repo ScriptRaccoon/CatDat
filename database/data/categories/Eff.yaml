@@ -72,11 +72,12 @@ unsatisfied_properties:
   - property: countable copowers
     proof: If there were an $\aleph_0$-indexed copower of the terminal object, it would be isomorphic to the natural numbers object $N$ by <a href="/category-implication/nno_criterion">this result</a>, and any function $\IN \to \IN$ would induce a morphism $N \to N$. However, every morphism $N \to N$ in fact induces a total recursive function $\IN \to \IN$ on the global sections (in fact, the function on global sections agrees with the witness $t$ of totality for a representative of the equivalence class). We therefore get a contradiction from the fact that not every function $\IN \to \IN$ is recursive.
 
-  - property: essentially small
-    proof: 'There is a fully faithful functor $\Set \to \Eff$ which sends $X$ to $(X, \IN \times \Delta_X)$, and which sends $f : X \to Y$ to the equivalence class of $\IN \times \Gamma_f$ where $\Gamma_f$ is the graph of $f$. Therefore, this functor induces an injection on the isomorphism classes, so if $\Eff$ were essentially small, $\Set$ would also be essentially small, which we know is not the case.'
-
   - property: locally finite
     proof: For example, $\Hom(1, N)$ is countably infinite where $N$ is the natural numbers object.
+
+  - property: coaccessible
+    proof: >-
+      Assume that $\Eff$ is coaccessible. The functor $\nabla : \Set \to \Eff$ preserves limits since it is a right adjoint, and $\nabla(\varnothing) = (\varnothing,\varnothing)$ is initial. Hence, by <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a>, $\nabla(\{\ast\})$ is initial, a contradiction.
 
   - property: ℵ₁-filtered colimits
     proof: Suppose to the contrary that $\Eff$ had ℵ₁-filtered colimits. Then since <a href="/category/omega-Set">$\omegaSet$</a> is a reflective subcategory of $\Eff$, we would have that $\omegaSet$ also has ℵ₁-filtered colimits, contradicting the proof <a href="/category/omega-Set?proof=aleph1-filtered_colimits">here</a>.
