@@ -4,7 +4,7 @@ notation: $\IN^2{-}\Set$
 objects: sets with an action of the additive monoid $\IN^2$
 morphisms: maps that are compatible with the action
 description: >-
-  This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the additive monoid $\IN^2$, the free commutative monoid on two generators. Objects can be identified with triples $(X,\sigma,\tau)$, where $X$ is a set and $\sigma,\tau : X \rightrightarrows X$ are two commuting maps. A morphism $(X,\sigma,\tau) \to (X',\sigma',\tau')$ is a map $f : X \to X'$ satisfying $\sigma' \circ f = f \circ \sigma$ and $\tau' \circ f = f \circ \tau$. This category can also be described as the functor category $[B\IN^2,\Set]$, where $B\IN^2$ is the delooping of $\IN^2$.
+  This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the additive monoid $\IN^2$, the free commutative monoid on two generators. Objects can be seen as triples $(X,\sigma,\tau)$ consisting of a set $X$ and two commuting unary operations $\sigma,\tau : X \rightrightarrows X$, and morphisms are the maps that preserve these.
 nlab_link: https://ncatlab.org/nlab/show/MSet
 parent: M-Set
 has_strict_parent: true
@@ -12,8 +12,7 @@ keywords:
   - commuting self-maps
 
 tags:
-  - set theory
-  - combinatorics
+  - algebra
   - functor category
 
 related:

@@ -3,7 +3,7 @@ name: category of N-sets
 notation: $\IN{-}\Set$
 objects: sets with an action of the additive monoid $\IN$
 morphisms: maps that are compatible with the action
-description: 'This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the additive monoid of natural numbers. Objects can be identified with pairs $(X,\sigma)$, where $X$ is a set and $\sigma : X \to X$ is any map. A morphism $(X,\sigma) \to (Y,\tau)$ is a map $f : X \to Y$ satisfying $\tau \circ f = f \circ \sigma$. This category can also be described as the functor category $[B\IN,\Set]$, where $B\IN$ is the <a href="/category/BN">delooping</a> of $\IN$.'
+description: 'This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the additive monoid of natural numbers. Objects can be seen as pairs $(X,\sigma)$ consisting of a set $X$ and a unary operation $\sigma : X \to X$, and morphisms are the maps that preserve it. This category can also be described as the functor category $[B\IN,\Set]$, where $B\IN$ is the <a href="/category/BN">delooping</a> of $\IN$.'
 nlab_link: https://ncatlab.org/nlab/show/MSet
 parent: M-Set
 has_strict_parent: true
@@ -13,8 +13,7 @@ keywords:
   - discrete dynamical systems
 
 tags:
-  - set theory
-  - combinatorics
+  - algebra
   - functor category
 
 related:

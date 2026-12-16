@@ -3,7 +3,7 @@ name: category of finite Z-sets
 notation: $\IZ{-}\FinSet$
 objects: finite sets with an action of the additive group $\IZ$
 morphisms: maps that are compatible with the action
-description: 'This is the special case of the <a href="/category/G-FinSet">category of finite $G$-sets</a>, where $G$ is the additive group of integers. It is a full subcategory of the Grothendieck topos <a href="/category/Z-Set">$\IZ{-}\Set$</a>, and provides an example of an essentially small elementary topos that has no generator and no cogenerator. Objects can be identified with pairs $(X,\sigma)$, where $X$ is a finite set and $\sigma : X \to X$ is a permutation of $X$. A morphism $(X,\sigma) \to (Y,\tau)$ is a map $f : X \to Y$ satisfying $\tau \circ f = f \circ \sigma$.'
+description: 'This is the special case of the <a href="/category/G-FinSet">category of finite $G$-sets</a>, where $G$ is the additive group of integers. It is a full subcategory of the Grothendieck topos <a href="/category/Z-Set">$\IZ{-}\Set$</a>, and provides an example of an essentially small elementary topos that has no generator and no cogenerator. Objects can be seen as pairs $(X,\sigma)$ consisting of a finite set $X$ and a permutation $\sigma : X \to X$, and morphisms are the maps that preserve it.'
 nlab_link: null
 parent: G-FinSet
 has_strict_parent: true
