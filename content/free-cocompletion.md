@@ -32,7 +32,7 @@ If $\C$ is a locally small category, then $\widehat{\C}$ is locally essentially 
 :::
 
 ::: Proof
-Let $F : \C^{\op} \to \Set$ be a small presheaf, so that $F \cong \colim_i \Hom(-,X_i)$ for a small diagram $X : \I \to \C$. For every other (small) presheaf $G : \C^{\op} \to \Set$ we compute, using the Yoneda Lemma,
+Let $F : \C^{\op} \to \Set$ be a small presheaf, so that $F \cong \colim_i \Hom(-,X_i)$ for a small diagram $X : \I \to \C$. For every other presheaf $G : \C^{\op} \to \Set$ we compute, using the Yoneda Lemma,
 $$\textstyle \Hom(F,G) \cong \lim_i \Hom(\Hom(-,X_i),G) \cong \lim_i G(X_i),$$
 and the latter is a set.
 :::

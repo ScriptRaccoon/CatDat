@@ -31,4 +31,4 @@ unsatisfied_properties:
 
   - property: infinitary distributive
     # TODO: automate this with category_conclusions
-    proof: This is because its underlying category $\FinVect$ does not have (infinite) coproducts.
+    proof: This is because its underlying category $\FinVect$ does not have all coproducts.

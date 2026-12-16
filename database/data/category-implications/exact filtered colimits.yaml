@@ -97,7 +97,7 @@
     - thin
   conclusions:
     - exact filtered colimits
-  proof: In a thin category, every (finite) limit can be reduced to a (finite) product.
+  proof: In a thin category, every finite limit can be reduced to a finite product.
 
 - id: biproducts_cartesian_filtered_colimits
   assumptions:

@@ -33,7 +33,7 @@ satisfied_properties:
     proof: It is a full subcategory of the category $[(\IN,\leq),\Set]$ of sequences of sets, which is semi-strongly connected (<a href="/category/SeqSet?proof=semi-strongly_connected" data-allow-deduced>proof</a>).
 
   - property: finitely complete
-    proof: 'The category $[(\IN,\leq),\Set]$ of sequences of sets has (finite) limits, defined pointwise (<a href="/category/SeqSet?proof=complete" data-allow-deduced>proof</a>). A sequence of sets $X$ is connected if and only if the unique maps $! : X_n \to \{\ast\}$ induce an isomorphism on colimits. Since filtered colimits commute with finite limits in $\Set$ (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>), a finite limit of connected sequences is again connected.'
+    proof: 'The category $[(\IN,\leq),\Set]$ of sequences of sets has limits, defined pointwise (<a href="/category/SeqSet?proof=complete" data-allow-deduced>proof</a>). A sequence of sets $X$ is connected if and only if the unique maps $! : X_n \to \{\ast\}$ induce an isomorphism on colimits. Since filtered colimits commute with finite limits in $\Set$ (<a href="/category/Set?proof=exact_filtered_colimits" data-allow-deduced>proof</a>), a finite limit of connected sequences is again connected.'
     check_redundancy: false
 
   - property: connected colimits
