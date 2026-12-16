@@ -23,6 +23,7 @@
 			"M-Set",
 			"Mon",
 			"N",
+			"N-Set",
 			"Pos",
 			"R-Mod",
 			"R-Mod_div",
@@ -39,7 +40,8 @@
 			"Top_op",
 			"Vect",
 			"walking_morphism",
-			"walking_parallel_pair"
+			"walking_parallel_pair",
+			"Z-Set"
 		],
 		"positive_structures": ["1"],
 		"properties_without_dual": []
