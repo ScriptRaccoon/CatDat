@@ -13,15 +13,15 @@ We work with [ZFC](https://en.wikipedia.org/wiki/Zermelo%E2%80%93Fraenkel_set_th
 $$\SetColl \in \SetColl^+.$$
 Thus, in principle everything is a set, but we rename them as follows to introduce three "levels of size":
 
-- The sets in $\SetColl$ are renamed to _sets_ (sometimes also _small sets_).
-- The sets in $\SetColl^+$ are renamed to _collections_ (sometimes also _large sets_).
+- The sets in $\SetColl$ are renamed to _sets_.
+- The sets in $\SetColl^+$ are renamed to _collections_.
 - All available sets are renamed to _hypercollections_ (which may or may not lie in $\SetColl^+$).
 
-For example, $\IR$ is a set, $\SetColl$ is a collection, and $\SetColl^+$ is a hypercollection. The collection $\SetColl$ consists of all sets, and the hypercollection $\SetColl^+$ consists of all collections. Every set is also a collection, and every collection is also a hypercollection. There is a collection $\GrpColl$ that consists of all groups, a collection $\TopColl$ of all topological spaces, etc.
+For example, $\IR$ is a set, $\SetColl$ is a collection, and $\SetColl^+$ is a hypercollection. The collection $\SetColl$ consists of all sets, and the hypercollection $\SetColl^+$ consists of all collections. Every set is also a collection, and every collection is also a hypercollection. A collection is called _small_ if it is a set. There is a collection $\GrpColl$ that consists of all groups, a collection $\TopColl$ of all topological spaces, etc.
 
-Note that sets, collections, and hypercollections all satisfy the ZFC axioms. In this sense, (hyper)collections behave in the same way as sets. This is crucial for category theory. For example, we can form the collection $\Map(X,Y)$ of all maps $X \to Y$ between two collections $X,Y$, which is a subcollection of $P(X \times Y)$. This basic property is not satisfied by [classes](<https://en.wikipedia.org/wiki/Class_(set_theory)>), which are not adequate for category theory. Another problem with classes is that they cannot contain other classes.
+Note that sets, collections, and hypercollections all satisfy the ZFC axioms. In this sense, (hyper)collections behave in the same way as sets. This is crucial for category theory. For example, we can form the collection $\Map(X,Y)$ of all maps $X \to Y$ between two collections $X,Y$, which is a subcollection of $P(X \times Y)$.
 
-To get familiar with this, consider a few examples. There is a collection $\Map(\SetColl,\SetColl)$ that consists of all maps $\SetColl \to \SetColl$. It contains maps such as $X \mapsto X^2$ and $X \mapsto P(X)$. Likewise, $\Map(\SetColl,\GrpColl)$ contains the map that sends a set $X$ to the free group $F(X)$. The collection $P(\SetColl)$ consists of all subcollections of $\SetColl$, such as the collection of all finite sets. With classes, none of these collections could be formed.
+To get familiar with this, consider a few examples. There is a collection $\Map(\SetColl,\SetColl)$ that consists of all maps $\SetColl \to \SetColl$. It contains maps such as $X \mapsto X^2$ and $X \mapsto P(X)$. Likewise, $\Map(\SetColl,\GrpColl)$ contains the map that sends a set $X$ to the free group $F(X)$. The collection $P(\SetColl)$ consists of all subcollections of $\SetColl$, such as the collection of all finite sets.
 
 Just imagine three copies of ZFC embedded into each other, each representing a "level of size". Grothendieck universes are merely an implementation detail, which we can _and will_ drop from now on. Sets are on level 1, collections on level 2, and hypercollections on level 3. Concrete mathematical objects such as numbers or functions can be thought of as living on level 0 (even though they are usually modeled as sets in ZFC).
 
@@ -33,7 +33,7 @@ In our framework, there is no way to group all hypercollections into a single ma
 
 Let us call a collection $X$ _essentially small_ if it is isomorphic to a set $S$, i.e., if there is a bijection between $X$ and $S$. (An alternative terminology suggested at the [nLab](https://ncatlab.org/nlab/show/small+category) is _structurally small_.) For most parts of category theory, $X$ can then simply be replaced with $S$ and assumed to be small itself, i.e., a set.
 
-For example, the collection $\{\SetColl\}$ is not small, but essentially small, since it is isomorphic to the set $\{0\}$. This example shows that the three levels are not defined by cardinality alone. It also shows that the elements of a collection are not necessarily sets, which is yet another fundamental difference from classes.
+For example, the collection $\{\SetColl\}$ is not small, but essentially small, since it is isomorphic to the set $\{0\}$. This example shows that the three levels are not defined by cardinality alone. It also shows that the elements of a collection are not necessarily sets.
 
 If a collection $X$ admits a surjective map from a set $S$, then it is also essentially small, since by the axiom of choice $X$ is isomorphic to a subset of $S$.
 
@@ -42,6 +42,14 @@ A family of collections $(X_i)_{i \in I}$ is called _small_ when $I$ is a set. I
 A collection is called _finite_ if it is isomorphic to $\{1,\dotsc,n\}$ for some $n \in \IN$. In particular, every finite collection is essentially small. However, a finite collection is not necessarily small, as the example $\{\SetColl\}$ shows.
 
 A collection is called _countable_ if it admits an injective map to the set of natural numbers $\IN$. In particular, every finite collection is countable, and every countable collection is essentially small. A countable collection is either finite or isomorphic to $\IN$.
+
+## Comparison with other texts
+
+Many texts on category theory speak of "small sets" and "large sets" instead of sets and collections. In everyday use, however, "small set" is then abbreviated to "set", so that the word "set" has two contradictory meanings: a set of any size, and a small set. Therefore, we do not use these terms. In CatDat, the word "set" has only one meaning, and a group, a ring, or a topological space always has an underlying set. A _large group_ is defined just like a group, but using a collection instead of a set. For example, $P(\SetColl)$ with the symmetric difference is a large group.
+
+Some texts use [classes](<https://en.wikipedia.org/wiki/Class_(set_theory)>) instead of collections. These are not adequate for category theory, since we cannot do the most basic constructions with them: for two proper classes $X,Y$, one cannot form the class of all maps $X \to Y$, and a class cannot contain proper classes as elements. For example, with classes, one could form neither $\Map(\SetColl,\SetColl)$ nor the functor category $[\Set,\Set]$.
+
+Many texts speak of a "set of objects" of a category $\C$, for example a "generating set". This is usually not correct, since the elements of a set are sets, but the objects of $\C$ are merely elements of a collection and hence need not be sets. What is meant is an essentially small collection of objects, or equivalently, a family of objects indexed by a set. Therefore, CatDat speaks of a [generating collection](/category-property/generating_collection), for example, which is essentially small by convention.
 
 ## Categories
 

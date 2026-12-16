@@ -60,7 +60,7 @@ unsatisfied_properties:
     proof: 'The inclusion of discrete categories $\Set \to \Cat$ is fully faithful and preserves finite limits. Since $\Set$ is not Malcev (<a href="/category/Set?proof=Malcev" data-allow-deduced>proof</a>), neither is $\Cat$.'
 
   - property: co-Malcev
-    proof: 'We can adapt the counterexample for monoids (cf. <a href="https://mathoverflow.net/questions/509552">MO/509552</a>) as follows: Consider the functor $U : \Cat \to \Set^+$ sending a category $\C$ to the (large) set $\{(x,u) : x \in \Ob(\C) ,\, u \in \End(x) \}$. It is represented by $B \IN$, the one-object category associated to the free monoid on one generator. Consider the relation $R \subseteq U^2$ consisting of those pairs $((x,u),(y,v))$ where $x = y$ and $uv = u^2$. This is also representable, namely by the one-object category associated to the monoid with the presentation $\langle u,v : uv = u^2 \rangle$. Clearly, $R$ is reflexive, but not symmetric.'
+    proof: 'We can adapt the counterexample for monoids (cf. <a href="https://mathoverflow.net/questions/509552">MO/509552</a>) as follows: Consider the functor $U : \Cat \to \Set^+$ sending a category $\C$ to the collection $\{(x,u) : x \in \Ob(\C) ,\, u \in \End(x) \}$. It is represented by $B \IN$, the one-object category associated to the free monoid on one generator. Consider the relation $R \subseteq U^2$ consisting of those pairs $((x,u),(y,v))$ where $x = y$ and $uv = u^2$. This is also representable, namely by the one-object category associated to the monoid with the presentation $\langle u,v : uv = u^2 \rangle$. Clearly, $R$ is reflexive, but not symmetric.'
 
   - property: effective cocongruences
     proof: >-

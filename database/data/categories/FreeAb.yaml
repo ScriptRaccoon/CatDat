@@ -21,7 +21,7 @@ satisfied_properties:
     proof: There is a forgetful functor $\FreeAb \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
   - property: additive
-    proof: The embedding $\FreeAb \hookrightarrow \Ab$ is closed under (finite) direct sums, and $\Ab$ is additive (<a href="/category/Ab?proof=additive" data-allow-deduced>proof</a>).
+    proof: The embedding $\FreeAb \hookrightarrow \Ab$ is closed under finite direct sums, and $\Ab$ is additive (<a href="/category/Ab?proof=additive" data-allow-deduced>proof</a>).
 
   - property: coproducts
     proof: This is because free abelian groups are closed under direct sums of abelian groups.

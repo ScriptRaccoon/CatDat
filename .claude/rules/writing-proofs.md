@@ -38,7 +38,8 @@ Moreover:
 
 ### Terms and symbols
 
-- **Sets**: "set" has one meaning; larger things are collections. Not: "small set", "a (small) group", "proper class". The terms defined in [content/foundations.md](../../content/foundations.md), such as "small collection" and "small category", are fine, and so is "equivalence class".
+- **Sets**: "set" has one meaning; larger things are collections. Not: "small set", "large set", "a (small) group", "proper class". A group, ring, or space has an underlying set by definition; a "large group" is defined like a group, with a collection instead of a set. The terms defined in [content/foundations.md](../../content/foundations.md), such as "small collection" and "small category", are fine, and so is "equivalence class".
+- **No conditions in parentheses**: state the condition or omit it. Not: "a (finite) group", "(small) products", which leave open whether the condition is required.
 - **Inclusions**: `\subseteq`, or `\subsetneq` if proper. Not: `\subset`.
 - **Isomorphisms**: `A \cong B` is a statement, not a morphism. Write "an isomorphism `A \to B`" and `A \xrightarrow{\sim} B \hookrightarrow C`. Not: "an isomorphism `A \cong B`", `A \cong B \hookrightarrow C`.
 - **Identities**: `\id` is only for identity morphisms, indexed by the object: `\id_{(X,R)}`. A morphism `(X,R) \to (X,S)` is "given by" or "induced by" the identity map of `X`. Not: `\id_X : (X,R) \to (X,S)`.
@@ -68,6 +69,7 @@ Read the proof from top to bottom, and stop at every sentence that cannot be und
 - **Reasons first**: justify a display by the sentences before it, not by a "since ..." after it. A reason adds information; it does not restate the claim or repeat a definition.
 - **Idea first**: state the claim or the key idea, then the details ("We claim that ... To see this, ..."). Explain a recursion, with its start, before writing it down.
 - **Announce later results**: "We will see that ...", "as we will prove below". Not: a bare statement that is only proved later.
+- **Announce stronger statements**: if the proof moves on to a more general or stronger statement than the one needed, say so: "More generally, we show this for every finite group `G`.", "In fact, ...", "We even prove that ...".
 
 ### Completeness
 
