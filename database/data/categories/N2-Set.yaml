@@ -1,0 +1,58 @@
+id: N2-Set
+name: category of N²-sets
+notation: $\IN^2{-}\Set$
+objects: sets with an action of the additive monoid $\IN^2$
+morphisms: maps that are compatible with the action
+description: >-
+  This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the additive monoid $\IN^2$, the free commutative monoid on two generators. Objects can be identified with triples $(X,\sigma,\tau)$, where $X$ is a set and $\sigma,\tau : X \rightrightarrows X$ are two commuting maps. A morphism $(X,\sigma,\tau) \to (X',\sigma',\tau')$ is a map $f : X \to X'$ satisfying $\sigma' \circ f = f \circ \sigma$ and $\tau' \circ f = f \circ \tau$. This category can also be described as the functor category $[B\IN^2,\Set]$, where $B\IN^2$ is the delooping of $\IN^2$.
+nlab_link: https://ncatlab.org/nlab/show/MSet
+parent: M-Set
+has_strict_parent: true
+keywords:
+  - commuting self-maps
+
+tags:
+  - set theory
+  - combinatorics
+  - functor category
+
+related:
+  - N-Set
+  - Z-Set
+
+satisfied_properties: []
+
+unsatisfied_properties:
+  - property: semi-strongly connected
+    proof: The functor $\IN{-}\Set \to \IN^2{-}\Set$ that maps $(X,\sigma) \mapsto (X,\sigma,\id_X)$ is fully faithful. Since $\IN{-}\Set$ is not semi-strongly connected (<a href="/category/N-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\IN^2{-}\Set$ is not semi-strongly connected.
+
+  - property: subobject-closed projectives
+    proof: >-
+      We use that $\IN^2{-}\Set = [B\IN^2,\Set]$. Let $a \coloneqq (1,0)$ and $b \coloneqq (0,1)$, regarded as morphisms in $B\IN^2$. They satisfy $b \circ a = a \circ b$. Assume that $\IN^2{-}\Set$ has subobject-closed projectives. Then, by <a href="/content/projective-objects#lemma_11">Lemma 11 on projective objects</a>, $a$ factors through $b$, or $b$ factors through $a$. But this is not the case, since $a \notin \IN^2 + b$ and $b \notin \IN^2 + a$.
+
+  - property: quotient-closed injectives
+    proof: >-
+      Let $M$ be the free commutative monoid on two generators $a,b$, written multiplicatively. Since $M \cong \IN^2$, we may work with $M{-}\Set$ instead of $\IN^2{-}\Set$. For every non-empty set $X$, the $M$-set $X^M$ with $(m \cdot f)(n) = f(nm)$ is an injective object (<a href="/category/M-Set?proof=injective_objects" data-allow-deduced>proof</a>). For $X = \{0,1\}$, we identify $X^M$ with the power set $P(M)$, on which $M$ acts by $m \cdot S = \{n \in M : nm \in S\}$. Hence, $P(M)$ is an injective object. The equivalence relation on $P(M)$ that identifies $\varnothing$ and $\{1\}$ is compatible with the action, since $m \cdot \{1\} = \varnothing = m \cdot \varnothing$ for $m \neq 1$. Let $q : P(M) \to Q$ be the quotient by this equivalence relation. It is surjective, hence an epimorphism. We have $a \cdot \{a\} = \{1\}$ and $b \cdot \{a\} = \varnothing$, so that $a \cdot q(\{a\}) = b \cdot q(\{a\})$.
+
+      We show that $Q$ is not an injective object. Consider the $M$-subset $M \setminus \{1\} = Ma \cup Mb$ of $M$ and define an $M$-map $g : M \setminus \{1\} \to Q$ by $g(ma) \coloneqq m \cdot q(\{a\})$ and $g(mb) \coloneqq m \cdot q(\{a\})$ for $m \in M$. This is well-defined: on the overlap $Ma \cap Mb = Mab$, the two definitions give
+      $$g((mb)a) = (mb) \cdot q(\{a\}) = m \cdot b \cdot q(\{a\})$$
+      and
+      $$g((ma)b) = (ma) \cdot q(\{a\}) = m \cdot a \cdot q(\{a\}),$$
+      which agree since $a \cdot q(\{a\}) = b \cdot q(\{a\})$. Assume that $g$ extends to an $M$-map $f : M \to Q$, and choose $T \in P(M)$ with $q(T) = f(1)$. Then
+      $$q(a \cdot T) = a \cdot f(1) = f(a) = g(a) = q(\{a\}),$$
+      so that $a \cdot T = \{a\}$, since $\{a\}$ is neither $\varnothing$ nor $\{1\}$. Likewise, $b \cdot T = \{a\}$. This implies
+      $$\{1\} = a \cdot \{a\} = a \cdot b \cdot T = b \cdot a \cdot T = b \cdot \{a\} = \varnothing,$$
+      a contradiction.
+
+universal_constructions: {}
+
+special_objects:
+  # we override the descriptions from the parent M-Set
+  projective objects:
+    description: 'free $\IN^2$-sets, i.e. coproducts of copies of $(\IN^2,\sigma,\tau)$ with $\sigma(n,m) = (n+1,m)$ and $\tau(n,m) = (n,m+1)$'
+    proof: The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $(0,0)$ is the only idempotent element of the additive monoid $\IN^2$, the projective $\IN^2$-sets are the coproducts of copies of $\IN^2$, acting on itself by addition. The generators $(1,0)$ and $(0,1)$ act by $\sigma$ and $\tau$, respectively.
+  injective objects:
+    description: 'retracts of $\IN^2$-sets of the form $(X^{\IN^2},\sigma,\tau)$ for non-empty sets $X$, where $\sigma(f)(n,m) = f(n+1,m)$ and $\tau(f)(n,m) = f(n,m+1)$'
+    proof: The injective $M$-sets, for a monoid $M$, are the retracts of the $M$-sets $X^M$ with $(p \cdot f)(q) = f(qp)$ for non-empty sets $X$ (<a href="/category/M-Set?proof=injective_objects">proof</a>). For the additive monoid $M = \IN^2$, this action is $(p \cdot f)(q) = f(q + p)$, so that the generators $(1,0)$ and $(0,1)$ act by $\sigma$ and $\tau$, respectively.
+
+special_morphisms: {}

@@ -7,7 +7,7 @@ description: Here, $M$ can be any monoid. But the most important special case is
 nlab_link: https://ncatlab.org/nlab/show/MSet
 keywords:
   - monoid actions
-  - G-sets
+  - G-sets # TODO: remove this when G-Set is added
 
 tags:
   - algebra
@@ -19,7 +19,8 @@ related:
   - GrpAct
   - J2
 
-# TODO: add children for specific monoids, e.g. a group, a free monoid (see Lemma 14 on projective objects) and the free commutative monoid on two generators (see the proofs of subobject-closed projectives and quotient-closed injectives)
+# TODO: add children for specific monoids, e.g. a group and a free monoid on two generators
+# (see Lemma 14 on projective objects)
 satisfied_properties:
   - property: locally small
     proof: There is a forgetful functor $M{-}\Set \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
@@ -40,25 +41,13 @@ unsatisfied_properties:
 undecidable_properties:
   - property: semi-strongly connected
     # TODO: decide if we want to add separate children entries to decide this for some cases.
-    proof: Whether this category is semi-strongly connected depends on the choice of $M$. For $M = 1$ it is, for $M = \IZ$ it is not (<a href="/category/Z-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a> for $\IZ{-}\Set$). In general, if $G$ is a group, then $G{-}\Set$ is semi-strongly connected if and only if for all subgroups $H,K \subseteq G$, $H$ is subconjugate to $K$ or $K$ is subconjugate to $H$. If $G$ is abelian, this means that the poset of subgroups is linear, in which case $G$ is either isomorphic to $\IZ/p^n$ or to $\IZ/p^{\infty}$ for a prime $p$. See also <a href="https://math.stackexchange.com/questions/5129804">MSE/5129804</a>.
+    proof: Whether this category is semi-strongly connected depends on the choice of $M$. For $M = 1$ it is, for $M = \IZ$ (<a href="/category/Z-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>) and $M = \IN$ (<a href="/category/N-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>) it is not. In general, if $G$ is a group, then $G{-}\Set$ is semi-strongly connected if and only if for all subgroups $H,K \subseteq G$, $H$ is subconjugate to $K$ or $K$ is subconjugate to $H$. If $G$ is abelian, this means that the poset of subgroups is linear, in which case $G$ is either isomorphic to $\IZ/p^n$ or to $\IZ/p^{\infty}$ for a prime $p$. See also <a href="https://math.stackexchange.com/questions/5129804">MSE/5129804</a>.
 
   - property: subobject-closed projectives
-    proof: >-
-      This depends on the monoid $M$. For $M = \IZ$, the property holds (<a href="/category/Z-Set?proof=subobject-closed_projectives">proof</a>). Now let $M$ be the free commutative monoid on two generators $a,b$, and regard $M{-}\Set$ as the functor category $[BM,\Set]$. In $BM$, the morphisms $a$ and $b$ have the common composite $ab = ba$, but neither of them factors through the other, since $a \notin Mb$ and $b \notin Ma$. Hence, by <a href="/content/projective-objects#lemma_11">Lemma 11 on projective objects</a>, $M{-}\Set$ does not have subobject-closed projectives.
+    proof: This depends on the monoid $M$. For $M = \IZ$ (<a href="/category/Z-Set?proof=subobject-closed_projectives">proof</a>) and $M = \IN$ (<a href="/category/N-Set?proof=subobject-closed_projectives">proof</a>), the property holds. For $M = \IN^2$, it fails (<a href="/category/N2-Set?proof=subobject-closed_projectives">proof</a>).
 
   - property: quotient-closed injectives
-    proof: >-
-      This depends on the monoid $M$. For $M = \IZ$, the property holds (<a href="/category/Z-Set?proof=quotient-closed_injectives">proof</a>). Now let $M$ be the free commutative monoid on two generators $a,b$, written multiplicatively. For every non-empty set $X$, the $M$-set $X^M$ with $(m \cdot f)(n) = f(nm)$ is injective (<a href="/category/M-Set?proof=injective_objects" data-allow-deduced>proof</a>). For $X = \{0,1\}$, we identify $X^M$ with the power set $P(M)$, on which $M$ acts by $m \cdot S = \{n \in M : nm \in S\}$. Hence, $P(M)$ is injective. The equivalence relation on $P(M)$ that identifies $\varnothing$ and $\{1\}$ is compatible with the action, since $m \cdot \{1\} = \varnothing = m \cdot \varnothing$ for $m \neq 1$. Let $q : P(M) \to Q$ be the quotient by this equivalence relation. It is surjective, hence an epimorphism. We have $a \cdot \{a\} = \{1\}$ and $b \cdot \{a\} = \varnothing$, so that $a \cdot q(\{a\}) = b \cdot q(\{a\})$.
-
-      We show that $Q$ is not injective. Consider the $M$-subset $M \setminus \{1\} = Ma \cup Mb$ of $M$ and define an $M$-map $g : M \setminus \{1\} \to Q$ by $g(ma) \coloneqq m \cdot q(\{a\})$ and $g(mb) \coloneqq m \cdot q(\{a\})$ for $m \in M$. This is well-defined: on the overlap $Ma \cap Mb = Mab$, the two definitions give
-      $$g((mb)a) = (mb) \cdot q(\{a\}) = m \cdot b \cdot q(\{a\})$$
-      and
-      $$g((ma)b) = (ma) \cdot q(\{a\}) = m \cdot a \cdot q(\{a\}),$$
-      which agree since $a \cdot q(\{a\}) = b \cdot q(\{a\})$. Assume that $g$ extends to an $M$-map $f : M \to Q$, and choose $T \in P(M)$ with $q(T) = f(1)$. Then
-      $$q(a \cdot T) = a \cdot f(1) = f(a) = g(a) = q(\{a\}),$$
-      so that $a \cdot T = \{a\}$, since $\{a\}$ is neither $\varnothing$ nor $\{1\}$. Likewise, $b \cdot T = \{a\}$. This implies
-      $$\{1\} = a \cdot \{a\} = a \cdot b \cdot T = b \cdot a \cdot T = b \cdot \{a\} = \varnothing,$$
-      a contradiction.
+    proof: This depends on the monoid $M$. For $M = \IZ$ (<a href="/category/Z-Set?proof=quotient-closed_injectives">proof</a>) and $M = \IN$ (<a href="/category/N-Set?proof=quotient-closed_injectives">proof</a>), the property holds. For $M = \IN^2$, it fails (<a href="/category/N2-Set?proof=quotient-closed_injectives">proof</a>).
 
 universal_constructions:
   initial object:
