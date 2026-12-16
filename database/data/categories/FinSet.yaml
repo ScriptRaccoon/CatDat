@@ -50,8 +50,12 @@ satisfied_properties:
   - property: subobject classifier
     proof: We can recycle the <a href="/category/Set?proof=subobject_classifier">proof</a> from $\Set$.
 
+  - property: ℵ₁-filtered colimits
+    proof: 'Let $D : \I \to \FinSet$ be an $\aleph_1$-filtered diagram. Let $(u_i : D(i) \to X)_{i \in \I}$ be a colimit cocone of the corresponding diagram in $\Set$. We only need to show that $X$ is finite. If not, then it contains a sequence of pairwise distinct elements $x_1,x_2,\dotsc$. For every $n$ there is some $i_n \in \I$ with $x_n \in \im(u_{i_n})$. Since $\I$ is $\aleph_1$-filtered, it contains a cocone $(i_n \to j)$. Then $x_n \in \im(u_j)$ for all $n$. This is not possible since $D(j)$ is a finite set.'
+    check_redundancy: false
+
   - property: ℵ₁-cofiltered limits
-    proof: 'Let $D : \I \to \FinSet$ be an $\aleph_1$-cofiltered diagram. Let $(p_i : P \to D(i))_{i \in \I}$ be a limit cone of the corresponding diagram in $\Set$. We only need to show that $P$ is finite. If not, then it contains a sequence of pairwise distinct elements $x_1,x_2,\dotsc$. For all $n \neq m$ there is some $i_{n,m} \in \I$ with $p_{i_{n,m}}(x_n) \neq p_{i_{n,m}}(x_m)$. Since $\I$ is $\aleph_1$-cofiltered, it contains a cone $(j \to i_{m,n})$. Then $p_j(x_n) \neq p_j(x_m)$ for all $n \neq m$. This is not possible since $D(j)$ is a finite set.'
+    proof: 'Let $D : \I \to \FinSet$ be an $\aleph_1$-cofiltered diagram. Let $(p_i : X \to D(i))_{i \in \I}$ be a limit cone of the corresponding diagram in $\Set$. We only need to show that $X$ is finite. If not, then it contains a sequence of pairwise distinct elements $x_1,x_2,\dotsc$. For all $n \neq m$ there is some $i_{n,m} \in \I$ with $p_{i_{n,m}}(x_n) \neq p_{i_{n,m}}(x_m)$. Since $\I$ is $\aleph_1$-cofiltered, it contains a cone $(j \to i_{n,m})$. Then $p_j(x_n) \neq p_j(x_m)$ for all $n \neq m$. This is not possible since $D(j)$ is a finite set.'
     check_redundancy: false
 
   - property: all epimorphisms split
