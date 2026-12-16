@@ -1,0 +1,47 @@
+id: G-FinSet_f
+name: category of finite G-sets for a finite group G
+notation: $G{-}\FinSet$
+condition: $G$ finite
+objects: finite sets with a left action of a non-trivial finite group $G$
+morphisms: maps that are compatible with the $G$-action, meaning $f(g \cdot x)=g \cdot f(x)$, also called $G$-maps
+description: This is the special case of the <a href="/category/G-FinSet">category of finite $G$-sets</a> where the group $G$ is finite and non-trivial. In contrast to the general case, $G$ itself is an object of this category. This is an example of an elementary topos that has a generator and a cogenerator, but is not a Grothendieck topos.
+nlab_link: null
+parent: G-FinSet
+has_strict_parent: true
+keywords:
+  - finite group actions
+
+tags:
+  - combinatorics
+  - finiteness conditions
+  - functor category
+
+related:
+  - Sp
+  - FinSet
+
+satisfied_properties:
+  - property: essentially countable
+    proof: Every object is isomorphic to the set $\{1,\dotsc,n\}$ for some $n \in \IN$ with some action of $G$. For every $n$, there are only finitely many such actions, since $G$ is finite. Hence, there are only countably many objects up to isomorphism. Moreover, the category is locally finite (<a href="/category/G-FinSet?proof=locally_finite">proof</a>), hence locally countable.
+
+  - property: generator
+    proof: The group $G$ is finite, hence an object of this category when it acts on itself by left multiplication. The functor $\Hom(G,-)$ is isomorphic to the forgetful functor $G{-}\FinSet \to \Set$, which is faithful. Hence, $G$ is a generator.
+
+  - property: enough projectives
+    proof: 'Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : G{-}\FinSet \to \FinSet$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/G-FinSet?proof=epimorphism">proof</a>), and since $G$ is finite, it has a left adjoint, which maps a finite set $X$ to $G \times X$, where $G$ acts by left multiplication on the first factor. Moreover, $\FinSet$ has enough projectives, since in fact every object is projective (<a href="/category/FinSet?proof=projective_objects" data-allow-deduced>proof</a>).'
+
+unsatisfied_properties: []
+
+undecidable_properties:
+  - property: semi-strongly connected
+    proof: 'This depends on the group $G$. For $G = \IZ/p$ with a prime $p$, the property holds, since $G{-}\Set$ is semi-strongly connected (<a href="/category/G-Set?proof=semi-strongly_connected">proof</a>) and the property passes to full subcategories. For $G = \IZ/6$, it fails: let $H,K \subseteq G$ be the subgroups of order $2$ and $3$. By the linked proof, there is no morphism between the finite $G$-sets $G/H$ and $G/K$ in either direction, since $G$ is abelian and neither of $H,K$ is contained in the other.'
+
+universal_constructions: {}
+
+special_objects:
+  # we override the description from the parent G-FinSet
+  projective objects:
+    description: 'finite $G$-sets on which $G$ acts freely, i.e. $g \cdot x \neq x$ for all elements $x$ and all $g \neq 1$'
+    proof: By the <a href="/category/G-FinSet?proof=projective_objects" data-allow-deduced>classification</a> of projective finite $G$-sets for an arbitrary group $G$, a finite $G$-set is projective if and only if the stabilizer of every element is contained in every subgroup of $G$ of finite index. Since $G$ is finite, the trivial subgroup has finite index. Hence, the condition means that all stabilizers are trivial, i.e. that $G$ acts freely.
+
+special_morphisms: {}

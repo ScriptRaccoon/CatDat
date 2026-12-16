@@ -21,6 +21,7 @@ related:
   - FinSet_even
   - FinSet_odd
   - FinSet_power_3
+  - G-FinSet
   - Z-FinSet
   - Span(FinSet)
   - Set_inf
