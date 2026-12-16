@@ -119,6 +119,41 @@ unsatisfied_properties:
       of $\Eff$, along with an effective PER
       $$f_S \coloneqq \{ (n, n, n) \mid n \in S \}$$
       between $K_S$ and $N$. It is easy to see that $[f]$ is a monomorphism using the criterion below, and that the image of $[f]$ under the global sections functor $\Eff \to \Set$ is the inclusion map $S \hookrightarrow \IN$. Therefore, if $S$ is any non-recursive subset of $\IN$, then $K_S$ is a subobject of $N$ which is not complemented, giving a contradiction.
+    check_redundancy: false
+
+  - property: subobject-closed projectives
+    proof: >-
+      We claim that the morphism
+
+      $$i : \nabla_{\omegaSet}^{\Eff}(P_{\ne \varnothing}(\IN), {\in}_{\IN}) \to \nabla_{\Set}^{\Eff} (P_{\ne \varnothing}(\IN))$$
+
+      corresponding to the identity map on $P_{\ne \varnothing}(\IN)$ is a monomorphism where the target is projective, but the source is not.
+
+      First, we can get this morphism by applying $\nabla_{\omegaSet}^{\Eff}$ to the morphism of $\omega$-sets
+
+      $$j : (P_{\ne \varnothing}(\IN), {\in}_{IN}) \to \nabla_{\Set}^{\omegaSet} (P_{\ne \varnothing}(\IN))$$
+
+      corresponding to the identity map. This has underlying set map equal to the identity, so it follows from <a href="/category/omega-Set?proof=monomorphism">this condition</a> that it is a monomorphism in $\omegaSet$. Since $\nabla_{\omegaSet}^{\Eff}$ is a right adjoint, it preserves monomorphisms, showing that $i$ is a monomorphism in $\Eff$.
+
+      Also, since $\nabla_{\Set}^{\omegaSet} (P_{\ne \varnothing}(\IN))$ is isomorphic to the $\omega$-set of the form $(X, \{ (f(x), x) \})$ where $f$ is the constant function with value 0, we conclude from <a href="/category/Eff?proof=projective_objects">this condition</a> that $\nabla_{\Set}^{\Eff} (P_{\ne \varnothing}(\IN))$ is projective.
+
+      Now, we construct a morphism of $\omega$-sets
+
+      $$q : ({\in}_{\IN}, \{ (p_1(p), p) \}) \to (P_{\ne \varnothing}(\IN), {\in}_{\IN})$$
+
+      to have underlying function $p_2 : (n, S) \mapsto S$. Note that if $m$ realizes $(n, S) \in {\in}_{\IN}$, then $m = n$; furthermore, since $(n, S)$ is in ${\in}_{\IN}$ we must have $n \in S$, so $n$ realizes $S \in P_{\ne \varnothing}(\IN)$. Hence the identity function on $\IN$ is a compatible realizer tracker for $q$.
+
+      We now use <a href="/category/omega-Set?proof=regular_epimorphism">this condition</a> to show $q$ is a regular epimorphism in $\omegaSet$. Thus, suppose $n$ realizes $S \in P_{\ne \varnothing}(\IN)$. Then $n$ also realizes $(n, S) \in {\in}_{\IN}$, and $(n, S) \mapsto S$. Therefore, the identity function on $\IN$ satisfies the required condition for $\psi$.
+
+      On the other hand, we claim $q$ is not a split epimorphism. To see this, suppose $s$ were a section. Then we must have $s(\{ n \}) = (n, \{ n \})$, so a compatible realizer tracker for $s$ must be precisely the identity on $\IN$. However, this then gives a contradiction for the image of any subset of $\IN$ with at least two elements: if $m \ne n$ and both are elements of $S$, then both $m$ and $n$ realize $S$, so we must have $s(S) = (m, S)$ and $s(S) = (n, S)$.
+
+      Comparing the conditions for <a href="/category/omega-Set?proof=regular_epimorphism">regular epimorphisms in $\omegaSet$</a> and <a href="/category/Eff?proof=epimorphism">regular epimorphisms in $\Eff$</a> (which are the same as epimorphisms in the latter case since $\Eff$ is epi-regular), we see that $\nabla_{\omegaSet}^{\Eff}$ preserves regular epimorphisms. Since $\nabla_{\omegaSet}^{\Eff}$ is also fully faithful, we conclude that
+
+      $$\nabla_{\omegaSet}^{\Eff} q : \nabla_{\omegaSet}^{\Eff} ({\in}_{\IN}, \{ (p_1(p), p) \}) \to \nabla_{\omegaSet}^{\Eff} (P_{\ne \varnothing}(\IN), {\in}_{\IN})$$
+
+      is a non-split epimorphism. Hence $\nabla_{\omegaSet}^{\Eff} (P_{\ne \varnothing}(\IN), {\in}_{\IN})$ is not projective.
+
+      <b>Remark:</b> It is, of course, straightforward to generalize this to provide similar counterexamples based on any $\omega$-set which is not isomorphic to a partitioned $\omega$-set.
 
 universal_constructions:
   initial object:
