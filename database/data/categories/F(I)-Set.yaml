@@ -3,18 +3,20 @@ name: category of F(I)-sets
 notation: $F(I){-}\Set$
 objects: sets with an action of a free <i>large</i> group $F(I)$
 morphisms: maps that are compatible with the action
-description: Here, $I$ is a collection that is not essentially small, and its free group is constructed in the universe of collections (cf. <a href="/content/foundations">Foundations</a>). Objects can be identified with pairs $(X,\sigma)$, where $X$ is a set and $\sigma = (\sigma_i)_{i \in I}$ is a large family of permutations of $X$, and morphisms are maps of sets that commute with the permutations. This category behaves similarly to <a href="/category/Z-Set">$\IZ{-}\Set$</a> (in particular, it is a cocomplete elementary topos), but the most important difference is that it has neither a generating collection nor a cogenerating collection.
+description: Here, $I$ is a collection, and its free large group $F(I)$ is constructed in the universe of collections (cf. <a href="/content/foundations">Foundations</a>). We assume that $I$ is not essentially small, since otherwise $F(I)$ is isomorphic to a group $G$, and we just get the category <a href="/category/G-Set">$G{-}\Set$</a>. Objects can be identified with pairs $(X,\sigma)$, where $X$ is a set and $\sigma = (\sigma_i)_{i \in I}$ is a large family of permutations of $X$, and morphisms are maps of sets that commute with the permutations. This category behaves similarly to $G{-}\Set$ for a group $G$ (in particular, it is a cocomplete elementary topos), but the most important difference is that it has neither a generating collection nor a cogenerating collection. This is because only sets with an action of $F(I)$ are considered, so that $F(I)$ itself is too large to be an object. The hypercategory $F(I){-}\Set^+$ of collections with an action of $F(I)$ is completely analogous to $G{-}\Set$. The relationship between $F(I){-}\Set$ and $F(I){-}\Set^+$ is similar to that between <a href="/category/Z-FinSet">$\IZ{-}\FinSet$</a> and <a href="/category/Z-Set">$\IZ{-}\Set$</a>.
 nlab_link: null
 keywords:
   - group actions
+  - large free group
 
 tags:
   - algebra
   - functor category
 
 related:
-  - M-Set
+  - G-Set
   - Z-Set
+  - Z-FinSet
   - Set_family
 
 comments:
@@ -100,7 +102,7 @@ special_objects:
       a contradiction.
   injective objects:
     description: $F(I)$-sets $(X,\sigma)$ with a fixed point, i.e. some $x \in X$ with $\sigma_i(x) = x$ for all $i \in I$
-    proof: The <a href="/category/Z-Set?proof=injective_objects">proof for $\IZ{-}\Set$</a> works verbatim, since the monomorphisms are the injective morphisms in both categories (<a href="/category/F(I)-Set?proof=monomorphism">proof</a>).
+    proof: The <a href="/category/G-Set?proof=injective_objects">proof for $G{-}\Set$</a> works verbatim, since the monomorphisms are the injective morphisms in both categories (<a href="/category/F(I)-Set?proof=monomorphism">proof</a>).
 
 special_morphisms:
   isomorphism:

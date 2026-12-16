@@ -4,7 +4,7 @@ notation: $\GrpAct$
 objects: pairs $(G,X)$ consisting of a group $G$ and a set $X$ with a left action of $G$, written $g \cdot x$
 morphisms: 'A morphism $(G,X) \to (H,Y)$ is a pair $(\varphi,f)$ consisting of a group homomorphism $\varphi : G \to H$ and a map $f : X \to Y$ such that $f(g \cdot x) = \varphi(g) \cdot f(x)$ for all $g \in G$ and $x \in X$.'
 description: >-
-  This category combines the categories $G{-}\Set$ for all groups $G$ (see <a href="/category/M-Set">$M{-}\Set$</a>). More precisely, it is the Grothendieck construction of the functor $\Grp^{\op} \to \Cat^+$ that maps a group $G$ to $G{-}\Set$ and a homomorphism to the restriction functor.
+  This category combines the categories <a href="/category/G-Set">$G{-}\Set$</a> for all groups $G$. More precisely, it is the Grothendieck construction of the functor $\Grp^{\op} \to \Cat^+$ that maps a group $G$ to $G{-}\Set$ and a homomorphism to the restriction functor.
 
   In the proofs of properties, we use the following adjunctions:
   <ol>
@@ -21,7 +21,7 @@ tags:
 related:
   - Grp
   - Set
-  - M-Set
+  - G-Set
   - Z-Set
 
 satisfied_properties:
