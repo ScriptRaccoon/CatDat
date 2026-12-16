@@ -91,7 +91,7 @@ unsatisfied_properties:
 
       $$R_{G'} \coloneqq \{ (n, x) \mid (n, x, x) \in E_G \} \subseteq \IN \times G'.$$
 
-      It is trivial to check that $(G', R_{G'})$ is an $\omega$-set. We can also define an effective functional relation $f$ between $\nabla (G', R_{G'})$ and $(G, E_G)$ such that for $x' \in G'$ and $x \in G$, $n \Vdash x' \xmapsto{f} x$ if and only if $n \Vdash x' \equiv x$. (The details of verifying this is a valid effective functional relation are similar to the proof that the identity morphisms in $\Eff$ are valid.) It is also easy to see that the morphism $[f]$ is an epimorphism, using the criterion below with $s$ being the identity function on $\IN$.
+      It is trivial to check that $(G', R_{G'})$ is an $\omega$-set. We can also define an effective functional relation $f$ between $\nabla (G', R_{G'})$ and $(G, E_G)$ such that for $x' \in G'$ and $x \in G$, $n \Vdash x' \xmapsto{f} x$ if and only if $n \Vdash x' \equiv x$. (The details of verifying this is a valid effective functional relation are similar to the proof that the identity morphisms in $\Eff$ are valid.) It is also easy to see that the morphism $[f]$ is an epimorphism, using <a href="/category/Eff?proof=epimorphism">the criterion below</a> with $s_f$ being the identity function on $\IN$.
 
       It follows that $\nabla (G', R_{G'})$ is also a generator. Since $\Eff$ is an elementary topos and therefore balanced, then $\nabla (G', R_{G'})$ is in fact an extremal generator (see the discussion in <a href="/category-implication/generator_balanced_consequence">this proof</a>). Since $\nabla : \omegaSet \to \Eff$ is fully faithful, this would imply that $(G', R_{G'})$ is an extremal generator of $\omegaSet$. However, this is a contradiction since we know that $\omegaSet$ does not have an extremal generator (<a href="/category/omega-Set?proof=extremal_generator">proof</a>).
 
@@ -118,7 +118,7 @@ unsatisfied_properties:
       $$K_S \coloneqq (S, \{ (n, n, n) \mid n \in S \})$$
       of $\Eff$, along with an effective PER
       $$f_S \coloneqq \{ (n, n, n) \mid n \in S \}$$
-      between $K_S$ and $N$. It is easy to see that $[f]$ is a monomorphism using the criterion below, and that the image of $[f]$ under the global sections functor $\Eff \to \Set$ is the inclusion map $S \hookrightarrow \IN$. Therefore, if $S$ is any non-recursive subset of $\IN$, then $K_S$ is a subobject of $N$ which is not complemented, giving a contradiction.
+      between $K_S$ and $N$. It is easy to see that $[f]$ is a monomorphism using <a href="/category/Eff?proof=monomorphism">the criterion below</a>, and that the image of $[f]$ under the global sections functor $\Eff \to \Set$ is the inclusion map $S \hookrightarrow \IN$. Therefore, if $S$ is any non-recursive subset of $\IN$, then $K_S$ is a subobject of $N$ which is not complemented, giving a contradiction.
     check_redundancy: false
 
   - property: subobject-closed projectives
@@ -198,7 +198,7 @@ special_objects:
 
       Thus, we can use $n \mapsto \langle n, n \rangle$ as the surjectivity tracker function.
 
-      ($\impliedby$) Suppose we have an effective functional relation $p$ between $(Y, E_Y)$ and $(Z, E_Z)$ such that $[p]$ is an epimorphism, and choose a surjectivity tracker $s_p$ as in the condition below. Also suppose we have an effective functional relation $g$ between $(X, \{ (f(x), x, x) \})$ and $(Z, E_Z)$. Then for every $x\in X$, we have that
+      ($\impliedby$) Suppose we have an effective functional relation $p$ between $(Y, E_Y)$ and $(Z, E_Z)$ such that $[p]$ is an epimorphism, and choose a surjectivity tracker $s_p$ as in <a href="/category/Eff?proof=epimorphism">the condition below</a>. Also suppose we have an effective functional relation $g$ between $(X, \{ (f(x), x, x) \})$ and $(Z, E_Z)$. Then for every $x\in X$, we have that
 
       $$f(x) \Vdash x \equiv x;$$
 
