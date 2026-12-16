@@ -18,6 +18,7 @@ tags:
 related:
   - Z-FinSet
   - N-Set
+  - N2-Set
   - F(I)-Set
   - Set
   - R-Mod
@@ -41,7 +42,7 @@ universal_constructions: {}
 special_objects:
   # we override the descriptions from the parent M-Set
   projective objects:
-    description: '$\IZ$-sets $(X,\sigma)$ on which $\IZ$ acts freely, i.e. $\sigma^n(x) \neq x$ for all $x \in X$ and $n \neq 0$'
+    description: 'free $\IZ$-sets, equivalently, $\IZ$-sets $(X,\sigma)$ on which $\IZ$ acts freely, i.e. $\sigma^n(x) \neq x$ for all $x \in X$ and $n \neq 0$'
     proof: >-
       We prove more generally that, for a group $G$, a $G$-set is projective if and only if $G$ acts freely on it, i.e. $g \cdot x \neq x$ for all elements $x$ and all $g \neq 1$.
 

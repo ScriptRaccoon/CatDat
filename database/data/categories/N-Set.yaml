@@ -18,6 +18,7 @@ tags:
   - functor category
 
 related:
+  - N2-Set
   - Z-Set
   - Set_arrow
   - SeqSet
@@ -45,7 +46,7 @@ universal_constructions: {}
 special_objects:
   # we override the descriptions from the parent M-Set
   projective objects:
-    description: '$\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$, equivalently, coproducts of copies of $(\IN, n \mapsto n + 1)$'
+    description: 'free $\IN$-sets, i.e. coproducts of copies of $(\IN, n \mapsto n + 1)$, equivalently, $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$'
     proof: >-
       The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $0$ is the only idempotent element of the additive monoid $\IN$, the projective $\IN$-sets are the coproducts of copies of $\IN$, acting on itself by addition, i.e. of $(\IN,S)$ with $S(n) \coloneqq n + 1$.
 
