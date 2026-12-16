@@ -18,6 +18,7 @@ related:
   - SeqAb
   - SetxSet
   - SeqSet_conn
+  - N-Set
 
 satisfied_properties:
   - property: locally small

@@ -15,6 +15,7 @@ related:
   - BC
   - BD
   - Set_c_inf
+  - N-Set
 
 satisfied_properties:
   - property: small

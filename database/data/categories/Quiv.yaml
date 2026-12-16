@@ -22,6 +22,7 @@ related:
   - walking_parallel_pair
   - Cat
   - Set_arrow
+  - N-Set
 
 satisfied_properties:
   - property: locally small

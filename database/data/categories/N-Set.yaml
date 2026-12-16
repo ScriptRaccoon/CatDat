@@ -1,0 +1,75 @@
+id: N-Set
+name: category of N-sets
+notation: $\IN{-}\Set$
+objects: sets with an action of the additive monoid $\IN$
+morphisms: maps that are compatible with the action
+description: 'This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the additive monoid of natural numbers. Objects can be identified with pairs $(X,\sigma)$, where $X$ is a set and $\sigma : X \to X$ is any map. A morphism $(X,\sigma) \to (Y,\tau)$ is a map $f : X \to Y$ satisfying $\tau \circ f = f \circ \sigma$. This category can also be described as the functor category $[B\IN,\Set]$, where $B\IN$ is the <a href="/category/BN">delooping</a> of $\IN$.'
+nlab_link: https://ncatlab.org/nlab/show/MSet
+parent: M-Set
+has_strict_parent: true
+keywords:
+  - endofunctions
+  - self-maps
+  - discrete dynamical systems
+
+tags:
+  - set theory
+  - combinatorics
+  - functor category
+
+related:
+  - Z-Set
+  - Set_arrow
+  - SeqSet
+  - Quiv
+  - Set
+  - BN
+
+satisfied_properties:
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$ (<a href="/category/N-Set?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective morphisms (<a href="/category/N-Set?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : (Y,\tau) \to (X,\sigma)$ be such a morphism with $(X,\sigma)$ projective. Then $f \circ \tau = \sigma \circ f$ is injective, so that $\tau$ is injective. For every $n \in \IN$, we have $f \circ \tau^n = \sigma^n \circ f$, so that $f$ maps $\im(\tau^n)$ into $\im(\sigma^n)$. Hence, $f$ maps $\bigcap_{n \in \IN} \im(\tau^n)$ into $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$, so that $\bigcap_{n \in \IN} \im(\tau^n) = \varnothing$.
+
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is surjective and has a fixed point (<a href="/category/N-Set?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the surjective morphisms (<a href="/category/N-Set?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : (X,\sigma) \to (Y,\tau)$ be such a morphism with $(X,\sigma)$ injective. Then $\tau \circ f = f \circ \sigma$ is surjective, so that $\tau$ is surjective. If $x \in X$ is a fixed point of $\sigma$, then $\tau(f(x)) = f(\sigma(x)) = f(x)$, so that $f(x)$ is a fixed point of $\tau$.
+
+      Alternatively, since $\IN$ is the free monoid on one generator, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+
+unsatisfied_properties:
+  - property: semi-strongly connected
+    proof: The functor $\IZ{-}\Set \to \IN{-}\Set$ that restricts the action along the inclusion $\IN \hookrightarrow \IZ$ is fully faithful, since a map that is compatible with a permutation is also compatible with its inverse. Since $\IZ{-}\Set$ is not semi-strongly connected (<a href="/category/Z-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\IN{-}\Set$ is not semi-strongly connected.
+
+universal_constructions: {}
+
+special_objects:
+  # we override the descriptions from the parent M-Set
+  projective objects:
+    description: '$\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$, equivalently, coproducts of copies of $(\IN, n \mapsto n + 1)$'
+    proof: >-
+      The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $0$ is the only idempotent element of the additive monoid $\IN$, the projective $\IN$-sets are the coproducts of copies of $\IN$, acting on itself by addition, i.e. of $(\IN,S)$ with $S(n) \coloneqq n + 1$.
+
+      It remains to prove that these are exactly the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$. The $\IN$-set $(\IN,S)$ satisfies both conditions, and they are preserved by coproducts. Conversely, let $(X,\sigma)$ satisfy both conditions, and let $X_0 \coloneqq X \setminus \im(\sigma)$. The coproduct of copies of $(\IN,S)$ indexed by $X_0$ is the set $\IN \times X_0$ with the map $(n,x) \mapsto (S(n),x)$. Consider the morphism from it to $(X,\sigma)$ defined by
+      $$h : \IN \times X_0 \to X, \, (n,x) \mapsto \sigma^n(x).$$
+      We show that $h$ is bijective, hence an isomorphism.
+
+      Let $h(n,x) = h(m,y)$, where we may assume $n \leq m$. Since $\sigma$ is injective, $\sigma^n(x) = \sigma^m(y)$ implies $x = \sigma^{m-n}(y)$. Since $x \notin \im(\sigma)$, we get $m = n$ and $x = y$. Hence, $h$ is injective. For surjectivity, let $x \in X$. The subsets $\im(\sigma^n)$ are decreasing in $n$, their intersection is empty, and $x \in X = \im(\sigma^0)$. Hence, there is a largest $n \in \IN$ with $x \in \im(\sigma^n)$. Choose $y \in X$ with $x = \sigma^n(y)$. Then $y \notin \im(\sigma)$, since otherwise $x \in \im(\sigma^{n+1})$. Hence, $y \in X_0$ and $x = h(n,y)$.
+  injective objects:
+    description: '$\IN$-sets $(X,\sigma)$ such that $\sigma$ is surjective and has a fixed point'
+    proof: >-
+      Let $(X,\sigma)$ be injective. The unique morphism $(\varnothing,\id) \to (X,\sigma)$ extends along the monomorphism $(\varnothing,\id) \to (\{\ast\},\id)$ to a morphism $(\{\ast\},\id) \to (X,\sigma)$. Its image is a fixed point of $\sigma$. To show that $\sigma$ is surjective, let $x \in X$. Let $S : \IN \to \IN$ be defined by $S(n) \coloneqq n + 1$. Then $S$ is a monomorphism $(\IN,S) \to (\IN,S)$. Hence, the morphism $(\IN,S) \to (X,\sigma)$, $n \mapsto \sigma^n(x)$ extends along it to a morphism $f : (\IN,S) \to (X,\sigma)$, which means $f(S(n)) = \sigma^n(x)$ for all $n \in \IN$. In particular, $x = f(S(0)) = \sigma(f(0))$.
+
+      Conversely, assume that $\sigma$ is surjective and has a fixed point. By the <a href="/category/M-Set?proof=injective_objects" data-allow-deduced>classification</a> of injective $M$-sets for a monoid $M$, it suffices to show that for every $\IN$-set $(B,\beta)$ generated by a single element $b \in B$ and every $\IN$-subset $(A,\alpha)$ of $(B,\beta)$, every morphism $g : (A,\alpha) \to (X,\sigma)$ extends to $(B,\beta)$.
+
+      If $A$ is empty, the constant map $B \to X$ whose value is a fixed point of $\sigma$ is an extension. Now let $A$ be non-empty. Since $B = \{\beta^n(b) : n \in \IN\}$, there is a smallest $k \in \IN$ with $\beta^k(b) \in A$. Since $\sigma$ is surjective, so is $\sigma^k$, and we can choose $x \in X$ with $\sigma^k(x) = g(\beta^k(b))$. For all $n \geq k$, we have $\beta^n(b) \in A$ and
+      $$\begin{align*}
+      \sigma^n(x) & = \sigma^{n-k}(\sigma^k(x)) \\
+      & = \sigma^{n-k}(g(\beta^k(b))) \\
+      & = g(\beta^{n-k}(\beta^k(b))) \\
+      & = g(\beta^n(b)).
+      \end{align*}$$
+      We define $f : B \to X$ by $f(\beta^n(b)) \coloneqq \sigma^n(x)$ for $n \in \IN$. To show that this is well-defined, let $\beta^m(b) = \beta^n(b)$ with $m < n$. By applying powers of $\beta$, we get $\beta^m(b) = \beta^{m + j(n-m)}(b)$ for all $j \in \IN$. For $j = k$, the exponent is at least $k$, so that $\beta^m(b) \in A$. By the choice of $k$, this implies $m \geq k$, and therefore
+      $$\sigma^m(x) = g(\beta^m(b)) = g(\beta^n(b)) = \sigma^n(x).$$
+      By construction, $f$ is a morphism $(B,\beta) \to (X,\sigma)$. It extends $g$, since every element of $A$ has the form $\beta^n(b)$ with $n \geq k$, and $f(\beta^n(b)) = \sigma^n(x) = g(\beta^n(b))$.
+
+special_morphisms: {}
