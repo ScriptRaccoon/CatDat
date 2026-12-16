@@ -311,3 +311,11 @@ Using this equation, the naturality of $\tilde{h}$ and of $p$, and the definitio
 $$f_Y(B(e)(b)) = p_Y(\tilde{h}_Y(B'(e)(b))) = Q'(e)(p_X(\tilde{h}_X(b))) = Q'(e)(f_X(b)).$$
 The statement about $M$-sets follows, since left and right $M$-sets are functors $BM \to \Set$ and $BM^{\op} \to \Set$, and $BM$ and $BM^{\op}$ are free categories on the quiver with a single vertex and a loop for each element of a basis of $M$.
 :::
+
+::: Lemma 15
+Let $F : \C \to \D$ be a fully faithful functor where $\C$ is Cauchy complete. Suppose that every object $D \in \D$ admits an epimorphism $F(C) \twoheadrightarrow D$ for some object $C \in \C$. Then every projective object in $\D$ is in the essential image of $F$.
+:::
+
+::: Proof
+Given a projective object $P$ of $\D$, find an epimorphism $q : F(C) \twoheadrightarrow P$. Since $P$ is projective, this epimorphism has a section $s : P \hookrightarrow F(C)$. Then $sq : F(C) \to F(C)$ is an idempotent, so $sq = F(e)$ for some idempotent $e : C \to C$. Since $\C$ is Cauchy complete, we can find a splitting $C \to E \to C$ of $e$. However, now $F(C) \to F(E) \to F(C)$ is a splitting of $sq$, and so is $F(C) \to P \to F(C)$; thus, we must have $P \cong F(E)$.
+:::
