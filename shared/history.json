@@ -999,6 +999,14 @@
 		{
 			"type": "category",
 			"id": "G-Set"
+		},
+		{
+			"type": "category",
+			"id": "G-FinSet"
+		},
+		{
+			"type": "category",
+			"id": "G-FinSet_f"
 		}
 	],
 	"properties": [

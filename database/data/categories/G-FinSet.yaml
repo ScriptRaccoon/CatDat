@@ -1,0 +1,147 @@
+id: G-FinSet
+name: category of finite G-sets
+notation: $G{-}\FinSet$
+objects: finite sets with a left action of a group $G$
+morphisms: maps that are compatible with the $G$-action, meaning $f(g \cdot x)=g \cdot f(x)$, also called $G$-maps
+description: This is the full subcategory of the <a href="/category/G-Set">category of $G$-sets</a> that consists of the finite $G$-sets. The group $G$ itself does not have to be finite. This category can also be described as the functor category $[BG,\FinSet]$, where $BG$ is the <a href="/category/BG">delooping</a> of $G$. The proofs of the satisfied properties work for every group $G$. To settle the other properties, we assume that $G$ has a proper subgroup of finite index, i.e. that $G$ acts non-trivially on some finite set, since otherwise we just get the category <a href="/category/FinSet">$\FinSet$</a>. This assumption excludes, for example, the additive group $\IQ$ and all infinite simple groups.
+nlab_link: null
+keywords:
+  - finite group actions
+
+tags:
+  - combinatorics
+  - finiteness conditions
+  - functor category
+
+related:
+  - G-Set
+  - FinSet
+  - Sp
+  - F(I)-Set
+  - BG
+
+satisfied_properties:
+  - property: locally small
+    proof: It is a full subcategory of $G{-}\Set$, which is locally small (<a href="/category/G-Set?proof=locally_small" data-allow-deduced>proof</a>).
+
+  - property: locally finite
+    proof: There are only finitely many maps between two finite sets.
+
+  - property: essentially small
+    proof: This is because the category is locally small (<a href="/category/G-FinSet?proof=locally_small">proof</a>) and every object is isomorphic to the set $\{1,\dotsc,n\}$ for some $n \in \IN$ with some action of $G$. For every $n$, these actions form a set.
+
+  - property: finitely complete
+    proof: >-
+      The category is the functor category $[BG,\FinSet]$, so this follows from the fact that $\FinSet$ is finitely complete (<a href="/category/FinSet?proof=finitely_complete" data-allow-deduced>proof</a>). Concretely, a finite limit of finite $G$-sets is the finite limit of the underlying finite sets, equipped with the induced action.
+
+      <strong>Remark.</strong> The same works with finite colimits.
+
+  - property: exponentials
+    proof: 'The binary product is the direct product $X \times Y$ with the action $g \cdot (x,y) = (g \cdot x, g \cdot y)$, as in $G{-}\Set$. The category $G{-}\Set$ has exponentials, where the exponential of two $G$-sets $X$ and $Y$ is the set $\Map(X,Y)$ of all maps $X \to Y$ with a suitable action (<a href="/category/G-Set?proof=exponentials">proof</a>). If $X,Y$ are finite, then $\Map(X,Y)$ is finite as well. Since the full subcategory $G{-}\FinSet \subseteq G{-}\Set$ is closed under binary products, this is also the exponential in $G{-}\FinSet$.'
+
+  - property: subobject classifier
+    proof: The set $\{0,1\}$ with the trivial action is a subobject classifier in $G{-}\Set$ (<a href="/category/G-Set?proof=subobject_classifier">proof</a>). It is finite, and the full subcategory $G{-}\FinSet \subseteq G{-}\Set$ is closed under finite limits (<a href="/category/G-FinSet?proof=finitely_complete">proof</a>) and subobjects. Hence, it is also a subobject classifier in $G{-}\FinSet$.
+
+  - property: ℵ₁-accessible
+    proof: >-
+      Since $\FinSet$ has $\aleph_1$-filtered colimits, and they are computed as in $\Set$ (<a href="/category/FinSet?proof=aleph1-filtered_colimits">proof</a>), the functor category $[BG,\FinSet]$ has them as well, and they are computed as in $\Set$. Since the category is essentially small (<a href="/category/G-FinSet?proof=essentially_small">proof</a>), it suffices to show that every object $X$ is $\aleph_1$-presentable.
+
+      Let $D : \I \to G{-}\FinSet$ be an $\aleph_1$-filtered diagram with colimit cocone $(u_i : D(i) \to C)_{i \in \I}$, and let $f : X \to C$ be a morphism. Since $X$ is finite, there are $i \in \I$ and a map of sets $h : X \to D(i)$ with $u_i \circ h = f$. For $g \in G$, define the map $h_g : X \to D(i)$ by $h_g(x) \coloneqq g \cdot h(g^{-1} \cdot x)$. Since $u_i$ and $f$ are morphisms, we have
+      $$u_i(h_g(x)) = g \cdot u_i(h(g^{-1} \cdot x)) = g \cdot f(g^{-1} \cdot x) = f(x).$$
+      Since $X$ and $D(i)$ are finite, there are only finitely many maps of the form $h_g$, and $h = h_1$ is one of them. Hence, there is a morphism $v : i \to j$ in $\I$ such that $D(v) \circ h_g = D(v) \circ h$ for all $g \in G$. This means $g \cdot D(v)(h(g^{-1} \cdot x)) = D(v)(h(x))$ for all $g \in G$ and $x \in X$, so that $D(v) \circ h : X \to D(j)$ is a morphism. It satisfies $u_j \circ D(v) \circ h = u_i \circ h = f$.
+
+      If two morphisms $X \rightrightarrows D(i)$ have the same composite with $u_i$, then there is a morphism $v : i \to j$ in $\I$ such that they have the same composite with $D(v)$, since $X$ is finite. This shows that $X$ is $\aleph_1$-presentable.
+
+  - property: ℵ₁-coaccessible
+    proof: >-
+      Since $\FinSet$ has $\aleph_1$-cofiltered limits (<a href="/category/FinSet?proof=aleph1-cofiltered_limits">proof</a>), the functor category $[BG,\FinSet]$ has them as well, and they are computed as in $\FinSet$. Since the category is essentially small (<a href="/category/G-FinSet?proof=essentially_small">proof</a>), it suffices to show that every object $Y$ is $\aleph_1$-copresentable. The idea is the same as in the <a href="/category/G-FinSet?proof=aleph1-accessible">proof</a> that every object is $\aleph_1$-presentable. We use that every finite set is $\aleph_1$-copresentable in $\FinSet$ by the proof of <a href="/category-implication/dual_countably_accessible_criterion">this result</a>.
+
+      Let $D : \I \to G{-}\FinSet$ be an $\aleph_1$-cofiltered diagram with limit cone $(p_i : L \to D(i))_{i \in \I}$, and let $f : L \to Y$ be a morphism. Since the set $Y$ is $\aleph_1$-copresentable in $\FinSet$, there are $i \in \I$ and a map of sets $h : D(i) \to Y$ with $h \circ p_i = f$. For $g \in G$, define the map $h_g : D(i) \to Y$ by $h_g(d) \coloneqq g \cdot h(g^{-1} \cdot d)$. Since $p_i$ and $f$ are morphisms, we have $h_g \circ p_i = f$ as well. Since $D(i)$ and $Y$ are finite, there are only finitely many maps of the form $h_g$, and $h = h_1$ is one of them. Hence, again since $Y$ is $\aleph_1$-copresentable in $\FinSet$, there is a morphism $v : j \to i$ in $\I$ such that $h_g \circ D(v) = h \circ D(v)$ for all $g \in G$. Since $D(v)$ is a morphism, this means $g \cdot h(D(v)(g^{-1} \cdot d)) = h(D(v)(d))$ for all $g \in G$ and $d \in D(j)$, so that $h \circ D(v) : D(j) \to Y$ is a morphism. It satisfies $h \circ D(v) \circ p_j = h \circ p_i = f$.
+
+      If two morphisms $D(i) \rightrightarrows Y$ have the same composite with $p_i$, then there is a morphism $v : j \to i$ in $\I$ such that they have the same composite with $D(v)$, since $Y$ is $\aleph_1$-copresentable in $\FinSet$. This shows that $Y$ is $\aleph_1$-copresentable in $G{-}\FinSet$.
+
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the finite $G$-sets $X$ such that the stabilizer of every element of $X$ is contained in every subgroup of $G$ of finite index (<a href="/category/G-FinSet?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective morphisms (<a href="/category/G-FinSet?proof=monomorphism">proof</a>). If $f : Y \to X$ is such a morphism, then every $y \in Y$ has the same stabilizer as $f(y) \in X$. Hence, if $X$ is projective, then so is $Y$.
+
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the finite $G$-sets with a fixed point (<a href="/category/G-FinSet?proof=injective_objects" data-allow-deduced>proof</a>). Let $f : X \to Y$ be a morphism. If $x \in X$ is a fixed point, then so is $f(x)$, since $g \cdot f(x) = f(g \cdot x) = f(x)$ for all $g \in G$. Hence, every quotient of an injective object is injective.
+
+unsatisfied_properties:
+  - property: skeletal
+    proof: The $G$-sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
+
+  - property: small
+    proof: For every set $X$, this category contains the terminal object with underlying set $\{X\}$.
+
+  - property: countable
+    proof: For every set $X$, this category contains the terminal object with underlying set $\{X\}$.
+
+  - property: all epimorphisms split
+    proof: By assumption, there is a proper subgroup $H \subsetneq G$ of finite index. The morphism $G/H \to \{\ast\}$ is surjective, hence an epimorphism. A section would yield a fixed point of $G/H$. But there is none, since $G$ acts transitively on $G/H$, which has more than one element.
+
+  - property: natural numbers object
+    proof: By <a href="/content/natural_numbers_objects#lemma_2">Lemma 2 on natural numbers objects</a>, if $(N,z,s)$ is a natural numbers object, then $N \cong \{\ast\} \sqcup N$. But there is no finite $G$-set with this property.
+
+undecidable_properties:
+  - property: essentially countable
+    proof: >-
+      This depends on the group $G$. It holds when $G$ is finite (<a href="/category/G-FinSet_f?proof=essentially_countable">proof</a>) or when $G = \IZ$ (<a href="/category/Z-FinSet?proof=essentially_countable">proof</a>). More generally, it holds when $G$ is finitely generated. Now let $G$ be the direct sum of copies of $\IZ/2$ indexed by an uncountable set $S$. For $s \in S$, let $H_s \subseteq G$ be the kernel of the projection $G \to \IZ/2$ onto the summand with index $s$. Since $G$ is abelian, $H_s$ is the stabilizer of every element of $G/H_s$. Since the subgroups $H_s$ are pairwise distinct, the finite $G$-sets $G/H_s$ are pairwise non-isomorphic. Hence, $G{-}\FinSet$ is not essentially countable.
+
+  - property: semi-strongly connected
+    proof: This depends on the group $G$. For $G = \IZ/p$ with a prime $p$, the property holds, since $G{-}\Set$ is semi-strongly connected (<a href="/category/G-Set?proof=semi-strongly_connected">proof</a>) and the property passes to full subcategories. For $G = \IZ$, it fails (<a href="/category/Z-FinSet?proof=semi-strongly_connected">proof</a>).
+
+  - property: generator
+    proof: This depends on the group $G$. If $G$ is finite, the property holds (<a href="/category/G-FinSet_f?proof=generator">proof</a>). For $G = \IZ$, it fails (<a href="/category/Z-FinSet?proof=generator" data-allow-deduced>proof</a>).
+
+  - property: extremal generator
+    proof: This depends on the group $G$. If $G$ is finite, the property holds (<a href="/category/G-FinSet_f?proof=extremal_generator" data-allow-deduced>proof</a>). For $G = \IZ$, it fails (<a href="/category/Z-FinSet?proof=extremal_generator" data-allow-deduced>proof</a>).
+
+  - property: cogenerator
+    proof: This depends on the group $G$. If $G$ is finite, the property holds (<a href="/category/G-FinSet_f?proof=cogenerator" data-allow-deduced>proof</a>). For $G = \IZ$, it fails (<a href="/category/Z-FinSet?proof=cogenerator">proof</a>).
+
+  - property: extremal cogenerator
+    proof: This depends on the group $G$. If $G$ is finite, the property holds (<a href="/category/G-FinSet_f?proof=extremal_cogenerator" data-allow-deduced>proof</a>). For $G = \IZ$, it fails (<a href="/category/Z-FinSet?proof=extremal_cogenerator" data-allow-deduced>proof</a>).
+
+  - property: enough projectives
+    proof: This depends on the group $G$. If $G$ is finite, the property holds (<a href="/category/G-FinSet_f?proof=enough_projectives">proof</a>). For $G = \IZ$, it fails (<a href="/category/Z-FinSet?proof=enough_projectives" data-allow-deduced>proof</a>).
+
+  - property: only initial projectives
+    proof: This depends on the group $G$. For $G = \IZ$, the property holds (<a href="/category/Z-FinSet?proof=only_initial_projectives">proof</a>). If $G$ is finite, it fails (<a href="/category/G-FinSet_f?proof=only_initial_projectives" data-allow-deduced>proof</a>).
+
+universal_constructions:
+  initial object:
+    description: empty set with the unique action
+  terminal object:
+    description: singleton set with the unique action
+  coproducts:
+    description: '[finite case] disjoint union with the obvious action'
+  products:
+    description: '[finite case] direct product with the obvious action'
+
+special_objects:
+  projective objects:
+    description: finite $G$-sets $X$ such that the stabilizer of every element of $X$ is contained in every subgroup of $G$ of finite index
+    proof: >-
+      Let $X$ be projective, let $x \in X$, and let $K \subseteq G$ be a subgroup of finite index. Then $K$ contains a normal subgroup $N \subseteq G$ of finite index, namely the kernel of the action of $G$ on $G/K$. The projection $X \times G/N \to X$ is surjective, hence an epimorphism. Since $X$ is projective, it has a section, whose second component is a morphism $\varphi : X \to G/N$. The stabilizer of $x$ is contained in the stabilizer of $\varphi(x)$, which is $N$, since $N$ is normal. Hence, it is contained in $K$.
+
+      Conversely, assume that $X$ satisfies the condition. Since $X$ is the coproduct of its orbits, we may assume that $X = G/H$ for a subgroup $H \subseteq G$, and $H$ is contained in every subgroup of $G$ of finite index. Let $Y$ be a finite $G$-set. The stabilizer of every element of $Y$ has finite index, since its index is the size of the orbit. Hence, it contains $H$. Thus, $H$ acts trivially on $Y$, so that the map $\Hom(G/H,Y) \to Y$, $f \mapsto f([1])$ is bijective. This shows that $\Hom(G/H,-)$ is isomorphic to the forgetful functor $G{-}\FinSet \to \Set$. It preserves epimorphisms, since every epimorphism in $G{-}\FinSet$ is surjective (<a href="/category/G-FinSet?proof=epimorphism">proof</a>). Hence, $G/H$ is projective.
+
+      <strong>Remark 1.</strong> If $G$ has infinitely many subgroups of finite index, then only the initial object is projective: Let $X$ be a non-empty finite $G$-set, and let $H$ be the stabilizer of an element of $X$. Then $H$ has finite index, so that only finitely many subgroups of $G$ contain $H$. Hence, there is a subgroup of finite index that does not contain $H$. Therefore, $X$ is not projective.
+
+      <strong>Remark 2.</strong> If $G$ has only finitely many subgroups of finite index, then their intersection $N$ is the smallest subgroup of finite index. It is characteristic, hence normal. The stabilizer of every element of a finite $G$-set has finite index, hence contains $N$. Thus, $N$ acts trivially on every finite $G$-set, so that $G{-}\FinSet \cong (G/N){-}\FinSet$. Since $G/N$ is finite, this reduces the situation to the <a href="/category/G-FinSet_f">category of finite $G$-sets for a finite group $G$</a>. In particular, the projective objects are the finite $G/N$-sets on which $G/N$ acts freely (<a href="/category/G-FinSet_f?proof=projective_objects">proof</a>).
+  injective objects:
+    description: finite $G$-sets with a fixed point, i.e. some element $x$ with $g \cdot x = x$ for all $g \in G$
+    proof: The <a href="/category/G-Set?proof=injective_objects">proof for $G{-}\Set$</a> works verbatim, since the monomorphisms are the injective morphisms in both categories (<a href="/category/G-FinSet?proof=monomorphism">proof</a>).
+
+special_morphisms:
+  isomorphism:
+    description: bijective morphisms
+    proof: This is inherited from $G{-}\Set$, where the isomorphisms are the bijective morphisms (<a href="/category/G-Set?proof=isomorphism" data-allow-deduced>proof</a>).
+  monomorphism:
+    description: injective morphisms
+    proof: The non-trivial direction follows from the fact that the inclusion functor to <a href="/category/G-Set">$G{-}\Set$</a> preserves finite limits (by their construction), hence preserves monomorphisms, and that the monomorphisms in $G{-}\Set$ are injective (<a href="/category/G-Set?proof=monomorphism" data-allow-deduced>proof</a>).
+  epimorphism:
+    description: surjective morphisms
+    proof: The non-trivial direction follows from the fact that the inclusion functor to <a href="/category/G-Set">$G{-}\Set$</a> preserves finite colimits (by their construction), hence preserves epimorphisms, and that the epimorphisms in $G{-}\Set$ are surjective (<a href="/category/G-Set?proof=epimorphism" data-allow-deduced>proof</a>).

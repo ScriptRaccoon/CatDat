@@ -16,15 +16,33 @@ tags:
   - functor category
 
 related:
-  - GrpAct
+  - G-FinSet
   - F(I)-Set
-  - Z-FinSet
+  - GrpAct
   - Sp
   - Set
   - R-Mod
   - BG
 
 satisfied_properties:
+  - property: exponentials
+    # This can be deduced, but only with a long detour, and the proof for G-FinSet
+    # uses the concrete description of the exponentials.
+    proof: >-
+      The binary product of two $G$-sets $X,Y$ is the set $X \times Y$ with the action $g \cdot (x,y) = (g \cdot x, g \cdot y)$. For $G$-sets $X,Y$, let $G$ act on the set $\Map(X,Y)$ of all maps $f : X \to Y$ by $(g \cdot f)(x) \coloneqq g \cdot f(g^{-1} \cdot x)$. For every $G$-set $T$, the maps $\psi : T \times X \to Y$ correspond to the maps $\varphi : T \to \Map(X,Y)$ via $\varphi(t)(x) = \psi(t,x)$. Here, $\varphi$ is a morphism if and only if $\psi(g \cdot t,x) = g \cdot \psi(t,g^{-1} \cdot x)$ for all $g \in G$, $t \in T$, $x \in X$. Replacing $x$ by $g \cdot x$, this means $\psi(g \cdot t,g \cdot x) = g \cdot \psi(t,x)$, i.e. that $\psi$ is a morphism. Since this bijection is natural in $T$, $\Map(X,Y)$ is the exponential of $X$ and $Y$.
+
+      <strong>Remark.</strong> The universal property leads to this construction: the elements of an exponential $[X,Y]$ correspond to the morphisms $G \to [X,Y]$, hence to the morphisms $G \times X \to Y$. Since $(g,x) = g \cdot (1,g^{-1} \cdot x)$, these correspond to the maps $X \to Y$ by restriction to $\{1\} \times X$.
+    check_redundancy: false
+
+  - property: subobject classifier
+    # This can be deduced, but only with a long detour, and the proof for G-FinSet
+    # uses the concrete description of the subobject classifier.
+    proof: >-
+      Finite limits of $G$-sets are the finite limits of the underlying sets, equipped with the induced action. Since the monomorphisms are the injective morphisms (<a href="/category/G-Set?proof=monomorphism" data-allow-deduced>proof</a>), the subobjects of a $G$-set $X$ correspond to the $G$-invariant subsets $U \subseteq X$. The subset $U$ corresponds to a map of sets $f : X \to \{0,1\}$ with $f^*(\{1\}) = U$, and $U$ is $G$-invariant if and only if $f$ is a morphism of $G$-sets, where $G$ acts trivially on $\{0,1\}$. This shows that $\{0,1\}$ with the trivial action is a subobject classifier.
+
+      <strong>Remark.</strong> The universal property leads to this construction: the elements of a subobject classifier $\Omega$ correspond to the morphisms $G \to \Omega$, hence to the subobjects of $G$. Since $G$ acts transitively on itself, these are only $\varnothing$ and $G$.
+    check_redundancy: false
+
   - property: subobject-closed projectives
     proof: >-
       The projective objects are the $G$-sets on which $G$ acts freely (<a href="/category/G-Set?proof=projective_objects" data-allow-deduced>proof</a>). Let $f : Y \to X$ be a monomorphism of $G$-sets with $X$ projective. If $g \cdot y = y$ for some $y \in Y$ and $g \in G$, then $g \cdot f(y) = f(g \cdot y) = f(y)$, so that $g = 1$. Hence, $G$ acts freely on $Y$.
