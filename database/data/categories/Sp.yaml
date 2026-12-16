@@ -3,7 +3,10 @@ name: category of combinatorial species
 notation: $\Sp$
 objects: combinatorial species, defined as functors $\IB \to \FinSet$, where $\IB$ is the category of finite sets and bijections
 morphisms: natural transformations
-description: Most categorical properties are immediately inferred from <a href="/category/FinSet">$\FinSet$</a>. Notice that this category is not locally small; it is just equivalent to a locally small category.
+description: >-
+  Since every finite set is isomorphic to $[n] \coloneqq \{1,\dotsc,n\}$ for a unique $n \in \IN$, there is an equivalence of categories
+  $$\textstyle \Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet, \quad X \mapsto (X([n]))_{n \geq 0},$$
+  where $\Sigma_n$ denotes the symmetric group of degree $n$. This enables us to deduce all satisfied properties from those of the <a href="/category/G-FinSet_f">category of finite $G$-sets</a> for a finite group $G$. Notice that $\Sp$ is not locally small; it is just equivalent to a locally small category.
 nlab_link: https://ncatlab.org/nlab/show/species
 
 tags:
@@ -14,35 +17,33 @@ tags:
 related:
   - B
   - FinSet
-  - G-Set
+  - G-FinSet_f
 
 satisfied_properties:
   - property: essentially small
     proof: This holds because $\FinSet$ is essentially small (<a href="/category/FinSet?proof=essentially_small" data-allow-deduced>proof</a>) and $\IB$ is essentially small (<a href="/category/B?proof=essentially_small" data-allow-deduced>proof</a>).
 
   - property: elementary topos
-    proof: The category is equivalent to $\prod_{n \geq 0} \Sigma_n{-}\FinSet$ (where $\Sigma_n$ denotes the symmetric group of degree $n$), and each $\Sigma_n{-}\FinSet$ is an elementary topos since $\FinSet$ is an elementary topos (<a href="/category/FinSet?proof=elementary_topos" data-allow-deduced>proof</a>) and $\Sigma_n$ is a finite group, cf. <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, Part B, Corollary 2.3.18.
+    proof: 'For every group $G$, the category $G{-}\FinSet$ is an elementary topos (<a href="/category/G-FinSet?proof=elementary_topos" data-allow-deduced>proof</a>). In particular, each $\Sigma_n{-}\FinSet$ is an elementary topos. Hence, their product, which is equivalent to $\Sp$, is an elementary topos as well.'
 
   - property: cogenerator
-    proof: 'This follows from $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, <a href="/content/cogenerators_in_product_categories">this lemma</a>, and the fact that if $G$ is a finite group, the power set $P(G)$ with the evident $G$-action is a weakly terminal cogenerator in $G{-}\Set$ (resp. $G{-}\FinSet$). For the proof, notice that $\varnothing,G \in P(G)$ are fixed points, yielding two $G$-maps $\{\ast\} \rightrightarrows P(G)$. In particular, $P(G)$ is weakly terminal. If $X$ is a $G$-set with distinct points $x,y$, we construct a $G$-map $f : X \to P(G)$ that separates $x,y$: First, $X$ is a coproduct of orbits. If $x,y$ lie in different orbits, let $f|_{Gx}$ be constant $\varnothing$, $f|_{Gy}$ be constant $G$, and, say, $f$ be constant $\varnothing$ on all other orbits. If $x,y$ lie in the same orbit, say $y = g_0 x$, define $f|_{Gx} : Gx \to P(G)$ by $f(x) = G_x$ (stabilizer), which is well-defined, and choose $f$ to be $\varnothing$ on all other orbits. Then $f(y) = g_0 G_x \neq G_x = f(x)$.'
+    proof: >-
+      By <a href="/content/cogenerators_in_product_categories">this lemma</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has a weakly terminal cogenerator. More generally, we show this for $G{-}\FinSet$ for every finite group $G$. This category has a cogenerator $Q$ (<a href="/category/G-FinSet_f?proof=cogenerator" data-allow-deduced>proof</a>). It is weakly terminal: Let $X$ be a finite $G$-set. If $X$ is empty, there is a unique morphism $X \to Q$. Otherwise, the two inclusions $X \rightrightarrows X \sqcup X$ are distinct. Since $Q$ is a cogenerator, there is a morphism $X \sqcup X \to Q$ that separates them. In particular, there is a morphism $X \to Q$.
 
   - property: ℵ₁-accessible
-    proof: We know that $\FinSet$ has $\aleph_1$-filtered colimits (<a href="/category/FinSet?proof=aleph1-filtered_colimits" data-allow-deduced>proof</a>) and that every object is $\aleph_1$-presentable by the proof of <a href="/category-implication/countably_accessible_criterion">this result</a>. It follows that for every $n \in \IN$ also $\Sigma_n{-}\FinSet$ has $\aleph_1$-filtered colimits and that every object is $\aleph_1$-presentable. From this it follows formally that $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$ also has these properties. In particular, $\Sp$ is $\aleph_1$-accessible.
+    proof: For every group $G$, the category $G{-}\FinSet$ has $\aleph_1$-filtered colimits and every object is $\aleph_1$-presentable (<a href="/category/G-FinSet?proof=aleph1-accessible">proof</a>). From this it follows formally that $\Sp$ also has these properties. In particular, it is $\aleph_1$-accessible.
 
   - property: ℵ₁-coaccessible
-    proof: We know that $\FinSet$ has $\aleph_1$-cofiltered limits (<a href="/category/FinSet?proof=aleph1-cofiltered_limits" data-allow-deduced>proof</a>) and that every object is $\aleph_1$-copresentable by the proof of <a href="/category-implication/dual_countably_accessible_criterion">this result</a>. It follows that for every $n \in \IN$ also $\Sigma_n{-}\FinSet$ has $\aleph_1$-cofiltered limits and that every object is $\aleph_1$-copresentable. From this it follows formally that $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$ also has these properties. In particular, $\Sp$ is $\aleph_1$-coaccessible.
+    proof: For every group $G$, the category $G{-}\FinSet$ has $\aleph_1$-cofiltered limits and every object is $\aleph_1$-copresentable (<a href="/category/G-FinSet?proof=aleph1-coaccessible">proof</a>). From this it follows formally that $\Sp$ also has these properties. In particular, it is $\aleph_1$-coaccessible.
 
   - property: enough projectives
-    proof: >-
-      We use the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$. By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has enough projectives. For a finite $\Sigma_n$-set $Y$, let $\Sigma_n$ act on $\Sigma_n \times Y$ by multiplication on the first factor. This action is free, so that $\Sigma_n \times Y$ is projective by the claim in the classification of projective objects (<a href="/category/Sp?proof=projective_objects">proof</a>), and the equivariant map $\Sigma_n \times Y \to Y$, $(\sigma,y) \mapsto \sigma \cdot y$ is surjective, hence an epimorphism.
+    proof: By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has enough projectives. But this holds for $G{-}\FinSet$ for every finite group $G$ (<a href="/category/G-FinSet_f?proof=enough_projectives">proof</a>).
 
   - property: subobject-closed projectives
-    proof: >-
-      The projective objects are the species $X$ such that for every finite set $A$, every non-identity permutation of $A$ acts on $X(A)$ without fixed points (<a href="/category/Sp?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the pointwise injective natural transformations (<a href="/category/Sp?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : Y \to X$ be such a transformation with $X$ projective. If a permutation $\sigma$ of a finite set $A$ fixes $y \in Y(A)$, then $\sigma$ fixes $f_A(y) \in X(A)$ by naturality, so that $\sigma$ is the identity.
+    proof: By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has subobject-closed projectives. But this holds for $G{-}\FinSet$ for every group $G$ (<a href="/category/G-FinSet?proof=subobject-closed_projectives">proof</a>).
 
   - property: quotient-closed injectives
-    proof: >-
-      The injective objects are the species $X$ such that for every finite set $A$, some element of $X(A)$ is fixed by all permutations of $A$ (<a href="/category/Sp?proof=injective_objects" data-allow-deduced>proof</a>). Let $f : X \to Y$ be a natural transformation. If $x \in X(A)$ is fixed by all permutations of $A$, then so is $f_A(x) \in Y(A)$ by naturality. Hence, every quotient of an injective object is injective.
+    proof: By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has quotient-closed injectives. But this holds for $G{-}\FinSet$ for every group $G$ (<a href="/category/G-FinSet?proof=quotient-closed_injectives">proof</a>).
 
 unsatisfied_properties:
   - property: skeletal
@@ -86,25 +87,11 @@ special_objects:
   projective objects:
     description: species $X$ such that for every finite set $A$, every non-identity permutation of $A$ acts on $X(A)$ without fixed points
     proof: >-
-      We use the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$. By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, a species $X$ is projective if and only if each $X([n])$ is projective in $\Sigma_n{-}\FinSet$. Hence, the description follows from the following claim.
-
-      <strong>Claim.</strong> Let $G$ be a finite group. A finite $G$-set $X$ is projective in $G{-}\FinSet$ if and only if $G$ acts freely on $X$, i.e. $g \cdot x \neq x$ for all $x \in X$ and $g \neq 1$.
-
-      The forgetful functor $U : G{-}\FinSet \to \FinSet$ has the left adjoint $S \mapsto G \times S$, where $G$ acts on the first factor, and the right adjoint $S \mapsto \Hom(G,S)$ with $(g \cdot f)(h) \coloneqq f(h g)$. Hence, $U$ preserves epimorphisms. Since every finite set is projective in $\FinSet$ (<a href="/category/FinSet?proof=projective_objects" data-allow-deduced>proof</a>), every finite $G$-set $G \times S$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
-
-      Now let $G$ act freely on $X$, and choose a set $S \subseteq X$ of representatives of the orbits. The morphism $G \times S \to X$, $(g,s) \mapsto g \cdot s$ is bijective, since $G$ acts freely, hence an isomorphism. Thus, $X$ is projective.
-
-      Conversely, let $X$ be projective. The morphism $p : G \times U(X) \to X$, $(g,x) \mapsto g \cdot x$ is surjective, hence an epimorphism. Since $X$ is projective, $p$ has a section, which is an injective morphism $X \to G \times U(X)$. Since $G$ acts freely on $G \times U(X)$, it also acts freely on $X$. This proves the claim.
+      By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, a species $X$ is projective if and only if each $X([n])$ is projective in $\Sigma_n{-}\FinSet$. For a finite group $G$, a finite $G$-set is projective in $G{-}\FinSet$ if and only if $G$ acts freely on it (<a href="/category/G-FinSet_f?proof=projective_objects">proof</a>). Hence, $X$ is projective if and only if for every $n \geq 0$, every non-identity permutation in $\Sigma_n$ acts on $X([n])$ without fixed points. Since every finite set $A$ is isomorphic to some $[n]$, this is equivalent to the stated condition.
   injective objects:
     description: species $X$ such that for every finite set $A$, some element of $X(A)$ is fixed by all permutations of $A$
     proof: >-
-      By the equivalence $\Sp \simeq \prod_{n \geq 0} \Sigma_n{-}\FinSet$, $X \mapsto (X([n]))_{n \geq 0}$, where $[n] \coloneqq \{1,\dotsc,n\}$, and <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, a species $X$ is injective if and only if each $X([n])$ is injective in $\Sigma_n{-}\FinSet$. Hence, the description follows from the following claim.
-
-      <strong>Claim.</strong> Let $G$ be a finite group. A finite $G$-set $X$ is injective in $G{-}\FinSet$ if and only if it has a fixed point, i.e. some $x \in X$ with $g \cdot x = x$ for all $g \in G$.
-
-      Let $x \in X$ be a fixed point. Let $i : A \to B$ be a monomorphism of finite $G$-sets and $f : A \to X$ a morphism. The forgetful functor $G{-}\FinSet \to \FinSet$ has the left adjoint $S \mapsto G \times S$, where $G$ acts on the first factor. Hence, it preserves monomorphisms, so that $i$ is injective (<a href="/category/FinSet?proof=monomorphism" data-allow-deduced>proof</a>). Since $i(A)$ is $G$-invariant and $G$ acts by bijections, $B \setminus i(A)$ is $G$-invariant as well, so that $B = i(A) \sqcup (B \setminus i(A))$ is a coproduct of $G$-sets. Hence, the morphism $B \to X$ that is $f \circ i^{-1}$ on $i(A)$ and constant with value $x$ on $B \setminus i(A)$ extends $f$ along $i$. Thus, $X$ is injective.
-
-      Conversely, let $X$ be injective. The morphism $\varnothing \to X$ extends along the monomorphism $\varnothing \to \{\ast\}$ to a morphism $\{\ast\} \to X$, whose value is a fixed point. This proves the claim.
+      By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, a species $X$ is injective if and only if each $X([n])$ is injective in $\Sigma_n{-}\FinSet$. For every group $G$, a finite $G$-set is injective in $G{-}\FinSet$ if and only if it has a fixed point (<a href="/category/G-FinSet?proof=injective_objects">proof</a>). Hence, $X$ is injective if and only if for every $n \geq 0$, some element of $X([n])$ is fixed by $\Sigma_n$. Since every finite set $A$ is isomorphic to some $[n]$, this is equivalent to the stated condition.
 
 special_morphisms:
   isomorphism:
