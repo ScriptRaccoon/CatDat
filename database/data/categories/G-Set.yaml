@@ -1,0 +1,72 @@
+id: G-Set
+name: category of G-sets
+notation: $G{-}\Set$
+objects: sets with a left action of a group $G$
+morphisms: maps that are compatible with the $G$-action, meaning $f(g \cdot x)=g \cdot f(x)$, also called $G$-maps
+description: This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where the monoid $M$ is a group $G$. As for $M$-sets, we assume that $G$ is non-trivial, since otherwise we just get the category <a href="/category/Set">$\Set$</a>. This category can also be described as the functor category $[BG,\Set]$, where $BG$ is the <a href="/category/BG">delooping</a> of $G$.
+nlab_link: https://ncatlab.org/nlab/show/G-set
+parent: M-Set
+has_strict_parent: true
+keywords:
+  - group actions
+  - equivariant maps
+
+tags:
+  - algebra
+  - functor category
+
+related:
+  - GrpAct
+  - F(I)-Set
+  - Z-FinSet
+  - Sp
+  - Set
+  - R-Mod
+  - BG
+
+satisfied_properties:
+  - property: subobject-closed projectives
+    proof: >-
+      The projective objects are the $G$-sets on which $G$ acts freely (<a href="/category/G-Set?proof=projective_objects" data-allow-deduced>proof</a>). Let $f : Y \to X$ be a monomorphism of $G$-sets with $X$ projective. If $g \cdot y = y$ for some $y \in Y$ and $g \in G$, then $g \cdot f(y) = f(g \cdot y) = f(y)$, so that $g = 1$. Hence, $G$ acts freely on $Y$.
+
+  - property: quotient-closed injectives
+    proof: >-
+      The injective objects are the $G$-sets with a fixed point (<a href="/category/G-Set?proof=injective_objects" data-allow-deduced>proof</a>). Let $f : X \to Y$ be a morphism of $G$-sets. If $x \in X$ is a fixed point, then so is $f(x)$, since $g \cdot f(x) = f(g \cdot x) = f(x)$ for all $g \in G$. Hence, every quotient of an injective object is injective.
+
+unsatisfied_properties: []
+
+undecidable_properties:
+  - property: semi-strongly connected
+    # TODO: decide if we want to add separate children entries to decide this for some cases.
+    proof: >-
+      This depends on the group $G$. We claim that $G{-}\Set$ is semi-strongly connected if and only if for all subgroups $H,K \subseteq G$, $H$ is contained in a conjugate of $K$ or $K$ is contained in a conjugate of $H$.
+
+      For subgroups $H,K \subseteq G$, there is a morphism of $G$-sets $G/H \to G/K$ if and only if $H$ is contained in a conjugate of $K$. Hence, the condition is necessary, as we see from the $G$-sets $G/H$ and $G/K$. Conversely, assume that it holds, and let $X,Y$ be $G$-sets such that there is no morphism $X \to Y$. Since $X$ is the coproduct of its orbits, there is an orbit of $X$, isomorphic to $G/H$ for some subgroup $H \subseteq G$, that has no morphism to $Y$. Every orbit of $Y$ is isomorphic to $G/K$ for some subgroup $K \subseteq G$. Since there is no morphism $G/H \to G/K$, there is a morphism $G/K \to G/H$ by assumption. These morphisms combine to a morphism $Y \to G/H \hookrightarrow X$.
+
+      If $G$ is abelian, the condition means that the poset of subgroups is linear, in which case $G$ is either isomorphic to $\IZ/p^n$ or to $\IZ/p^{\infty}$ for a prime $p$. In particular, the property holds for $G = \IZ/p$, but not for $G = \IZ$ (<a href="/category/Z-Set?proof=semi-strongly_connected">proof</a>). See also <a href="https://math.stackexchange.com/questions/5129804">MSE/5129804</a>.
+
+universal_constructions: {}
+
+special_objects:
+  # we override the descriptions from the parent M-Set
+  projective objects:
+    description: 'free $G$-sets, equivalently, $G$-sets on which $G$ acts freely, i.e. $g \cdot x \neq x$ for all elements $x$ and all $g \neq 1$'
+    proof: >-
+      The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $1$ is the only idempotent element of $G$, the projective $G$-sets are the coproducts of copies of $G$, acting on itself by left multiplication. These are exactly the $G$-sets on which $G$ acts freely: every $G$-set is the coproduct of its orbits, since two orbits are equal or disjoint. If $G$ acts freely, then for every element $x$, the surjective map $G \to G \cdot x$, $g \mapsto g \cdot x$ is also injective, since $g \cdot x = h \cdot x$ implies $h^{-1} g \cdot x = x$ and hence $g = h$. Thus, it is an isomorphism of $G$-sets. Both steps use that $G$ is a group.
+  injective objects:
+    description: '$G$-sets with a fixed point, i.e. some element $x$ with $g \cdot x = x$ for all $g \in G$'
+    proof: >-
+      Let $Q$ be an injective $G$-set. The morphism $\varnothing \to Q$ extends along the monomorphism $\varnothing \to \{\ast\}$, where $\{\ast\}$ carries the trivial action, to a morphism $\{\ast\} \to Q$. Its image is a fixed point.
+
+      Conversely, let $Q$ be a $G$-set with a fixed point $q \in Q$. Let $i : A \to B$ be a monomorphism of $G$-sets and let $f : A \to Q$ be a morphism. The forgetful functor $G{-}\Set \to \Set$ is right adjoint to $X \mapsto G \times X$, so it preserves monomorphisms, and $i : A \to B$ is injective. Its image $\im(i)$ is $G$-invariant, hence so is its complement $B \setminus \im(i)$; this is where we use that $G$ is a group. Define $\tilde{f} : B \to Q$ by $\tilde{f}(i(a)) \coloneqq f(a)$ for $a \in A$ and $\tilde{f}(b) \coloneqq q$ for $b \in B \setminus \im(i)$. Then $\tilde{f} \circ i = f$, and $\tilde{f}$ is a morphism of $G$-sets: for $a \in A$ and $g \in G$, we have
+      $$\begin{align*}
+      \tilde{f}(g \cdot i(a)) & = \tilde{f}(i(g \cdot a)) \\
+      & = f(g \cdot a) \\
+      & = g \cdot f(a) \\
+      & = g \cdot \tilde{f}(i(a)),
+      \end{align*}$$
+      and for $b \in B \setminus \im(i)$, we have $g \cdot b \in B \setminus \im(i)$ and therefore $\tilde{f}(g \cdot b) = q = g \cdot q = g \cdot \tilde{f}(b)$.
+
+      <strong>Remark.</strong> Alternatively, one can apply <a href="/content/projective-objects#lemma_6">Lemma 6 on projective objects</a> to $G{-}\Set = [BG,\Set]$, where <a href="/category/BG">$BG$</a> is the one-object category associated with $G$. The quotients of the representable functor are the transitive $G$-sets $G/H$ for subgroups $H \subseteq G$, their only subobjects are $\varnothing$ and $G/H$, and a morphism $G/H \to Q$ corresponds to an element of $Q$ fixed by $H$. Hence, $Q$ is injective if and only if, for every subgroup $H \subseteq G$, some element of $Q$ is fixed by $H$. This condition for $H = G$ implies it for all $H$.
+
+special_morphisms: {}

@@ -995,6 +995,10 @@
 		{
 			"type": "category",
 			"id": "N2-Set"
+		},
+		{
+			"type": "category",
+			"id": "G-Set"
 		}
 	],
 	"properties": [
