@@ -130,11 +130,11 @@ universal_constructions:
 special_objects:
   injective objects:
     description: 'retracts of power objects $P(X, E_X)$ - see <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a> for a description of power objects'
-    proof: 'This follows from <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a>.'
+    proof: 'This follows from <a href="/content/projective-objects#lemma_10">Lemma 10 on projective objects</a>.'
   projective objects:
     description: 'objects isomorphic to $(X, \{ (f(x), x, x) \mid x \in X \})$ for some set $X$ and function $f : X \to \IN$'
     proof: >-
-      ($\implies$) Apply <a href="/content/projective-objects#lemma_10">Lemma 10 on projective objects</a> where $\D \coloneqq \Eff$; $\C$ is the full subcategory of $\omegaSet$ consisting of the partitioned $\omega$-sets, i.e. the $\omega$-sets of the form $(X, \{ (f(x), x) \})$; and $F$ is the restriction of $\nabla_{\omegaSet}^{\Eff}$ to $\C$. Here, $F$ is fully faithful since it is the restriction of the fully faithful functor $\nabla_{\omegaSet}^{\Eff}$ to a full subcategory. Also, $\C$ is Cauchy complete since if $e$ is an idempotent on a partitioned $\omega$-set $(X, \{ (f(x), x) \})$, it has splitting $(E, \{ ((f |_E)(X), x) \})$ where $E$ is the set equalizer of $e$ and the identity. Finally, for any object $(X, E_X)$ of $\Eff$, let
+      ($\implies$) Apply <a href="/content/projective-objects#lemma_15">Lemma 15 on projective objects</a> where $\D \coloneqq \Eff$; $\C$ is the full subcategory of $\omegaSet$ consisting of the partitioned $\omega$-sets, i.e. the $\omega$-sets of the form $(X, \{ (f(x), x) \})$; and $F$ is the restriction of $\nabla_{\omegaSet}^{\Eff}$ to $\C$. Here, $F$ is fully faithful since it is the restriction of the fully faithful functor $\nabla_{\omegaSet}^{\Eff}$ to a full subcategory. Also, $\C$ is Cauchy complete since if $e$ is an idempotent on a partitioned $\omega$-set $(X, \{ (f(x), x) \})$, it has splitting $(E, \{ ((f |_E)(X), x) \})$ where $E$ is the set equalizer of $e$ and the identity. Finally, for any object $(X, E_X)$ of $\Eff$, let
 
       $$X' \coloneqq \{ (n, x) \in \IN \times X \mid (n, x, x) \in E_X \}.$$
 
