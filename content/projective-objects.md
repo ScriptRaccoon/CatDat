@@ -274,7 +274,7 @@ for all $x \in F'(A)$.
 :::
 
 ::: Lemma 14
-Let $\C$ be a free category, i.e. the free category on a quiver. Then $[\C,\Set]$ has [quotient-closed injectives](/category-property/quotient-closed_injectives). In particular, for a free monoid $M$, the categories of left and right $M$-sets have quotient-closed injectives.
+Let $\C$ be a free small category on a quiver. Then $[\C,\Set]$ has [quotient-closed injectives](/category-property/quotient-closed_injectives). In particular, for a free monoid $M$, the categories of left and right $M$-sets have quotient-closed injectives.
 :::
 
 ::: Proof

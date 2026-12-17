@@ -40,7 +40,9 @@ satisfied_properties:
 
   - property: quotient-closed injectives
     proof: >-
-      The injective objects are the sequences of surjective maps $X$ with $X_0 \neq \varnothing$ (<a href="/category/SeqSet?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is surjective (<a href="/category/SeqSet?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : X \to Y$ be such a morphism with $X$ injective. Then $Y_0 \neq \varnothing$, and $Y_{n,n+1} \circ f_n = f_{n+1} \circ X_{n,n+1}$ is surjective, so that $Y_{n,n+1}$ is surjective.
+      The poset $(\IN,\leq)$, regarded as a category, is the free category on the quiver with set of vertices $\IN$ and an edge $n \to n+1$ for every $n \in \IN$. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+
+      Alternatively, here is a direct proof: the injective objects are the sequences of surjective maps $X$ with $X_0 \neq \varnothing$ (<a href="/category/SeqSet?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_n)_{n \geq 0}$ where every $f_n$ is surjective (<a href="/category/SeqSet?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : X \to Y$ be such a morphism with $X$ injective. Then $Y_0 \neq \varnothing$, and $Y_{n,n+1} \circ f_n = f_{n+1} \circ X_{n,n+1}$ is surjective, so that $Y_{n,n+1}$ is surjective.
 
 unsatisfied_properties:
   - property: skeletal

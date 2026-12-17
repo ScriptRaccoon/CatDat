@@ -32,9 +32,9 @@ satisfied_properties:
 
   - property: quotient-closed injectives
     proof: >-
-      The injective objects are the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is surjective and has a fixed point (<a href="/category/N-Set?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the surjective morphisms (<a href="/category/N-Set?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : (X,\sigma) \to (Y,\tau)$ be such a morphism with $(X,\sigma)$ injective. Then $\tau \circ f = f \circ \sigma$ is surjective, so that $\tau$ is surjective. If $x \in X$ is a fixed point of $\sigma$, then $\tau(f(x)) = f(\sigma(x)) = f(x)$, so that $f(x)$ is a fixed point of $\tau$.
+      Since $\IN$ is the free monoid on one generator, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
 
-      Alternatively, since $\IN$ is the free monoid on one generator, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+      Alternatively, here is a direct proof: the injective objects are the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is surjective and has a fixed point (<a href="/category/N-Set?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the surjective morphisms (<a href="/category/N-Set?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : (X,\sigma) \to (Y,\tau)$ be such a morphism with $(X,\sigma)$ injective. Then $\tau \circ f = f \circ \sigma$ is surjective, so that $\tau$ is surjective. If $x \in X$ is a fixed point of $\sigma$, then $\tau(f(x)) = f(\sigma(x)) = f(x)$, so that $f(x)$ is a fixed point of $\tau$.
 
 unsatisfied_properties:
   - property: semi-strongly connected

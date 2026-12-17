@@ -49,9 +49,9 @@ satisfied_properties:
 
   - property: quotient-closed injectives
     proof: >-
-      The injective objects are the triples $(X,Y,f)$ with $X$ non-empty and $f$ surjective (<a href="/category/Set_arrow?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the pairs $(\ell,r)$ where $\ell$ and $r$ are both surjective (<a href="/category/Set_arrow?proof=epimorphism" data-allow-deduced>proof</a>). Let $(\ell,r) : (X,Y,f) \to (A,B,g)$ be such a morphism with $X$ non-empty and $f$ surjective. Then $A$ is non-empty, and $g \circ \ell = r \circ f$ is surjective, so that $g$ is surjective.
+      $\Set^{\rightarrow}$ is the functor category $[I,\Set]$ for the <a href="/category/walking_morphism">walking morphism</a> $I$, which is the free category on the quiver with a single edge. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
 
-      Alternatively, $\Set^{\rightarrow}$ is the functor category $[I,\Set]$ for the <a href="/category/walking_morphism">walking morphism</a> $I$, which is the free category on the quiver with a single edge. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+      Alternatively, here is a direct proof: the injective objects are the triples $(X,Y,f)$ with $X$ non-empty and $f$ surjective (<a href="/category/Set_arrow?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the pairs $(\ell,r)$ where $\ell$ and $r$ are both surjective (<a href="/category/Set_arrow?proof=epimorphism" data-allow-deduced>proof</a>). Let $(\ell,r) : (X,Y,f) \to (A,B,g)$ be such a morphism with $X$ non-empty and $f$ surjective. Then $A$ is non-empty, and $g \circ \ell = r \circ f$ is surjective, so that $g$ is surjective.
 
 unsatisfied_properties:
   - property: skeletal
