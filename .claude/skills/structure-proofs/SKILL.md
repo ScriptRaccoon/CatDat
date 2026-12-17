@@ -94,7 +94,7 @@ Edit only the target structure file, plus new lemmas in `content/` pages (new pa
 After the loop ends (also when the time limit was reached, since this phase is quick and leaves the file clean):
 
 1. Run `pnpm db:update` and look for redundancy errors mentioning this structure (`for <ID>:`). The test reports at most one redundant satisfied and one redundant unsatisfied assignment per structure.
-2. For a redundant **satisfied** assignment: keep it with `check_redundancy: false` if the proof is illuminating, constructs (co)limits used later, establishes an intermediate result used by later proofs, or avoids an overly complex deduction (see "No redundant assignments" in [data-guidelines.md](../../rules/data-guidelines.md)). Otherwise remove it.
+2. For a redundant **satisfied** assignment: keep it with `check_redundancy: false` if the proof is illuminating, constructs (co)limits used later, establishes an intermediate result used by later proofs, or avoids an overly complex deduction (see "Redundant assignments" in [data-guidelines.md](../../rules/data-guidelines.md)). Otherwise remove it.
 3. For a redundant **unsatisfied** assignment: almost always remove it.
 4. Before removing an entry, grep the data for `?proof=<encoded property>` links to it and for phrases like "we already know"; if another proof relies on its argument, either keep the entry (with `check_redundancy: false`) or adjust the dependent proof.
 5. Run `pnpm db:update` again. Repeat until no redundancy for this structure is reported.
