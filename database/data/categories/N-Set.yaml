@@ -19,6 +19,7 @@ tags:
 
 related:
   - N2-Set
+  - Free2-Set
   - Z-Set
   - Set_arrow
   - SeqSet
@@ -50,11 +51,11 @@ special_objects:
     proof: >-
       The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $0$ is the only idempotent element of the additive monoid $\IN$, the projective $\IN$-sets are the coproducts of copies of $\IN$, acting on itself by addition, i.e. of $(\IN,S)$ with $S(n) \coloneqq n + 1$.
 
-      It remains to prove that these are exactly the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$. The $\IN$-set $(\IN,S)$ satisfies both conditions, and they are preserved by coproducts. Conversely, let $(X,\sigma)$ satisfy both conditions, and let $X_0 \coloneqq X \setminus \im(\sigma)$. The coproduct of copies of $(\IN,S)$ indexed by $X_0$ is the set $\IN \times X_0$ with the map $(n,x) \mapsto (S(n),x)$. Consider the morphism from it to $(X,\sigma)$ defined by
-      $$h : \IN \times X_0 \to X, \, (n,x) \mapsto \sigma^n(x).$$
-      We show that $h$ is bijective, hence an isomorphism.
+      It remains to prove that these are exactly the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$. The $\IN$-set $(\IN,S)$ satisfies both conditions, and they are preserved by coproducts. Conversely, let $(X,\sigma)$ satisfy both conditions, and let $X_0 \coloneqq X \setminus \im(\sigma)$. The inclusion $X_0 \hookrightarrow X$ induces a morphism from the free $\IN$-set on $X_0$,
+      $$f : \IN \times X_0 \to X, \, (n,x) \mapsto \sigma^n(x).$$
+      We show that $f$ is bijective, hence an isomorphism.
 
-      Let $h(n,x) = h(m,y)$, where we may assume $n \leq m$. Since $\sigma$ is injective, $\sigma^n(x) = \sigma^m(y)$ implies $x = \sigma^{m-n}(y)$. Since $x \notin \im(\sigma)$, we get $m = n$ and $x = y$. Hence, $h$ is injective. For surjectivity, let $x \in X$. The subsets $\im(\sigma^n)$ are decreasing in $n$, their intersection is empty, and $x \in X = \im(\sigma^0)$. Hence, there is a largest $n \in \IN$ with $x \in \im(\sigma^n)$. Choose $y \in X$ with $x = \sigma^n(y)$. Then $y \notin \im(\sigma)$, since otherwise $x \in \im(\sigma^{n+1})$. Hence, $y \in X_0$ and $x = h(n,y)$.
+      Let $f(n,x) = f(m,y)$, where we may assume $n \leq m$. Since $\sigma$ is injective, $\sigma^n(x) = \sigma^m(y)$ implies $x = \sigma^{m-n}(y)$. Since $x \notin \im(\sigma)$, we get $m = n$ and $x = y$. Hence, $f$ is injective. For surjectivity, let $x \in X$. The subsets $\im(\sigma^n)$ are decreasing in $n$, their intersection is empty, and $x \in X = \im(\sigma^0)$. Hence, there is a largest $n \in \IN$ with $x \in \im(\sigma^n)$. Choose $y \in X$ with $x = \sigma^n(y)$. Then $y \notin \im(\sigma)$, since otherwise $x \in \im(\sigma^{n+1})$. Hence, $y \in X_0$ and $x = f(n,y)$.
   injective objects:
     description: '$\IN$-sets $(X,\sigma)$ such that $\sigma$ is surjective and has a fixed point'
     proof: >-

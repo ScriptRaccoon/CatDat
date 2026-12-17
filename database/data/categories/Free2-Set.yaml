@@ -1,0 +1,113 @@
+id: Free2-Set
+name: category of M-sets for a free monoid M on two generators
+notation: $\{a,b\}^*{-}\Set$
+objects: sets with a left action of the free monoid $\{a,b\}^*$ on two generators $a,b$, i.e. the monoid of finite words over $\{a,b\}$
+morphisms: maps that are compatible with the action
+description: >-
+  This is the special case of the <a href="/category/M-Set">category of $M$-sets</a>, where $M$ is the free monoid $\{a,b\}^*$ on two generators. Objects can be seen as triples $(X,\sigma,\tau)$ consisting of a set $X$ and two unary operations $\sigma,\tau : X \rightrightarrows X$, and morphisms are the maps that preserve these. In contrast to <a href="/category/N2-Set">$\IN^2$-sets</a>, the two operations do not have to commute.
+nlab_link: https://ncatlab.org/nlab/show/MSet
+parent: M-Set
+has_strict_parent: true
+keywords:
+  - pairs of self-maps
+  - monoid actions
+
+tags:
+  - algebra
+  - functor category
+
+related:
+  - N-Set
+  - N2-Set
+  - J2
+  - Quiv
+
+satisfied_properties:
+  - property: subobject-closed projectives
+    proof: >-
+      For an object $(X,\sigma,\tau)$ and $n \in \IN$, let $X_n \subseteq X$ be the set of all elements $w \cdot x$ with $x \in X$ and a word $w \in \{a,b\}^*$ of length $n$. The projective objects are the objects $(X,\sigma,\tau)$ such that $\sigma$ and $\tau$ are injective, $\im(\sigma) \cap \im(\tau) = \varnothing$, and $\bigcap_{n \in \IN} X_n = \varnothing$ (<a href="/category/Free2-Set?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective morphisms (<a href="/category/Free2-Set?proof=monomorphism" data-allow-deduced>proof</a>). Let $f : (X',\sigma',\tau') \to (X,\sigma,\tau)$ be such a morphism with $(X,\sigma,\tau)$ projective. Then $f \circ \sigma' = \sigma \circ f$ and $f \circ \tau' = \tau \circ f$ are injective, so that $\sigma'$ and $\tau'$ are injective. Moreover, $f$ maps $\im(\sigma')$ into $\im(\sigma)$ and $\im(\tau')$ into $\im(\tau)$. Since $\im(\sigma) \cap \im(\tau) = \varnothing$, it follows that $\im(\sigma') \cap \im(\tau') = \varnothing$. Finally, $f$ maps $X'_n$ into $X_n$ for every $n \in \IN$, since $f(w \cdot x') = w \cdot f(x')$. Hence, $f$ maps $\bigcap_{n \in \IN} X'_n$ into $\bigcap_{n \in \IN} X_n = \varnothing$, so that $\bigcap_{n \in \IN} X'_n = \varnothing$.
+
+  - property: quotient-closed injectives
+    proof: >-
+      Since $\{a,b\}^*$ is a free monoid, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>. But it is also possible to use the <a href="/category/Free2-Set?proof=injective_objects" data-allow-deduced>classification</a> of injective objects.
+
+unsatisfied_properties:
+  - property: semi-strongly connected
+    proof: The functor $\IN{-}\Set \to \{a,b\}^*{-}\Set$ that maps $(X,\sigma) \mapsto (X,\sigma,\id_X)$ is fully faithful. Since $\IN{-}\Set$ is not semi-strongly connected (<a href="/category/N-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\{a,b\}^*{-}\Set$ is not semi-strongly connected.
+
+universal_constructions: {}
+
+special_objects:
+  # we override the descriptions from the parent M-Set
+  projective objects:
+    description: 'free $\{a,b\}^*$-sets, i.e. coproducts of copies of $\{a,b\}^*$ with the operations $w \mapsto aw$ and $w \mapsto bw$, equivalently, objects $(X,\sigma,\tau)$ such that $\sigma$ and $\tau$ are injective, $\im(\sigma) \cap \im(\tau) = \varnothing$, and no element of $X$ has, for every $n \in \IN$, the form $w \cdot x$ with $x \in X$ and a word $w$ of length $n$'
+    proof: >-
+      The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Every idempotent element of $\{a,b\}^*$ is trivial, since this monoid is cancellative. Hence, the projective $\{a,b\}^*$-sets are the coproducts of copies of $\{a,b\}^*$, acting on itself by left multiplication, i.e. with the operations $w \mapsto aw$ and $w \mapsto bw$.
+
+      It remains to prove that the free $\{a,b\}^*$-sets are exactly the objects $(X,\sigma,\tau)$ such that $\sigma$ and $\tau$ are injective, $\im(\sigma) \cap \im(\tau) = \varnothing$, and $\bigcap_{n \in \IN} X_n = \varnothing$, where $X_n \subseteq X$ denotes the set of all elements $w \cdot x$ with $x \in X$ and a word $w$ of length $n$. The argument generalizes the one for $\IN{-}\Set$ (<a href="/category/N-Set?proof=projective_objects">proof</a>), which is the case of one generator.
+
+      For $X = \{a,b\}^*$, the first two conditions hold, and $X_n$ is the set of words of length at least $n$, so that the third condition holds as well. The conditions are preserved by coproducts, hence hold for all free $\{a,b\}^*$-sets.
+
+      Conversely, let $(X,\sigma,\tau)$ satisfy the conditions, and let $S \coloneqq X \setminus (\im(\sigma) \cup \im(\tau))$. The inclusion $S \hookrightarrow X$ induces a morphism from the free $\{a,b\}^*$-set on $S$,
+      $$f : \{a,b\}^* \times S \to X, \, (w,s) \mapsto w \cdot s.$$
+      We show that $f$ is bijective, hence an isomorphism.
+
+      To show that $f$ is injective, let $w \cdot s = w' \cdot s'$, where we may assume that $w$ is at most as long as $w'$. We use induction on the length of $w$. If $w$ is empty, then $s = w' \cdot s'$. Since $s \notin \im(\sigma) \cup \im(\tau)$, the word $w'$ is empty as well, and hence $s = s'$. If $w$ is not empty, then neither is $w'$. Since $\im(\sigma) \cap \im(\tau) = \varnothing$, the words $w$ and $w'$ start with the same letter. Write $w = cv$ and $w' = cv'$ with $c \in \{a,b\}$. Since $\sigma$ and $\tau$ are injective, $c \cdot (v \cdot s) = c \cdot (v' \cdot s')$ implies $v \cdot s = v' \cdot s'$. By the induction hypothesis, $v = v'$ and $s = s'$, so that $w = w'$.
+
+      For surjectivity, let $x \in X$. The subsets $X_n$ are decreasing in $n$, their intersection is empty, and $x \in X = X_0$. Hence, there is a largest $n \in \IN$ with $x \in X_n$. Choose $s \in X$ and a word $w$ of length $n$ with $x = w \cdot s$. Then $s \notin \im(\sigma) \cup \im(\tau)$, since otherwise $x \in X_{n+1}$. Hence, $s \in S$ and $x = f(w,s)$.
+  injective objects:
+    description: 'objects $(X,\sigma,\tau)$ for which the inclusion $(X,\sigma,\tau) \hookrightarrow (T(X),\tilde{\sigma},\tilde{\tau})$ is a split monomorphism, where $T(X)$ is the set of finite or infinite binary trees with leaves labelled by elements of $X$, and $\tilde{\sigma}$ and $\tilde{\tau}$ extend $\sigma$ and $\tau$ from the single leaves $x \in X$ to all trees by taking the left and the right subtree, respectively'
+    proof: >-
+      We will show that the object $(T(X),\tilde{\sigma},\tilde{\tau})$ is injective for every object $(X,\sigma,\tau)$. This implies the classification: if the inclusion $(X,\sigma,\tau) \hookrightarrow (T(X),\tilde{\sigma},\tilde{\tau})$ splits, then $(X,\sigma,\tau)$ is a retract of an injective object, hence injective. Conversely, if $(X,\sigma,\tau)$ is injective, then every monomorphism with domain $(X,\sigma,\tau)$ splits, in particular this inclusion. It remains to make the definition of $(T(X),\tilde{\sigma},\tilde{\tau})$ precise and to prove that it is injective.
+
+      <strong>Definition of $T(X)$.</strong> A tree as in the description is either a single leaf with a label $x \in X$, or its root has a left subtree and a right subtree. Hence, there should be a bijection between $T(X)$ and $X \sqcup T(X)^2$. But this does not determine $T(X)$, since there is also such a bijection for the set of finite trees. In order to include the infinite trees, we will define $T(X)$ as a terminal <a href="https://ncatlab.org/nlab/show/coalgebra+for+an+endofunctor">coalgebra for an endofunctor</a>.
+
+      The functor $F : \Set \to \Set$ defined by $F(S) \coloneqq X \sqcup S^2$ preserves connected limits, since the functor $S \mapsto S^2$ preserves all limits and the functor $X \sqcup - : \Set \to \Set$ preserves connected limits. In particular, $F$ preserves sequential limits. Therefore, by Adámek's theorem (see Thm. 2.2 at the <a href="https://ncatlab.org/nlab/show/terminal+coalgebra+for+an+endofunctor">nLab</a>), there is a terminal $F$-coalgebra, which we denote by $(T(X),\beta)$. Explicitly, $T(X)$ is the limit of the sequence
+      $$\cdots \xrightarrow{} F(F(\{\ast\})) \xrightarrow{} F(\{\ast\}) \xrightarrow{} \{\ast\},$$
+      whose maps are obtained from the unique map $F(\{\ast\}) \to \{\ast\}$ by applying $F$ repeatedly. By Lambek's theorem (see Thm. 2.1 at the <a href="https://ncatlab.org/nlab/show/terminal+coalgebra+for+an+endofunctor">nLab</a>), the map
+      $$\beta : T(X) \to X \sqcup T(X)^2$$
+      is bijective. We use the following notation: For $x \in X$, we write $\beta^{-1}(x) \in T(X)$ as $x$. It is the tree that consists of a single leaf with label $x$. In this way, we regard $X$ as a subset of $T(X)$. For $l,r \in T(X)$, we write $\beta^{-1}(l,r) \in T(X)$ as $(l,r)$. This is the tree with left subtree $l$ and right subtree $r$. Since $\beta$ is bijective, every element of $T(X)$ is either equal to $x$ for a unique $x \in X$ or equal to $(l,r)$ for unique $l,r \in T(X)$.
+
+      With this notation, the universal property of $(T(X),\beta)$ says that for every $F$-coalgebra $(S,\alpha : S \to F(S))$ there is a unique map $h : S \to T(X)$ such that for all $s \in S$ we have
+      $$h(s) = \begin{cases} x & \alpha(s) = x \in X, \\ (h(s_1),h(s_2)) & \alpha(s) = (s_1,s_2) \in S^2. \end{cases}$$
+      We define the operations $\tilde{\sigma},\tilde{\tau} : T(X) \rightrightarrows T(X)$ by
+      $$\begin{align*}
+      \tilde{\sigma}(x) & \coloneqq \sigma(x), & \tilde{\sigma}(l,r) & \coloneqq l, \\
+      \tilde{\tau}(x) & \coloneqq \tau(x), & \tilde{\tau}(l,r) & \coloneqq r
+      \end{align*}$$
+      for $x \in X$ and $l,r \in T(X)$. Since they extend $\sigma$ and $\tau$, the inclusion $X \hookrightarrow T(X)$ is a morphism $(X,\sigma,\tau) \to (T(X),\tilde{\sigma},\tilde{\tau})$. Its underlying map is injective, so that it is a monomorphism.
+
+      <strong>Claim.</strong> The object $(T(X),\tilde{\sigma},\tilde{\tau})$ is injective.
+
+      The monomorphisms are the injective morphisms (<a href="/category/Free2-Set?proof=monomorphism" data-allow-deduced>proof</a>). Hence, up to isomorphism, every monomorphism is an inclusion $(Y',\sigma_{Y'},\tau_{Y'}) \hookrightarrow (Y,\sigma_Y,\tau_Y)$, where $Y' \subseteq Y$ is a subset that is closed under $\sigma_Y$ and $\tau_Y$, and $\sigma_{Y'},\tau_{Y'}$ are the restrictions of $\sigma_Y,\tau_Y$. Let $g : (Y',\sigma_{Y'},\tau_{Y'}) \to (T(X),\tilde{\sigma},\tilde{\tau})$ be a morphism. We have to extend $g$ to a morphism $f : (Y,\sigma_Y,\tau_Y) \to (T(X),\tilde{\sigma},\tilde{\tau})$. For this, it suffices to construct a map $f : Y \to T(X)$ such that for all $y \in Y$ we have
+      $$f(y) = \begin{cases} g(y) & y \in Y', \\ \bigl(f(\sigma_Y(y)),f(\tau_Y(y))\bigr) & y \notin Y'. \end{cases}$$
+      Such a map extends $g$, and it is a morphism: for $y \in Y \setminus Y'$, we have $\tilde{\sigma}(f(y)) = f(\sigma_Y(y))$ by definition of $\tilde{\sigma}$. For $y \in Y'$, we have $\sigma_Y(y) \in Y'$, and since $g$ is a morphism, we get
+      $$\tilde{\sigma}(f(y)) = \tilde{\sigma}(g(y)) = g(\sigma_Y(y)) = f(\sigma_Y(y)).$$
+      The proof for $\tilde{\tau}$ is similar.
+
+      To construct $f$, we consider the set
+      $$S \coloneqq (Y \setminus Y') \sqcup T(X)$$
+      and the map $\overline{g} : Y \to S$ that is given by $g$ on $Y'$ and by the identity on $Y \setminus Y'$. We define a map $\alpha : S \to F(S)$ by
+      $$\begin{align*}
+      \alpha(y) & \coloneqq \bigl(\overline{g}(\sigma_Y(y)),\overline{g}(\tau_Y(y))\bigr), \\
+      \alpha(t) & \coloneqq \beta(t)
+      \end{align*}$$
+      for $y \in Y \setminus Y'$ and $t \in T(X)$, where we regard $F(T(X))$ as a subset of $F(S)$. By the universal property of $(T(X),\beta)$, there is a unique morphism of $F$-coalgebras $h : (S,\alpha) \to (T(X),\beta)$. By definition of $\alpha$, the inclusion $T(X) \hookrightarrow S$ is a morphism of $F$-coalgebras $(T(X),\beta) \to (S,\alpha)$. Its composition with $h$ is an endomorphism of the terminal $F$-coalgebra $(T(X),\beta)$, hence the identity. This means that $h(t) = t$ for all $t \in T(X)$.
+
+      We define $f \coloneqq h \circ \overline{g} : Y \to T(X)$. For $y \in Y'$, we have $f(y) = h(g(y)) = g(y)$, since $g(y) \in T(X)$. For $y \in Y \setminus Y'$, we have $\overline{g}(y) = y$, and the definition of $\alpha(y)$ yields
+      $$\begin{align*}
+      f(y) & = h(y) \\
+      & = \bigl(h(\overline{g}(\sigma_Y(y))),h(\overline{g}(\tau_Y(y)))\bigr) \\
+      & = \bigl(f(\sigma_Y(y)),f(\tau_Y(y))\bigr).
+      \end{align*}$$
+      This proves the claim.
+
+      <strong>Remark.</strong> By considering specific trees, we obtain necessary conditions that are easier to check. Let $(X,\sigma,\tau)$ be injective, and let $\varepsilon : (T(X),\tilde{\sigma},\tilde{\tau}) \to (X,\sigma,\tau)$ be a morphism that is left inverse to the inclusion. This means that $\varepsilon(x) = x$ for all $x \in X$, and $\sigma(\varepsilon(l,r)) = \varepsilon(l)$ and $\tau(\varepsilon(l,r)) = \varepsilon(r)$ for all $l,r \in T(X)$.
+      <ol>
+      <li>The map $(\sigma,\tau) : X \to X^2$ is surjective: for $x,x' \in X$, the tree $t \coloneqq (x,x')$ satisfies $\sigma(\varepsilon(t)) = \varepsilon(x) = x$ and $\tau(\varepsilon(t)) = \varepsilon(x') = x'$.</li>
+      <li>The operations $\sigma$ and $\tau$ have a common fixed point: the $F$-coalgebra $(\{\ast\},\alpha)$ with $\alpha(\ast) \coloneqq (\ast,\ast)$ has a unique morphism to $(T(X),\beta)$, whose image is a tree $t$ with $t = (t,t)$. This is the infinite tree without leaves. Hence, $\sigma(\varepsilon(t)) = \varepsilon(t)$ and $\tau(\varepsilon(t)) = \varepsilon(t)$.</li>
+      <li>For every $x \in X$, there is a fixed point of $\sigma$ that $\tau$ maps to $x$: we define an $F$-coalgebra $(\{\ast\} \sqcup \{x\},\alpha)$ by $\alpha(\ast) \coloneqq (\ast,x)$ and $\alpha(x) \coloneqq x \in X$. The unique morphism $h$ from it to $(T(X),\beta)$ satisfies $h(x) = x$, so that the tree $t \coloneqq h(\ast)$ satisfies $t = (t,x)$. Hence, $\sigma(\varepsilon(t)) = \varepsilon(t)$ and $\tau(\varepsilon(t)) = \varepsilon(x) = x$. The same holds with $\sigma$ and $\tau$ interchanged.</li>
+      </ol>
+      The first two conditions are not sufficient. To see this, let $(\sigma,\tau) : \IN \to \IN^2$ be the inverse of the bijection $\IN^2 \to \IN$, $(n,m) \mapsto 2^n(2m+1) - 1$. Then $(\sigma,\tau)$ is surjective, and $0$ is a common fixed point, since the bijection maps $(0,0)$ to $0$. But the third condition is violated for $x = 1$: let $n \in \IN$ be a fixed point of $\sigma$, and let $m \coloneqq \tau(n)$. Then the bijection maps $(n,m)$ to $n$, i.e. $n + 1 = 2^n(2m+1)$. In particular, $n + 1 \geq 2^n$, which implies $n \in \{0,1\}$ and hence $n + 1 = 2^n$. It follows that $2m + 1 = 1$, i.e. $\tau(n) = m = 0 \neq 1$. Hence, $(\IN,\sigma,\tau)$ is not injective.
+
+special_morphisms: {}
