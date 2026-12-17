@@ -60,12 +60,12 @@ unsatisfied_properties:
   - property: strongly connected
     proof: There is no morphism $1 \to 0$.
 
-  - property: binary powers
-    proof: 'Assume that $X \coloneqq 2 \times 2$ exists. Since there is a diagonal morphism $2 \to X$, we must have $X = 2$, and the two projections $p_1,p_2 : X \rightrightarrows 2$ must be equal to the identity. But $f,g$ induce a morphism $(f,g) : 1 \to X$ with $p_1 (f,g) = f$ and $p_2 (f,g) = g$, so that $f=g$, a contradiction.'
-
   - property: extremal cogenerator
     proof: >-
       Since any cogenerator must distinguish $f,g : 1 \rightrightarrows 2$ and the only object which has a morphism from $2$ is $2$, the only cogenerator is $2$. The unique morphism $h : 0 \to 2$ is not an isomorphism, but ${-} \circ h : \Hom(2,2) \to \Hom(0,2)$ is a bijection since both sides are singletons. Thus, $2$ is not an extremal cogenerator.
+
+  - property: smallest quotients
+    proof: 'The only morphism with domain $2$ is the identity. Hence, $f,g : 1 \rightrightarrows 2$ are epimorphisms. Assume that $1$ has a smallest quotient $q$. Then $q = h \circ f = k \circ g$ for some morphisms $h,k$ with domain $2$. Since $h$ and $k$ must be the identity, it follows that $f = g$, a contradiction.'
 
 universal_constructions:
   initial object:
