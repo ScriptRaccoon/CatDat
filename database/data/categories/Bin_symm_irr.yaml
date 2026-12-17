@@ -114,6 +114,9 @@ unsatisfied_properties:
   - property: cogenerating collection
     proof: We can copy the <a href="/category/Bin_irr?proof=cogenerating_collection">proof</a> for $\Bin_{\irr}$.
 
+  - property: smallest quotients
+    proof: The <a href="/category/Bin_irr?proof=smallest_quotients">proof</a> for $\Bin_{\irr}$ works verbatim, with the relation $\{(0,1),(1,0)\}$ in place of $\{(0,1)\}$.
+
 universal_constructions:
   initial object:
     description: $(\varnothing,\varnothing)$, which can be seen as the undirected graph with no vertices and no edges

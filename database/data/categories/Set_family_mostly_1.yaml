@@ -89,9 +89,6 @@ unsatisfied_properties:
   - property: epic product projections
     proof: Take some index $i \in I$ and consider the embedding $\Set \to \Set^{(I)}_1$, $T \mapsto \widetilde{T}$, defined by $\widetilde{T}_i = T$ and $\widetilde{T}_j = \{\ast\}$ for indices $j \neq i$. This embedding preserves products, since it is right adjoint to $\ev_i$ (<a href="/category/Set_family_mostly_1?proof=binary_copowers">proof</a>). Take a non-empty set $T$. The projection $T \times \varnothing \to T$ is not surjective. It follows that the projection $\widetilde{T} \times \widetilde{\varnothing} \to \widetilde{T}$ is not an epimorphism, since the epimorphisms are the families of surjective maps (<a href="/category/Set_family_mostly_1?proof=epimorphism">proof</a>).
 
-  - property: well-powered
-    proof: Let $T$ be the terminal object, given by $T_i = \{\ast\}$ for all $i \in I$. The collection $\Sub(T)$ is isomorphic to the collection of essentially small subcollections of $I$. In fact, if $J \subseteq I$ is an essentially small subcollection, we define $X \subseteq T$ by $X_i = \varnothing$ for $i \in J$ and $X_i = \{\ast\}$ for $i \notin J$. Every subobject of $T$ has this form. Since for every $i \in I$ the collection $\{i\} \subseteq I$ is essentially small, we conclude that $\Sub(T)$ is not essentially small.
-
   - property: concretizable
     proof: >-
       We will show that <a href="/content/isbell_concreteness">Isbell's condition for concretizability</a> fails. Let $T$ be the terminal object, given by $T_i = \{\ast\}$ for all $i \in I$. For every object $X$ there is a unique span $T \leftarrow X \rightarrow T$. A cospan $T \xrightarrow{u} Y \xleftarrow{v} T$ corresponds to a family of elements $u_i, v_i \in Y_i$ for $i \in I$. The span commutes with the cospan if and only if, for every $i \in I$, the diagram
@@ -105,6 +102,9 @@ unsatisfied_properties:
       In particular, if we define $V(X) \coloneqq \{i \in I : X_i = \varnothing\}$, then $V(X)=V(X')$ implies that the spans for $X$ and $X'$ are equivalent, i.e., they commute with the same cospans. The converse also holds. To prove this, assume that the spans for $X$ and $X'$ are equivalent and that $i \in V(X)$. To show that $i \in V(X')$, consider the family $Y$ defined by $Y_i = \{1,2\}$ and $Y_j = \{\ast\}$ for $j \neq i$. Define $u,v : T \rightrightarrows Y$ by $u_i = 1$ and $v_i = 2$, and by taking the unique value for all indices $j \neq i$. Since $X_i = \varnothing$ and $u_j = v_j$ for all $j \neq i$, we see that the span for $X$ commutes with the cospan $(u,v)$. By assumption, the span for $X'$ also commutes with that cospan. Since $u_i \neq v_i$, this implies that $X'_i = \varnothing$.
 
       We have thus fully characterized the equivalence classes of spans $T \leftarrow X \rightarrow T$. For every $i \in I$, there is a family $X^i$ with $V(X^i) = \{i\}$, for example, $X^i_i = \varnothing$ and $X^i_j = \{\ast\}$ for $j \neq i$. For $i \neq i'$, the spans for $X^i$ and $X^{i'}$ are not equivalent since $V(X^i) \neq V(X^{i'})$. We conclude that the collection of equivalence classes is not essentially small.
+
+  - property: smallest subobjects
+    proof: Let $T$ be the terminal object, given by $T_i = \{\ast\}$ for all $i \in I$. For $j \in I$ let $T^j$ be the object with $(T^j)_j \coloneqq \varnothing$ and $(T^j)_i \coloneqq \{\ast\}$ for $i \neq j$. The unique morphism $T^j \to T$ is a monomorphism. Assume that $T$ has a smallest subobject $X \hookrightarrow T$. Then for every $j \in I$ there is a morphism $X \to T^j$, so that $X_j = \varnothing$. Hence, $S(X) = I$. This contradicts that $S(X)$ is essentially small.
 
 universal_constructions:
   terminal object:
