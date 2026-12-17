@@ -95,6 +95,18 @@ satisfied_properties:
       $$(Q'(f),Q'(g)) \circ e_B = (e_A \times e_A) \circ (Q(f),Q(g))$$
       is surjective, so that $(Q'(f),Q'(g)) : Q'(B) \to Q'(A) \times Q'(A)$ is surjective.
 
+  - property: smallest quotients
+    proof: >-
+      We claim that the smallest quotient of a small presheaf $F$ is the unique morphism $F \to U$, where $U \coloneqq \im(! : F \to 1)$ is the support of $F$, given by $U(C) = \{\ast\}$ if $F(C) \neq \varnothing$ and $U(C) = \varnothing$ otherwise.
+
+      We first show that $U$ is small. By <a href="/content/nice-and-small-presheaves#lemma_1">Lemma 1 on small presheaves</a>, there is a set $S_F$ of sets such that for every set $X \notin S_F$ the diagram
+      $$F(B) ~\overset{f^*}{\underset{g^*}{\rightrightarrows}}~ F(A) \xrightarrow{u_X^*} F(X)$$
+      is a coequalizer diagram, and it suffices to prove the same for $U$. Let $X \notin S_F$. Since $u_X^* : F(A) \to F(X)$ is surjective, $F(A)$ is empty if and only if $F(X)$ is empty. Hence, $u_X^* : U(A) \to U(X)$ is bijective. The two maps $f^*,g^* : U(B) \rightrightarrows U(A)$ are equal since $U(A)$ has at most one element. Therefore, $u_X^* : U(A) \to U(X)$ is their coequalizer.
+
+      The epimorphisms are the objectwise surjective natural transformations (<a href="/category/cocompletion-discrete-pair-join?proof=epimorphism">proof</a>). In particular, $F \to U$ is an epimorphism. If $F \to G$ is an epimorphism, then $G(C)$ is empty if and only if $F(C)$ is empty, so there is a morphism $G \to U$. Since $U$ is subterminal, the composite $F \to G \to U$ is equal to $F \to U$. Hence, $F \to U$ is the smallest quotient of $F$.
+
+      <strong>Remark.</strong> Free cocompletions do not have smallest quotients in general, since the support of a small presheaf does not have to be small.
+
 unsatisfied_properties:
   - property: skeletal
     proof: We already know that the terminal presheaf is small (<a href="/category/cocompletion-discrete-pair-join?proof=terminal_object">proof</a>). Thus, the constant presheaves with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

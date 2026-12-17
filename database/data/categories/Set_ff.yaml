@@ -90,6 +90,10 @@ unsatisfied_properties:
   - property: cogenerating collection
     proof: 'Suppose that $S$ is an essentially small collection of objects of $\Set_\ff$, and let $\kappa$ be an uncountable cardinal greater than $\card(Q)$ for each $Q \in S$. Then for each $Q \in S$, $\Hom(\kappa, Q) = \varnothing$ (or else we would have $\kappa = \card(\kappa) \le \aleph_0 \cdot \card(Q) = \max(\aleph_0, \card(Q)) < \kappa$, giving a contradiction). This makes it impossible for any morphisms from $\kappa$ to an object of $S$ to distinguish the two morphisms $0, 1 : \{\ast\} \rightrightarrows \kappa$.'
 
+  - property: smallest quotients
+    proof: >-
+      Consider the maps $f,g : \IN \rightrightarrows \IN$ defined by $f(n) \coloneqq \lfloor n/2 \rfloor$ and $g(n) \coloneqq \lceil n/2 \rceil$. They are surjective and have finite fibers, so they are epimorphisms. Assume that $\IN$ has a smallest quotient $q : \IN \to Y$. Then $q$ factors through both $f$ and $g$. For all $n \in \IN$ we have $f(2n) = f(2n+1)$ and $g(2n+1) = g(2n+2)$, hence $q(2n) = q(2n+1) = q(2n+2)$. This shows that $q$ is constant, which contradicts that $q$ has finite fibers.
+
 universal_constructions:
   initial object:
     description: empty set

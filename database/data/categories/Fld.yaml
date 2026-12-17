@@ -39,6 +39,9 @@ satisfied_properties:
     proof: >-
       The projective objects are the fields of characteristic $0$ and the algebraic extensions of $\IF_p$ for primes $p$ (<a href="/category/Fld?proof=projective_objects" data-allow-deduced>proof</a>). Let $K \to P$ be a homomorphism into such a field $P$. It is injective, so that $K$ is isomorphic to a subfield of $P$. Hence, $K$ has the same characteristic as $P$, and if $P$ is algebraic over $\IF_p$, then so is $K$.
 
+  - property: smallest quotients
+    proof: The epimorphisms are the purely inseparable homomorphisms (<a href="/category/Fld?proof=epimorphism">proof</a>). For a field $K$ of characteristic $p > 0$, let $K'$ be its perfect closure, which is obtained by adjoining all $p^n$-th roots of elements of $K$ in an algebraic closure. For characteristic $0$, let $K' \coloneqq K$. Then $K \to K'$ is purely inseparable. It is the smallest quotient of $K$, since every purely inseparable extension of $K$ embeds into $K'$ over $K$ (see <a href="https://stacks.math.columbia.edu/tag/05DU">SP/05DU</a>).
+
 unsatisfied_properties:
   - property: skeletal
     proof: The category contains $\Fld_0$ as a subcategory, which is not skeletal (<a href="/category/Fld_0?proof=skeletal" data-allow-deduced>proof</a>).
