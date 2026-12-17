@@ -9,6 +9,7 @@ parent: G-Set
 has_strict_parent: true
 keywords:
   - permutations
+  - group actions
 
 tags:
   - algebra

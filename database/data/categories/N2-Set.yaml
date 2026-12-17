@@ -10,6 +10,7 @@ parent: M-Set
 has_strict_parent: true
 keywords:
   - commuting self-maps
+  - monoid actions
 
 tags:
   - algebra
