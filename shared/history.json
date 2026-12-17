@@ -2345,6 +2345,14 @@
 		{
 			"type": "category",
 			"id": "subobject-closed projectives"
+		},
+		{
+			"type": "category",
+			"id": "smallest quotients"
+		},
+		{
+			"type": "category",
+			"id": "smallest subobjects"
 		}
 	]
 }

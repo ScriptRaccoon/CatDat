@@ -59,9 +59,6 @@ unsatisfied_properties:
   - property: retract-trivial
     proof: We have $pq=1$, but $qp \neq 1$.
 
-  - property: zero morphisms
-    proof: We need to show that $C$ has no absorbing element. Assume that $q^n p^m$ is an absorbing element. Then $q^{n+1} p^m = q (q^n p^m) = q^n p^m$ implies $n+1=n$, a contradiction.
-
   - property: cokernel pairs
     proof: >-
       We show that $q$ does not have a cokernel pair, i.e. that there is no universal pair of elements $(x,y) \in C^2$ with $xq=yq$; the universal property means that any other such pair $(u,v)$ factors as $u=tx$, $v=ty$ for a unique $t \in C$.
