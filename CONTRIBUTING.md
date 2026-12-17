@@ -116,8 +116,6 @@ When contributing new data (categories, functors, properties, implications, etc.
 
 - **Parents and children**: A structure is a child of another structure, its `parent`, if it arises from the parent, up to equivalence, by specializing the parameters of the parent. For example, `Ab` is a child of `R-Mod_non_ss` since it is isomorphic to the category of $Z$-modules, and `Set_arrow` is a child of `Sh(X)` since it is equivalent to the category of sheaves on the Sierpiński space. The description of the child names the special case. Together with `parent`, specify `has_strict_parent`. Set it to `true` if the child literally is a special case of the parent, with the same objects and morphisms. For example, `BG_f` is the special case of `BG` where the group is finite. Then the child inherits all properties of its parent. Set it to `false` if the child is only isomorphic or equivalent to a special case, as for `Ab` (parent: `R-Mod_non_ss`) and `Set_arrow` (parent: `Sh(X)`). Then the child inherits only those properties that are invariant under equivalences. All other properties must be assigned to the child itself, unless they can be deduced.
 
-- **Links to proofs**: When a proof cites another proof, or a property of a structure, link to it as described in [Links to proofs](#links-to-proofs).
-
 - **No dual categories**: Instead of adding the dual of a category already in the database, consider adding properties to the original category (use the corresponding dual properties).
 
 - **No equivalent categories**: Do not add categories that are equivalent or even isomorphic to categories already in the database. If the equivalence is non-trivial, mention it in the description of the original category. Some exceptions are allowed, since certain properties (such as being skeletal) are not invariant under equivalence.
@@ -134,7 +132,7 @@ When contributing new data (categories, functors, properties, implications, etc.
 
 - **Positive properties**: Do not add negated properties to the database. For example, do not add "large" as the negation of "small". Instead, add "small" to the list of unsatisfied properties for a category. Every registered property of categories should be satisfied at least by the trivial category. Similarly, every property of functors should be satisfied at least by the identity functor.
 
-- **Proofs for claims**: Provide proofs for all new claims (satisfied properties, unsatisfied properties, implications, special morphisms).
+- **Proofs for claims**: Provide proofs for all new claims (satisfied properties, unsatisfied properties, implications, special morphisms). See [below](#writing-proofs) for how to write them.
 
 - **Atomic implications**: Do not add implications that can be deduced from others. For example, do not add "complete => finite products" since it can be deduced from "complete => finitely complete" and "finitely complete => finite products". These are combined automatically. This also applies to single conclusions of an implication and to single directions of an equivalence. Redundant implications are reported by `pnpm db:test`, see below.
 
@@ -199,66 +197,11 @@ Examples of appropriate pull requests include:
 
 As a practical guideline, avoid introducing more than four properties (or four categories) in a single pull request.
 
-### Conventions
+### Writing proofs
 
-Follow the notation explained on the [notation page](https://catdat.app/content/notation), e.g. $f_*(A)$ for direct images and $f^*(B)$ for preimages. In addition:
+The most important points are that a proof is correct, complete, and easy to follow for other mathematicians. The best way to get started is to look at some existing proofs and write yours in a similar way.
 
-1. Write `non-empty`, not `nonempty`. Same for `non-unital`, `non-expansive`, etc.
-2. Use `\varnothing` to display the empty set, not `\emptyset`.
-3. For declarations of functions or morphisms, use `f : X \to Y`, not `f \colon X \to Y`.
-4. For definitions, use `\coloneqq` instead of `:=`.
-5. Write two parallel morphisms as `f, g : A \rightrightarrows B`.
-6. Write variables of polynomial rings in uppercase, as in `R[T]` and `K[X,Y]`, since lowercase letters denote elements.
-7. Write the localization of a commutative ring $A$ at an element $f$ as `A[f^{-1}]`, not `A_f`, which is easily confused with the localization `A_{\p}` at a prime ideal and, for an element such as $k$, looks like a member $A_k$ of a family of rings.
-8. Do not use one-off font commands such as `\mathcal`, `\mathrm`, `\mathbf`, or `\operatorname` directly. Reuse a LaTeX macro from [macros.yaml](database/data/macros.yaml) (e.g. `\IN`, `\Grp`, `\C`) or define a new one there.
-
-### Links to proofs
-
-When a proof cites a property assignment or a classification of special morphisms, of the same structure or of another one, link to its proof with `?proof=`:
-
-- If the proof uses the argument or construction of the cited proof, use a plain link, e.g. `<a href="/category/Ab?proof=all_epimorphisms_split">proof</a>`. The linked proof must be assigned, not deduced.
-- If the proof uses only the statement, add `data-allow-deduced`, e.g. `$\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>)`. The linked proof may then also be deduced. This also applies to well-known facts such as "Set is locally small" or "the isomorphisms in Grp are the bijective homomorphisms"; only results outside the database, such as the Yoneda lemma, need no link.
-- The link text is "proof" (or a more specific noun such as "counterexample"), in parentheses directly after the statement of the cited fact, not after phrases such as "inherited from $\Ab$". If the sentence gives its own reason, link the reason. When citing a classification, state the part that is used, e.g. "every epimorphism is surjective (proof)". Trivial directions, such as the fact that faithful functors reflect monomorphisms, need no link.
-- Use one link per fact and per structure: "$\Grp$ is locally small (proof) and $\Set$ is locally small (proof)", not "(proof for $\Grp$ and proof for $\Set$)". A fact used several times is linked at its first use only.
-- A proof link replaces a plain link to the structure. Plain links to structures remain for constructions and universal constructions.
-
-The same rules and the same HTML syntax apply to content pages, since Markdown links cannot have `data-allow-deduced`. When you change or remove a proof, check the proofs and content pages that link to it.
-
-### Citations
-
-When citing a book or paper, follow these rules:
-
-1. The link text is the author's last name, not the title of the work.
-2. The location (theorem, proposition, section, etc.) comes after the link, separated by a comma.
-3. Multiple authors are joined with an en-dash (`–`), not a hyphen.
-4. Cite a specific result whenever possible, also for the nLab, e.g. `See Prop. 4.2 at the <a href="https://ncatlab.org/nlab/show/separator">nLab</a>.`
-
-For example:
-
-```yaml
-proof: See <a href="https://doi.org/10.1016/0022-4049(93)90035-R">Carboni–Lack–Walters</a>, Prop. 4.5.
-```
-
-```yaml
-proof: See <a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html">Hatcher</a>, Example 1B.7.
-```
-
-For posts on [Mathematics Stack Exchange](https://math.stackexchange.com) and [MathOverflow](https://mathoverflow.net), follow these rules:
-
-1. The link text is `MSE/<question id>` or `MO/<question id>`, not the title of the question.
-2. To cite the question as a whole, link to `https://math.stackexchange.com/questions/<question id>` (resp. `https://mathoverflow.net/questions/<question id>`), without the title slug.
-3. To cite a specific answer, link to `https://math.stackexchange.com/a/<answer id>` (resp. `https://mathoverflow.net/a/<answer id>`), but keep the question ID in the link text.
-4. Remove the user ID that the "Share" button appends to answer links (e.g. `/a/511519/2841` becomes `/a/511519`).
-
-For example:
-
-```yaml
-proof: See <a href="https://math.stackexchange.com/questions/601463">MSE/601463</a>.
-```
-
-```yaml
-proof: This is shown in <a href="https://mathoverflow.net/a/510809">MO/510744</a>.
-```
+We also have a detailed [style guide](/.claude/rules/writing-proofs.md) for notation, LaTeX, links to proofs, and citations. It keeps the database consistent and is mainly used by the maintainers and by AI assistants. You do not need to know it to contribute: have a look if you are unsure about something, and the remaining details can be settled during the review of your pull request.
 
 ### Responsible use of AI
 
