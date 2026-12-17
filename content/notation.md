@@ -10,7 +10,6 @@ This page explains the notation in CatDat that varies between texts. Where we de
 ## Sets
 
 - The cardinality of a set $X$ is $\card(X)$. We do not write $|X|$ for the cardinality, since this denotes underlying sets (see [below](#underlying_sets)).
-- The power set of a set $X$ is $P(X)$.
 - For a quotient $X \to X/{\sim}$ of a set by an equivalence relation, the image of $x \in X$ is written $[x]$. The same applies to quotients of algebraic structures, e.g. $[v] \in V/U$ for a quotient $V \to V/U$ of a vector space by a subspace.
 - Unless we work with ordinals in general, natural numbers are not regarded as sets via the von Neumann construction $n = \{0,\dotsc,n-1\}$. For example, a set with two elements is written $\{0,1\}$, not $2$.
 
