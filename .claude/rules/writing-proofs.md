@@ -6,16 +6,19 @@ paths:
 
 # Writing proofs
 
-This is the style guide for proofs, descriptions, and content pages in CatDat. New contributors do not need to know all of it, see [CONTRIBUTING.md](../../CONTRIBUTING.md). AI assistants follow all of it. It is a checklist: knowing the rules is not enough, check the text against them.
+This is the style guide for proofs, descriptions, and content pages in CatDat. New contributors do not need to know all of it, see [CONTRIBUTING.md](../../CONTRIBUTING.md). AI assistants follow all of it. Knowing the rules is not enough, check the text against them.
 
 1. **Before writing**, read [content/notation.md](../../content/notation.md). In short: `f_*(A)` and `f^*(B)` for direct images and preimages, `\im(f)` for the image of a map, `\card(X)` for cardinalities, `|X|` for underlying sets and spaces, `[x]` for elements of quotients.
-2. **After every edit**, also of a single sentence, go through the sections below for the whole proof, not only for the changed sentence. Checking the rendering, `db:test`, and `cspell` does not replace it. AI assistants do this before replying.
+2. **After every edit**, also of a single sentence, go through [Part 1](#part-1-check-after-every-edit) for the whole proof, not only for the changed sentence. Checking the rendering, `db:test`, and `cspell` does not replace it. AI assistants do this before replying.
+3. **When you write or change** a link, a citation, a display, a content page, or a description, check the corresponding section of [Part 2](#part-2-look-up-when-needed).
 
 Formulas are shown here as LaTeX source, since GitHub does not know the macros of CatDat.
 
 Readers are professional mathematicians. They know groups, rings, modules, topological spaces, and basic category theory (limits, adjunctions, the Yoneda lemma, ...). More specialized notions are defined or linked.
 
-## Letters and names
+## Part 1: Check after every edit
+
+### Letters and names
 
 **Every letter needs a reason.** Go through all letters of the proof and ask "why this letter?". If there is no answer, the letter is random and has to be changed. Good answers are:
 
@@ -33,18 +36,7 @@ Moreover:
 - **No superfluous names**: objects and morphisms used only once get no name, and morphisms in a diagram that are never mentioned get no label. Often words are enough: "fixes all other elements".
 - **Bound letters** in a local formula may be reused later in the proof.
 
-## LaTeX and spelling
-
-- `non-empty`, `non-unital`, `non-expansive`, etc. Not: `nonempty`.
-- `\varnothing`, not `\emptyset`.
-- `f : X \to Y`, not `f \colon X \to Y`.
-- `\coloneqq` for definitions, not `:=`.
-- `f, g : A \rightrightarrows B` for two parallel morphisms.
-- Variables of polynomial rings are uppercase, as in `R[T]` and `K[X,Y]`, since lowercase letters denote elements.
-- The localization of a commutative ring `A` at an element `f` is `A[f^{-1}]`, not `A_f`, which is easily confused with the localization `A_{\p}` at a prime ideal and, for an element such as `k`, looks like a member `A_k` of a family of rings.
-- Use the macros from [macros.yaml](../../database/data/macros.yaml) (e.g. `\IN`, `\Grp`, `\C`) or define a new one there. Not: one-off font commands such as `\mathcal`, `\mathrm`, `\mathbf`, or `\operatorname`.
-
-## Terms and symbols
+### Terms and symbols
 
 - **Sets**: "set" has one meaning; larger things are collections. Not: "small set", "a (small) group", "proper class". The terms defined in [content/foundations.md](../../content/foundations.md), such as "small collection" and "small category", are fine, and so is "equivalence class".
 - **Inclusions**: `\subseteq`, or `\subsetneq` if proper. Not: `\subset`.
@@ -66,7 +58,7 @@ Moreover:
     - (Pre)ordered sets: `(X,\leq)`, diagrams `i \mapsto (X_i,\leq)`, orders as relations, e.g. the discrete order `(\{0,1\},=)`. Concrete ordered sets that show their order stay as they are (`\{0 < 1\}`, `[n]`, `\{\ast\}`), but never write `x \in [n]`.
     - Locally ringed spaces and schemes: `|f|(x)`, `|f|^*(V)`, `f^\sharp_x`. `X` and `f` never stand for the underlying space or map: `X = (|X|,\O_X)`, not `(X,\O_X)`. The same holds in words: "`\Spec(A)` has a single point", not "is a one-point space". A morphism may be defined as a pair of a continuous map and a sheaf map.
 
-## Reading order
+### Reading order
 
 Read the proof from top to bottom, and stop at every sentence that cannot be understood yet.
 
@@ -77,7 +69,7 @@ Read the proof from top to bottom, and stop at every sentence that cannot be und
 - **Idea first**: state the claim or the key idea, then the details ("We claim that ... To see this, ..."). Explain a recursion, with its start, before writing it down.
 - **Announce later results**: "We will see that ...", "as we will prove below". Not: a bare statement that is only proved later.
 
-## Completeness
+### Completeness
 
 - **Nothing is omitted**: for every "define", "there is a morphism", "natural", "homeomorphism", ... the verification is there: well-definedness, functoriality, naturality, continuity, that the inverse is an inverse. Include degenerate cases (the empty set, the zero ring, coinciding elements).
 - **No "clearly"**, "obviously", "it is easy to see", "this is clear": write the argument. "This is trivial." is fine as the whole proof of a trivial assignment. Some old proofs still contain these phrases; do not take them as a model.
@@ -87,7 +79,7 @@ Read the proof from top to bottom, and stop at every sentence that cannot be und
 - **Equivalences**, in particular the classifications of special morphisms and special objects, need both directions. If one is immediate, say so and prove the other one ("For the non-trivial direction, ...").
 - **Locally small** means that each `\Hom(X,Y)` is a set by the definition of the morphisms. "There is at most one morphism" only shows locally essentially small.
 
-## Choice of argument
+### Choice of argument
 
 - **Conceptual**: before computing with elements, look for functors to well-understood structures, determine their adjoints and whether they are fully faithful, and argue with what they preserve or reflect. Do not recompute what a functor or an established property already gives (coproducts via cocontinuity, epimorphisms via balancedness). Use universal properties, not explicit constructions: "since `\pi` is a contraction", not "by the definition of the quotient norm".
 - **Closure properties instead of witnesses**: "`f` and `g` are split epimorphisms, hence so is every word in `f,g`." Not: an explicit section for each word.
@@ -100,7 +92,7 @@ Read the proof from top to bottom, and stop at every sentence that cannot be und
 - **No repetition across files**: link to the argument. "The proof for ... works verbatim" is for real arguments. Short reductions stay written out, in particular those that merely combine links to lemmas and classifications: "The inclusion `\Set_{\c,\infty} \hookrightarrow \Set` is fully faithful and preserves epimorphisms, since these are surjective in `\Set_{\c,\infty}` (proof) and in `\Set` (proof). Since `\Set` has all epimorphisms split (proof), so does `\Set_{\c,\infty}`."
 - **Known facts**: a proof may use assignments of the same structure (assigned earlier in the file or deduced), its universal constructions, its classifications of special morphisms and special objects, and results on other structures. To avoid circularity, a classification may use the property assignments of the file and their constructions, while a property proof that cites a classification may only use properties assigned before the first such proof (reorder if necessary).
 
-## Structure of a proof
+### Structure of a proof
 
 - **In YAML**, parts of a proof are labeled `<strong>Claim 1.</strong>`, `<strong>Step 1.</strong>`, `<strong>Case 1.</strong>`, or `<strong>Remark.</strong>`. Not: `<i>`, "Proposition", "Lemma".
 - **Ends are marked**: "This proves Claim 1.", unless the whole proof ends there.
@@ -110,7 +102,20 @@ Read the proof from top to bottom, and stop at every sentence that cannot be und
 - **Diagrams** (`CD`) show a construction at the place where it is introduced, or replace a calculation. Not: an illustration after the fact.
 - **Auxiliary results** that several proofs of a structure use are claims in the first proof that needs them, and later proofs link to it. They only go into the description if every reader has to know them in order to understand the structure, or in the rare case that very many proofs use them (the adjunctions in `GrpAct.yaml`). Proofs cite a functor with domain, codomain, and definition, never by its bare letter.
 
-## Links to proofs
+## Part 2: Look up when needed
+
+### LaTeX and spelling
+
+- `non-empty`, `non-unital`, `non-expansive`, etc. Not: `nonempty`.
+- `\varnothing`, not `\emptyset`.
+- `f : X \to Y`, not `f \colon X \to Y`.
+- `\coloneqq` for definitions, not `:=`.
+- `f, g : A \rightrightarrows B` for two parallel morphisms.
+- Variables of polynomial rings are uppercase, as in `R[T]` and `K[X,Y]`, since lowercase letters denote elements.
+- The localization of a commutative ring `A` at an element `f` is `A[f^{-1}]`, not `A_f`, which is easily confused with the localization `A_{\p}` at a prime ideal and, for an element such as `k`, looks like a member `A_k` of a family of rings.
+- Use the macros from [macros.yaml](../../database/data/macros.yaml) (e.g. `\IN`, `\Grp`, `\C`) or define a new one there. Not: one-off font commands such as `\mathcal`, `\mathrm`, `\mathbf`, or `\operatorname`.
+
+### Links to proofs
 
 When a proof cites a property assignment or a classification of special morphisms or objects, of the same structure or of another one, it links to the proof with `?proof=`:
 
@@ -124,7 +129,7 @@ When a proof cites a property assignment or a classification of special morphism
 - A proof link replaces a plain link to the structure. Plain links to structures remain for constructions and universal constructions.
 - **When changing or removing a proof**, search for its `?proof=` link in `database/data/` and `content/`, and check the citing proofs. When adding a classification of projective or injective objects, connect the other proofs of the structure that mention them.
 
-## Other links
+### Other links
 
 - **YAML files** use HTML: structures `<a href="/category/Set">$\Set$</a>`, properties `<a href="/category-property/<id>">...</a>`, content pages with a single result `<a href="/content/<name>">this lemma</a>`.
 - **Content pages** use Markdown links, except for `?proof=` links, which use the HTML syntax, since Markdown links cannot have `data-allow-deduced`.
@@ -133,7 +138,7 @@ When a proof cites a property assignment or a classification of special morphism
 - **No links to textbook notions** that the readers of the entry know, e.g. Boolean rings in a proof on schemes.
 - External links need no `target="_blank"`; it is added automatically.
 
-## Citations
+### Citations
 
 - **Credit constructions from the literature**, also when the proof is self-contained, with item numbers that you have checked yourself. A bare citation is only enough for deep or standard theorems such as the Special Adjoint Functor Theorem.
 - **Books and papers**: the link text is the last name of the author, not the title. Several authors are joined with an en-dash (`–`), not a hyphen. The location (theorem, proposition, section, ...) comes after the link, separated by a comma. Cite a specific result whenever possible, also for the nLab.
@@ -147,7 +152,7 @@ proof: See <a href="https://math.stackexchange.com/questions/601463">MSE/601463<
 proof: This is shown in <a href="https://mathoverflow.net/a/510809">MO/510744</a>.
 ```
 
-## Format
+### Format
 
 - Full sentences, using "we".
 - Long YAML proofs use a `>-` block with a blank line between paragraphs. Markdown lists do not work there; use sentences or `<ol>`.
@@ -157,7 +162,7 @@ proof: This is shown in <a href="https://mathoverflow.net/a/510809">MO/510744</a
 - For three levels of parentheses, check if `\bigl( ... \bigr)` for the outer pair helps: `\Hom\bigl(F(P(A)),P(A)\bigr)`.
 - Run `pnpm cspell` after editing text, and add legitimate new words to `.cspell.json`.
 
-## Content pages
+### Content pages
 
 - Markdown with `title` and `description` in the front matter.
 - Statements go in blocks such as `::: Lemma 1` (also `Proposition`, `Corollary`, `Claim`), closed by `:::` and followed by a `::: Proof` block.
@@ -166,7 +171,7 @@ proof: This is shown in <a href="https://mathoverflow.net/a/510809">MO/510744</a
 - For `align*`, put `$$` on its own line before `\begin{align*}` and after `\end{align*}`, with blank lines around the block, since Prettier mangles it otherwise.
 - Do not state the dual of a result unless it is used often.
 
-## Descriptions
+### Descriptions
 
 - **Universal constructions**: an explicit and concise construction ("The coproduct `X` of a family `(X_i)_{i \in I}` is given by ..."), without proof, justification, or citation.
 - **Special objects**: singular if unique up to isomorphism ("initial object", "trivial group"), plural for families ("free groups"), without "i.e. ..." explaining what they look like. The proof starts with the words of the description: "The initial object is projective."
