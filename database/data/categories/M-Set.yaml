@@ -45,7 +45,7 @@ undecidable_properties:
     proof: This depends on the monoid $M$. If $M$ is a group (<a href="/category/G-Set?proof=subobject-closed_projectives">proof</a>) or $M = \IN$ (<a href="/category/N-Set?proof=subobject-closed_projectives">proof</a>), the property holds. For $M = \IN^2$, it fails (<a href="/category/N2-Set?proof=subobject-closed_projectives">proof</a>).
 
   - property: quotient-closed injectives
-    proof: This depends on the monoid $M$. If $M$ is a group (<a href="/category/G-Set?proof=quotient-closed_injectives">proof</a>) or $M = \IN$ (<a href="/category/N-Set?proof=quotient-closed_injectives">proof</a>), the property holds. For $M = \IN^2$, it fails (<a href="/category/N2-Set?proof=quotient-closed_injectives">proof</a>).
+    proof: This depends on the monoid $M$. The property holds if $M$ is a group (<a href="/category/G-Set?proof=quotient-closed_injectives">proof</a>) or when $M$ is a free monoid (<a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>). For $M = \IN^2$, it fails (<a href="/category/N2-Set?proof=quotient-closed_injectives">proof</a>).
 
 universal_constructions:
   initial object:

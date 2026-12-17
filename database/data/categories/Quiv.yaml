@@ -40,9 +40,9 @@ satisfied_properties:
 
   - property: quotient-closed injectives
     proof: >-
-      The injective objects are the quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Since $f_V$ is surjective, $B$ has a vertex. For vertices $v,w$ of $B$, choose $v',w'$ with $f_V(v') = v$ and $f_V(w') = w$, and an edge $e$ from $v'$ to $w'$. Then $f_E(e)$ is an edge from $v$ to $w$.
+      $\Quiv$ is the functor category $[\Pair,\Set]$ for the <a href="/category/walking_parallel_pair">walking parallel pair</a> $\Pair$, which is the free category on the quiver with two vertices and two parallel edges. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
 
-      Alternatively, $\Quiv$ is the functor category $[\Pair,\Set]$ for the <a href="/category/walking_parallel_pair">walking parallel pair</a> $\Pair$, which is the free category on the quiver with two vertices and two parallel edges. Hence, the claim follows from <a href="/content/projective-objects#lemma_14">Lemma 14 on projective objects</a>.
+      Alternatively, here is a direct proof: the injective objects are the quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Since $f_V$ is surjective, $B$ has a vertex. For vertices $v,w$ of $B$, choose $v',w'$ with $f_V(v') = v$ and $f_V(w') = w$, and an edge $e$ from $v'$ to $w'$. Then $f_E(e)$ is an edge from $v$ to $w$.
 
 unsatisfied_properties:
   - property: skeletal

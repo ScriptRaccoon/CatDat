@@ -82,7 +82,7 @@ satisfied_properties:
 
   - property: quotient-closed injectives
     proof: >-
-      The injective objects are the finite quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv_fc?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv_fc?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Then $B$ is finite, since $f_V$ and $f_E$ are surjective. The rest of the proof is as for $\Quiv$ (<a href="/category/Quiv?proof=quotient-closed_injectives">proof</a>).
+      The injective objects are the finite quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv_fc?proof=injective_objects" data-allow-deduced>proof</a>), and the epimorphisms are the morphisms $f = (f_V,f_E)$ such that $f_V$ and $f_E$ are surjective (<a href="/category/Quiv_fc?proof=epimorphism" data-allow-deduced>proof</a>). Let $f : Q \to B$ be such a morphism with $Q$ injective. Then $B$ is finite, since $f_V$ and $f_E$ are surjective. By the classifications of injective objects (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>) and epimorphisms (<a href="/category/Quiv?proof=epimorphism" data-allow-deduced>proof</a>) in $\Quiv$, $Q$ is injective in $\Quiv$, and $f$ is an epimorphism in $\Quiv$. Since $\Quiv$ has quotient-closed injectives (<a href="/category/Quiv?proof=quotient-closed_injectives">proof</a>), $B$ is injective in $\Quiv$. Since $B$ is finite, it is injective in $\Quiv_{\fc}$ as well.
 
 unsatisfied_properties:
   - property: skeletal
