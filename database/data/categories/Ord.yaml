@@ -111,6 +111,9 @@ satisfied_properties:
     proof: >-
       The injective objects are the ordered sets in which every subset has a supremum (<a href="/category/Ord?proof=injective_objects">proof</a>). Let $(X,\leq)$ be an ordered set, and let $L$ be the set of down-sets of $X$, ordered by inclusion. As in that proof, $L$ is totally ordered, and the map $X \to L$, $x \mapsto {\downarrow} x$ is injective and order-preserving, hence a monomorphism. Every subset of $L$ has a supremum, namely its union, which is a down-set. Hence, $L$ is injective.
 
+  - property: smallest quotients
+    proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $(X,\leq)$ there is a morphism $\{\ast\} \to (X,\leq)$.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The ordered sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
