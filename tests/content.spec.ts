@@ -85,13 +85,14 @@ test('user can search for content pages by their title', async ({ page }) => {
 		.getByRole('searchbox', { name: 'search filter' })
 		.fill('extensive categories')
 
-	await expect(page.getByText('Found 3 pages', { exact: true })).toBeVisible()
+	await expect(page.getByText('Found 4 pages', { exact: true })).toBeVisible()
 
 	const links = page.getByRole('main').getByRole('listitem').getByRole('link')
 
 	await expect(links).toHaveText([
 		'Characterization of extensive categories',
 		'Cocongruences in extensive categories',
+		'Complemented subobjects in extensive categories',
 		'Tail coproducts in extensive categories'
 	])
 })

@@ -987,6 +987,10 @@
 		{
 			"type": "category",
 			"id": "Ab_arrow"
+		},
+		{
+			"type": "category",
+			"id": "Eff"
 		}
 	],
 	"properties": [

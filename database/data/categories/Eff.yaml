@@ -1,0 +1,267 @@
+id: Eff
+name: effective topos
+notation: $\Eff$
+objects: A set $X$ along with a subset $E_X \subseteq \IN \times X \times X$ giving an effective partial equivalence relation (see <a href="https://ncatlab.org/nlab/show/effective+topos">here</a> for precise definition)
+morphisms: A morphism $(X, E_X) \to (Y, E_Y)$ is a subset $f \subseteq \IN \times X \times Y$ giving an effective functional relation, modulo a certain equivalence relation (see <a href="https://ncatlab.org/nlab/show/effective+topos">here</a> for precise definitions)
+description: >-
+  The effective topos gives a "realizability" model of first-order intuitionistic logic roughly matching the principles of <a href="https://ncatlab.org/nlab/show/BHK+interpretation">the BHK interpretation of intuitionistic logic and constructive mathematics</a> &mdash; for example, that a proof of existence requires a computable function on the inputs whose output is a witness of the property, and similarly that a proof of a disjunction requires a computation (based on inputs from the context) of which branch of the disjunction holds. For instance, in this model, every total function $\IN \to \IN$ is (internally) recursive. Similarly, in the resulting model of constructive analysis, it turns out that every total function $\IR \to \IR$ on the constructive reals is continuous; and the Intermediate Value Theorem fails.
+
+  The effective topos can also be described as the <a href="https://ncatlab.org/nlab/show/regular+and+exact+completion#the_exreg_completion">ex/reg completion</a> of <a href="/category/omega-Set">$\omegaSet$</a>.
+
+  By a result <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>, the global sections functor $\Gamma \coloneqq \Hom(1, {-}) : \Eff \to \Set$ is isomorphic to the functor sending $(X, E_X)$ to the quotient of $X$ by the partial equivalence relation $(p_{2,3})_*(E_X)$ on $X$. This has a right adjoint $\nabla : \Set \to \Eff$ which sends a set $X$ to $(X, \mathbb{N} \times \Delta_X)$ where $\Delta_X \subseteq X \times X$ is the diagonal. (Given a function $f : \Gamma X \to Y$, the corresponding morphism $X \to \nabla Y$ is induced by the effective functional relation $\{ (n, x, f([x])) \mid n \Vdash x \equiv x \}$.) This right adjoint is in fact fully faithful, making $\Set$ into a reflective subcategory of $\Eff$.
+
+  In fact, these functors factor canonically through $\omegaSet$. Namely, given an object $(X, E_X)$ of $\Eff$, we can equip $\Gamma(X, E_X)$ with the realization relation that $n$ realizes an equivalence class $S$ if and only if there exists $x\in S$ such that $(n, x, x) \in E_X$. For its right adjoint, we can define $\nabla_{\omegaSet}^{\Eff} : \omegaSet \to \Eff$ to send $(X, R_X)$ to $X$ equipped with the effective PER $\{ (n, x, x) \mid (n, x) \in R_X \}$. Again, $\nabla_{\omegaSet}^{\Eff}$ is fully faithful, making $\omegaSet$ also into a reflective subcategory of $\Eff$. For proofs that these give well-defined, adjoint functors, see <a href="/content/omega-sets-in-effective-topos">here</a>.
+
+nlab_link: https://ncatlab.org/nlab/show/effective+topos
+
+tags:
+  - logic
+
+related:
+  - Set
+  - omega-Set
+
+satisfied_properties:
+  - property: locally small
+    proof: This is trivial.
+
+  - property: elementary topos
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+
+  - property: parametrized natural numbers object
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+
+  - property: semi-strongly connected
+    proof: Suppose we have two objects $(X, E_X)$ and $(Y, E_Y)$. If $E_Y$ is non-empty, then we can find $n_0\in \IN, y_0\in Y$ such that $n_0 \Vdash y_0 \equiv y_0$. Then $\{ (\langle n, m \rangle, x, y) \mid (n \Vdash x \equiv x) \land (m \Vdash y \equiv y_0) \}$ gives an effective functional relation which induces a morphism $(X, E_X) \to (Y, E_Y)$. (This represents a constant morphism with value $y_0$.) Otherwise, if $E_Y$ is empty, then $\varnothing$ induces a morphism $(Y, E_Y) \to (X, E_X)$.
+
+  - property: enough projectives
+    proof: The <a href="/category/Eff?proof=projective_objects">proof below</a> of the characterization of projective objects contains proofs both that every object of the form $(X, \{ (f(x), x, x) \})$ is projective, and that every object of $\Eff$ is a quotient of such an object.
+
+  - property: generating collection
+    proof: >-
+      We claim that the collection of all $(X, E_X)$ with $X \subseteq \IN$ forms a generating collection. To see this, suppose we have two effective functional relations $f, g$ between $(X, E_X)$ and $(Y, E_Y)$ such that $[f] \ne [g]$. Then there is no witness $e_{f,g}$ for the equivalence of $f$ and $g$. That means that for each unary partial recursive function $e : \IN \dashrightarrow \IN$, we can find $n_e \in \IN$ and $x_e \in X$, $y_e \in Y$ such that $n_e \Vdash x_e \xmapsto{f} y_e$ but either $e(n_e)$ is not defined or $e(n_e) \not\Vdash x_e \xmapsto{g} y_e$. In either case, make one such choice for each $e$, and let $X' \coloneqq \{ x_e \mid e : \IN \dashrightarrow \IN\mathrm{~partial~recursive} \}$, and $E_{X'} \coloneqq E_X \cap (\IN \times X' \times X')$. We can then check that $E_{X'}$ is an effective PER; and $i \coloneqq E_X \cap (\IN \times X' \times X)$ is an effective functional relation inducing a morphism $[i] : (X', E_{X'}) \to (X, E_X)$.
+
+      We now claim $[f] \circ [i] \ne [g] \circ [i]$. Suppose to the contrary that $f\circ i$ and $g\circ i$ were equivalent, with witness $e_{f\circ i, g\circ i}$. Then whenever $x' \in X'$, and $n \Vdash x' \xmapsto{f} y$, we have:
+
+      $$
+      \begin{align*}
+      & n_1 \Vdash x' \equiv x' & n_1 & \coloneqq d_f(n) \\
+      \implies & n_2 \Vdash x' \xmapsto{i} x' & n_2 & \coloneqq n_1 \\
+      \implies & n_3 \Vdash x' \xmapsto{f\circ i} y & n_3 & \coloneqq \langle n_2, n \rangle \\
+      \implies & n_4 \Vdash x' \xmapsto{g\circ i} y & n_4 & \coloneqq e_{f\circ i, g\circ i}(n_3) \\
+      \implies \exists x_2\in X, ~ & n_5 \Vdash x' \xmapsto{i} x_2, & n_5 & \coloneqq p_1(n_4) \\
+      & n_6 \Vdash x_2 \xmapsto{g} y & n_6 & \coloneqq p_2(n_4) \\
+      \implies & n_7 \Vdash x' \equiv x_2 & n_7 & \coloneqq n_5 \\
+      \implies & n_8 \Vdash x' \xmapsto{g} y & n_8 & \coloneqq r_g(n_6, s_X(n_7), c_f(n)).
+      \end{align*}
+      $$
+
+      Therefore, if we let $e$ be the partial recursive function representing the transformation from $n$ to $n_8$ in the right column, then $n_e \Vdash x_e \xmapsto{f} y_e$; $e(n_e)$ is defined; and $e(n_e) \Vdash x_e \xmapsto{g} y_e$. This contradicts the choice of $x_e$ and $y_e$.
+
+      On the other hand, $(X', E_{X'})$ is isomorphic to an object with $X' \subseteq \IN$ (in fact, structurally isomorphic, not just isomorphic in $\Eff$).
+
+      (Also, note that if $(X, E_X)$ is an object with $X \subseteq \IN$, then $(\IN, E_X)$ is also an object which is isomorphic to $(X, E_X)$; therefore, in the generating collection, we can in fact require that $X = \IN$.)
+
+unsatisfied_properties:
+  - property: skeletal
+    proof: >-
+      Consider $\nabla X = (X, \IN \times \Delta_X)$ and $\nabla Y = (Y, \IN \times \Delta_Y)$ for bijective but unequal sets $X, Y$.
+
+      In fact, for any two unequal sets $X, Y$, we can show $(X, \varnothing)$ and $(Y, \varnothing)$ are both initial objects and therefore isomorphic. Similarly, for any two unequal non-empty sets $X, Y$, we can show $(X, \IN \times X \times X)$ and $(Y, \IN \times Y \times Y)$ are both terminal objects and therefore isomorphic.
+
+  - property: countable copowers
+    proof: If there were an $\aleph_0$-indexed copower of the terminal object, it would be isomorphic to the natural numbers object $N$ by <a href="/category-implication/nno_criterion">this result</a>, and any function $\IN \to \IN$ would induce a morphism $N \to N$. However, every morphism $N \to N$ in fact induces a total recursive function $\IN \to \IN$ on the global sections (in fact, the function on global sections agrees with the witness $t$ of totality for a representative of the equivalence class). We therefore get a contradiction from the fact that not every function $\IN \to \IN$ is recursive.
+
+  - property: locally finite
+    proof: For example, $\Hom(1, N)$ is countably infinite where $N$ is the natural numbers object.
+
+  - property: coaccessible
+    proof: >-
+      Assume that $\Eff$ is coaccessible. The functor $\nabla : \Set \to \Eff$ preserves limits since it is a right adjoint, and $\nabla(\varnothing) = (\varnothing,\varnothing)$ is initial. Hence, by <a href="/content/decreasing-chains-coaccessible#corollary">this corollary</a>, $\nabla(\{\ast\})$ is initial, a contradiction.
+
+  - property: ℵ₁-filtered colimits
+    proof: Suppose to the contrary that $\Eff$ had ℵ₁-filtered colimits. Then since <a href="/category/omega-Set">$\omegaSet$</a> is a reflective subcategory of $\Eff$, we would have that $\omegaSet$ also has ℵ₁-filtered colimits, contradicting the proof <a href="/category/omega-Set?proof=aleph1-filtered_colimits">here</a>.
+
+  - property: generator
+    proof: >-
+      Suppose to the contrary that $\Eff$ had a generator $(G, E_G)$. Now define $G'$ to be the natural domain of the PER $(p_{2,3})_*(E_G)$, i.e.
+
+      $$G' \coloneqq \{ x \in G \mid \exists n \in \IN, \, (n, x, x) \in E_G \}.$$
+
+      We can equip this set with a realization relation
+
+      $$R_{G'} \coloneqq \{ (n, x) \mid (n, x, x) \in E_G \} \subseteq \IN \times G'.$$
+
+      It is trivial to check that $(G', R_{G'})$ is an $\omega$-set. We can also define an effective functional relation $f$ between $\nabla (G', R_{G'})$ and $(G, E_G)$ such that for $x' \in G'$ and $x \in G$, $n \Vdash x' \xmapsto{f} x$ if and only if $n \Vdash x' \equiv x$. (The details of verifying this is a valid effective functional relation are similar to the proof that the identity morphisms in $\Eff$ are valid.) It is also easy to see that the morphism $[f]$ is an epimorphism, using <a href="/category/Eff?proof=epimorphism">the criterion below</a> with $s_f$ being the identity function on $\IN$.
+
+      It follows that $\nabla (G', R_{G'})$ is also a generator. Since $\Eff$ is an elementary topos and therefore balanced, then $\nabla (G', R_{G'})$ is in fact an extremal generator (see the discussion in <a href="/category-implication/generator_balanced_consequence">this proof</a>). Since $\nabla : \omegaSet \to \Eff$ is fully faithful, this would imply that $(G', R_{G'})$ is an extremal generator of $\omegaSet$. However, this is a contradiction since we know that $\omegaSet$ does not have an extremal generator (<a href="/category/omega-Set?proof=extremal_generator">proof</a>).
+
+      <b>Remark:</b> The construction of $(G', R_{G'})$ above is <i>not</i> functorial in $(G, E_G)$.
+
+  # TODO: Refactor into "boolean" category property, implication "effective topos + all epimorphisms split -> boolean", and then show that the effective topos is not boolean using this argument
+  - property: all epimorphisms split
+    proof: >-
+      Suppose to the contrary that $\Eff$ had all epimorphisms split. Then all subobjects in $\Eff$ would be complemented by the corollary <a href="/content/complemented-subobjects-extensive">here</a> and the fact that $\Eff$ is epi-regular.
+
+      In particular, for a complementary pair of subobjects $X$ and $Y$ of the natural numbers object $N$, the isomorphism $N \simeq X + Y$ induces a morphism $f : N \to 1 + 1$ with a pullback square
+
+      $$
+      \begin{CD}
+      X @>>> N \\
+      @VVV @VV f V \\
+      1 @>> i_1 > 1+1.
+      \end{CD}
+      $$
+
+      Now, the image of $f$ under the factored global sections functor $\Eff \to \omegaSet$ is a morphism $N \to 1+1$, for which there exists a compatible realizer tracker $\varphi : \IN \dashrightarrow \IN$. This function $\varphi$ must be a total recursive function. Furthermore, $1+1 \simeq (\{ 0, 1 \}, \{ (2n, 0) \mid n \in \IN \} \cup \{ (2n+1, 1) \mid n \in \IN \}$. Therefore, the image of the function $\Hom(1, f) : \Hom(1, X) \to \IN$ is the set of $n$ such that $\varphi(n)$ is even, which must be a recursive subset of $\IN$.
+
+      On the other hand, for any subset $S \subseteq \IN$, we can define an object
+      $$K_S \coloneqq (S, \{ (n, n, n) \mid n \in S \})$$
+      of $\Eff$, along with an effective PER
+      $$f_S \coloneqq \{ (n, n, n) \mid n \in S \}$$
+      between $K_S$ and $N$. It is easy to see that $[f]$ is a monomorphism using <a href="/category/Eff?proof=monomorphism">the criterion below</a>, and that the image of $[f]$ under the global sections functor $\Eff \to \Set$ is the inclusion map $S \hookrightarrow \IN$. Therefore, if $S$ is any non-recursive subset of $\IN$, then $K_S$ is a subobject of $N$ which is not complemented, giving a contradiction.
+    check_redundancy: false
+
+  - property: subobject-closed projectives
+    proof: >-
+      We claim that the morphism
+
+      $$i : \nabla_{\omegaSet}^{\Eff}(P_{\ne \varnothing}(\IN), {\in}_{\IN}) \to \nabla_{\Set}^{\Eff} (P_{\ne \varnothing}(\IN))$$
+
+      corresponding to the identity map on $P_{\ne \varnothing}(\IN)$ is a monomorphism where the target is projective, but the source is not.
+
+      First, we can get this morphism by applying $\nabla_{\omegaSet}^{\Eff}$ to the morphism of $\omega$-sets
+
+      $$j : (P_{\ne \varnothing}(\IN), {\in}_{IN}) \to \nabla_{\Set}^{\omegaSet} (P_{\ne \varnothing}(\IN))$$
+
+      corresponding to the identity map. This has underlying set map equal to the identity, so it follows from <a href="/category/omega-Set?proof=monomorphism">this condition</a> that it is a monomorphism in $\omegaSet$. Since $\nabla_{\omegaSet}^{\Eff}$ is a right adjoint, it preserves monomorphisms, showing that $i$ is a monomorphism in $\Eff$.
+
+      Also, since $\nabla_{\Set}^{\omegaSet} (P_{\ne \varnothing}(\IN))$ is isomorphic to the $\omega$-set of the form $(X, \{ (f(x), x) \})$ where $f$ is the constant function with value 0, we conclude from <a href="/category/Eff?proof=projective_objects">this condition</a> that $\nabla_{\Set}^{\Eff} (P_{\ne \varnothing}(\IN))$ is projective.
+
+      Now, we construct a morphism of $\omega$-sets
+
+      $$q : ({\in}_{\IN}, \{ (p_1(p), p) \}) \to (P_{\ne \varnothing}(\IN), {\in}_{\IN})$$
+
+      to have underlying function $p_2 : (n, S) \mapsto S$. Note that if $m$ realizes $(n, S) \in {\in}_{\IN}$, then $m = n$; furthermore, since $(n, S)$ is in ${\in}_{\IN}$ we must have $n \in S$, so $n$ realizes $S \in P_{\ne \varnothing}(\IN)$. Hence the identity function on $\IN$ is a compatible realizer tracker for $q$.
+
+      We now use <a href="/category/omega-Set?proof=regular_epimorphism">this condition</a> to show $q$ is a regular epimorphism in $\omegaSet$. Thus, suppose $n$ realizes $S \in P_{\ne \varnothing}(\IN)$. Then $n$ also realizes $(n, S) \in {\in}_{\IN}$, and $(n, S) \mapsto S$. Therefore, the identity function on $\IN$ satisfies the required condition for $\psi$.
+
+      On the other hand, we claim $q$ is not a split epimorphism. To see this, suppose $s$ were a section. Then we must have $s(\{ n \}) = (n, \{ n \})$, so a compatible realizer tracker for $s$ must be precisely the identity on $\IN$. However, this then gives a contradiction for the image of any subset of $\IN$ with at least two elements: if $m \ne n$ and both are elements of $S$, then both $m$ and $n$ realize $S$, so we must have $s(S) = (m, S)$ and $s(S) = (n, S)$.
+
+      Comparing the conditions for <a href="/category/omega-Set?proof=regular_epimorphism">regular epimorphisms in $\omegaSet$</a> and <a href="/category/Eff?proof=epimorphism">regular epimorphisms in $\Eff$</a> (which are the same as epimorphisms in the latter case since $\Eff$ is epi-regular), we see that $\nabla_{\omegaSet}^{\Eff}$ preserves regular epimorphisms. Since $\nabla_{\omegaSet}^{\Eff}$ is also fully faithful, we conclude that
+
+      $$\nabla_{\omegaSet}^{\Eff} q : \nabla_{\omegaSet}^{\Eff} ({\in}_{\IN}, \{ (p_1(p), p) \}) \to \nabla_{\omegaSet}^{\Eff} (P_{\ne \varnothing}(\IN), {\in}_{\IN})$$
+
+      is a non-split epimorphism. Hence $\nabla_{\omegaSet}^{\Eff} (P_{\ne \varnothing}(\IN), {\in}_{\IN})$ is not projective.
+
+      <b>Remark:</b> It is, of course, straightforward to generalize this to provide similar counterexamples based on any $\omega$-set which is not isomorphic to a partitioned $\omega$-set.
+
+universal_constructions:
+  initial object:
+    description: $(\varnothing, \varnothing)$
+  terminal object:
+    description: $(\{ * \}, \{ (n, *, *) \mid n \in \IN \})$
+  coproducts:
+    description: The binary coproduct of $(X, E_X)$ and $(Y, E_Y)$ is $X \sqcup Y$ with the PER given by $\{ (2n, x_1, x_2) \in \IN \times X \times X \mid (n, x_1, x_2) \in E_X \} \cup \{ (2n+1, y_1, y_2) \in \IN \times Y \times Y \mid (n, y_1, y_2) \in E_Y \}$.
+  products:
+    description: The binary product of $(X, E_X)$ and $(Y, E_Y)$ is $X \times Y$ with the PER given by $\{ (\langle n, m \rangle, (x_1, y_1), (x_2, y_2)) \mid (n, x_1, x_2) \in E_X \land (m, y_1, y_2) \in E_Y \}$.
+
+special_objects:
+  injective objects:
+    description: 'retracts of power objects $P(X, E_X)$ - see <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a> for a description of power objects'
+    proof: 'This follows from <a href="/content/projective-objects#lemma_10">Lemma 10 on projective objects</a>.'
+  projective objects:
+    description: 'objects isomorphic to $(X, \{ (f(x), x, x) \mid x \in X \})$ for some set $X$ and function $f : X \to \IN$'
+    proof: >-
+      ($\implies$) Apply <a href="/content/projective-objects#lemma_15">Lemma 15 on projective objects</a> where $\D \coloneqq \Eff$; $\C$ is the full subcategory of $\omegaSet$ consisting of the partitioned $\omega$-sets, i.e. the $\omega$-sets of the form $(X, \{ (f(x), x) \})$; and $F$ is the restriction of $\nabla_{\omegaSet}^{\Eff}$ to $\C$. Here, $F$ is fully faithful since it is the restriction of the fully faithful functor $\nabla_{\omegaSet}^{\Eff}$ to a full subcategory. Also, $\C$ is Cauchy complete since if $e$ is an idempotent on a partitioned $\omega$-set $(X, \{ (f(x), x) \})$, it has splitting $(E, \{ ((f |_E)(X), x) \})$ where $E$ is the set equalizer of $e$ and the identity. Finally, for any object $(X, E_X)$ of $\Eff$, let
+
+      $$X' \coloneqq \{ (n, x) \in \IN \times X \mid (n, x, x) \in E_X \}.$$
+
+      Then we can construct an epimorphism $\nabla (X', \{ (p_1(x'), x') \}) \to (X, E_X)$ induced by the effective functional relation where
+
+      $$\langle n, m \rangle \Vdash (k, x) \mapsto y$$
+
+      if and only if
+
+      $$n = k$$
+
+      and
+
+      $$m \Vdash x \equiv y.$$
+
+      It is straightforward to check the necessary conditions for this to be an effective functional relation. To see it induces an epimorphism, note that if
+
+      $$n \Vdash x \equiv x,$$
+
+      then
+
+      $$\langle n, n \rangle \Vdash (n, x) \mapsto x.$$
+
+      Thus, we can use $n \mapsto \langle n, n \rangle$ as the surjectivity tracker function.
+
+      ($\impliedby$) Suppose we have an effective functional relation $p$ between $(Y, E_Y)$ and $(Z, E_Z)$ such that $[p]$ is an epimorphism, and choose a surjectivity tracker $s_p$ as in <a href="/category/Eff?proof=epimorphism">the condition below</a>. Also suppose we have an effective functional relation $g$ between $(X, \{ (f(x), x, x) \})$ and $(Z, E_Z)$. Then for every $x\in X$, we have that
+
+      $$f(x) \Vdash x \equiv x;$$
+
+      therefore, we can choose some $z_x \in Z$ such that
+
+      $$t_g(f(x)) \Vdash x \xmapsto{g} z_x.$$
+
+      We also have
+
+      $$c_g(t_g(f(x))) \Vdash z_x \equiv z_x;$$
+
+      therefore, we can choose some $y_x \in Y$ such that
+
+      $$s_p(c_g(t_g(f(x)))) \Vdash y_x \xmapsto{p} z_x.$$
+
+      We will now define an effective functional relation $\tilde g$ between $(X, E_X)$ and $(Y, E_Y)$ such that
+
+      $$\langle n, m \rangle \Vdash x \xmapsto{\tilde g} y$$
+
+      if and only if
+
+      $$n = f(x)$$
+
+      and
+
+      $$m \Vdash y \equiv y_x.$$
+
+      For an outline to check that $\tilde g$ is in fact an effective functional relation: the domain condition tracker is simply the projection to $n$. For the codomain condition, note that $y \equiv y_x$ implies $y_x \equiv y_x$, and it is easy to track the proof to get a tracker function. For image uniqueness, note that if $y_1 \equiv y_x$ and $y_2 \equiv y_x$, then $y_1 \equiv y_2$, and again it is easy to track realizers through the proof. For totality, we can use $\langle \id, d_p \circ s_p \circ c_g \circ t_g \rangle$ with image witness $y_x$. For respectfulness, note that if $x_1 \equiv x_2$, then in fact $x_1 = x_2$; and if furthermore, $y_1 \equiv y_{x_1}$ and $y_1 \equiv y_2$, then $y_2 \equiv y_{x_1} = y_{x_2}$, with tracking of realizers again being easy.
+
+      What we have left is to establish that $g$ is equivalent to $p \circ \tilde g$. To see this, suppose that
+
+      $$x \xmapsto{g} y.$$
+
+      Then by image uniqueness of $g$, we have
+
+      $$y \equiv y_x.$$
+
+      Also,
+
+      $$x \xmapsto{\tilde g} z_x$$
+
+      and
+
+      $$z_x \xmapsto{p} y_x.$$
+
+      By respectfulness of $p$, we also have
+
+      $$z_x \xmapsto{p} y,$$
+
+      so
+
+      $$x \xmapsto{p \circ \tilde g} y.$$
+
+      It is straightforward to track realizers through this proof to get the required partial recursive function $e_{g, p \circ \tilde g}$.
+
+special_morphisms:
+  isomorphism:
+    description: For an effective functional relation $f \subseteq \IN \times X \times Y$, the equivalence class of $f$ is an isomorphism if and only if the inverse relation $f^{\dagger} \subseteq \IN \times Y \times X$ is also an effective functional relation; or equivalently, if $[f]$ is both a monomorphism and an epimorphism (see below).
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+  monomorphism:
+    description: 'For an effective functional relation $f \subseteq \IN \times X \times Y$, the equivalence class of $f$ is a monomorphism if and only if there is a partial recursive function $i_f : \IN^2 \dashrightarrow \IN$ such that whenever $n \Vdash x_1 \xmapsto{f} y$ and $m \Vdash x_2 \xmapsto{f} y$, then $i(n, m)$ is defined and $i_f(n, m) \Vdash x_1 \equiv x_2$.'
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
+  epimorphism:
+    description: 'For an effective functional relation $f \subseteq \IN \times X \times Y$, the equivalence class of $f$ is an epimorphism if and only if there is a partial recursive function $s_f : \IN \dashrightarrow \IN$ such that whenever $n \Vdash y \equiv y$, then $s(n)$ is defined and there exists $x \in X$ such that $s_f(n) \Vdash x \xmapsto{f} y$.'
+    proof: This is proved <a href="https://ncatlab.org/nlab/show/effective+topos+proofs">here</a>.
