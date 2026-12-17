@@ -7,8 +7,6 @@ description: CatDat welcomes contributions from the community, including filling
 
 CatDat is developed in an open-source [GitHub repository](https://github.com/ScriptRaccoon/CatDat) by [Martin Brandenburg](https://ncatlab.org/nlab/show/Martin+Brandenburg). It welcomes contributions from the community, including filling in missing information or discovering new combinations of properties.
 
-[**Video tutorial**](https://www.youtube.com/watch?v=NoZWdMFfQfg)
-
 There are three ways to contribute:
 
 ## Option 1: Use the suggestion form

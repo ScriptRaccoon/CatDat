@@ -1,7 +1,5 @@
 # How to contribute
 
-[Watch the YouTube video](https://youtu.be/NoZWdMFfQfg)
-
 There are three ways to contribute:
 
 - [Use the suggestion form](#option-1-use-the-suggestion-form)
