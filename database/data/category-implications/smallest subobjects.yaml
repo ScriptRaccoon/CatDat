@@ -115,6 +115,18 @@
   proof: >-
     We show that the terminal object $1$ is initial. Let $X$ be an object. Since the category is strongly connected, there is a morphism $1 \to X$. To show that it is unique, let $f,g : 1 \rightrightarrows X$ be morphisms. Let $i : \bot_X \hookrightarrow X$ be the smallest subobject of $X$, and choose a morphism $h : 1 \to \bot_X$. Every morphism with domain $1$ is a monomorphism, so $i$ factors through $f$, i.e. $i = f \circ a$ for the unique morphism $a : \bot_X \to 1$. Since $a \circ h = \id_1$, we get $i \circ h = f \circ a \circ h = f$. In the same way, $i \circ h = g$. Hence, $f = g$.
 
+- id: weakly_terminal_smallest_quotients
+  assumptions:
+    - binary powers
+    - smallest quotients
+    - weakly terminal object
+  conclusions:
+    - terminal object
+  proof: >-
+    Let $X$ be a weakly terminal object, and let $X \twoheadrightarrow \bot_X$ be its smallest quotient. Then $\bot_X$ is weakly terminal as well. We show that $\bot_X$ is subterminal, hence terminal.
+
+    Let $r : \bot_X \times \bot_X \twoheadrightarrow Y$ be the smallest quotient of $\bot_X \times \bot_X$. The projections $p_1,p_2 : \bot_X \times \bot_X \rightrightarrows \bot_X$ are split epimorphisms, since the diagonal morphism $\Delta$ is a section of both. Hence, there are morphisms $h_1,h_2 : \bot_X \rightrightarrows Y$ with $r = h_1 \circ p_1 = h_2 \circ p_2$. Composing with $\Delta$ shows that $h_1 = h_2$. Since $r$ is an epimorphism, $h_1$ is an epimorphism as well, hence an isomorphism, since $\Quot(\bot_X)$ is trivial. Therefore, $h_1 \circ p_1 = h_1 \circ p_2$ implies $p_1 = p_2$. This means that $\bot_X$ is subterminal.
+
 - id: core-connected_smallest_subobjects
   assumptions:
     - core-connected
