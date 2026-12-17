@@ -65,6 +65,7 @@
 		<span>
 			<a
 				href="/{type}/{structure.parent_structure_id}"
+				class="no-underline"
 				aria-label={structure.parent_name}
 			>
 				{@html structure.parent_notation}
@@ -76,7 +77,7 @@
 		<strong>Children</strong>
 		<span>
 			{#each children as { id, name, notation }, i}
-				<a href="/{type}/{id}" aria-label={name}>
+				<a href="/{type}/{id}" aria-label={name} class="no-underline">
 					{@html notation}
 				</a>{#if i < children.length - 1}
 					,&nbsp;
@@ -89,7 +90,7 @@
 		<strong>Related</strong>
 		<span>
 			{#each related_structures as { id, name, notation }, i}
-				<a href="/{type}/{id}" aria-label={name}>
+				<a href="/{type}/{id}" aria-label={name} class="no-underline">
 					{@html notation}
 				</a>{#if i < related_structures.length - 1}
 					,&nbsp;
@@ -110,6 +111,7 @@
 		<span>
 			<a
 				href="/{type}/{structure.dual_structure_id}"
+				class="no-underline"
 				aria-label={structure.dual_structure_name}
 			>
 				{@html structure.dual_structure_notation}
