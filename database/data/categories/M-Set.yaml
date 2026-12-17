@@ -18,8 +18,6 @@ related:
   - GrpAct
   - J2
 
-# TODO: add children for specific monoids, e.g. a free monoid on two generators
-# (see Lemma 14 on projective objects)
 satisfied_properties:
   - property: locally small
     proof: There is a forgetful functor $M{-}\Set \to \Set$, and $\Set$ is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).

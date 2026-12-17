@@ -4,7 +4,8 @@ notation: $\J_2$
 objects: 'pairs $(X,\alpha)$, where $X$ is a set and $\alpha : X \to X \times X$ is an isomorphism'
 morphisms: >-
   A morphism $(X,\alpha) \to (Y,\beta)$ is a map $f : X \to Y$ satisfying $(f \times f) \circ \alpha = \beta \circ f$.
-description: Jónsson-Tarski algebras are also known as <i>Cantor algebras</i>. This is an interesting example of a category in the intersection of topos theory and algebra.
+description: >-
+  Jónsson-Tarski algebras are also known as <i>Cantor algebras</i>. This is an interesting example of a category in the intersection of topos theory and algebra. It is isomorphic to the full subcategory of the <a href="/category/Free2-Set">category of $\{a,b\}^*$-sets</a> that consists of those objects $(X,\sigma,\tau)$ for which $(\sigma,\tau) : X \to X \times X$ is bijective.
 nlab_link: https://ncatlab.org/nlab/show/J%C3%B3nsson-Tarski+algebra
 keywords:
   - Cantor algebras
@@ -14,7 +15,7 @@ tags:
   - set theory
 
 related:
-  - M-Set
+  - Free2-Set
 
 satisfied_properties:
   - property: locally small
@@ -84,9 +85,7 @@ special_objects:
 
       Let $A$ be a subalgebra of $L(S \times M)$. Since $L$ preserves pullbacks, by <a href="/content/subcategories#lemma_11">Lemma 11 on subcategories</a>, we have $A \cong L(X)$ for some $M$-subset $X \subseteq S \times M$.
 
-      It remains to show that every $M$-subset $X$ of $S \times M$ is free. Let $Y \subseteq X$ be the set of all $(s,w) \in X$ such that $(s,v) \notin X$ for every proper prefix $v$ of $w$. We show that every $(s,w) \in X$ has a unique form $y \cdot u$ with $y \in Y$ and $u \in M$. For the existence, let $v$ be the shortest prefix of $w$ with $(s,v) \in X$, and write $w = vu$. Then $(s,v) \in Y$ and $(s,w) = (s,v) \cdot u$. For the uniqueness, let $(s,w) = (s,v') \cdot u'$ with $(s,v') \in Y$. Then $v'$ is a prefix of $w$ with $(s,v') \in X$. Since $v$ is the shortest one, $v$ is at most as long as $v'$. Since both are prefixes of the same word $w$, it follows that $v$ is a prefix of $v'$. By definition of $Y$, it cannot be a proper prefix, since $(s,v) \in X$ and $(s,v') \in Y$. Hence, $v = v'$, and then $u = u'$.
-
-      Therefore, $X$ is the free right $M$-set on $Y$, so that $A \cong L(X)$ is the free algebra on $Y$. This proves the claim.
+      In the category of right $M$-sets, which is isomorphic to <a href="/category/Free2-Set">$\{a,b\}^*{-}\Set$</a>, the projective objects are the free objects (<a href="/category/Free2-Set?proof=projective_objects">proof</a>), and they are closed under subobjects (<a href="/category/Free2-Set?proof=subobject-closed_projectives">proof</a>). Hence, $X$ is free, so that $A \cong L(X)$ is free as well. This proves the claim.
 
       A different proof of the claim, based on an explicit description of the free algebras, can be found at <a href="https://math.stackexchange.com/questions/3544667">MSE/3544667</a>.
 

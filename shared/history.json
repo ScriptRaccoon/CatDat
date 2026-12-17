@@ -1007,6 +1007,10 @@
 		{
 			"type": "category",
 			"id": "G-FinSet_f"
+		},
+		{
+			"type": "category",
+			"id": "Free2-Set"
 		}
 	],
 	"properties": [
