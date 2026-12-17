@@ -79,6 +79,9 @@ satisfied_properties:
     proof: >-
       Let $(X,\leq)$ be a finite ordered set, and let $(X^+,\leq)$ be the ordered set obtained by adding a new maximal element to $X$. It is non-empty, hence injective (<a href="/category/FinOrd?proof=injective_objects" data-allow-deduced>proof</a>). The inclusion $(X,\leq) \hookrightarrow (X^+,\leq)$ is injective and order-preserving, hence a monomorphism.
 
+  - property: smallest quotients
+    proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $(X,\leq)$ there is a morphism $\{\ast\} \to (X,\leq)$.'
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singleton ordered sets is not small, since every set $X$ yields the singleton ordered set $(\{X\},\leq)$.

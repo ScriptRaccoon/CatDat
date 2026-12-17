@@ -87,6 +87,9 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'The only injective object is the singleton space (<a href="/category/Euclid_coprod?proof=injective_objects" data-allow-deduced>proof</a>), which is terminal.'
 
+  - property: smallest quotients
+    proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $X$ there is a morphism $\{\ast\} \to X$.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.
