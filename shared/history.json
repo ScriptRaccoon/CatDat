@@ -2365,6 +2365,14 @@
 		{
 			"type": "category",
 			"id": "solid quasitopos"
+		},
+		{
+			"type": "category",
+			"id": "smallest quotients"
+		},
+		{
+			"type": "category",
+			"id": "smallest subobjects"
 		}
 	]
 }

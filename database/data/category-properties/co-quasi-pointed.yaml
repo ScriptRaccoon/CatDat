@@ -13,6 +13,7 @@ related:
   - pointed
   - regular co-quasi-pointed
   - strict terminal object
+  - smallest quotients
 
 tags:
   - limit–colimit interaction

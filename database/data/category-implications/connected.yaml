@@ -75,6 +75,7 @@
   conclusions:
     - trivial
   proof: Every object is isomorphic to the initial object.
+  check_redundancy: false
 
 - id: core-connected_one-way_trivial
   assumptions:
