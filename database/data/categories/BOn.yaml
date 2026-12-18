@@ -52,6 +52,7 @@ unsatisfied_properties:
 
   - property: well-powered
     proof: This is because all ordinals are monomorphisms (<a href="/category/BOn?proof=monomorphism" data-allow-deduced>proof</a>) and they do not form a set.
+    check_redundancy: false
 
   - property: sequential colimits
     proof: Assume that the sequence $\bullet \xrightarrow{1} \bullet \xrightarrow{1} \cdots$ has a colimit. This amounts to a (universal) sequence of ordinals $\alpha_n$ with $\alpha_n = \alpha_{n+1} + 1$. But then $\alpha_{n+1} < \alpha_n$, contradicting the fact that $\alpha_0$ is well-ordered.

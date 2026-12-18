@@ -170,6 +170,9 @@ satisfied_properties:
     proof: >-
       The projective objects are the pseudo-metric spaces with at most one point (<a href="/category/PMet?proof=projective_objects" data-allow-deduced>proof</a>), and the monomorphisms are the injective non-expansive maps (<a href="/category/PMet?proof=monomorphism" data-allow-deduced>proof</a>). The domain of an injective map into a set with at most one element has at most one element.
 
+  - property: smallest quotients
+    proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $(X,d_X)$ there is a morphism $\{\ast\} \to (X,d_X)$.'
+
 unsatisfied_properties:
   - property: skeletal
     proof: The pseudo-metric spaces with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

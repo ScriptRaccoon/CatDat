@@ -12,6 +12,7 @@ requires:
 related:
   - pointed
   - strict initial object
+  - smallest subobjects
 
 tags:
   - limit–colimit interaction

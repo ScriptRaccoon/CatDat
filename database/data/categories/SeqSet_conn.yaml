@@ -317,6 +317,9 @@ unsatisfied_properties:
     proof: >-
       Let $X$ be the sequence with $X_0 \coloneqq \{0,1\}$, $X_n \coloneqq \{\ast\}$ for $n \geq 1$, and the unique transition maps. It is connected, since its colimit is $\{\ast\}$. Every projective object $P$ is subterminal (<a href="/category/SeqSet_conn?proof=projective_objects" data-allow-deduced>proof</a>), hence satisfies $\card(P_0) \leq 1$, and every epimorphism is surjective in every degree (<a href="/category/SeqSet_conn?proof=epimorphism" data-allow-deduced>proof</a>). Hence, $X$ does not admit an epimorphism from a projective object.
 
+  - property: smallest subobjects
+    proof: For every $n \geq 0$ the unique morphism from $H_n$ to the terminal object $H_0$ is a monomorphism. Assume that $H_0$ has a smallest subobject $X \hookrightarrow H_0$. Then for every $n \geq 0$ there is a morphism $X \to H_{n+1}$. Since $(H_{n+1})_n = \varnothing$, it follows that $X_n = \varnothing$ for all $n$, a contradiction.
+
 universal_constructions:
   terminal object:
     description: the constant sequence $\{\ast\} \to \{\ast\} \to \cdots$

@@ -1,11 +1,11 @@
 ---
-title: Notation
-description: The notational conventions in CatDat and the reasons behind them
+title: Conventions
+description: The conventions on notation and terminology in CatDat and the reasons behind them
 ---
 
-# Notation
+# Conventions
 
-This page explains the notation in CatDat that varies between texts. Where we deviate from common usage, we explain why. For the set-theoretic foundations of category theory in CatDat, and the notation introduced there ($\Ob$, $\Hom$, $\Set^+$, ...), see [Foundations](/content/foundations).
+This page explains the notation and terminology in CatDat that vary between texts. Where we deviate from common usage, we explain why. For the set-theoretic foundations, including the notation and terminology on size, see [Foundations](/content/foundations).
 
 ## Sets
 
@@ -52,3 +52,12 @@ Usually, we write a structure as a tuple whose first entry is the underlying set
 When a structure is denoted by a single letter $X$, we write $|X|$ for its underlying set or space. For example, a locally ringed space $X = (|X|,\O_X)$ consists of a topological space $|X|$ and a sheaf of rings $\O_X$ on $|X|$, and a morphism $f : X \to Y$ of locally ringed spaces has an underlying continuous map $|f| : |X| \to |Y|$ and a morphism of sheaves $f^\sharp : \O_Y \to |f|_* \O_X$.
 
 **Remark.** CatDat does not follow this convention everywhere yet, since the distinction is uncommon and sometimes makes the exposition heavier. For example, the underlying set of an abelian group $A$ is often also written $A$. We plan to remove this inconsistency.
+
+## No hidden assumptions
+
+A term in CatDat means exactly what its definition says. We do not silently add assumptions to a term just because they are convenient in some area. Such hidden assumptions get lost when results are transferred from the literature, they confuse readers who are used to other conventions, and they obscure the original definition, which then even needs another name. Whenever an assumption is needed, it is stated explicitly. For example:
+
+- Categories are not assumed to be [locally small](/category-property/locally_small) (see [Foundations](/content/foundations)).
+- Graphs are not assumed to be finite.
+- Rings are not assumed to be commutative. Texts on commutative algebra and algebraic geometry, such as the [Stacks Project](https://stacks.math.columbia.edu), often use "ring" for "commutative ring". We always write "commutative ring" when commutativity is needed.
+- A topological space is compact if every open cover has a finite subcover. As in many texts on general topology, compact spaces are not assumed to be Hausdorff. Bourbaki calls such spaces quasi-compact and includes the Hausdorff property in the definition of compact spaces. Through EGA, this terminology became standard in algebraic geometry, where most spaces of interest are quasi-compact but not Hausdorff. We say "compact" in all areas, so that, for example, $|\Spec(R)|$ is compact for every commutative ring $R$.

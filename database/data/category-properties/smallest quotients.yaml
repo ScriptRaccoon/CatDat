@@ -1,0 +1,23 @@
+id: smallest quotients
+relation: has
+description: >-
+  A category $\C$ has <i>smallest quotients</i> if for every object $X$ there is an epimorphism $X \twoheadrightarrow \bot_X$ that factors through every epimorphism $X \twoheadrightarrow A$.
+
+  Equivalently, the partially ordered collection $\Quot_{\C}(X) \coloneqq \Sub_{\C^{\op}}(X)$ of quotients of $X$ has a least element. Explicitly, we have $(X \twoheadrightarrow A) \leq (X \twoheadrightarrow B)$ when there is a morphism $B \to A$ such that $X \twoheadrightarrow A$ is the composite $X \twoheadrightarrow B \to A$. The greatest element $X \twoheadrightarrow \top_X$ always exists: it is given by $\id_X : X \to X$.
+
+  If there is a terminal object $1$ and the unique morphism $X \to 1$ is an epimorphism, then it is the smallest quotient of $X$. But smallest quotients do not have to be of this form: in the <a href="/category/Set">category of sets</a>, the smallest quotient of a non-empty set is $\{\ast\}$, but the smallest quotient of $\varnothing$ is $\varnothing$.
+nlab_link: null
+dual: smallest subobjects
+invariant_under_equivalences: true
+
+keywords:
+  - least quotients
+
+related:
+  - terminal object
+  - strict terminal object
+  - co-quasi-pointed
+  - quotient-trivial
+
+tags:
+  - morphism behavior

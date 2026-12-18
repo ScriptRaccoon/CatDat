@@ -8,7 +8,7 @@ paths:
 
 This is the style guide for proofs, descriptions, and content pages in CatDat. New contributors do not need to know all of it, see [CONTRIBUTING.md](../../CONTRIBUTING.md). AI assistants follow all of it. Knowing the rules is not enough, check the text against them.
 
-1. **Before writing**, read [content/notation.md](../../content/notation.md). In short: `f_*(A)` and `f^*(B)` for direct images and preimages, `\im(f)` for the image of a map, `\card(X)` for cardinalities, `|X|` for underlying sets and spaces, `[x]` for elements of quotients.
+1. **Before writing**, read [content/conventions.md](../../content/conventions.md). In short: `f_*(A)` and `f^*(B)` for direct images and preimages, `\im(f)` for the image of a map, `\card(X)` for cardinalities, `|X|` for underlying sets and spaces, `[x]` for elements of quotients.
 2. **After every edit**, also of a single sentence, go through [Part 1](#part-1-check-after-every-edit) for the whole proof, not only for the changed sentence. Checking the rendering, `db:test`, and `cspell` does not replace it. AI assistants do this before replying.
 3. **When you write or change** a link, a citation, a display, a content page, or a description, check the corresponding section of [Part 2](#part-2-look-up-when-needed).
 
