@@ -72,8 +72,8 @@ export function get_footer_links(): FooterLink[] {
 			text: 'Missing data'
 		},
 		{
-			href: '/content/notation',
-			text: 'Notation'
+			href: '/content/conventions',
+			text: 'Conventions'
 		},
 		{
 			href: '/content/foundations',

@@ -17,7 +17,7 @@ The admin functionality is in a separate repository, [CatDatAdmin](https://githu
 These files in [.claude/rules/](.claude/rules/) load automatically when working on matching files. Read them before writing data, proofs, or tests in any other way (e.g. when drafting a proof in chat):
 
 - [data-guidelines.md](.claude/rules/data-guidelines.md): all rules for the YAML data (format, optional fields, parents and children, requirements, redundancy, atomic implications, ...).
-- [writing-proofs.md](.claude/rules/writing-proofs.md): all rules for proofs, descriptions, and content pages, for AI and human authors, in two parts. **Go through Part 1 (letters, terms, reading order, completeness, choice of argument, structure) after every edit of a proof**, however small, before replying. Part 2 (LaTeX, links, citations, format, content pages, descriptions) is for looking things up. The notation is explained in [content/notation.md](content/notation.md).
+- [writing-proofs.md](.claude/rules/writing-proofs.md): all rules for proofs, descriptions, and content pages, for AI and human authors, in two parts. **Go through Part 1 (letters, terms, reading order, completeness, choice of argument, structure) after every edit of a proof**, however small, before replying. Part 2 (LaTeX, links, citations, format, content pages, descriptions) is for looking things up. The notation and terminology are explained in [content/conventions.md](content/conventions.md).
 - [database.md](.claude/rules/database.md): database tables and the details of `db:test` and `db:text`.
 - [e2e-tests.md](.claude/rules/e2e-tests.md): organization of the Playwright tests.
 

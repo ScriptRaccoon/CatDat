@@ -5,7 +5,7 @@ description: How to make sense of categories in set theory
 
 # Foundations
 
-In CatDat, we work with the following convenient set-theoretic foundation for category theory. For our notational conventions, see [Notation](/content/notation). At the end of this page, we list [further resources](#further_resources) on category theory.
+In CatDat, we work with the following convenient set-theoretic foundation for category theory. For our conventions on notation and terminology, see [Conventions](/content/conventions). At the end of this page, we list [further resources](#further_resources) on category theory.
 
 ## Sets, collections, and hypercollections
 
