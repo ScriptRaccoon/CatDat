@@ -30,7 +30,6 @@ This project is a **community effort**. Whether you're a mathematician spotting 
 - [The database of CatDat](DATABASE.md)
 - [Proofs in CatDat](PROOFS.md)
 - [Deployment](DEPLOYMENT.md)
-- [Status page](https://catdat.openstatus.dev/)
 
 ## Local setup
 
