@@ -123,8 +123,8 @@ universal_constructions:
     description: $(\varnothing,\varnothing)$, which can be seen as the directed graph with no vertices and no edges
   coproducts:
     description: The coproduct of a family $(X_i,R_i)_{i \in I}$ is $(\coprod_{i \in I} X_i, \coprod_{i \in I} R_i)$, where $\coprod_{i \in I} R_i \subseteq \coprod_{i \in I} (X_i \times X_i) \subseteq \coprod_{i \in I} X_i \times \coprod_{i \in I} X_i$. On the level of directed graphs, this means that we take the disjoint union of vertices and edges, with no edges between distinct components.
-  products:
-    description: '[non-empty case] The product of a <i>non-empty</i> family $(X_i,R_i)_{i \in I}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.'
+  non-empty products:
+    description: The product of a non-empty family $(X_i,R_i)_{i \in I}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.
 
 special_objects:
   projective objects:

@@ -92,8 +92,8 @@ universal_constructions:
     description: family of empty sets
   coproducts:
     description: pointwise disjoint unions
-  products:
-    description: '[non-empty case] pointwise direct products'
+  non-empty products:
+    description: pointwise direct products
 
 special_objects:
   injective objects:

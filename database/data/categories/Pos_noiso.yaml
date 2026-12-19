@@ -89,8 +89,8 @@ universal_constructions:
     description: empty poset
   coproducts:
     description: disjoint union with the obvious partial order in which distinct summands are incomparable
-  products:
-    description: '[non-empty case] direct products with the evident partial order'
+  non-empty products:
+    description: direct products with the evident partial order
 
 special_objects:
   projective objects:

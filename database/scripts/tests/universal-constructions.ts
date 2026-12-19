@@ -17,12 +17,18 @@ const REDUNDANCY_CONFIG: { kind: string; redundant_kinds: string[] }[] = [
 	},
 	{
 		kind: 'products',
-		redundant_kinds: ['countable products', 'finite products', 'binary products']
+		redundant_kinds: [
+			'countable products',
+			'non-empty products',
+			'finite products',
+			'binary products'
+		]
 	},
 	{
 		kind: 'coproducts',
 		redundant_kinds: [
 			'countable coproducts',
+			'non-empty coproducts',
 			'finite coproducts',
 			'binary coproducts'
 		]
@@ -34,6 +40,14 @@ const REDUNDANCY_CONFIG: { kind: string; redundant_kinds: string[] }[] = [
 	{
 		kind: 'countable coproducts',
 		redundant_kinds: ['finite coproducts', 'binary coproducts']
+	},
+	{
+		kind: 'non-empty products',
+		redundant_kinds: ['binary products']
+	},
+	{
+		kind: 'non-empty coproducts',
+		redundant_kinds: ['binary coproducts']
 	},
 	{
 		kind: 'finite products',
