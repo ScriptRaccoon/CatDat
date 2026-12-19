@@ -102,8 +102,8 @@ universal_constructions:
     description: empty set
   finite coproducts:
     description: disjoint unions
-  products:
-    description: '[non-empty, finite case] direct products'
+  binary products:
+    description: direct products
 
 special_objects:
   injective objects:
