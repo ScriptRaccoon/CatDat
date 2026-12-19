@@ -1011,6 +1011,10 @@
 		{
 			"type": "category",
 			"id": "Free2-Set"
+		},
+		{
+			"type": "category",
+			"id": "Bool"
 		}
 	],
 	"properties": [

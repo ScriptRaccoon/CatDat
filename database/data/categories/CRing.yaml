@@ -17,6 +17,7 @@ related:
   - Ring
   - Rng
   - CMon
+  - Bool
 
 comments:
   - Regular monomorphisms are discussed in <a href="https://math.stackexchange.com/questions/695685">MSE/695685</a>, but probably they cannot be classified.
