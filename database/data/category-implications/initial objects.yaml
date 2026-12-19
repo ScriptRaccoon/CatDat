@@ -19,13 +19,6 @@
     - trivial
   proof: If $0$ is the zero object, then for every object $A$ the unique morphism $A \to 0$ is an isomorphism by assumption.
 
-- id: pointed_quasi_pointed
-  assumptions:
-    - pointed
-  conclusions:
-    - quasi-pointed
-  proof: A zero object is terminal, hence subterminal.
-
 - id: strict_initial_quasi_pointed
   assumptions:
     - strict initial object
@@ -50,3 +43,33 @@
   conclusions:
     - strict initial object
   proof: 'Let $f : A \to 0$ be any morphism into the initial object $0$. If $g : 0 \to A$ is the unique morphism, then $f \circ g = \id_0$ since $0$ is initial. In particular, $f$ is a split epimorphism. Since the category is retract-trivial, this shows that $f$ is an isomorphism.'
+
+- id: regular_quasi_pointed_quasi_pointed
+  assumptions:
+    - regular quasi-pointed
+  conclusions:
+    - quasi-pointed
+  proof: The unique morphism $0 \to 1$ is a regular monomorphism, hence in particular a monomorphism.
+
+- id: quasi_pointed_mono_regular_regular_quasi_pointed
+  assumptions:
+    - quasi-pointed
+    - mono-regular
+  conclusions:
+    - regular quasi-pointed
+  proof: The unique morphism $0 \to 1$ is a monomorphism, hence a regular monomorphism since the category is mono-regular.
+
+- id: pointed_regular_quasi_pointed
+  assumptions:
+    - pointed
+  conclusions:
+    - regular quasi-pointed
+  proof: The unique morphism $0 \to 1$ is an isomorphism, hence a regular monomorphism.
+
+- id: regular_subobject_trivial_regular_quasi_pointed_pointed
+  assumptions:
+    - regular-subobject-trivial
+    - regular quasi-pointed
+  conclusions:
+    - pointed
+  proof: The unique morphism $0 \to 1$ is a regular monomorphism, hence an isomorphism. Therefore, $0 \cong 1$ is a zero object.

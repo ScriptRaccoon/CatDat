@@ -59,13 +59,24 @@
     - thin
   proof: Let $A$ be an object. Since $1$ is strict and there is a morphism $1 \to A + 1$, the coproduct inclusion, the object $A + 1$ is terminal. The other coproduct inclusion $A \to A + 1$ is a monomorphism, hence $A$ is <a href="https://ncatlab.org/nlab/show/subterminal+object">subterminal</a>. Since every object is subterminal, the category is thin.
 
-- id: disjoint_coproducts_quasi_pointed
+- id: disjoint_finite_coproducts_regular_quasi_pointed
   assumptions:
     - disjoint finite coproducts
     - terminal object
   conclusions:
-    - quasi-pointed
-  proof: 'More generally, for every object $A$ the unique morphism $0 \to A$ is a monomorphism, since it is the coproduct inclusion $0 \to 0 + A \cong A$.'
+    - regular quasi-pointed
+  proof: >-
+    Since we have a pullback diagram
+
+    $$
+    \begin{CD}
+    0 @> ! >> 1 \\
+    @V ! VV @VV i_1 V \\
+    1 @>> i_2 > 1 + 1,
+    \end{CD}
+    $$
+
+    it follows that $! : 0 \to 1$ is the equalizer of $i_1, i_2 : 1 \rightrightarrows 1 + 1$.
 
 - id: disjoint_coproducts_co_quasi_pointed
   assumptions:
