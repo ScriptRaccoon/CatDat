@@ -99,8 +99,8 @@ unsatisfied_properties:
 universal_constructions:
   terminal object:
     description: singleton set
-  products:
-    description: '[finite case] direct products'
+  finite products:
+    description: direct products
 
 special_objects: {}
 

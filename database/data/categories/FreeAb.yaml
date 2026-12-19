@@ -143,8 +143,8 @@ universal_constructions:
     description: trivial group
   coproducts:
     description: direct sums
-  products:
-    description: '[finite case] direct sums'
+  finite products:
+    description: direct sums
 
 special_objects:
   projective objects:

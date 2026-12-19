@@ -99,8 +99,8 @@ universal_constructions:
     description: $(0,0)$
   terminal object:
     description: $(1,1)$
-  products:
-    description: '[finite case] component-wise direct product'
+  finite products:
+    description: component-wise direct product
 
 special_objects:
   injective objects:

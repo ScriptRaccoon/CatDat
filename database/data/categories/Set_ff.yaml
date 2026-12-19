@@ -93,8 +93,8 @@ unsatisfied_properties:
 universal_constructions:
   initial object:
     description: empty set
-  coproducts:
-    description: '[finite case] disjoint union'
+  finite coproducts:
+    description: disjoint union
 
 special_objects:
   injective objects:

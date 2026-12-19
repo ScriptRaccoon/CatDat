@@ -96,6 +96,10 @@ universal_constructions:
     dual: coproducts
   - kind: coproducts
     dual: products
+  - kind: finite products
+    dual: finite coproducts
+  - kind: finite coproducts
+    dual: finite products
   - kind: exponentials
     dual: coexponentials
   - kind: coexponentials

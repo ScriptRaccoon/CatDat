@@ -73,10 +73,10 @@ universal_constructions:
     description: trivial group
   terminal object:
     description: trivial group
-  coproducts:
-    description: '[finite case] direct sums'
-  products:
-    description: '[finite case] direct sums'
+  finite coproducts:
+    description: direct sums
+  finite products:
+    description: direct sums
 
 special_objects:
   projective objects:

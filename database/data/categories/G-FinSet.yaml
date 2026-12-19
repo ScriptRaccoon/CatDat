@@ -115,10 +115,10 @@ universal_constructions:
     description: empty set with the unique action
   terminal object:
     description: singleton set with the unique action
-  coproducts:
-    description: '[finite case] disjoint union with the obvious action'
-  products:
-    description: '[finite case] direct product with the obvious action'
+  finite coproducts:
+    description: disjoint union with the obvious action
+  finite products:
+    description: direct product with the obvious action
 
 special_objects:
   projective objects:

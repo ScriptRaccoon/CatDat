@@ -103,10 +103,10 @@ universal_constructions:
     description: empty set
   terminal object:
     description: empty set
-  coproducts:
-    description: '[finite case] disjoint unions'
-  products:
-    description: '[finite case] disjoint unions (!)'
+  finite coproducts:
+    description: disjoint unions
+  finite products:
+    description: disjoint unions (!)
 
 special_objects:
   projective objects:

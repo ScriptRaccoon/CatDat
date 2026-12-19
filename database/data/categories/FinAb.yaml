@@ -57,10 +57,10 @@ universal_constructions:
     description: trivial group
   terminal object:
     description: trivial group
-  coproducts:
-    description: '[finite case] direct sums'
-  products:
-    description: '[finite case] direct products with pointwise operations'
+  finite coproducts:
+    description: direct sums
+  finite products:
+    description: direct products with pointwise operations
 
 special_objects:
   projective objects:

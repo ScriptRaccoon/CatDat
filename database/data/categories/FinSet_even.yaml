@@ -100,8 +100,8 @@ unsatisfied_properties:
 universal_constructions:
   initial object:
     description: empty set
-  coproducts:
-    description: '[finite case] disjoint unions'
+  finite coproducts:
+    description: disjoint unions
   products:
     description: '[non-empty, finite case] direct products'
 
