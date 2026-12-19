@@ -47,8 +47,8 @@ unsatisfied_properties:
 universal_constructions:
   initial object:
     description: $0$
-  products:
-    description: '[non-empty case] minimum'
+  non-empty products:
+    description: minimum
   coproducts:
     description: supremum
 
