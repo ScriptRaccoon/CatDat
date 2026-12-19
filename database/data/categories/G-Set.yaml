@@ -63,7 +63,9 @@ undecidable_properties:
 
       If $G$ is abelian, the condition means that the poset of subgroups is linear, in which case $G$ is either isomorphic to $\IZ/p^n$ or to $\IZ/p^{\infty}$ for a prime $p$. In particular, the property holds for $G = \IZ/p$, but not for $G = \IZ$ (<a href="/category/Z-Set?proof=semi-strongly_connected">proof</a>). See also <a href="https://math.stackexchange.com/questions/5129804">MSE/5129804</a>.
 
-universal_constructions: {}
+universal_constructions:
+  subobject classifier:
+    description: 'The map $\top : \{\ast\} \to \{0,1\}$ with $\top(\ast) = 1$, where $G$ acts trivially on $\{0,1\}$. A $G$-invariant subset $A \subseteq X$ is classified by its characteristic function $\chi_A : X \to \{0,1\}$, defined by $\chi_A(x) = 1 \iff x \in A$.'
 
 special_objects:
   # we override the descriptions from the parent M-Set
