@@ -54,6 +54,8 @@ universal_constructions:
     description: component-wise disjoint union
   products:
     description: component-wise direct product
+  exponentials:
+    description: $[(A,B),(C,D)] = ([A,C],[B,D])$, where $[A,C]$ is the set of all maps $A \to C$, with the component-wise evaluation map
 
 special_objects:
   injective objects:

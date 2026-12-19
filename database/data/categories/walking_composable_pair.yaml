@@ -48,6 +48,8 @@ universal_constructions:
     description: supremum taken in $\{0 < 1 < 2\}$
   products:
     description: infimum taken in $\{0 < 1 < 2\}$
+  exponentials:
+    description: $[x,y] = 2$ if $x \leq y$, and $[x,y] = y$ otherwise
 
 special_objects:
   projective objects:

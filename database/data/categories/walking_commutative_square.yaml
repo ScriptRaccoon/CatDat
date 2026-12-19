@@ -51,6 +51,8 @@ universal_constructions:
     description: $b \sqcup c = d$, $a \sqcup x = x$, $d \sqcup x = d$, $x \sqcup x = x$
   products:
     description: $b \times c = a$, $x \times x = x$, $a \times x = a$, $d \times x = x$
+  exponentials:
+    description: $[x,y] = d$ if there is a morphism $x \to y$, $[d,y] = y$, $[b,a] = [b,c] = c$, $[c,a] = [c,b] = b$
 
 special_objects:
   projective objects:

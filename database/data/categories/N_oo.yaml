@@ -61,6 +61,8 @@ universal_constructions:
     description: supremum
   products:
     description: infimum
+  exponentials:
+    description: $[n,m] = \infty$ if $n \leq m$, and $[n,m] = m$ otherwise
 
 special_objects:
   projective objects:

@@ -109,6 +109,8 @@ universal_constructions:
     description: The coproduct of a family $(X_i,R_i)_{i \in I}$ is $(\coprod_{i \in I} X_i, \coprod_{i \in I} R_i)$, where $\coprod_{i \in I} R_i \subseteq \coprod_{i \in I} (X_i \times X_i) \subseteq \coprod_{i \in I} X_i \times \coprod_{i \in I} X_i$.
   products:
     description: The product of a family $(X_i,R_i)_{i \in I}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.
+  exponentials:
+    description: The exponential of $(X,R_X)$ and $(Y,R_Y)$ is $(H,R_H)$, where $H \coloneqq \Hom\bigl((X,R_X),(Y,R_Y)\bigr)$ and $(f,g) \in R_H$ if and only if $(f(x),g(x')) \in R_Y$ for all $(x,x') \in R_X$. The evaluation map is $(f,x) \mapsto f(x)$.
 
 special_objects:
   projective objects:

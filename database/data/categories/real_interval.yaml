@@ -49,6 +49,8 @@ universal_constructions:
     description: supremum
   products:
     description: infimum
+  exponentials:
+    description: $[s,t] = 1$ if $s \leq t$, and $[s,t] = t$ otherwise
 
 special_objects:
   projective objects:

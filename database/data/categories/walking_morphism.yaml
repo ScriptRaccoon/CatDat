@@ -56,6 +56,8 @@ universal_constructions:
     description: $0 \sqcup x = x$, $1 \sqcup x = 1$
   products:
     description: $0 \times x = 0$, $1 \times x = x$
+  exponentials:
+    description: $[0,x] = 1$, $[1,x] = x$
 
 special_objects:
   projective objects:

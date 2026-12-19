@@ -70,6 +70,8 @@ universal_constructions:
     description: component-wise defined disjoint union, equipped with the disjoint union of the functions
   products:
     description: component-wise defined cartesian product, equipped with the product function
+  exponentials:
+    description: The exponential of $(X,Y,f)$ and $(X',Y',f')$ is $(H,[Y,Y'],(\ell,r) \mapsto r)$, where $H$ is the set of morphisms $(X,Y,f) \to (X',Y',f')$ and $[Y,Y']$ is the set of all maps $Y \to Y'$. The evaluation morphism is the pair of maps $((\ell,r),x) \mapsto \ell(x)$ and $(g,y) \mapsto g(y)$.
 
 special_objects:
   # we override the descriptions from the parent Sh(X)

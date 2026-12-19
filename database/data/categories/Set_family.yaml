@@ -62,6 +62,8 @@ universal_constructions:
     description: pointwise defined disjoint unions
   products:
     description: pointwise defined direct products
+  exponentials:
+    description: 'pointwise defined exponentials, i.e. $[X,Y]_i = [X_i,Y_i]$ is the set of all maps $X_i \to Y_i$, with the pointwise evaluation map'
 
 special_objects:
   injective objects:

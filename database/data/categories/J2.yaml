@@ -5,7 +5,7 @@ objects: 'pairs $(X,\alpha)$, where $X$ is a set and $\alpha : X \to X \times X$
 morphisms: >-
   A morphism $(X,\alpha) \to (Y,\beta)$ is a map $f : X \to Y$ satisfying $(f \times f) \circ \alpha = \beta \circ f$.
 description: >-
-  Jónsson-Tarski algebras are also known as <i>Cantor algebras</i>. This is an interesting example of a category in the intersection of topos theory and algebra. It is isomorphic to the full subcategory of the <a href="/category/Free2-Set">category of $\{a,b\}^*$-sets</a> that consists of those objects $(X,\sigma,\tau)$ for which $(\sigma,\tau) : X \to X \times X$ is bijective.
+  Jónsson-Tarski algebras are also known as <i>Cantor algebras</i>. This is an interesting example of a category in the intersection of topos theory and algebra. It is isomorphic to the full subcategory of sets $X$ with a right action of the free monoid $\{l,r\}^*$ for which $X \to X \times X$, $x \mapsto (x \cdot l, x \cdot r)$ is bijective.
 nlab_link: https://ncatlab.org/nlab/show/J%C3%B3nsson-Tarski+algebra
 keywords:
   - Cantor algebras
@@ -70,6 +70,8 @@ universal_constructions:
     description: See <a href="https://matheplanet.de/matheplanet/nuke/html/article.php?sid=1713">Matheplanet</a> for a description
   products:
     description: direct products with pointwise operations
+  exponentials:
+    description: 'The exponential $[X,Y]$ is the set of morphisms $f : X \times \{l,r\}^* \to Y$ of right $\{l,r\}^*$-sets, where $\{l,r\}^*$ acts on $X \times \{l,r\}^*$ by $(x,v) \cdot u = (x \cdot u, vu)$, with the action $(f \cdot u)(x,v) = f(x,uv)$, so that its isomorphism $[X,Y] \to [X,Y] \times [X,Y]$ is $f \mapsto (f \cdot l, f \cdot r)$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x,1)$.'
 
 special_objects:
   projective objects:

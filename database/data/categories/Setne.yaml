@@ -95,6 +95,8 @@ universal_constructions:
     description: singleton set
   products:
     description: direct products
+  exponentials:
+    description: 'The exponential $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
 
 special_objects: {}
 

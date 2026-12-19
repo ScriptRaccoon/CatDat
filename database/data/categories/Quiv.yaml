@@ -70,6 +70,9 @@ universal_constructions:
     description: The coproduct of a family of quivers $(V_i,E_i,s_i,t_i)$ is $(\coprod_i V_i, \coprod_i E_i, \coprod_i s_i, \coprod_i t_i)$. Intuitively, we take the disjoint union of the vertices, keep the edges in the individual quivers, and do not add any edges between distinct quivers.
   products:
     description: The product of a family of quivers $(V_i,E_i,s_i,t_i)$ is $(\prod_i V_i, \prod_i E_i, \prod_i s_i, \prod_i t_i)$.
+  exponentials:
+    description: >-
+      The exponential of $(V,E,s,t)$ and $(V',E',s',t')$ has the set of all maps $V \to V'$ as vertices. Its edges are the triples $(f,g,h)$ of maps $f,g : V \rightrightarrows V'$ and $h : E \to E'$ such that $s' \circ h = f \circ s$ and $t' \circ h = g \circ t$, going from $f$ to $g$. The evaluation map sends $(f,v)$ to $f(v)$ and $((f,g,h),e)$ to $h(e)$.
 
 special_objects:
   projective objects:

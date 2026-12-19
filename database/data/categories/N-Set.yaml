@@ -42,7 +42,10 @@ unsatisfied_properties:
   - property: semi-strongly connected
     proof: The functor $\IZ{-}\Set \to \IN{-}\Set$ that restricts the action along the inclusion $\IN \hookrightarrow \IZ$ is fully faithful, since a map that is compatible with a permutation is also compatible with its inverse. Since $\IZ{-}\Set$ is not semi-strongly connected (<a href="/category/Z-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\IN{-}\Set$ is not semi-strongly connected.
 
-universal_constructions: {}
+universal_constructions:
+  # we override the descriptions from the parent M-Set
+  exponentials:
+    description: 'The exponential of $(X,\sigma)$ and $(Y,\tau)$ is the set of sequences $f = (f_n)_{n \in \IN}$ of maps $f_n : X \to Y$ with $f_{n+1} \circ \sigma = \tau \circ f_n$, equipped with the operation $f \mapsto (f_{n+1})_n$. The evaluation map is $(f,x) \mapsto f_0(x)$.'
 
 special_objects:
   # we override the descriptions from the parent M-Set

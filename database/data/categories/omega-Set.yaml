@@ -311,6 +311,8 @@ universal_constructions:
     description: The binary coproduct of $(X, R_X)$ and $(Y, R_Y)$ is $X \sqcup Y$ with realization relation $$R_{X\sqcup Y} \coloneqq \{ (2n, x) \mid (n, x) \in R_X \} \cup \{ (2n+1, y) \mid (n, y) \in R_Y \}.$$
   binary products:
     description: The binary product of $(X, R_X)$ and $(Y, R_Y)$ is $X \times Y$ with realization relation $$R_{X\times Y} \coloneqq \{ (\langle n, m \rangle, (x, y)) \mid (n, x) \in R_X \land (m, y) \in R_Y \}.$$
+  exponentials:
+    description: Fix an admissible numbering $(\varphi_p)_{p \in \IN}$ of the partial recursive functions. The exponential of $(X,R_X)$ and $(Y,R_Y)$ has underlying set $\Hom_{\omegaSet}((X,R_X),(Y,R_Y))$, where $p$ realizes a morphism $f$ if and only if $\varphi_p$ is unary and a realizer tracker compatible with $f$. The evaluation map is $(f,x) \mapsto f(x)$.
 
 special_objects:
   projective objects:
