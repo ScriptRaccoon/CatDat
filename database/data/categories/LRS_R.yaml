@@ -187,7 +187,7 @@ unsatisfied_properties:
 
   - property: regular subobject classifier
     proof: >-
-      The idea is the same as for $\CAlg(R)$ (<a href="/category/CAlg(R)?proof=regular_quotient_object_classifier">proof</a>): a classifying morphism is invariant under automorphisms that preserve the subobject. Instead of the polynomial ring $K[X,Y]$ used there, we work with the local Artinian ring $K[X,Y]/\langle X,Y \rangle^2$, since its spectrum has a single point, and morphisms from such a locally ringed space into another one are described by a single point and a stalk map.
+      The idea is the same as for $\CAlg(R)$ (<a href="/category/CAlg(R)?proof=regular_quotient_object_classifier">proof</a>): a classifying morphism is invariant under automorphisms that preserve the subobject. Instead of the ring $R^{\IZ}$ used there, we work with the local Artinian ring $K[X,Y]/\langle X,Y \rangle^2$, since its spectrum has a single point, and morphisms from such a locally ringed space into another one are described by a single point and a stalk map.
 
       Assume that $\top : \Spec(R) \to \Omega$ is a regular subobject classifier. Let $K$ be a residue field of $R$, and let $A \coloneqq K[X,Y]/\langle X,Y \rangle^2$, whose elements can be written uniquely as $a + bX + cY$ with $a,b,c \in K$. The projection $\pi : A \to K$, $a + bX + cY \mapsto a$ is surjective, hence a regular epimorphism in $\CAlg(R)$. Since $\Spec : \CAlg(R)^{\op} \to \LRS_R$ is fully faithful and a right adjoint, $\Spec(\pi) : \Spec(K) \to \Spec(A)$ is a regular monomorphism. So there is a unique morphism $\chi : \Spec(A) \to \Omega$ such that the square
       $$\begin{CD} \Spec(K) @>{\Spec(\pi)}>> \Spec(A) \\ @V{!}VV @VV{\chi}V \\ \Spec(R) @>>{\top}> \Omega \end{CD}$$
