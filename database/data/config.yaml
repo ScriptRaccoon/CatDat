@@ -96,6 +96,10 @@ universal_constructions:
     dual: coproducts
   - kind: coproducts
     dual: products
+  - kind: exponentials
+    dual: coexponentials
+  - kind: coexponentials
+    dual: exponentials
   - kind: subobject classifier
     dual: quotient object classifier
   - kind: quotient object classifier
