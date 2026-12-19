@@ -126,6 +126,7 @@
 \Alg: \mathbf{Alg}
 \CRing: \mathbf{CRing}
 \CAlg: \mathbf{CAlg}
+\Bool: \mathbf{Bool}
 \Rng: \mathbf{Rng}
 \Mon: \mathbf{Mon}
 \CMon: \mathbf{CMon}
@@ -153,6 +154,7 @@
 \Unif: \mathbf{Unif}
 \Haus: \mathbf{Haus}
 \CompHaus: \mathbf{CompHaus}
+\Stone: \mathbf{Stone}
 \sSet: \mathbf{sSet}
 \Man: \mathbf{Man}
 \LRS: \mathbf{LRS}
