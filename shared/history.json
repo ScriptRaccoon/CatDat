@@ -2345,6 +2345,22 @@
 		{
 			"type": "category",
 			"id": "subobject-closed projectives"
+		},
+		{
+			"type": "category",
+			"id": "regular co-quasi-pointed"
+		},
+		{
+			"type": "category",
+			"id": "regular quasi-pointed"
+		},
+		{
+			"type": "category",
+			"id": "solid quasicotopos"
+		},
+		{
+			"type": "category",
+			"id": "solid quasitopos"
 		}
 	]
 }

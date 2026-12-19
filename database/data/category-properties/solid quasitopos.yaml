@@ -1,0 +1,17 @@
+id: solid quasitopos
+relation: is a
+description: >-
+  A <i>solid quasitopos</i> is a <a href="/category-property/quasitopos">quasitopos</a> which is also <a href="/category-property/regular quasi-pointed">regular quasi-pointed</a>, i.e. the unique morphism $0 \to 1$ is a regular monomorphism. This is primarily of interest because these are precisely the quasitopoi which are <a href="/category-property/extensive">extensive</a>, while the condition of being regular quasi-pointed is typically an easy one to check.
+nlab_link: https://ncatlab.org/nlab/show/quasitopos
+dual: solid quasicotopos
+invariant_under_equivalences: true
+
+requires:
+  - quasitopos
+
+related:
+  - regular quasi-pointed
+  - extensive
+
+tags:
+  - topos theory

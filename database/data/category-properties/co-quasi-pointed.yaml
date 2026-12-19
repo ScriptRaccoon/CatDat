@@ -12,6 +12,7 @@ requires:
 related:
   - pointed
   - strict terminal object
+  - regular co-quasi-pointed
 
 tags:
   - limit–colimit interaction

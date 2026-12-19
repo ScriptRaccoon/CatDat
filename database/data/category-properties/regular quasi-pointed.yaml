@@ -1,0 +1,19 @@
+id: regular quasi-pointed
+relation: is
+description: 'A category is <i>regular quasi-pointed</i> if it has an initial object $0$ and a terminal object $1$ such that the unique morphism $0 \to 1$ is a regular monomorphism.'
+nlab_link: null
+dual: regular co-quasi-pointed
+invariant_under_equivalences: true
+
+requires:
+  - initial object
+  - terminal object
+
+related:
+  - pointed
+  - strict initial object
+  - quasi-pointed
+  - solid quasitopos
+
+tags:
+  - limit–colimit interaction

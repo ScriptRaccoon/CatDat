@@ -12,6 +12,7 @@ requires:
 related:
   - pointed
   - strict initial object
+  - regular quasi-pointed
 
 tags:
   - limit–colimit interaction

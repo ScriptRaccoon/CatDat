@@ -1,0 +1,17 @@
+id: solid quasicotopos
+relation: is a
+description: >-
+  A <i>solid quasicotopos</i> is a <a href="/category-property/quasicotopos">quasicotopos</a> which is also <a href="/category-property/regular co-quasi-pointed">regular co-quasi-pointed</a>, i.e. the unique morphism $0 \to 1$ is a regular epimorphism. This is primarily of interest because these are precisely the quasicotopoi which are <a href="/category-property/coextensive">coextensive</a>, while the condition of being regular co-quasi-pointed is typically an easy one to check.
+nlab_link: null
+dual: solid quasitopos
+invariant_under_equivalences: true
+
+requires:
+  - quasicotopos
+
+related:
+  - regular co-quasi-pointed
+  - coextensive
+
+tags:
+  - topos theory
