@@ -114,8 +114,8 @@ universal_constructions:
     description: the quiver with one vertex and one loop
   coproducts:
     description: just as in <a href="/category/Quiv">$\Quiv$</a>
-  products:
-    description: '[finite case] just as in <a href="/category/Quiv">$\Quiv$</a>'
+  finite products:
+    description: just as in <a href="/category/Quiv">$\Quiv$</a>
 
 special_objects:
   projective objects:

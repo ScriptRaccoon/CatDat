@@ -87,8 +87,8 @@ universal_constructions:
     description: trivial group
   terminal object:
     description: trivial group
-  products:
-    description: '[finite case] direct products with pointwise operations'
+  finite products:
+    description: direct products with pointwise operations
 
 special_objects:
   projective objects:

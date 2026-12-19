@@ -83,10 +83,10 @@ universal_constructions:
     description: empty set
   terminal object:
     description: singleton set
-  coproducts:
-    description: '[finite case] disjoint union'
-  products:
-    description: '[finite case] direct products'
+  finite coproducts:
+    description: disjoint union
+  finite products:
+    description: direct products
 
 special_objects:
   injective objects:

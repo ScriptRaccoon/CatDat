@@ -140,10 +140,10 @@ universal_constructions:
     description: trivial group
   terminal object:
     description: trivial group
-  coproducts:
-    description: '[finite case] free products'
-  products:
-    description: '[finite case] direct products with pointwise operations'
+  finite coproducts:
+    description: free products
+  finite products:
+    description: direct products with pointwise operations
 
 special_objects:
   projective objects:

@@ -50,8 +50,8 @@ universal_constructions:
     description: $0$
   products:
     description: '[non-empty case] minimum'
-  coproducts:
-    description: '[finite case] supremum'
+  finite coproducts:
+    description: supremum
 
 special_objects:
   projective objects:

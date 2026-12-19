@@ -106,8 +106,8 @@ universal_constructions:
     description: empty ordered set
   terminal object:
     description: singleton ordered set
-  products:
-    description: '[finite case] direct products with the evident order'
+  finite products:
+    description: direct products with the evident order
 
 special_objects:
   injective objects:

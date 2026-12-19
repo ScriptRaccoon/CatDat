@@ -87,8 +87,8 @@ universal_constructions:
     description: singleton set
   coproducts:
     description: '[countable case] disjoint union'
-  products:
-    description: '[finite case] direct products'
+  finite products:
+    description: direct products
 
 special_objects:
   injective objects:

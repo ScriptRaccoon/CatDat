@@ -65,10 +65,10 @@ universal_constructions:
     description: the trivial vector space
   terminal object:
     description: the trivial vector space
-  coproducts:
-    description: '[finite case] direct sums'
-  products:
-    description: '[finite case] direct products with pointwise operations'
+  finite coproducts:
+    description: direct sums
+  finite products:
+    description: direct products with pointwise operations
 
 special_objects: {}
 

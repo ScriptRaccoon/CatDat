@@ -166,8 +166,8 @@ universal_constructions:
     description: empty set with its unique metric
   terminal object:
     description: one-point set with its unique metric
-  products:
-    description: '[finite case] $(\prod_i X_i,d)$ for metric spaces $(X_i,d_i)$, where $d(x,y) = \sup_i d_i(x_i,y_i)$'
+  finite products:
+    description: $(\prod_i X_i,d)$ for metric spaces $(X_i,d_i)$, where $d(x,y) = \sup_i d_i(x_i,y_i)$
 
 special_objects:
   projective objects:

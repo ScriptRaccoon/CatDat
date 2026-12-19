@@ -143,8 +143,8 @@ universal_constructions:
     description: singleton space
   coproducts:
     description: disjoint union
-  products:
-    description: '[finite case] direct product'
+  finite products:
+    description: direct product
 
 special_objects:
   projective objects:

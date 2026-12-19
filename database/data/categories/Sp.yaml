@@ -78,10 +78,10 @@ universal_constructions:
     description: species $X$ with $X_n = \varnothing$
   terminal object:
     description: species $X$ with $X_n = \{\ast\}$
-  coproducts:
-    description: '[finite case] pointwise finite disjoint union'
-  products:
-    description: '[finite case] pointwise defined direct product'
+  finite coproducts:
+    description: pointwise finite disjoint union
+  finite products:
+    description: pointwise defined direct product
 
 special_objects:
   projective objects:

@@ -12,6 +12,14 @@ const REDUNDANCY_CONFIG = [
 	{
 		kind: 'quotient object classifier',
 		redundant_kind: 'regular quotient object classifier'
+	},
+	{
+		kind: 'products',
+		redundant_kind: 'finite products'
+	},
+	{
+		kind: 'coproducts',
+		redundant_kind: 'finite coproducts'
 	}
 ]
 
@@ -36,7 +44,7 @@ export function test_no_redundant_universal_constructions() {
 			.all(kind, redundant_kind)
 			.map(
 				({ category_id }) =>
-					`❌ Redundant universal construction: ${category_id} has a ${kind}, so its ${redundant_kind} does not need to be added.`
+					`❌ Redundant universal construction: ${category_id} has a description of ${kind}, so its description of ${redundant_kind} is redundant.`
 			)
 	)
 

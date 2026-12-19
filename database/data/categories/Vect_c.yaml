@@ -67,8 +67,8 @@ universal_constructions:
     description: trivial vector space
   coproducts:
     description: '[countable case] direct sums'
-  products:
-    description: '[finite case] direct products'
+  finite products:
+    description: direct products
 
 special_objects: {}
 

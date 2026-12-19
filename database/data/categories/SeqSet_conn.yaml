@@ -320,8 +320,8 @@ unsatisfied_properties:
 universal_constructions:
   terminal object:
     description: the constant sequence $\{\ast\} \to \{\ast\} \to \cdots$
-  products:
-    description: '[finite case] component-wise defined direct product'
+  finite products:
+    description: component-wise defined direct product
 
 special_objects:
   projective objects:
