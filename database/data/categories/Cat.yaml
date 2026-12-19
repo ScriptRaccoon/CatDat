@@ -122,6 +122,9 @@ universal_constructions:
     description: disjoint unions with no morphisms between objects in distinct summands
   products:
     description: direct products with pointwise operations
+  exponentials:
+    description: >-
+      The exponential $[\C,\D]$ is the functor category, whose objects are the functors $\C \to \D$ and whose morphisms are the natural transformations. The evaluation functor $\ev : [\C,\D] \times \C \to \D$ maps $(F,X)$ to $F(X)$ and $(\alpha,f) : (F,X) \to (G,X')$ to $\alpha_{X'} \circ F(f)$.
 
 special_objects:
   projective objects:

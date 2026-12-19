@@ -35,7 +35,10 @@ unsatisfied_properties:
   - property: semi-strongly connected
     proof: The functor $\IN{-}\Set \to \{a,b\}^*{-}\Set$ that maps $(X,\sigma) \mapsto (X,\sigma,\id_X)$ is fully faithful. Since $\IN{-}\Set$ is not semi-strongly connected (<a href="/category/N-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\{a,b\}^*{-}\Set$ is not semi-strongly connected.
 
-universal_constructions: {}
+universal_constructions:
+  # we override the descriptions from the parent M-Set
+  exponentials:
+    description: 'The exponential $[X,Y]$ is the set of morphisms $f : \{a,b\}^* \times X \to Y$, where $\{a,b\}^*$ acts on $\{a,b\}^* \times X$ by $u \cdot (v,x) = (uv, u \cdot x)$, with the action $(u \cdot f)(v,x) = f(vu,x)$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(\varepsilon,x)$, where $\varepsilon$ is the empty word.'
 
 special_objects:
   # we override the descriptions from the parent M-Set

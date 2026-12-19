@@ -97,6 +97,8 @@ universal_constructions:
     description: disjoint union with the obvious preorder that leaves the distinct summands incomparable
   products:
     description: direct products with the evident preorder
+  exponentials:
+    description: The exponential of $(P,\leq)$ and $(Q,\leq)$ is the set of order-preserving maps $P \to Q$ with the pointwise preorder. The evaluation map is $(f,p) \mapsto f(p)$.
 
 special_objects:
   projective objects:

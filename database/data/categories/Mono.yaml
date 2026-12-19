@@ -130,6 +130,9 @@ universal_constructions:
     description: component-wise defined disjoint union
   products:
     description: component-wise defined cartesian product
+  exponentials:
+    description: >-
+      The exponential of $(X,X')$ and $(Y,Y')$ is $([X,Y], \{f \in [X,Y] : f_*(X') \subseteq Y'\})$, where $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $(f,x) \mapsto f(x)$.
 
 special_objects:
   projective objects:

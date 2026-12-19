@@ -82,6 +82,9 @@ universal_constructions:
     description: pointwise finite disjoint union
   finite products:
     description: pointwise defined direct product
+  exponentials:
+    description: >-
+      The exponential $[X,Y]$ maps a finite set $U$ to the set of all maps $X(U) \to Y(U)$, and a bijection $\sigma : U \to U'$ to $f \mapsto Y(\sigma) \circ f \circ X(\sigma^{-1})$. The evaluation map sends $(f,x) \in [X,Y](U) \times X(U)$ to $f(x)$.
 
 special_objects:
   projective objects:

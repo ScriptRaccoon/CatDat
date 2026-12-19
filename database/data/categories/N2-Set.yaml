@@ -45,7 +45,11 @@ unsatisfied_properties:
       $$\{1\} = a \cdot \{a\} = a \cdot b \cdot T = b \cdot a \cdot T = b \cdot \{a\} = \varnothing,$$
       a contradiction.
 
-universal_constructions: {}
+universal_constructions:
+  # we override the descriptions from the parent M-Set
+  exponentials:
+    description: >-
+      The exponential of $(X,\sigma,\tau)$ and $(Y,\sigma',\tau')$ is the set of families $f = (f_{m,n})_{(m,n) \in \IN^2}$ of maps $f_{m,n} : X \to Y$ with $f_{m+1,n} \circ \sigma = \sigma' \circ f_{m,n}$ and $f_{m,n+1} \circ \tau = \tau' \circ f_{m,n}$, equipped with the operations $f \mapsto (f_{m+1,n})_{m,n}$ and $f \mapsto (f_{m,n+1})_{m,n}$. The evaluation map is $(f,x) \mapsto f_{0,0}(x)$.
 
 special_objects:
   # we override the descriptions from the parent M-Set

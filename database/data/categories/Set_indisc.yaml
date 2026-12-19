@@ -42,6 +42,8 @@ universal_constructions:
     description: every set, with the unique morphisms as coprojections
   products:
     description: every set, with the unique morphisms as projections
+  exponentials:
+    description: every set, with the unique morphism as evaluation map
 
 special_objects: {}
 

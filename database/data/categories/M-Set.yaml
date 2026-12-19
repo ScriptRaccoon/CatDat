@@ -54,6 +54,8 @@ universal_constructions:
     description: disjoint union with the obvious action
   products:
     description: direct product with the obvious action
+  exponentials:
+    description: 'The exponential $[X,Y]$ is the set of morphisms $f : M \times X \to Y$, where $M$ acts on $M \times X$ by $m \cdot (n,x) = (mn, m \cdot x)$, with the action $(m \cdot f)(n,x) = f(nm,x)$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(1,x)$.'
 
 special_objects:
   projective objects:

@@ -58,6 +58,8 @@ universal_constructions:
     description: minimum
   coproducts:
     description: supremum
+  exponentials:
+    description: $[\alpha,\beta] = \infty$ if $\alpha \leq \beta$, and $[\alpha,\beta] = \beta$ otherwise
 
 special_objects:
   projective objects:

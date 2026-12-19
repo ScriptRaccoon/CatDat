@@ -96,6 +96,8 @@ universal_constructions:
     description: disjoint union
   non-empty products:
     description: direct products
+  exponentials:
+    description: 'The exponential $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
 
 special_objects: {}
 

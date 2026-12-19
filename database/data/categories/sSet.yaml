@@ -72,6 +72,8 @@ universal_constructions:
     description: pointwise disjoint union
   products:
     description: pointwise defined direct product
+  exponentials:
+    description: The exponential $[X,Y]$ has as $[X,Y]_n$ the set of morphisms $\Delta^n \times X \to Y$, with the simplicial operators acting by precomposition. The evaluation map sends $(f,x) \in [X,Y]_n \times X_n$ to $f_n(\id_{[n]},x)$.
 
 special_objects:
   projective objects:

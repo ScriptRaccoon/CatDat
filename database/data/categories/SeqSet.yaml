@@ -64,6 +64,8 @@ universal_constructions:
     description: component-wise defined disjoint union
   products:
     description: component-wise defined direct product
+  exponentials:
+    description: 'The exponential $[X,Y]$ has as $[X,Y]_n$ the set of families of maps $(f_k : X_k \to Y_k)_{k \geq n}$ that are compatible with the transition maps, and the transition map $[X,Y]_n \to [X,Y]_{n+1}$ forgets $f_n$. The evaluation map sends $(f,x) \in [X,Y]_n \times X_n$ to $f_n(x) \in Y_n$.'
 
 special_objects:
   projective objects:

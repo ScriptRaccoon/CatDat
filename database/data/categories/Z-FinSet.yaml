@@ -40,7 +40,10 @@ unsatisfied_properties:
   - property: semi-strongly connected
     proof: There is no morphism between $\IZ/2\IZ$ and $\IZ/3\IZ$ in $\IZ{-}\Set$ in either direction (<a href="/category/Z-Set?proof=semi-strongly_connected">proof</a>), hence also not in the full subcategory $\IZ{-}\FinSet$.
 
-universal_constructions: {}
+universal_constructions:
+  # we override the descriptions from the parent G-FinSet
+  exponentials:
+    description: 'The exponential of $(X,\sigma)$ and $(Y,\tau)$ is $([X,Y],f \mapsto \tau \circ f \circ \sigma^{-1})$, where $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
 
 special_objects:
   # we override the descriptions from the parent G-FinSet
