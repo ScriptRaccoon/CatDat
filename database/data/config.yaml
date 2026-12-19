@@ -96,6 +96,10 @@ universal_constructions:
     dual: coproducts
   - kind: coproducts
     dual: products
+  - kind: countable products
+    dual: countable coproducts
+  - kind: countable coproducts
+    dual: countable products
   - kind: finite products
     dual: finite coproducts
   - kind: finite coproducts

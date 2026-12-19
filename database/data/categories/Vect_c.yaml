@@ -65,8 +65,8 @@ universal_constructions:
     description: trivial vector space
   terminal object:
     description: trivial vector space
-  coproducts:
-    description: '[countable case] direct sums'
+  countable coproducts:
+    description: direct sums
   finite products:
     description: direct products
 

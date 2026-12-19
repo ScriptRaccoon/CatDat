@@ -85,8 +85,8 @@ universal_constructions:
     description: empty set
   terminal object:
     description: singleton set
-  coproducts:
-    description: '[countable case] disjoint union'
+  countable coproducts:
+    description: disjoint union
   finite products:
     description: direct products
 
