@@ -51,8 +51,8 @@ universal_constructions:
     description: $0$
   products:
     description: '[non-empty case] minimum'
-  coproducts:
-    description: '[countable case] supremum'
+  countable coproducts:
+    description: supremum
 
 special_objects:
   projective objects:

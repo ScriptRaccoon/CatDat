@@ -122,8 +122,8 @@ universal_constructions:
     description: trivial group
   terminal object:
     description: trivial group
-  coproducts:
-    description: '[countable case] free products'
+  countable coproducts:
+    description: free products
   finite products:
     description: direct products with pointwise operations
 

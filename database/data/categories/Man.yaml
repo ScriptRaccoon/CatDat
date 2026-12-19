@@ -120,9 +120,9 @@ universal_constructions:
     description: empty manifold
   terminal object:
     description: singleton manifold
-  coproducts:
-    description: '[countable case] disjoint union with the disjoint union topology and the obvious charts'
-  finite products:
+  countable coproducts:
+    description: disjoint union with the disjoint union topology and the obvious charts
+  binary products:
     description: direct products $X \times Y$ with the product topology and the charts $\IR^{n + m} = \IR^n \times \IR^m \cong U \times V \hookrightarrow X \times Y$ for charts $\IR^n \cong U \hookrightarrow X$ and $\IR^m \cong V \hookrightarrow Y$
 
 special_objects:
