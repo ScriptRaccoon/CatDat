@@ -23,6 +23,7 @@
     - finitely cocomplete
     - locally cartesian closed
   proof: See <a href="https://ncatlab.org/nlab/show/Sheaves+in+Geometry+and+Logic">Mac Lane–Moerdijk</a>, Cor. IV.5.4 (finite cocompleteness), Cor. IV.10.5 (disjoint finite coproducts); and <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, Part A, Cor. 2.3.4 (locally cartesian closed) and Prop. 2.4.1 (effective congruences).
+  check_redundancy: false
 
 - id: topos_implies_coregular
   assumptions:
@@ -224,6 +225,45 @@
   proof: This is true by definition.
   is_equivalence: true
   check_redundancy: false
+
+- id: solid_quasitopos_definition
+  assumptions:
+    - solid quasitopos
+  conclusions:
+    - quasitopos
+    - regular quasi-pointed
+  proof: This is true by definition.
+  is_equivalence: true
+  check_redundancy: false
+
+# TODO: Maybe we could introduce a property "has cartesian pushouts of regular monomorphisms" for the conclusion of Johnstone A2.6.3 regarding the pushout square also being a pullback square, and then refactor this as: regular quasi-pointed + strict initial object + pushout-stable regular monomorphisms + cartesian pushouts of regular monomorphisms -> disjoint finite coproducts
+- id: solid_quasitopos_disjoint_finite_coproducts
+  assumptions:
+    - solid quasitopos
+  conclusions:
+    - disjoint finite coproducts
+  proof: >-
+    Since the quasitopos has a strict initial object, for every object $X$ we have a pullback square
+
+    $$
+    \begin{CD}
+    0 @> ! >> X \\
+    @V ! VV @VV ! V \\
+    0 @>> ! > 1.
+    \end{CD}
+    $$
+
+    Hence the unique morphism $0 \to X$ is a regular monomorphism. Now, from <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, A2.6.3, we can conclude that in the pushout diagram
+
+    $$
+    \begin{CD}
+    0 @> ! >> X \\
+    @V ! VV @VV i_1 V \\
+    Y @>> i_2 > X + Y,
+    \end{CD}
+    $$
+
+    both $i_1$ and $i_2$ are also regular monomorphisms, and the above diagram is also a pullback diagram.
 
 - id: grothendieck_quasitopos_criterion
   assumptions:
