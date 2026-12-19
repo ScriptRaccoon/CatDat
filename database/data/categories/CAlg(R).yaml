@@ -32,8 +32,7 @@ satisfied_properties:
 
   - property: disjoint finite products
     proof: >-
-      We already know that $\CAlg(R)$ has products and pushouts, since it is one-sorted finitary algebraic (<a href="/category/CAlg(R)?proof=one-sorted_finitary_algebraic" data-allow-deduced>proof</a>). Concretely, the pushout of a span $A \leftarrow S \rightarrow B$ can be constructed as the tensor product $A \otimes_S B$ with the obvious multiplication. It suffices to consider binary products. The projection $p_1 : A \times B \to A$ is surjective, hence an epimorphism, and likewise $p_2$. The tensor product $A \otimes_{p_1,A \times B,p_2} B = 0$ is the zero ring (the terminal object), since
-      $$a \otimes b = a \cdot p_1(1,0) \otimes b = a \otimes p_2(1,0) \cdot b = a \otimes 0 = 0.$$
+      Let $A,B$ be commutative $R$-algebras. The projections $A \times B \to A$ and $A \times B \to B$ are surjective, hence epimorphisms. In their pushout $C$, the image of $(1,0)$ is $1$, since it maps to $1 \in A$, and it is $0$, since it maps to $0 \in B$. Hence, $C$ is the zero algebra, which is terminal.
 
   - property: pushout-stable binary products
     proof: >-
