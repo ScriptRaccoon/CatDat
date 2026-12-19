@@ -30,7 +30,12 @@ unsatisfied_properties:
   - property: semi-strongly connected
     proof: For a group $G$ and subgroups $H,K \subseteq G$, there is a morphism of $G$-sets $G/H \to G/K$ if and only if $H$ is contained in a conjugate of $K$. Since $\IZ$ is abelian and the subgroups $2\IZ$ and $3\IZ$ are not contained in each other, there is no morphism $\IZ/2\IZ \to \IZ/3\IZ$ and no morphism $\IZ/3\IZ \to \IZ/2\IZ$ in $\IZ{-}\Set$.
 
-universal_constructions: {}
+universal_constructions:
+  # we override the descriptions from the parent G-Set
+  exponentials:
+    description: 'The exponential of $(X,\sigma)$ and $(Y,\tau)$ is $([X,Y],f \mapsto \tau \circ f \circ \sigma^{-1})$, where $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
+  subobject classifier:
+    description: 'The map $\top : (\{\ast\},\id_{\{\ast\}}) \to (\{0,1\},\id_{\{0,1\}})$ with $\top(\ast) = 1$. A subset $A \subseteq X$ of $(X,\sigma)$ with $\sigma_*(A) = A$ is classified by its characteristic function $\chi_A : X \to \{0,1\}$, defined by $\chi_A(x) = 1 \iff x \in A$.'
 
 special_objects:
   # we override the descriptions from the parent G-Set
