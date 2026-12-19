@@ -20,6 +20,22 @@ const REDUNDANCY_CONFIG = [
 	{
 		kind: 'coproducts',
 		redundant_kind: 'finite coproducts'
+	},
+	{
+		kind: 'products',
+		redundant_kind: 'binary products'
+	},
+	{
+		kind: 'coproducts',
+		redundant_kind: 'binary coproducts'
+	},
+	{
+		kind: 'finite products',
+		redundant_kind: 'binary products'
+	},
+	{
+		kind: 'finite coproducts',
+		redundant_kind: 'binary coproducts'
 	}
 ]
 
