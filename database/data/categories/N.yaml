@@ -52,6 +52,8 @@ universal_constructions:
     description: minimum
   finite coproducts:
     description: supremum
+  coexponentials:
+    description: $\Coexp(n,m) = 0$ if $m \leq n$, and $\Coexp(n,m) = m$ otherwise
 
 special_objects:
   projective objects:

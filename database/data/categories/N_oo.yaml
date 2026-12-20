@@ -63,6 +63,8 @@ universal_constructions:
     description: infimum
   exponentials:
     description: $[n,m] = \infty$ if $n \leq m$, and $[n,m] = m$ otherwise
+  coexponentials:
+    description: $\Coexp(n,m) = 0$ if $m \leq n$, and $\Coexp(n,m) = m$ otherwise
 
 special_objects:
   projective objects:

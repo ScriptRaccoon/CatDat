@@ -53,6 +53,8 @@ universal_constructions:
     description: $b \times c = a$, $x \times x = x$, $a \times x = a$, $d \times x = x$
   exponentials:
     description: $[x,y] = d$ if there is a morphism $x \to y$, $[d,y] = y$, $[b,a] = [b,c] = c$, $[c,a] = [c,b] = b$
+  coexponentials:
+    description: $\Coexp(x,y) = a$ if there is a morphism $y \to x$, $\Coexp(a,y) = y$, $\Coexp(b,d) = \Coexp(b,c) = c$, $\Coexp(c,d) = \Coexp(c,b) = b$
 
 special_objects:
   projective objects:

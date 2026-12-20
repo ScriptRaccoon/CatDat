@@ -51,6 +51,8 @@ universal_constructions:
     description: infimum
   exponentials:
     description: $[s,t] = 1$ if $s \leq t$, and $[s,t] = t$ otherwise
+  coexponentials:
+    description: $\Coexp(s,t) = 0$ if $t \leq s$, and $\Coexp(s,t) = t$ otherwise
 
 special_objects:
   projective objects:
