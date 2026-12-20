@@ -166,6 +166,10 @@ ul.with-margins > li + li {
 	margin-top: 0.125rem;
 }
 
+ul.with-medium-margins > li + li {
+	margin-top: 0.25rem;
+}
+
 ul.with-big-margins > li + li {
 	margin-top: 0.5rem;
 }
