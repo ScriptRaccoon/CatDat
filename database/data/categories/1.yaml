@@ -42,6 +42,8 @@ universal_constructions:
     description: $0 \times 0 = 0$
   exponentials:
     description: $[0,0] = 0$
+  coexponentials:
+    description: $\Coexp(0,0) = 0$
 
 special_objects: {}
 

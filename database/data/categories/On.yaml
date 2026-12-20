@@ -51,6 +51,8 @@ universal_constructions:
     description: minimum
   coproducts:
     description: supremum
+  coexponentials:
+    description: $\Coexp(\alpha,\beta) = 0$ if $\beta \leq \alpha$, and $\Coexp(\alpha,\beta) = \beta$ otherwise
 
 special_objects:
   projective objects:

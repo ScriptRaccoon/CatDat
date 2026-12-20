@@ -60,6 +60,8 @@ universal_constructions:
     description: supremum
   exponentials:
     description: $[\alpha,\beta] = \infty$ if $\alpha \leq \beta$, and $[\alpha,\beta] = \beta$ otherwise
+  coexponentials:
+    description: $\Coexp(\alpha,\beta) = 0$ if $\beta \leq \alpha$, and $\Coexp(\alpha,\beta) = \beta$ otherwise
 
 special_objects:
   projective objects:

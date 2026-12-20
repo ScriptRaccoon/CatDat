@@ -74,6 +74,8 @@ universal_constructions:
     description: the least common multiple
   products:
     description: the greatest common divisor
+  coexponentials:
+    description: $\Coexp(a,0) = 0$ for $a \neq 0$. Otherwise, $\Coexp(a,b)$ is the product of the prime powers $p^{v_p(b)}$ for all primes $p$ with $v_p(b) > v_p(a)$, where $v_p$ is the $p$-adic valuation and $v_p(0) = \infty$.
 
 special_objects:
   projective objects:

@@ -58,6 +58,8 @@ universal_constructions:
     description: $0 \times x = 0$, $1 \times x = x$
   exponentials:
     description: $[0,x] = 1$, $[1,x] = x$
+  coexponentials:
+    description: $\Coexp(1,x) = 0$, $\Coexp(0,x) = x$
 
 special_objects:
   projective objects:

@@ -43,6 +43,8 @@ universal_constructions:
     description: $0 \times 0 = 0$
   exponentials:
     description: every object, with the unique morphism as evaluation map
+  coexponentials:
+    description: every object, with the unique morphism as coevaluation map
 
 special_objects: {}
 
