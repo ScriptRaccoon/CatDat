@@ -47,6 +47,8 @@ universal_constructions:
     description: every object, with the unique morphism as coevaluation map
   subobject classifier:
     description: every morphism
+  quotient object classifier:
+    description: every morphism
 
 special_objects: {}
 
