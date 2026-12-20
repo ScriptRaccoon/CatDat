@@ -11,8 +11,8 @@ requires:
 
 related:
   - pointed
-  - strict terminal object
   - regular co-quasi-pointed
+  - strict terminal object
 
 tags:
   - limit–colimit interaction

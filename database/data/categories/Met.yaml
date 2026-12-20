@@ -47,7 +47,7 @@ satisfied_properties:
     proof: The one-point set $\{\ast\}$ with its unique metric is terminal. We denote this metric space by $\{\ast\}$ as well.
 
   - property: regular quasi-pointed
-    proof: The unique morphism $0 \to 1$ is the equalizer of any two distinct maps $1 \to \IR$, for example, where $\IR$ is given the standard Euclidean metric.
+    proof: The <a href="/category/PMet?proof=regular_quasi-pointed">proof</a> for $\PMet$ works verbatim.
 
   - property: discretely filtered colimits
     proof: This is because $\PMet$ has discretely filtered colimits (<a href="/category/PMet?proof=discretely_filtered_colimits" data-allow-deduced>proof</a>) and the inclusion $\Met \hookrightarrow \PMet$ has the left adjoint $L$ that identifies points with zero distance. Concretely, we take the colimit in $\PMet$ and then apply $L$.
