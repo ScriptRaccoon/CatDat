@@ -81,7 +81,7 @@ universal_constructions:
     description: trivial vector space
   coproducts:
     description: direct sums
-  products:
+  finite products:
     description: direct products
 
 special_objects: {}
