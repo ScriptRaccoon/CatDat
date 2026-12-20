@@ -1,0 +1,15 @@
+{
+	"hooks": {
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in \"$CLAUDE_PROJECT_DIR\"/content/*.md|\"$CLAUDE_PROJECT_DIR\"/database/data/*.yaml) printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"PostToolUse\",\"additionalContext\":\"You edited a proof, description, or content page. Before replying, go through Part 1 of .claude/rules/writing-proofs.md for the whole proof (not only the changed sentence), and Part 2 for any link, citation, or display you touched.\"}}';; esac"
+					}
+				]
+			}
+		]
+	}
+}
