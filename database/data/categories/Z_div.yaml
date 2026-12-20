@@ -78,6 +78,8 @@ universal_constructions:
     description: $\Coexp(a,0) = 0$ for $a \neq 0$. Otherwise, $\Coexp(a,b)$ is the product of the prime powers $p^{v_p(b)}$ for all primes $p$ with $v_p(b) > v_p(a)$, where $v_p$ is the $p$-adic valuation and $v_p(0) = \infty$.
   regular subobject classifier:
     description: the identity morphism of $0$
+  regular quotient object classifier:
+    description: the identity morphism of $1$
 
 special_objects:
   projective objects:

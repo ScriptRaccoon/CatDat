@@ -54,6 +54,8 @@ universal_constructions:
     description: $\Coexp(x,y) = 0$ if $y \leq x$, and $\Coexp(x,y) = y$ otherwise
   regular subobject classifier:
     description: the identity morphism of $2$
+  regular quotient object classifier:
+    description: the identity morphism of $0$
 
 special_objects:
   projective objects:

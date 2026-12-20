@@ -57,6 +57,8 @@ universal_constructions:
     description: $\Coexp(x,y) = a$ if there is a morphism $y \to x$, $\Coexp(a,y) = y$, $\Coexp(b,d) = \Coexp(b,c) = c$, $\Coexp(c,d) = \Coexp(c,b) = b$
   regular subobject classifier:
     description: the identity morphism of $d$
+  regular quotient object classifier:
+    description: the identity morphism of $a$
 
 special_objects:
   projective objects:

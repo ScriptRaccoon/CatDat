@@ -67,6 +67,8 @@ universal_constructions:
     description: $\Coexp(n,m) = 0$ if $m \leq n$, and $\Coexp(n,m) = m$ otherwise
   regular subobject classifier:
     description: the identity morphism of $\infty$
+  regular quotient object classifier:
+    description: the identity morphism of $0$
 
 special_objects:
   projective objects:

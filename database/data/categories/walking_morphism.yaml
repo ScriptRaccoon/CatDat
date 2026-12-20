@@ -62,6 +62,8 @@ universal_constructions:
     description: $\Coexp(1,x) = 0$, $\Coexp(0,x) = x$
   regular subobject classifier:
     description: the identity morphism of $1$
+  regular quotient object classifier:
+    description: the identity morphism of $0$
 
 special_objects:
   projective objects:

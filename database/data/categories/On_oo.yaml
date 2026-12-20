@@ -64,6 +64,8 @@ universal_constructions:
     description: $\Coexp(\alpha,\beta) = 0$ if $\beta \leq \alpha$, and $\Coexp(\alpha,\beta) = \beta$ otherwise
   regular subobject classifier:
     description: the identity morphism of $\infty$
+  regular quotient object classifier:
+    description: the identity morphism of $0$
 
 special_objects:
   projective objects:
