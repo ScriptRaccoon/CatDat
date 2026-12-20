@@ -120,6 +120,10 @@ universal_constructions:
   products:
     description: pointwise defined direct product
 
+# If the projective objects here are classified, update the comment at
+# the end of this file, the final paragraph of
+# content/projective-objects-large-domain.md, and the second example in
+# the appendix of content/foundations.md.
 special_objects: {}
 
 special_morphisms:
@@ -132,3 +136,6 @@ special_morphisms:
   epimorphism:
     description: pointwise surjective natural transformations
     proof: This holds in every functor category $[\C,\Set]$, since pushouts are constructed pointwise.
+
+comments:
+  - 'The classification of the projective objects is not determined by our foundations: they are precisely the small coproducts of representable functors if and only if the tree property fails; see <a href="/content/projective-objects-large-domain#corollary_5">Corollary 5 on projective objects in functor categories with a large domain</a>.'

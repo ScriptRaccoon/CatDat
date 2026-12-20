@@ -23,7 +23,7 @@ Note that sets, collections, and hypercollections all satisfy the ZFC axioms. In
 
 To get familiar with this, consider a few examples. There is a collection $\Map(\SetColl,\SetColl)$ that consists of all maps $\SetColl \to \SetColl$. It contains maps such as $X \mapsto X^2$ and $X \mapsto P(X)$. Likewise, $\Map(\SetColl,\GrpColl)$ contains the map that sends a set $X$ to the free group $F(X)$. The collection $P(\SetColl)$ consists of all subcollections of $\SetColl$, such as the collection of all finite sets.
 
-Just imagine three copies of ZFC embedded into each other, each representing a "level of size". Grothendieck universes are merely an implementation detail, which we can _and will_ drop from now on. Sets are on level 1, collections on level 2, and hypercollections on level 3. Concrete mathematical objects such as numbers or functions can be thought of as living on level 0 (even though they are usually modeled as sets in ZFC).
+Just imagine three copies of ZFC embedded into each other, each representing a "level of size". Grothendieck universes are merely an implementation detail, which we can _and will_ drop from now on; except for a few results that are discussed in the [appendix](#appendix_on_the_size_of_the_universe). Sets are on level 1, collections on level 2, and hypercollections on level 3. Concrete mathematical objects such as numbers or functions can be thought of as living on level 0 (even though they are usually modeled as sets in ZFC).
 
 <img class="small" alt="visualization of three levels of size" src="/img/three-levels-of-size.webp" />
 
@@ -144,6 +144,21 @@ There are special types of limits, such as equalizers, products, and cofiltered 
 ## Conclusion
 
 There is much more to say about set-theoretic foundations for category theory (in fact, many papers have been written on the subject, and the approach developed above is just _one_ of [many](https://xkcd.com/927/) approaches), but this suffices for the purposes of CatDat.
+
+## Appendix on the size of the universe
+
+<!-- The second example has to be updated when the classification in content/projective-objects-large-domain.md changes. -->
+
+Write $\SetColl = V_\kappa$; every Grothendieck universe is of this form (see [Wikipedia](https://en.wikipedia.org/wiki/Grothendieck_universe#Grothendieck_universes_and_inaccessible_cardinals)), and $\kappa$ is an inaccessible cardinal, so that the sets are precisely the sets of rank $< \kappa$ and the small ordinals are precisely the ordinals $< \kappa$. A few results in CatDat depend on more than the existence of the three levels of size, and they are of two kinds.
+
+Statements that quantify only over sets, such as whether the category of [free abelian groups](/category/FreeAb) is [accessible](/category-property/accessible), are statements of ZFC relativized to $V_\kappa$, since they only involve small cardinals, small objects, and sets of these. They are decided by the first-order theory of $\SetColl$. When such a statement is undecidable in ZFC, as in this example, its status in CatDat depends on which model of ZFC the universe $\SetColl$ is, and it may for instance depend on large cardinals below $\kappa$.
+
+Statements that quantify over collections are not statements about sets, and ZFC cannot decide them, because they are about $\kappa$, which is not a set. Their truth is determined by $\kappa$. Two examples:
+
+1. [Vopěnka's principle](https://en.wikipedia.org/wiki/Vop%C4%9Bnka%27s_principle), which [implies](/category-implication/accessible_well-copowered_undecidable) that every accessible category is well-copowered, is a statement about the collections and holds precisely when $\kappa$ is a Vopěnka cardinal; these cardinals are defined by this property.
+2. The projective objects of the category of [Z-functors](/category/Z) are precisely the small coproducts of representable functors if and only if $\kappa$ is not [weakly compact](https://en.wikipedia.org/wiki/Weakly_compact_cardinal); see [Corollary 5 on projective objects in functor categories with a large domain](/content/projective-objects-large-domain#corollary_5).
+
+Our axioms leave both questions open, since they only require that there is a further universe above $\SetColl$, that is, a further inaccessible cardinal above $\kappa$. No result depends on the universe $\SetColl^+$ beyond its existence; it is only needed in order to speak about collections.
 
 ## Further resources
 
