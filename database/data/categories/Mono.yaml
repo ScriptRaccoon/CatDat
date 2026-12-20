@@ -133,6 +133,9 @@ universal_constructions:
   exponentials:
     description: >-
       The exponential of $(X,X')$ and $(Y,Y')$ is $([X,Y], \{f \in [X,Y] : f_*(X') \subseteq Y'\})$, where $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $(f,x) \mapsto f(x)$.
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq (\{0,1\}, \{0,1\})$ with the morphism $\top : (\{\ast\}, \{\ast\}) \to \Omega$, $\ast \mapsto 1$. For an object $(X,X')$ and a subset $A \subseteq X$, the regular subobject $(A, A \cap X') \hookrightarrow (X,X')$ is classified by the morphism $\chi_A : (X,X') \to \Omega$ induced by the characteristic function of $A$.
 
 special_objects:
   projective objects:

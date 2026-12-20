@@ -99,6 +99,9 @@ universal_constructions:
     description: direct products with the evident preorder
   exponentials:
     description: The exponential of $(P,\leq)$ and $(Q,\leq)$ is the set of order-preserving maps $P \to Q$ with the pointwise preorder. The evaluation map is $(f,p) \mapsto f(p)$.
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq (\{0,1\}, \{0,1\} \times \{0,1\})$ with the morphism $\top : \{\ast\} \to \Omega$, $\ast \mapsto 1$. For a preordered set $(X,\leq)$ and a subset $A \subseteq X$ with the restricted preorder $\leq_A$, the regular subobject $(A,\leq_A) \hookrightarrow (X,\leq)$ is classified by the morphism $\chi_A : (X,\leq) \to \Omega$ induced by the characteristic function of $A$.
 
 special_objects:
   projective objects:

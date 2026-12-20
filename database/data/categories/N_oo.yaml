@@ -65,6 +65,8 @@ universal_constructions:
     description: $[n,m] = \infty$ if $n \leq m$, and $[n,m] = m$ otherwise
   coexponentials:
     description: $\Coexp(n,m) = 0$ if $m \leq n$, and $\Coexp(n,m) = m$ otherwise
+  regular subobject classifier:
+    description: the identity morphism of $\infty$
 
 special_objects:
   projective objects:

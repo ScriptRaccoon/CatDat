@@ -52,6 +52,8 @@ universal_constructions:
     description: $[x,y] = 2$ if $x \leq y$, and $[x,y] = y$ otherwise
   coexponentials:
     description: $\Coexp(x,y) = 0$ if $y \leq x$, and $\Coexp(x,y) = y$ otherwise
+  regular subobject classifier:
+    description: the identity morphism of $2$
 
 special_objects:
   projective objects:

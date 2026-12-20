@@ -120,7 +120,8 @@ universal_constructions:
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a>
   regular subobject classifier:
-    description: 'The map $\top : \{\ast\} \to \{0,1\}$ with $\top(\ast) = 1$, where $\{0,1\}$ carries the indiscrete topology. A subspace $A \subseteq X$ is classified by its characteristic function $\chi_A : X \to \{0,1\}$, defined by $\chi_A(x) = 1 \iff x \in A$.'
+    description: >-
+      The indiscrete space $\Omega$ with underlying set $\{0,1\}$, with the morphism $\top : \{\ast\} \to \Omega$, $\ast \mapsto 1$. For a subspace $A$ of a space $X$, the regular subobject $A \hookrightarrow X$ is classified by the morphism $\chi_A : X \to \Omega$ induced by the characteristic function of the underlying subset.
 
 special_objects:
   projective objects:

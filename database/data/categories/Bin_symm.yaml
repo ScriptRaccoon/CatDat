@@ -133,6 +133,9 @@ universal_constructions:
     description: The product of a family $(X_i,R_i)_{i \in I}$ is $(\prod_{i \in I} X_i, \prod_{i \in I} R_i)$, where $\prod_{i \in I} R_i \subseteq \prod_{i \in I} (X_i \times X_i) \cong \prod_i X_i \times \prod_i X_i$.
   exponentials:
     description: The exponential of $(X,R_X)$ and $(Y,R_Y)$ is $([X,Y],R_{[X,Y]})$, where $[X,Y]$ is the set of all maps $X \to Y$ and $(f,g) \in R_{[X,Y]}$ if and only if $(f(x),g(x')) \in R_Y$ for all $(x,x') \in R_X$. The evaluation map is $(f,x) \mapsto f(x)$.
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq (\{0,1\}, \{0,1\} \times \{0,1\})$ with the morphism $\top : (\{\ast\},\{(\ast,\ast)\}) \to \Omega$, $\ast \mapsto 1$. For an object $(X,R)$ and a subset $A \subseteq X$, the regular subobject $(A, R \cap (A \times A)) \hookrightarrow (X,R)$ is classified by the morphism $\chi_A : (X,R) \to \Omega$ induced by the characteristic function of $A$.
 
 special_objects:
   projective objects:

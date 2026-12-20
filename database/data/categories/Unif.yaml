@@ -188,6 +188,10 @@ universal_constructions:
   products:
     description: The product of a family of uniform spaces $(X_i,\Phi_i)_{i \in I}$ is $(\prod_{i \in I} X_i,\Phi)$, where $\Phi$ consists of all subsets that contain $\bigcap_{i \in F} (p_i \times p_i)^*(U_i)$ for some finite subset $F \subseteq I$ and some family of entourages $U_i \in \Phi_i$ for $i \in F$.
 
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq (\{0,1\}, \{\{0,1\} \times \{0,1\}\})$ with the morphism $\top : (\{\ast\}, \{\{(\ast,\ast)\}\}) \to \Omega$, $\ast \mapsto 1$. For a uniform space $(X,\Phi)$ and a subset $A \subseteq X$, the regular subobject $(A, \{U \cap (A \times A) : U \in \Phi\}) \hookrightarrow (X,\Phi)$ is classified by the morphism $\chi_A : (X,\Phi) \to \Omega$ induced by the characteristic function of $A$.
+
 special_objects:
   projective objects:
     description: discrete uniform spaces
