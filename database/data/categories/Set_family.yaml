@@ -64,6 +64,8 @@ universal_constructions:
     description: pointwise defined direct products
   exponentials:
     description: 'pointwise defined exponentials, i.e. $[X,Y]_i = [X_i,Y_i]$ is the set of all maps $X_i \to Y_i$, with the pointwise evaluation map'
+  subobject classifier:
+    description: 'The family $(\top_i)_{i \in I}$ of maps $\top_i : \{\ast\} \to \{0,1\}$ with $\top_i(\ast) = 1$. A family of subsets $A_i \subseteq X_i$ is classified by the family of characteristic functions $\chi_{A_i} : X_i \to \{0,1\}$.'
 
 special_objects:
   injective objects:

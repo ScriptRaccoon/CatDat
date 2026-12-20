@@ -72,6 +72,9 @@ universal_constructions:
     description: component-wise defined cartesian product, equipped with the product function
   exponentials:
     description: The exponential of $(X,Y,f)$ and $(X',Y',f')$ is $(H,[Y,Y'],(\ell,r) \mapsto r)$, where $H$ is the set of morphisms $(X,Y,f) \to (X',Y',f')$ and $[Y,Y']$ is the set of all maps $Y \to Y'$. The evaluation morphism is the pair of maps $((\ell,r),x) \mapsto \ell(x)$ and $(g,y) \mapsto g(y)$.
+  subobject classifier:
+    description: >-
+      The morphism $(\{\ast\},\{\ast\},\id_{\{\ast\}}) \to (\{(0,0),(0,1),(1,1)\},\{0,1\},(a,b) \mapsto b)$ given by the pair of maps $\ast \mapsto (1,1)$ and $\ast \mapsto 1$. For an object $(X,Y,f)$, a pair of subsets $X' \subseteq X$ and $Y' \subseteq Y$ with $f_*(X') \subseteq Y'$ is classified by the pair of maps $x \mapsto (\chi_{X'}(x),\chi_{Y'}(f(x)))$ and $\chi_{Y'}$, where $\chi_{X'}$ and $\chi_{Y'}$ are the characteristic functions.
 
 special_objects:
   # we override the descriptions from the parent Sh(X)

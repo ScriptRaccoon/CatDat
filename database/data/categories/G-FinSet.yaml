@@ -121,6 +121,8 @@ universal_constructions:
     description: direct product with the obvious action
   exponentials:
     description: 'The exponential $[X,Y]$ is the set of all maps $f : X \to Y$ with the action $(g \cdot f)(x) = g \cdot f(g^{-1} \cdot x)$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
+  subobject classifier:
+    description: 'The map $\top : \{\ast\} \to \{0,1\}$ with $\top(\ast) = 1$, where $G$ acts trivially on $\{0,1\}$. A subset $A \subseteq X$ that is invariant under the action is classified by its characteristic function $\chi_A : X \to \{0,1\}$, defined by $\chi_A(x) = 1 \iff x \in A$.'
 
 special_objects:
   projective objects:

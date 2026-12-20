@@ -44,6 +44,8 @@ universal_constructions:
     description: $[0,0] = 0$
   coexponentials:
     description: $\Coexp(0,0) = 0$
+  subobject classifier:
+    description: the unique morphism $0 \to 0$
 
 special_objects: {}
 

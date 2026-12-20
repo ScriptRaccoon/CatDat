@@ -46,6 +46,8 @@ universal_constructions:
     description: every set, with the unique morphism as evaluation map
   coexponentials:
     description: every set, with the unique morphism as coevaluation map
+  subobject classifier:
+    description: every morphism
 
 special_objects: {}
 

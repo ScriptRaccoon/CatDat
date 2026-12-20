@@ -44,6 +44,8 @@ universal_constructions:
   # we override the descriptions from the parent G-FinSet
   exponentials:
     description: 'The exponential of $(X,\sigma)$ and $(Y,\tau)$ is $([X,Y],f \mapsto \tau \circ f \circ \sigma^{-1})$, where $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
+  subobject classifier:
+    description: 'The map $\top : (\{\ast\},\id_{\{\ast\}}) \to (\{0,1\},\id_{\{0,1\}})$ with $\top(\ast) = 1$. A subset $A \subseteq X$ that is invariant under the action is classified by its characteristic function $\chi_A : X \to \{0,1\}$, defined by $\chi_A(x) = 1 \iff x \in A$.'
 
 special_objects:
   # we override the descriptions from the parent G-FinSet

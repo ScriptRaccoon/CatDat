@@ -101,6 +101,9 @@ universal_constructions:
     description: $(1,1)$
   finite products:
     description: component-wise direct product
+  subobject classifier:
+    description: >-
+      The morphism $(\{\ast\},\{\ast\}) \to (\{0,1\},\{0,1\})$ given by $\ast \mapsto 1$ in both components. A pair of subsets $A' \subseteq A$ and $B' \subseteq B$ is classified by the pair of characteristic functions $(\chi_{A'},\chi_{B'}) : (A,B) \to (\{0,1\},\{0,1\})$.
 
 special_objects:
   injective objects:

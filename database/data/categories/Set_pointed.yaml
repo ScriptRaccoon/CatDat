@@ -72,6 +72,8 @@ universal_constructions:
     description: wedge sum, aka one-point union
   products:
     description: direct products
+  subobject classifier:
+    description: 'The pointed map $\top : (\{\ast\},\ast) \to (\{0,1\},1)$ with $\top(\ast) = 1$. A subset $A \subseteq X$ of a pointed set $(X,x_0)$ with $x_0 \in A$ is classified by its characteristic function $\chi_A : (X,x_0) \to (\{0,1\},1)$, defined by $\chi_A(x) = 1 \iff x \in A$.'
 
 special_objects: {}
 

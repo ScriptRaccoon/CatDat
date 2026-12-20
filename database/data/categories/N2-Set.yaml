@@ -50,6 +50,9 @@ universal_constructions:
   exponentials:
     description: >-
       The exponential of $(X,\sigma,\tau)$ and $(Y,\sigma',\tau')$ is the set of families $f = (f_{m,n})_{(m,n) \in \IN^2}$ of maps $f_{m,n} : X \to Y$ with $f_{m+1,n} \circ \sigma = \sigma' \circ f_{m,n}$ and $f_{m,n+1} \circ \tau = \tau' \circ f_{m,n}$, equipped with the operations $f \mapsto (f_{m+1,n})_{m,n}$ and $f \mapsto (f_{m,n+1})_{m,n}$. The evaluation map is $(f,x) \mapsto f_{0,0}(x)$.
+  subobject classifier:
+    description: >-
+      The map $\top : \{\ast\} \to \Omega$ with $\top(\ast) = \IN^2$, where $\Omega$ is the set of upward closed subsets $I \subseteq \IN^2$, i.e. $\IN^2 + I \subseteq I$, equipped with the action $p \cdot I = \{q \in \IN^2 : q + p \in I\}$. A subset $A \subseteq X$ that is invariant under the action is classified by $\chi_A : X \to \Omega$, $\chi_A(x) = \{p \in \IN^2 : p \cdot x \in A\}$.
 
 special_objects:
   # we override the descriptions from the parent M-Set

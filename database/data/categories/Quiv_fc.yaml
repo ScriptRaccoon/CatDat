@@ -116,6 +116,8 @@ universal_constructions:
     description: just as in <a href="/category/Quiv">$\Quiv$</a>
   finite products:
     description: just as in <a href="/category/Quiv">$\Quiv$</a>
+  subobject classifier:
+    description: just as in <a href="/category/Quiv">$\Quiv$</a>
 
 special_objects:
   projective objects:

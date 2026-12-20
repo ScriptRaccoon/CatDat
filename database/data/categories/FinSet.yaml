@@ -89,6 +89,8 @@ universal_constructions:
     description: direct products
   exponentials:
     description: 'The exponential $[X,Y]$ is the set of all maps $X \to Y$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(x)$.'
+  subobject classifier:
+    description: 'The map $\top : \{\ast\} \to \{0,1\}$ with $\top(\ast) = 1$. A subset $A \subseteq X$ is classified by its characteristic function $\chi_A : X \to \{0,1\}$, defined by $\chi_A(x) = 1 \iff x \in A$.'
 
 special_objects:
   injective objects:

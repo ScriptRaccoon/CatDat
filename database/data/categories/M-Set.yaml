@@ -56,6 +56,8 @@ universal_constructions:
     description: direct product with the obvious action
   exponentials:
     description: 'The exponential $[X,Y]$ is the set of morphisms $f : M \times X \to Y$, where $M$ acts on $M \times X$ by $m \cdot (n,x) = (mn, m \cdot x)$, with the action $(m \cdot f)(n,x) = f(nm,x)$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(1,x)$.'
+  subobject classifier:
+    description: 'The map $\top : \{\ast\} \to \Omega$ with $\top(\ast) = M$, where $\Omega$ is the set of left ideals of $M$, i.e. subsets $I \subseteq M$ with $MI \subseteq I$, equipped with the action $m \cdot I = \{n \in M : nm \in I\}$. A subset $A \subseteq X$ that is invariant under the action is classified by $\chi_A : X \to \Omega$, $\chi_A(x) = \{m \in M : m \cdot x \in A\}$.'
 
 special_objects:
   projective objects:

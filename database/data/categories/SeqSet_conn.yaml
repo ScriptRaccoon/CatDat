@@ -322,6 +322,8 @@ universal_constructions:
     description: the constant sequence $\{\ast\} \to \{\ast\} \to \cdots$
   finite products:
     description: component-wise defined direct product
+  subobject classifier:
+    description: 'The sequence $\Omega$ with $\Omega_n = \IN$ and the transition maps $k \mapsto \max(0,k-1)$, with $\top_n(\ast) = 0$. A connected subsequence $U \subseteq X$ is classified by $\chi : X \to \Omega$, where $\chi_n(x)$ is the smallest $k \in \IN$ with $X_{n,n+k}(x) \in U_{n+k}$.'
 
 special_objects:
   projective objects:
