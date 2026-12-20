@@ -66,17 +66,9 @@
   conclusions:
     - regular quasi-pointed
   proof: >-
-    Since we have a pullback diagram
-
-    $$
-    \begin{CD}
-    0 @> ! >> 1 \\
-    @V ! VV @VV i_1 V \\
-    1 @>> i_2 > 1 + 1,
-    \end{CD}
-    $$
-
-    it follows that $! : 0 \to 1$ is the equalizer of $i_1, i_2 : 1 \rightrightarrows 1 + 1$.
+    Since coproducts are disjoint, the square
+    $$\begin{CD} 0 @>{!}>> 1 \\ @V{!}VV @VV{\iota_1}V \\ 1 @>>{\iota_2}> 1 + 1 \end{CD}$$
+    is a pullback. Since $1$ is terminal, any two morphisms $T \rightrightarrows 1$ coincide, so that this means that the unique morphism $0 \to 1$ is the equalizer of $\iota_1, \iota_2 : 1 \rightrightarrows 1 + 1$.
 
 - id: disjoint_coproducts_co_quasi_pointed
   assumptions:

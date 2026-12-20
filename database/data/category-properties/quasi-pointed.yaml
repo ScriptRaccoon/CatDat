@@ -11,8 +11,8 @@ requires:
 
 related:
   - pointed
-  - strict initial object
   - regular quasi-pointed
+  - strict initial object
 
 tags:
   - limit–colimit interaction

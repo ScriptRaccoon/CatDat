@@ -236,34 +236,18 @@
   is_equivalence: true
   check_redundancy: false
 
-# TODO: Maybe we could introduce a property "has cartesian pushouts of regular monomorphisms" for the conclusion of Johnstone A2.6.3 regarding the pushout square also being a pullback square, and then refactor this as: regular quasi-pointed + strict initial object + pushout-stable regular monomorphisms + cartesian pushouts of regular monomorphisms -> disjoint finite coproducts
+# TODO: Maybe we could introduce a property "has cartesian pushouts of regular monomorphisms" for the conclusion of Johnstone A2.6.2 regarding the pushout square also being a pullback square, and then refactor this as: regular quasi-pointed + strict initial object + pushout-stable regular monomorphisms + cartesian pushouts of regular monomorphisms -> disjoint finite coproducts
 - id: solid_quasitopos_disjoint_finite_coproducts
   assumptions:
     - solid quasitopos
   conclusions:
     - disjoint finite coproducts
   proof: >-
-    Since the quasitopos has a strict initial object, for every object $X$ we have a pullback square
-
-    $$
-    \begin{CD}
-    0 @> ! >> X \\
-    @V ! VV @VV ! V \\
-    0 @>> ! > 1.
-    \end{CD}
-    $$
-
-    Hence the unique morphism $0 \to X$ is a regular monomorphism. Now, from <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, A2.6.3, we can conclude that in the pushout diagram
-
-    $$
-    \begin{CD}
-    0 @> ! >> X \\
-    @V ! VV @VV i_1 V \\
-    Y @>> i_2 > X + Y,
-    \end{CD}
-    $$
-
-    both $i_1$ and $i_2$ are also regular monomorphisms, and the above diagram is also a pullback diagram.
+    Let $X,Y$ be two objects. Since the quasitopos has a strict initial object (<a href="/category-implication/lcc_consequence">proof</a>), the square
+    $$\begin{CD} 0 @>{!}>> X \\ @V{!}VV @VV{!}V \\ 0 @>>{!}> 1 \end{CD}$$
+    is a pullback. Since $0 \to 1$ is a regular monomorphism, so is its pullback $0 \to X$, in particular an extremal monomorphism, which Johnstone calls a <i>cocover</i>. The same holds for $0 \to Y$. By <a href="https://ncatlab.org/nlab/show/Sketches+of+an+Elephant">Johnstone</a>, Lemma A2.6.2, applied to these cocovers, in the pushout square
+    $$\begin{CD} 0 @>{!}>> X \\ @V{!}VV @VV{\iota_1}V \\ Y @>>{\iota_2}> X + Y \end{CD}$$
+    both $\iota_1$ and $\iota_2$ are cocovers, in particular monomorphisms, and the square is also a pullback.
 
 - id: grothendieck_quasitopos_criterion
   assumptions:

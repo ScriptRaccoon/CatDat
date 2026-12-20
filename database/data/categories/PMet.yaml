@@ -43,7 +43,7 @@ satisfied_properties:
     proof: The one-point set $\{\ast\}$ with its unique pseudo-metric is terminal. We denote this pseudo-metric space by $\{\ast\}$ as well.
 
   - property: regular quasi-pointed
-    proof: The unique morphism $0 \to 1$ is the equalizer of any two distinct maps $1 \to \IR$, for example, where $\IR$ is given the standard Euclidean metric.
+    proof: Let $d$ be the Euclidean metric on $\IR$. The unique morphism $(\varnothing,0) \to (\{\ast\},0)$ is the equalizer of any two distinct morphisms $(\{\ast\},0) \rightrightarrows (\IR,d)$.
 
   - property: coequalizers
     proof: >-

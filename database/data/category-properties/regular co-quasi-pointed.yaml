@@ -1,6 +1,6 @@
 id: regular co-quasi-pointed
 relation: is
-description: 'A category is <i>regular co-quasi-pointed</i> if it has an initial object $0$ and a terminal object $1$ such that the unique morphism $0 \to 1$ is a regular epimorphism. This terminology is not standard.'
+description: A category is <i>regular co-quasi-pointed</i> if it has an initial object $0$ and a terminal object $1$ such that the unique morphism $0 \to 1$ is a regular epimorphism. This terminology is not standard.
 nlab_link: null
 dual: regular quasi-pointed
 invariant_under_equivalences: true
@@ -10,9 +10,9 @@ requires:
   - terminal object
 
 related:
+  - co-quasi-pointed
   - pointed
   - strict terminal object
-  - co-quasi-pointed
   - solid quasicotopos
 
 tags:
