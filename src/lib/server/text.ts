@@ -1,10 +1,15 @@
 import { is_object } from '#shared/utils.ts'
 import { render_formulas } from '#lib/server/formulas.ts'
 
-const EXTERNAL_LINK_REGEX = /<a\s+href="(https?:\/\/[^"]*)"/g
+const NEW_TAB_LINK_REGEX = /<a\s+href="((?:https?:\/\/|\/img\/)[^"]*)"/g
 
-function open_external_links_in_new_tab(txt: string): string {
-	return txt.replace(EXTERNAL_LINK_REGEX, '<a href="$1" target="_blank"')
+/**
+ * External links and links to static images open in a new tab.
+ * For images, this also bypasses the client-side router,
+ * which would otherwise try to match their paths to the routes.
+ */
+function open_links_in_new_tab(txt: string): string {
+	return txt.replace(NEW_TAB_LINK_REGEX, '<a href="$1" target="_blank"')
 }
 
 const PROOF_LINK_REGEX = /<a\s+href="(\/[^"]*\?proof=[^"]*)"/g
@@ -20,7 +25,7 @@ export function keep_scroll_on_proof_links(txt: string): string {
 
 function render_text(txt: string): string {
 	const with_line_breaks = txt.replaceAll('\n', '<span class="paragraph-break"></span>')
-	const with_link_targets = open_external_links_in_new_tab(with_line_breaks)
+	const with_link_targets = open_links_in_new_tab(with_line_breaks)
 	const with_proof_links = keep_scroll_on_proof_links(with_link_targets)
 	return render_formulas(with_proof_links)
 }

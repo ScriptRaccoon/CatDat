@@ -20,7 +20,7 @@ md.renderer.rules.heading_open = (tokens, idx, options, _, self) => {
 	return self.renderToken(tokens, idx, options)
 }
 
-// open external links in new tab
+// open external links and links to static images in new tab
 md.renderer.rules.link_open = (tokens, idx, options, _, self) => {
 	const token = tokens[idx]
 
@@ -28,7 +28,7 @@ md.renderer.rules.link_open = (tokens, idx, options, _, self) => {
 	if (href_index >= 0) {
 		const href = String(token.attrs?.[href_index]?.[1])
 
-		if (href?.startsWith('https://') || href?.startsWith('http://')) {
+		if (/^(https?:\/\/|\/img\/)/.test(href)) {
 			token.attrSet('target', '_blank')
 		}
 	}
