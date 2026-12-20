@@ -55,6 +55,8 @@ universal_constructions:
     description: supremum
   coexponentials:
     description: $\Coexp(\alpha,\beta) = 0$ if $\beta \leq \alpha$, and $\Coexp(\alpha,\beta) = \beta$ otherwise
+  regular quotient object classifier:
+    description: the identity morphism of $0$
 
 special_objects:
   projective objects:
