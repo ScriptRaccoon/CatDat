@@ -29,7 +29,9 @@
 		"allowbreak",
 		"rowid",
 		"raisebox",
-		"scriptsize"
+		"scriptsize",
+		"quiv",
+		"webp"
 	],
 	"words": [
 		"abelian",
@@ -308,6 +310,7 @@
 		"Isbell",
 		"isomorphically",
 		"isos",
+		"Iverson",
 		"Jaap",
 		"Janelidze",
 		"Johnstone",

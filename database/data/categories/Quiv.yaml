@@ -73,6 +73,9 @@ universal_constructions:
   exponentials:
     description: >-
       The exponential of $(V,E,s,t)$ and $(V',E',s',t')$ has the set of all maps $V \to V'$ as vertices. Its edges are the triples $(f,g,h)$ of maps $f,g : V \rightrightarrows V'$ and $h : E \to E'$ such that $s' \circ h = f \circ s$ and $t' \circ h = g \circ t$, going from $f$ to $g$. The evaluation map sends $(f,v)$ to $f(v)$ and $((f,g,h),e)$ to $h(e)$.
+  subobject classifier:
+    description: >-
+      The quiver $\Omega$ with the vertices $0,1$ and the edges $(a,b,c) \in \{0,1\}^3$ with $a \leq b$ and $a \leq c$, going from $b$ to $c$, where $\top$ maps the vertex of the terminal quiver to $1$ and its loop to $(1,1,1)$ (<a href="/img/quiv-omega.webp">image</a>). For a quiver $(V,E,s,t)$, a subquiver given by subsets $V' \subseteq V$ and $E' \subseteq E$ is classified by the morphism that maps a vertex $v$ to $[v \in V']$ and an edge $e$ to $([e \in E'],[s(e) \in V'],[t(e) \in V'])$, where the Iverson bracket $[P]$ is $1$ if $P$ holds and $0$ otherwise.
 
 special_objects:
   projective objects:

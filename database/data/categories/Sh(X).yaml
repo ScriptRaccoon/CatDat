@@ -80,6 +80,9 @@ universal_constructions:
     description: section-wise defined direct product
   exponentials:
     description: The exponential $[F,G]$ is given by $[F,G](U) = \Hom(F|_U,G|_U)$ with the restriction maps. The evaluation map sends $(\varphi,s) \in [F,G](U) \times F(U)$ to $\varphi_U(s)$.
+  subobject classifier:
+    description: >-
+      The sheaf $\Omega$ of open subsets: $\Omega(U)$ is the set of open subsets of $U$, and for an open subset $U' \subseteq U$, the restriction map $\Omega(U) \to \Omega(U')$ is $V \mapsto V \cap U'$. The morphism $\top : 1 \to \Omega$ is given by $\top_U(\ast) = U$. A subsheaf $G \subseteq F$ is classified by $\chi : F \to \Omega$, where $\chi_U$ maps $s \in F(U)$ to the largest open subset $V \subseteq U$ with $s|_V \in G(V)$.
 
 special_objects:
   projective objects:

@@ -74,6 +74,8 @@ universal_constructions:
     description: pointwise defined direct product
   exponentials:
     description: The exponential $[X,Y]$ has as $[X,Y]_n$ the set of morphisms $\Delta^n \times X \to Y$, with the simplicial operators acting by precomposition. The evaluation map sends $(f,x) \in [X,Y]_n \times X_n$ to $f_n(\id_{[n]},x)$.
+  subobject classifier:
+    description: 'The simplicial set $\Omega$ of simplicial subsets of standard simplices: $\Omega_n$ is the set of simplicial subsets $S \subseteq \Delta^n = \Hom(-,[n])$, and a morphism $\theta : [m] \to [n]$ of $\Delta$ induces the map $\Omega_n \to \Omega_m$, $S \mapsto \Hom(-,\theta)^*(S)$. The morphism $\top : 1 \to \Omega$ is given by $\top_n(\ast) = \Delta^n$. A simplicial subset $A \subseteq X$ is classified by $\chi_A : X \to \Omega$, which maps $x \in X_n$ to the simplicial subset of $\Delta^n$ consisting of all $f : [m] \to [n]$ with $X(f)(x) \in A_m$.'
 
 special_objects:
   projective objects:

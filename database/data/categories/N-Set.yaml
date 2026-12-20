@@ -46,6 +46,8 @@ universal_constructions:
   # we override the descriptions from the parent M-Set
   exponentials:
     description: 'The exponential of $(X,\sigma)$ and $(Y,\tau)$ is the set of sequences $f = (f_n)_{n \in \IN}$ of maps $f_n : X \to Y$ with $f_{n+1} \circ \sigma = \tau \circ f_n$, equipped with the operation $f \mapsto (f_{n+1})_n$. The evaluation map is $(f,x) \mapsto f_0(x)$.'
+  subobject classifier:
+    description: 'The map $\top : \{\ast\} \to \IN \cup \{\infty\}$ with $\top(\ast) = 0$, where $\IN \cup \{\infty\}$ is equipped with the operation $k \mapsto \max(0,k-1)$, $\infty \mapsto \infty$. For an object $(X,\sigma)$, a subset $A \subseteq X$ that is invariant under the action is classified by $\chi_A : X \to \IN \cup \{\infty\}$, where $\chi_A(x)$ is the smallest $n \in \IN$ with $\sigma^n(x) \in A$ if it exists, and $\infty$ otherwise.'
 
 special_objects:
   # we override the descriptions from the parent M-Set

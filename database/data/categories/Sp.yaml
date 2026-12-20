@@ -85,6 +85,8 @@ universal_constructions:
   exponentials:
     description: >-
       The exponential $[X,Y]$ maps a finite set $U$ to the set of all maps $X(U) \to Y(U)$, and a bijection $\sigma : U \to U'$ to $f \mapsto Y(\sigma) \circ f \circ X(\sigma^{-1})$. The evaluation map sends $(f,x) \in [X,Y](U) \times X(U)$ to $f(x)$.
+  subobject classifier:
+    description: 'The constant species $\Omega$ with value $\{0,1\}$, with $\top_U(\ast) = 1$. A subspecies $A \subseteq X$ is classified by the family of characteristic functions $\chi_{A(U)} : X(U) \to \{0,1\}$.'
 
 special_objects:
   projective objects:

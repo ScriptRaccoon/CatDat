@@ -39,6 +39,8 @@ universal_constructions:
   # we override the descriptions from the parent M-Set
   exponentials:
     description: 'The exponential $[X,Y]$ is the set of morphisms $f : \{a,b\}^* \times X \to Y$, where $\{a,b\}^*$ acts on $\{a,b\}^* \times X$ by $u \cdot (v,x) = (uv, u \cdot x)$, with the action $(u \cdot f)(v,x) = f(vu,x)$. The evaluation map is $\ev : [X,Y] \times X \to Y$, $(f,x) \mapsto f(\varepsilon,x)$, where $\varepsilon$ is the empty word.'
+  subobject classifier:
+    description: 'The map $\top : \{\ast\} \to \Omega$ with $\top(\ast) = \{a,b\}^*$, where $\Omega$ is the set of left ideals of $\{a,b\}^*$, i.e. subsets $I \subseteq \{a,b\}^*$ with $\{a,b\}^* I \subseteq I$ (they correspond bijectively to the suffix-free subsets $S \subseteq \{a,b\}^*$ via $S \mapsto \{a,b\}^* S$), equipped with the action $u \cdot I = \{v \in \{a,b\}^* : vu \in I\}$. A subset $A \subseteq X$ that is invariant under the action is classified by $\chi_A : X \to \Omega$, $\chi_A(x) = \{u \in \{a,b\}^* : u \cdot x \in A\}$.'
 
 special_objects:
   # we override the descriptions from the parent M-Set
