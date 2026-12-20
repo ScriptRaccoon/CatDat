@@ -313,6 +313,9 @@ universal_constructions:
     description: The binary product of $(X, R_X)$ and $(Y, R_Y)$ is $X \times Y$ with realization relation $$R_{X\times Y} \coloneqq \{ (\langle n, m \rangle, (x, y)) \mid (n, x) \in R_X \land (m, y) \in R_Y \}.$$
   exponentials:
     description: Fix an admissible numbering $(\varphi_p)_{p \in \IN}$ of the partial recursive functions. The exponential of $(X,R_X)$ and $(Y,R_Y)$ has underlying set $\Hom_{\omegaSet}((X,R_X),(Y,R_Y))$, where $p$ realizes a morphism $f$ if and only if $\varphi_p$ is unary and a realizer tracker compatible with $f$. The evaluation map is $(f,x) \mapsto f(x)$.
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq \nabla\{0,1\} = (\{0,1\}, \IN \times \{0,1\})$ with the morphism $\top : \nabla\{\ast\} \to \Omega$, $\ast \mapsto 1$. For an $\omega$-set $(X,R_X)$ and a subset $A \subseteq X$, the regular subobject $(A, R_X \cap (\IN \times A)) \hookrightarrow (X,R_X)$ is classified by the morphism $\chi_A : (X,R_X) \to \Omega$ induced by the characteristic function of $A$.
 
 special_objects:
   projective objects:

@@ -171,6 +171,9 @@ universal_constructions:
     description: disjoint union with the obvious $\sigma$-algebra
   products:
     description: direct products with the <a href="https://de.wikipedia.org/wiki/Produkt-%CF%83-Algebra">product $\sigma$-algebra</a>
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq (\{0,1\}, \{\varnothing, \{0,1\}\})$ with the morphism $\top : (\{\ast\}, \{\varnothing, \{\ast\}\}) \to \Omega$, $\ast \mapsto 1$. For a measurable space $(X,\Sigma_X)$ and a subset $A \subseteq X$, the regular subobject $(A, \{A \cap B : B \in \Sigma_X\}) \hookrightarrow (X,\Sigma_X)$ is classified by the morphism $\chi_A : (X,\Sigma_X) \to \Omega$ induced by the characteristic function of $A$.
 
 special_objects:
   projective objects:

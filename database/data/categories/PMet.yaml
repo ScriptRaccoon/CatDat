@@ -235,6 +235,9 @@ universal_constructions:
     description: one-point set with its unique pseudo-metric
   finite products:
     description: $(\prod_i X_i,d)$ for pseudo-metric spaces $(X_i,d_i)$, where $d(x,y) = \sup_i d_i(x_i,y_i)$
+  regular subobject classifier:
+    description: >-
+      The object $\Omega \coloneqq (\{0,1\}, 0)$ with the morphism $\top : \{\ast\} \to \Omega$, $\ast \mapsto 1$. For a pseudo-metric space $(X,d_X)$ and a subset $A \subseteq X$ with the restricted pseudo-metric $d_A$, the regular subobject $(A,d_A) \hookrightarrow (X,d_X)$ is classified by the morphism $\chi_A : (X,d_X) \to \Omega$ induced by the characteristic function of $A$.
 
 special_objects:
   projective objects:

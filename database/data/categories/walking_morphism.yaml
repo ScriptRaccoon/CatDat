@@ -60,6 +60,8 @@ universal_constructions:
     description: $[0,x] = 1$, $[1,x] = x$
   coexponentials:
     description: $\Coexp(1,x) = 0$, $\Coexp(0,x) = x$
+  regular subobject classifier:
+    description: the identity morphism of $1$
 
 special_objects:
   projective objects:

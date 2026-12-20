@@ -125,6 +125,9 @@ universal_constructions:
     description: wedge sum, aka one-point union
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a> and the obvious base point
+  regular subobject classifier:
+    description: >-
+      The object $(I,1)$, where $I$ is the indiscrete space with underlying set $\{0,1\}$, with the morphism $\top : \{\ast\} \to (I,1)$, $\ast \mapsto 1$. For a pointed space $(X,x)$ and a subspace $A$ of $X$ with $x \in |A|$, the regular subobject $(A,x) \hookrightarrow (X,x)$ is classified by the morphism $\chi_A : (X,x) \to (I,1)$ induced by the characteristic function of the underlying subset.
 
 special_objects:
   projective objects:
