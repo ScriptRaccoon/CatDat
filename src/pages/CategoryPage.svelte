@@ -2,10 +2,7 @@
 	import TextWithProof from '#components/TextWithProof.svelte'
 	import type { StructureDetails, CategorySpecificDisplay } from '#lib/commons/types.ts'
 	import StructurePage from '#pages/StructurePage.svelte'
-	import {
-		get_property_url,
-		get_special_morphism_plural
-	} from '#shared/property.utils.ts'
+	import { get_special_morphism_plural } from '#shared/property.utils.ts'
 	import { capitalize, encode_url_ID } from '#shared/utils.ts'
 	import { faQuestion } from '@fortawesome/free-solid-svg-icons'
 	import Fa from 'svelte-fa'
@@ -29,9 +26,11 @@
 			<h2 class="sticky-header">Universal constructions</h2>
 
 			{#if data.universal_constructions.length}
-				<ul class="with-margins underline-formula-links">
+				<ul class="with-medium-margins no-bullets underline-formula-links">
 					{#each data.universal_constructions as construction}
-						<li>{construction.kind}: {@html construction.description}</li>
+						<li>
+							<strong>{construction.kind}</strong>: {@html construction.description}
+						</li>
 					{/each}
 				</ul>
 			{:else}
@@ -53,10 +52,10 @@
 								proof_key={encode_url_ID(object.kind)}
 								is_deduced={object.is_deduced}
 							>
-								{object.kind}: {@html object.description}
+								<strong>{object.kind}</strong>: {@html object.description}
 							</TextWithProof>
 						{:else}
-							{object.kind}:
+							<strong>{object.kind}</strong>:
 							<Fa icon={faQuestion} scale={0.825} />
 						{/if}
 					</li>
@@ -79,15 +78,13 @@
 								proof_key={encode_url_ID(morphism.kind)}
 								is_deduced={morphism.is_deduced}
 							>
-								<a href={get_property_url(morphism.kind, 'morphism')}>
-									{get_special_morphism_plural(morphism.kind)}
-								</a>:
+								<strong
+									>{get_special_morphism_plural(morphism.kind)}</strong
+								>:
 								{@html morphism.description}
 							</TextWithProof>
 						{:else}
-							<a href={get_property_url(morphism.kind, 'morphism')}>
-								{get_special_morphism_plural(morphism.kind)}
-							</a>:
+							<strong>{get_special_morphism_plural(morphism.kind)}</strong>:
 							<Fa icon={faQuestion} scale={0.825} />
 						{/if}
 					</li>
