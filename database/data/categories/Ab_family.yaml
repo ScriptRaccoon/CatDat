@@ -31,7 +31,7 @@ satisfied_properties:
     proof: This property is immediately inherited from $\Ab$, which has exact filtered colimits (<a href="/category/Ab?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).
 
   - property: product-stable epimorphisms
-    proof: Since products (<a href="/category/Ab_family?proof=complete">proof</a>) and epimorphisms (<a href="/category/Ab_family?proof=epimorphism">proof</a>) are computed pointwise, this follows from the fact that $\Ab$ has this property (<a href="/category/Ab?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>).
+    proof: Since products (<a href="/category/Ab_family?proof=complete">proof</a>) and epimorphisms (<a href="/category/Ab_family?proof=epimorphism" data-allow-deduced>proof</a>) are computed pointwise, this follows from the fact that $\Ab$ has this property (<a href="/category/Ab?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>).
 
   - property: normal
     proof: This property is immediately inherited from $\Ab$, which is normal (<a href="/category/Ab?proof=normal" data-allow-deduced>proof</a>).

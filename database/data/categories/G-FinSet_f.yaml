@@ -28,7 +28,7 @@ satisfied_properties:
     proof: The group $G$ is finite, hence an object of this category when it acts on itself by left multiplication. The functor $\Hom(G,-)$ is isomorphic to the forgetful functor $G{-}\FinSet \to \Set$, which is faithful. Hence, $G$ is a generator.
 
   - property: enough projectives
-    proof: 'Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : G{-}\FinSet \to \FinSet$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/G-FinSet?proof=epimorphism">proof</a>), and since $G$ is finite, it has a left adjoint, which maps a finite set $X$ to $G \times X$, where $G$ acts by left multiplication on the first factor. Moreover, $\FinSet$ has enough projectives, since in fact every object is projective (<a href="/category/FinSet?proof=projective_objects" data-allow-deduced>proof</a>).'
+    proof: 'Apply <a href="/content/projective-objects#lemma_9">Lemma 9 on projective objects</a> to the forgetful functor $U : G{-}\FinSet \to \FinSet$. It is faithful, it preserves epimorphisms, since these are surjective (<a href="/category/G-FinSet?proof=epimorphism" data-allow-deduced>proof</a>), and since $G$ is finite, it has a left adjoint, which maps a finite set $X$ to $G \times X$, where $G$ acts by left multiplication on the first factor. Moreover, $\FinSet$ has enough projectives, since in fact every object is projective (<a href="/category/FinSet?proof=projective_objects" data-allow-deduced>proof</a>).'
 
 unsatisfied_properties: []
 

@@ -26,10 +26,10 @@ satisfied_properties:
     proof: This property is inherited from $\FinSet$, which is essentially countable (<a href="/category/FinSet?proof=essentially_countable" data-allow-deduced>proof</a>).
 
   - property: all epimorphisms split
-    proof: The inclusion $\FinSet_{\odd} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet_{\odd}$ (<a href="/category/FinSet_odd?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\odd}$.
+    proof: The inclusion $\FinSet_{\odd} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet_{\odd}$ (<a href="/category/FinSet_odd?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\odd}$.
 
   - property: all monomorphisms split
-    proof: The inclusion $\FinSet_{\odd} \hookrightarrow \Setne$ is fully faithful and preserves monomorphisms, since these are injective in $\FinSet_{\odd}$ (<a href="/category/FinSet_odd?proof=monomorphism">proof</a>) and in $\Setne$ (<a href="/category/Setne?proof=monomorphism">proof</a>). Since $\Setne$ has all monomorphisms split (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\odd}$.
+    proof: The inclusion $\FinSet_{\odd} \hookrightarrow \Setne$ is fully faithful and preserves monomorphisms, since these are injective in $\FinSet_{\odd}$ (<a href="/category/FinSet_odd?proof=monomorphism" data-allow-deduced>proof</a>) and in $\Setne$ (<a href="/category/Setne?proof=monomorphism" data-allow-deduced>proof</a>). Since $\Setne$ has all monomorphisms split (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\odd}$.
 
   - property: strongly connected
     proof: Use constant maps.

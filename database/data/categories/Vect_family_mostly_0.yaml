@@ -28,10 +28,10 @@ satisfied_properties:
     proof: Since $\Vect_K$ is complete (<a href="/category/Vect?proof=complete" data-allow-deduced>proof</a>), the product category $\Vect_K^I$ is complete with pointwise limits. (The size of the index collection does not matter.) Since our limits are small by convention, it is easy to check that its full subcategory $\Vect^{(I)}_K$ is closed under limits.
 
   - property: all epimorphisms split
-    proof: Every epimorphism is a family of surjective linear maps (<a href="/category/Vect_family_mostly_0?proof=epimorphism">proof</a>), each of which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+    proof: Every epimorphism is a family of surjective linear maps (<a href="/category/Vect_family_mostly_0?proof=epimorphism" data-allow-deduced>proof</a>), each of which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
   - property: all monomorphisms split
-    proof: Every monomorphism is a family of injective linear maps (<a href="/category/Vect_family_mostly_0?proof=monomorphism">proof</a>), each of which splits since $\Vect_K$ has all monomorphisms split (<a href="/category/Vect?proof=all_monomorphisms_split">proof</a>).
+    proof: Every monomorphism is a family of injective linear maps (<a href="/category/Vect_family_mostly_0?proof=monomorphism" data-allow-deduced>proof</a>), each of which splits since $\Vect_K$ has all monomorphisms split (<a href="/category/Vect?proof=all_monomorphisms_split">proof</a>).
 
   - property: exact filtered colimits
     proof: This follows easily from the fact that $\Vect_K$ has exact filtered colimits (<a href="/category/Vect?proof=exact_filtered_colimits" data-allow-deduced>proof</a>).

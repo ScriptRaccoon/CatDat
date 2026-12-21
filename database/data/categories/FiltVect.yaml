@@ -78,7 +78,7 @@ satisfied_properties:
 
   - property: pullback-stable regular epimorphisms
     proof: >-
-      This follows immediately from the fact that a filtered linear map $f : (V,F) \to (W,G)$ is a regular epimorphism if and only if $f : V \to W$ is surjective and $G^n(W) = f_*(F^n(V))$ for all $n \in \IZ$ (<a href="/category/FiltVect?proof=regular_epimorphism">proof</a>), from the fact that $F^n$ preserves limits, and from the corresponding property of $\Vect$.
+      This follows immediately from the fact that a filtered linear map $f : (V,F) \to (W,G)$ is a regular epimorphism if and only if $f : V \to W$ is surjective and $G^n(W) = f_*(F^n(V))$ for all $n \in \IZ$ (<a href="/category/FiltVect?proof=regular_epimorphism" data-allow-deduced>proof</a>), from the fact that $F^n$ preserves limits, and from the corresponding property of $\Vect$.
 
       In more detail, if $(V,F) \to (W,F)$ is a regular epimorphism and $(U,F) \to (W,F)$ is any morphism, then $(V,F) \times_{(W,F)} (U,F) \to (U,F)$ is a regular epimorphism, since $V \times_W U \to U$ is surjective and, for every $n \in \IZ$, the restricted map
       $$F^n(V \times_W U) = F^n(V) \times_{F^n(W)} F^n(U) \to F^n(U)$$
@@ -90,7 +90,7 @@ satisfied_properties:
       Since, by the construction of colimits in $\FiltVect$, the subspace $F^n(V \oplus_U W)$ is the sum of the images of $F^n(V)$ and $F^n(W)$, there exist $v \in F^n(V)$ and $w' \in F^n(W)$ such that $[0,w] = [v,w']$. This means that there exists some $u \in U$ with $v = i(u)$ and $w = f(u) + w'$. Then $u \in F^n(U)$ because $i(u) \in F^n(V)$. Hence $f(u) \in F^n(W)$, and therefore $w = f(u) + w' \in F^n(W)$.
 
   - property: product-stable epimorphisms
-    proof: The forgetful functor $\FiltVect_K \to \Set$ is faithful and preserves products (<a href="/category/FiltVect?proof=products">proof</a>) and epimorphisms (<a href="/category/FiltVect?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\FiltVect_K$.
+    proof: The forgetful functor $\FiltVect_K \to \Set$ is faithful and preserves products (<a href="/category/FiltVect?proof=products">proof</a>) and epimorphisms (<a href="/category/FiltVect?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\FiltVect_K$.
 
   - property: enough projectives
     proof: >-

@@ -32,10 +32,10 @@ satisfied_properties:
     check_redundancy: false
 
   - property: well-powered
-    proof: This is clear since the monomorphisms are the injective continuous maps (<a href="/category/Top?proof=monomorphism">proof</a>).
+    proof: This is clear since the monomorphisms are the injective continuous maps (<a href="/category/Top?proof=monomorphism" data-allow-deduced>proof</a>).
 
   - property: well-copowered
-    proof: This is clear since the epimorphisms are the surjective continuous maps (<a href="/category/Top?proof=epimorphism">proof</a>).
+    proof: This is clear since the epimorphisms are the surjective continuous maps (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>).
     check_redundancy: false
 
   - property: filtered-colimit-stable monomorphisms
@@ -69,7 +69,7 @@ satisfied_properties:
     proof: We need to show that embeddings are stable under pushouts. For a proof see e.g. Lemma 3.6 at the <a href="https://ncatlab.org/nlab/show/subspace+topology#pushout">nLab</a>. Another proof can be found in <a href="https://math.stackexchange.com/a/2044509">MSE/2016945</a>.
 
   - property: product-stable epimorphisms
-    proof: The forgetful functor $\Top \to \Set$ is faithful and preserves products (<a href="/category/Top?proof=complete">proof</a>) and epimorphisms (<a href="/category/Top?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Top$.
+    proof: The forgetful functor $\Top \to \Set$ is faithful and preserves products (<a href="/category/Top?proof=complete">proof</a>) and epimorphisms (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Top$.
 
   - property: enough projectives
     proof: >-

@@ -35,7 +35,7 @@ satisfied_properties:
       If some $X_i$ is empty, then $\prod_{i \in I} X_i = \varnothing$ is metrizable. So assume that all $X_i$ are non-empty, and let $I' \subseteq I$ be the set of indices $i$ for which $X_i$ has at least two points. For $i \in I \setminus I'$, the space $X_i$ is a one-point space, so every space has a unique continuous map to $X_i$. Hence, $P$ with the projections $p_i$ for $i \in I'$ is also a product of the family $(X_i)_{i \in I'}$ in $\Met_\c$. Since each $X_i$ with $i \in I'$ has at least two points, this implies that $I'$ is countable by <a href="https://math.stackexchange.com/questions/139168">MSE/139168</a>. Therefore, $\prod_{i \in I} X_i$ is homeomorphic to $\prod_{i \in I'} X_i$, which is metrizable (<a href="/category/Met_c?proof=countable_products">proof</a>).
 
   - property: preserves epimorphisms
-    proof: The epimorphisms in $\Met_\c$ are the continuous maps with dense image (<a href="/category/Met_c?proof=epimorphism">proof</a>), and these are epimorphisms in $\Haus$ (<a href="/category/Haus?proof=epimorphism">proof</a>).
+    proof: The epimorphisms in $\Met_\c$ are the continuous maps with dense image (<a href="/category/Met_c?proof=epimorphism" data-allow-deduced>proof</a>), and these are epimorphisms in $\Haus$ (<a href="/category/Haus?proof=epimorphism" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
   - property: dominant
@@ -43,7 +43,7 @@ unsatisfied_properties:
 
   - property: preserves regular epimorphisms
     proof: >-
-      Let $K \coloneqq \{1/n : n \geq 1\}$, and let $f : (\IR \setminus K) \sqcup (\IR \setminus \{0\}) \to \IR$ be the map whose restrictions to the two summands are the inclusions. By the <a href="/category/Met_c?proof=pullback-stable_regular_epimorphisms">proof</a> that $\Met_\c$ does not have pullback-stable regular epimorphisms, $f$ is a regular epimorphism in $\Met_\c$, but not a quotient map. The regular epimorphisms in $\Haus$ are the surjective quotient maps (<a href="/category/Haus?proof=regular_epimorphism">proof</a>).
+      Let $K \coloneqq \{1/n : n \geq 1\}$, and let $f : (\IR \setminus K) \sqcup (\IR \setminus \{0\}) \to \IR$ be the map whose restrictions to the two summands are the inclusions. By the <a href="/category/Met_c?proof=pullback-stable_regular_epimorphisms">proof</a> that $\Met_\c$ does not have pullback-stable regular epimorphisms, $f$ is a regular epimorphism in $\Met_\c$, but not a quotient map. The regular epimorphisms in $\Haus$ are the surjective quotient maps (<a href="/category/Haus?proof=regular_epimorphism" data-allow-deduced>proof</a>).
 
   - property: cofinitary
     proof: >-

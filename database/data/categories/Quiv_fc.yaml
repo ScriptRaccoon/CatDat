@@ -52,7 +52,7 @@ satisfied_properties:
       <strong>Remark.</strong> The same proof works for $\Quiv$.
 
   - property: epi-regular
-    proof: Any epimorphism $f = (f_V,f_E)$ in $\Quiv_{\fc}$ has surjective components $f_V,f_E$ (<a href="/category/Quiv_fc?proof=epimorphism">proof</a>). Hence, it is the coequalizer of its kernel pair in $\Quiv$. Since the kernel pair belongs to $\Quiv_{\fc}$, it is also the coequalizer in $\Quiv_{\fc}$.
+    proof: Any epimorphism $f = (f_V,f_E)$ in $\Quiv_{\fc}$ has surjective components $f_V,f_E$ (<a href="/category/Quiv_fc?proof=epimorphism" data-allow-deduced>proof</a>). Hence, it is the coequalizer of its kernel pair in $\Quiv$. Since the kernel pair belongs to $\Quiv_{\fc}$, it is also the coequalizer in $\Quiv_{\fc}$.
     check_redundancy: false
 
   - property: pullback-stable regular epimorphisms
@@ -71,7 +71,7 @@ satisfied_properties:
       We show that $\Quiv_{\fc} \subseteq \Quiv$ is closed under $\aleph_1$-cofiltered limits. Let $D : \I \to \Quiv_{\fc}$ be an $\aleph_1$-cofiltered diagram, and let $L$ be its limit in $\Quiv$. Consider a vertex $v \in V_L$, and let $C(v) \subseteq L$ denote its connected component. For each $i \in \I$, let $C(v_i) \subseteq D(i)$ be the connected component of $v_i \in V_{D(i)}$. Each transition map $D(i \to j) : D(i) \to D(j)$ maps $C(v_i)$ into $C(v_j)$. Thus, we can construct the quiver $\lim_{i \in \I} C(v_i)$. It is finite because $\FinSet$ is closed under $\aleph_1$-cofiltered limits in $\Set$ (<a href="/category/FinSet?proof=aleph1-cofiltered_limits">proof</a>). Since each projection map $L \to D(i)$ maps $C(v)$ into $C(v_i)$, there is an embedding $C(v) \hookrightarrow \lim_{i \in \I} C(v_i)$. Hence, $C(v)$ is finite.
 
   - property: effective cocongruences
-    proof: More generally, let $G \rightrightarrows C$ be a coreflexive corelation in $\Quiv_{\fc}$. Since binary coproducts exist and the inclusion functor $\Quiv_{\fc} \hookrightarrow \Quiv$ preserves epimorphisms, since these are the morphisms with surjective components in $\Quiv_{\fc}$ (<a href="/category/Quiv_fc?proof=epimorphism">proof</a>) and in $\Quiv$ (<a href="/category/Quiv?proof=epimorphism">proof</a>), it is a coreflexive corelation in $\Quiv$. Since $\Quiv$ is co-Malcev (<a href="/category/Quiv?proof=co-Malcev" data-allow-deduced>proof</a>) and has effective cocongruences (by <a href="/category-implication/regular_epi-regular_extensive_consequences">this result</a>), the pair $G \rightrightarrows C$ is the cokernel pair of some morphism $E \to G$ in $\Quiv$, namely (since equalizers exist, by the dual of <a href="/content/effective-congruence-quotients">this lemma</a>) the equalizer of $G \rightrightarrows C$. Since $G$ belongs to $\Quiv_{\fc}$, also $E$ belongs to $\Quiv_{\fc}$. It follows that $G \rightrightarrows C$ is also the cokernel pair of $E \to G$ in $\Quiv_{\fc}$.
+    proof: More generally, let $G \rightrightarrows C$ be a coreflexive corelation in $\Quiv_{\fc}$. Since binary coproducts exist and the inclusion functor $\Quiv_{\fc} \hookrightarrow \Quiv$ preserves epimorphisms, since these are the morphisms with surjective components in $\Quiv_{\fc}$ (<a href="/category/Quiv_fc?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Quiv$ (<a href="/category/Quiv?proof=epimorphism" data-allow-deduced>proof</a>), it is a coreflexive corelation in $\Quiv$. Since $\Quiv$ is co-Malcev (<a href="/category/Quiv?proof=co-Malcev" data-allow-deduced>proof</a>) and has effective cocongruences (by <a href="/category-implication/regular_epi-regular_extensive_consequences">this result</a>), the pair $G \rightrightarrows C$ is the cokernel pair of some morphism $E \to G$ in $\Quiv$, namely (since equalizers exist, by the dual of <a href="/content/effective-congruence-quotients">this lemma</a>) the equalizer of $G \rightrightarrows C$. Since $G$ belongs to $\Quiv_{\fc}$, also $E$ belongs to $\Quiv_{\fc}$. It follows that $G \rightrightarrows C$ is also the cokernel pair of $E \to G$ in $\Quiv_{\fc}$.
 
   - property: enough projectives
     proof: >-
@@ -125,7 +125,7 @@ special_objects:
     proof: >-
       We use that the projective objects of $\Quiv$ are the quivers as described (<a href="/category/Quiv?proof=projective_objects" data-allow-deduced>proof</a>).
 
-      Let $P$ be a quiver as described. Its connected components have at most two vertices and at most one edge, so $P$ belongs to $\Quiv_{\fc}$. Since the epimorphisms of $\Quiv_{\fc}$ have surjective components (<a href="/category/Quiv_fc?proof=epimorphism">proof</a>), they are epimorphisms in $\Quiv$, so the projective object $P$ of $\Quiv$ is projective in $\Quiv_{\fc}$.
+      Let $P$ be a quiver as described. Its connected components have at most two vertices and at most one edge, so $P$ belongs to $\Quiv_{\fc}$. Since the epimorphisms of $\Quiv_{\fc}$ have surjective components (<a href="/category/Quiv_fc?proof=epimorphism" data-allow-deduced>proof</a>), they are epimorphisms in $\Quiv$, so the projective object $P$ of $\Quiv$ is projective in $\Quiv_{\fc}$.
 
       Conversely, let $P = (V,E)$ be projective in $\Quiv_{\fc}$. Let $Q$ be the coproduct of one quiver $\bullet$ for every $v \in V$ and one quiver $\bullet \to \bullet$ for every $e \in E$. It is as described, hence belongs to $\Quiv_{\fc}$ and is projective in $\Quiv$. The morphism $Q \to P$ that maps these summands to $v$ and $e$, respectively, is surjective on vertices and edges, hence an epimorphism, so it has a section. Thus, $P$ is a retract of $Q$, hence projective in $\Quiv$, hence as described.
   injective objects:
@@ -133,7 +133,7 @@ special_objects:
     proof: >-
       We use that the injective objects of $\Quiv$ are the quivers with at least one vertex in which for all vertices $v,w$ there is an edge from $v$ to $w$ (<a href="/category/Quiv?proof=injective_objects" data-allow-deduced>proof</a>).
 
-      Let $Q$ be a quiver as described. Since $Q$ is finite, it belongs to $\Quiv_{\fc}$. Since the monomorphisms of $\Quiv_{\fc}$ have injective components (<a href="/category/Quiv_fc?proof=monomorphism">proof</a>), they are monomorphisms in $\Quiv$, so the injective object $Q$ of $\Quiv$ is injective in $\Quiv_{\fc}$.
+      Let $Q$ be a quiver as described. Since $Q$ is finite, it belongs to $\Quiv_{\fc}$. Since the monomorphisms of $\Quiv_{\fc}$ have injective components (<a href="/category/Quiv_fc?proof=monomorphism" data-allow-deduced>proof</a>), they are monomorphisms in $\Quiv$, so the injective object $Q$ of $\Quiv$ is injective in $\Quiv_{\fc}$.
 
       Conversely, let $Q$ be injective in $\Quiv_{\fc}$. The <a href="/category/Quiv?proof=injective_objects">proof</a> for $\Quiv$ only extends morphisms along inclusions of finite quivers, which are monomorphisms in $\Quiv_{\fc}$. Hence, $Q$ has at least one vertex, and for all vertices $v,w$ there is an edge from $v$ to $w$. In particular, $Q$ is connected, and since its connected components are finite, $Q$ is finite.
 

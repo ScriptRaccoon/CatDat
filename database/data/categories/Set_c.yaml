@@ -24,7 +24,7 @@ satisfied_properties:
     proof: Every countable set is isomorphic to a subset of $\IN$.
 
   - property: all epimorphisms split
-    proof: The inclusion $\Set_\c \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\Set_\c$ (<a href="/category/Set_c?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\Set_\c$.
+    proof: The inclusion $\Set_\c \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\Set_\c$ (<a href="/category/Set_c?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\Set_\c$.
 
   - property: finitely complete
     proof: The embedding $\Set_\c \hookrightarrow \Set$ is closed under finite products and equalizers, hence under finite limits.

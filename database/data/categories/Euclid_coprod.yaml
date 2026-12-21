@@ -24,7 +24,7 @@ satisfied_properties:
     proof: This follows since $\Top$ is infinitary distributive (<a href="/category/Top?proof=infinitary_distributive" data-allow-deduced>proof</a>) and Euclidean spaces are closed under finite products. Namely, $\IR^0 = \{0\}$ and $\IR^n \times \IR^m \cong \IR^{n+m}$.
 
   - property: finite-product-stable epimorphisms
-    proof: The inclusion functor $\Euclidsqcup \to \Haus$ is faithful and preserves finite products (<a href="/category/Euclid_coprod?proof=finite_products">proof</a>) and epimorphisms (<a href="/category/Euclid_coprod?proof=epimorphism">proof</a>). Since $\Haus$ has product-stable epimorphisms (<a href="/category/Haus?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), it follows that $\Euclidsqcup$ has finite-product-stable epimorphisms.
+    proof: The inclusion functor $\Euclidsqcup \to \Haus$ is faithful and preserves finite products (<a href="/category/Euclid_coprod?proof=finite_products">proof</a>) and epimorphisms (<a href="/category/Euclid_coprod?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Haus$ has product-stable epimorphisms (<a href="/category/Haus?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), it follows that $\Euclidsqcup$ has finite-product-stable epimorphisms.
 
   - property: coproducts
     proof: The full subcategory $\Euclidsqcup \subseteq \Top$ is closed under coproducts, since a coproduct of coproducts of Euclidean spaces is again a coproduct of Euclidean spaces.
@@ -33,10 +33,10 @@ satisfied_properties:
     proof: The <a href="https://ncatlab.org/nlab/show/free+coproduct+completion">free coproduct completion</a> of any category is infinitary extensive; for the finite case see <a href="https://doi.org/10.1016/0022-4049(93)90035-R">Carboni–Lack–Walters</a>, Proposition 2.4.
 
   - property: well-powered
-    proof: This is clear since the monomorphisms are the injective continuous maps (<a href="/category/Euclid_coprod?proof=monomorphism">proof</a>).
+    proof: This is clear since the monomorphisms are the injective continuous maps (<a href="/category/Euclid_coprod?proof=monomorphism" data-allow-deduced>proof</a>).
 
   - property: well-copowered
-    proof: Every epimorphism has dense image (<a href="/category/Euclid_coprod?proof=epimorphism">proof</a>) and is therefore also an epimorphism in $\Haus$ (<a href="/category/Haus?proof=epimorphism" data-allow-deduced>proof</a>), so that the claim follows from the fact that $\Haus$ is well-copowered (<a href="/category/Haus?proof=well-copowered" data-allow-deduced>proof</a>).
+    proof: Every epimorphism has dense image (<a href="/category/Euclid_coprod?proof=epimorphism" data-allow-deduced>proof</a>) and is therefore also an epimorphism in $\Haus$ (<a href="/category/Haus?proof=epimorphism" data-allow-deduced>proof</a>), so that the claim follows from the fact that $\Haus$ is well-copowered (<a href="/category/Haus?proof=well-copowered" data-allow-deduced>proof</a>).
 
   - property: semi-strongly connected
     proof: This property is inherited from $\Top$, which is semi-strongly connected (<a href="/category/Top?proof=semi-strongly_connected" data-allow-deduced>proof</a>).
@@ -129,7 +129,7 @@ unsatisfied_properties:
     proof: >-
       Consider the inclusion map $\{0\} \hookrightarrow \IR$. We claim that the pushout $P = \IR \sqcup_{0} \IR$ does not exist in $\Euclidsqcup$. To prove this, let $W = \IR \sqcup_{0} \IR$ be the pushout in $\Top$. Then there is a continuous map
       $$p : W \to P,$$
-      which is in fact the universal continuous map from $W$ to a space in $\Euclidsqcup$. Since the map $\IR \sqcup \IR \to P$ is an epimorphism in $\Euclidsqcup$, it has dense image (<a href="/category/Euclid_coprod?proof=epimorphism">proof</a>). Therefore, $p : W \to P$ also has dense image. Since $W$ is connected, it follows that $P$ is connected as well. Thus, $P \cong \IR^n$ for some $n \in \IN$.
+      which is in fact the universal continuous map from $W$ to a space in $\Euclidsqcup$. Since the map $\IR \sqcup \IR \to P$ is an epimorphism in $\Euclidsqcup$, it has dense image (<a href="/category/Euclid_coprod?proof=epimorphism" data-allow-deduced>proof</a>). Therefore, $p : W \to P$ also has dense image. Since $W$ is connected, it follows that $P$ is connected as well. Thus, $P \cong \IR^n$ for some $n \in \IN$.
 
       We claim that $p$ is an embedding of topological spaces. To this end, consider the standard embedding $i : W \to \IR^2$ that maps $x \in \IR$ in the first copy to $(x,0)$ and $y \in \IR$ in the second copy to $(0,y)$. Since $\IR^2$ is Euclidean, there is a continuous map $j : P \to \IR^2$ with $j \circ p = i$. Since $i$ is an embedding, we conclude that $p$ is an embedding.
 
@@ -152,7 +152,7 @@ universal_constructions:
 special_objects:
   projective objects:
     description: empty space
-    proof: The empty space is initial, hence projective. Let $P$ be a non-empty space in $\Euclidsqcup$. The space $\IR \setminus \{0\}$ belongs to $\Euclidsqcup$ (<a href="/category/Euclid_coprod?proof=balanced">proof</a>), and the inclusion $\IR \setminus \{0\} \hookrightarrow \IR$ has dense image, hence is an epimorphism (<a href="/category/Euclid_coprod?proof=epimorphism">proof</a>). The constant map $P \to \IR$ with value $0$ does not lift along it. Hence, $P$ is not projective.
+    proof: The empty space is initial, hence projective. Let $P$ be a non-empty space in $\Euclidsqcup$. The space $\IR \setminus \{0\}$ belongs to $\Euclidsqcup$ (<a href="/category/Euclid_coprod?proof=balanced">proof</a>), and the inclusion $\IR \setminus \{0\} \hookrightarrow \IR$ has dense image, hence is an epimorphism (<a href="/category/Euclid_coprod?proof=epimorphism" data-allow-deduced>proof</a>). The constant map $P \to \IR$ with value $0$ does not lift along it. Hence, $P$ is not projective.
   injective objects:
     description: singleton space
     proof: >-

@@ -39,10 +39,10 @@ satisfied_properties:
     proof: The ordered set $\{0 < 1\}$ is an extremal cogenerator even in $\Pos$ (<a href="/category/Pos?proof=extremal_cogenerator">proof</a>), hence also in the full subcategory $\Pos_{\noiso}$.
 
   - property: well-powered
-    proof: This follows since the monomorphisms are the injective order-preserving maps (<a href="/category/Pos_noiso?proof=monomorphism">proof</a>).
+    proof: This follows since the monomorphisms are the injective order-preserving maps (<a href="/category/Pos_noiso?proof=monomorphism" data-allow-deduced>proof</a>).
 
   - property: well-copowered
-    proof: This follows since the epimorphisms are the surjective order-preserving maps (<a href="/category/Pos_noiso?proof=epimorphism">proof</a>).
+    proof: This follows since the epimorphisms are the surjective order-preserving maps (<a href="/category/Pos_noiso?proof=epimorphism" data-allow-deduced>proof</a>).
 
   - property: weakly terminal object
     proof: The ordered set $\{0 < 1\}$ is a weakly terminal object, since every poset $P$ admits an order-preserving map $P \to \{0 < 1\}$, for example the constant map with value $0$.

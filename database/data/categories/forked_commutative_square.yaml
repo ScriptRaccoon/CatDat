@@ -88,7 +88,7 @@ special_objects:
   projective objects:
     description: $A$
     proof: >-
-      The initial object $A$ is projective. The morphisms $e : A \to B$, $f : A \to C$, and $u : D \to E$ are epimorphisms (<a href="/category/forked_commutative_square?proof=epimorphism">proof</a>). The objects $B$, $C$, and $E$ are not projective, since their identities do not lift along $e$, $f$, and $u$, respectively, as there are no morphisms $B \to A$, $C \to A$, and $E \to D$. The object $D$ is not projective, since $v$ does not lift along $u$: the only morphism $D \to D$ is $\id_D$, and $u \neq v$.
+      The initial object $A$ is projective. The morphisms $e : A \to B$, $f : A \to C$, and $u : D \to E$ are epimorphisms (<a href="/category/forked_commutative_square?proof=epimorphism" data-allow-deduced>proof</a>). The objects $B$, $C$, and $E$ are not projective, since their identities do not lift along $e$, $f$, and $u$, respectively, as there are no morphisms $B \to A$, $C \to A$, and $E \to D$. The object $D$ is not projective, since $v$ does not lift along $u$: the only morphism $D \to D$ is $\id_D$, and $u \neq v$.
   injective objects:
     description: none
     proof: >-

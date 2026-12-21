@@ -60,7 +60,7 @@ satisfied_properties:
     check_redundancy: false
 
   - property: all epimorphisms split
-    proof: The inclusion $\FinSet \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet$ (<a href="/category/FinSet?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet$.
+    proof: The inclusion $\FinSet \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet$ (<a href="/category/FinSet?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet$.
 
   - property: extremal generator
     proof: The one-point set is an extremal generator even in $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinSet$.
