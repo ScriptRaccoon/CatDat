@@ -23,7 +23,10 @@ import {
 	test_dual_requirements,
 	test_requirements_of_structures
 } from './tests/requirements'
-import { test_no_redundant_universal_constructions } from './tests/universal-constructions'
+import {
+	test_no_redundant_universal_constructions,
+	test_universal_constructions_exist
+} from './tests/universal-constructions'
 
 /**
  * Test configuration for a structure type, see database/test-data/config.json.
@@ -78,6 +81,7 @@ function execute_tests() {
 		test_adjoint_functor_relationships()
 
 		devlog('\n--- Test universal constructions ---')
+		test_universal_constructions_exist()
 		test_no_redundant_universal_constructions()
 
 		devlog('\n--- Test redundancies ---')
