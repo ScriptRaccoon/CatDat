@@ -85,6 +85,7 @@ The definition of a property often presupposes another one: a category with pull
 ## Implications
 
 - **Atomic implications**: do not add implications that follow from others. For example, "complete ⟹ finite products" follows from "complete ⟹ finitely complete" and "finitely complete ⟹ finite products". This also applies to single conclusions of an implication and to single directions of an equivalence. When adding an implication, check whether it simplifies existing ones.
+- **Equivalences** only if no conclusion of the direction $\Rightarrow$ can be deduced already. Otherwise, add the implications in both directions separately, without the deducible conclusions.
 - **No dual implications**: dualization is automatic. If "finitely complete ⟹ pullbacks" is there, "finitely cocomplete ⟹ pushouts" is not needed. Prefer the "limit" variant over the "colimit" variant, unless the literature focuses on the latter.
 - **Undecidable implications**: an implication that can neither be proven nor refuted in ZFC is marked with `is_undecidable: true` (one assumption, one conclusion, no other fields, a proof of the independence); for categories, it goes into [undecidable.yaml](../../database/data/category-implications/undecidable.yaml). It is not used for deductions and is dualized automatically.
 
