@@ -29,7 +29,7 @@ satisfied_properties:
     proof: Every set of ordinal numbers has a supremum.
 
   - property: semi-strongly connected
-    proof: It is well-known that for ordinals $\alpha,\beta$ we have $\alpha \leq \beta$ or $\beta \leq \alpha$.
+    proof: It is well known that for ordinals $\alpha,\beta$ we have $\alpha \leq \beta$ or $\beta \leq \alpha$.
 
   - property: well-powered
     proof: This is because for every ordinal $\alpha$ the collection of ordinals $\leq \alpha$ is a set (namely, $\alpha + 1$).

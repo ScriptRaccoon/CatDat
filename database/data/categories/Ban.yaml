@@ -30,7 +30,7 @@ satisfied_properties:
     proof: >-
       Let $(X_i)_{i \in I}$ be a family of Banach spaces. Since the completion functor $\NormVect \to \Ban$ is a left adjoint, it preserves coproducts, so the coproduct of $(X_i)$ in $\Ban$ is the completion of their coproduct in $\NormVect$, which is the direct sum $\bigoplus_i X_i$ with the norm $|x| \coloneqq \sum_i |x_i|$ (<a href="/category/NormVect?proof=coproducts">proof</a>). We claim that this completion is the subspace
       $$\textstyle X \coloneqq \bigl\{x \in \prod_{i \in I} X_i : \sum_{i \in I} |x_i| < \infty\bigr\}$$
-      with the norm $|x| \coloneqq \sum_i |x_i|$. For this, it suffices to show that $\bigoplus_i X_i$ is dense in $X$ and that $X$ is complete. This is well-known, but we repeat the proof for convenience.
+      with the norm $|x| \coloneqq \sum_i |x_i|$. For this, it suffices to show that $\bigoplus_i X_i$ is dense in $X$ and that $X$ is complete. This is well known, but we repeat the proof for convenience.
 
       Let $x \in X$ and $\varepsilon > 0$. Choose a finite subset $F \subseteq I$ with $\sum_{i \in I \setminus F} |x_i| < \varepsilon$, and let $x' \in \bigoplus_i X_i$ be defined by $x'_i \coloneqq x_i$ for $i \in F$ and $x'_i \coloneqq 0$ otherwise. Then $|x - x'| = \sum_{i \in I \setminus F} |x_i| < \varepsilon$. So $\bigoplus_i X_i$ is dense in $X$.
 

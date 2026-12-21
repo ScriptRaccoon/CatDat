@@ -22,7 +22,7 @@ related:
 satisfied_properties:
   - property: left adjoint
     proof: >-
-      It is well-known that $A$ is left adjoint to the <a href="/functor/specialization_preorder">specialization preorder functor</a> $S : \Top \to \PreOrd$. See the section on properties at the <a href="https://ncatlab.org/nlab/show/specialization+order#properties">nLab</a>. Here is a direct proof.
+      It is well known that $A$ is left adjoint to the <a href="/functor/specialization_preorder">specialization preorder functor</a> $S : \Top \to \PreOrd$. See the section on properties at the <a href="https://ncatlab.org/nlab/show/specialization+order#properties">nLab</a>. Here is a direct proof.
 
       First, the specialization preorder of $A(X,\leq)$ is $\leq$, i.e. $S(A(X,\leq)) = (X,\leq)$: for $x,x' \in X$, the point $x$ lies in the closure of $\{x'\}$ if and only if every upward-closed subset containing $x$ also contains $x'$. This holds when $x \leq x'$, and conversely implies $x \leq x'$ by applying it to the upward-closed subset $\{y \in X : x \leq y\}$.
 
