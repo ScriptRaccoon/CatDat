@@ -131,7 +131,7 @@ special_objects:
   injective objects:
     description: retracts of powers of $[0,1]$
     proof: >-
-      Since monomorphisms are closed embeddings (<a href="/category/CompHaus?proof=monomorphism">proof</a>), $[0,1]$ is injective by Tietze's extension theorem. Hence, every retract of a power of $[0,1]$ is injective. Conversely, let $E$ be an injective compact Hausdorff space, and consider the continuous map
+      Since monomorphisms are closed embeddings (<a href="/category/CompHaus?proof=monomorphism" data-allow-deduced>proof</a>), $[0,1]$ is injective by Tietze's extension theorem. Hence, every retract of a power of $[0,1]$ is injective. Conversely, let $E$ be an injective compact Hausdorff space, and consider the continuous map
       $$\textstyle e : E \to \prod_{h \in \Hom(E,[0,1])} [0,1], \quad x \mapsto (h(x))_{h}.$$
       Since $[0,1]$ is a cogenerator (<a href="/category/CompHaus?proof=cogenerator">proof</a>), $e$ is injective, hence a monomorphism. Since $E$ is injective, there is a continuous map $r : \prod_{h \in \Hom(E,[0,1])} [0,1] \to E$ with $r \circ e = \id_E$. Thus, $E$ is a retract of a power of $[0,1]$.
 

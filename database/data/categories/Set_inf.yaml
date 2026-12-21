@@ -20,10 +20,10 @@ satisfied_properties:
     proof: It is a full subcategory of $\Set$, which is locally small (<a href="/category/Set?proof=locally_small" data-allow-deduced>proof</a>).
 
   - property: all epimorphisms split
-    proof: The inclusion $\Set_{\infty} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\Set_{\infty}$ (<a href="/category/Set_inf?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\Set_{\infty}$.
+    proof: The inclusion $\Set_{\infty} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\Set_{\infty}$ (<a href="/category/Set_inf?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\Set_{\infty}$.
 
   - property: all monomorphisms split
-    proof: The inclusion $\Set_{\infty} \hookrightarrow \Setne$ is fully faithful and preserves monomorphisms, since these are injective in $\Set_{\infty}$ (<a href="/category/Set_inf?proof=monomorphism">proof</a>) and in $\Setne$ (<a href="/category/Setne?proof=monomorphism">proof</a>). Since $\Setne$ has all monomorphisms split (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), so does $\Set_{\infty}$.
+    proof: The inclusion $\Set_{\infty} \hookrightarrow \Setne$ is fully faithful and preserves monomorphisms, since these are injective in $\Set_{\infty}$ (<a href="/category/Set_inf?proof=monomorphism" data-allow-deduced>proof</a>) and in $\Setne$ (<a href="/category/Setne?proof=monomorphism" data-allow-deduced>proof</a>). Since $\Setne$ has all monomorphisms split (<a href="/category/Setne?proof=all_monomorphisms_split" data-allow-deduced>proof</a>), so does $\Set_{\infty}$.
 
   - property: strongly connected
     proof: Use constant maps.
@@ -51,7 +51,7 @@ satisfied_properties:
     proof: 'Let $f : X \to Y$ be a map of infinite sets. Its cokernel pair in <a href="/category/Set">$\Set$</a> is $Y \sqcup_X Y$. It is infinite since the coprojections $Y \rightrightarrows Y \sqcup_X Y$ are injective, having the codiagonal $Y \sqcup_X Y \to Y$ as a left inverse. Hence, it is also a cokernel pair in the full subcategory $\Set_{\infty}$.'
 
   - property: effective congruences
-    proof: 'Let $q_1,q_2 : R \rightrightarrows X$ be a congruence. Since $q_1,q_2$ are jointly monomorphic, the map $(q_1,q_2) : R \to X \times X$ is a monomorphism, hence injective (<a href="/category/Set_inf?proof=monomorphism">proof</a>). Thus, we may assume that $R \subseteq X \times X$ and that $q_1,q_2$ are the two projections. Using constant maps $\IN \to X$, we see that $R$ is an equivalence relation on $X$. Let $h : X \to (X/R) \sqcup \IN$ be the composite of the projection $X \to X/R$ with the coproduct inclusion (we add $\IN$ since $X/R$ may be finite). Its kernel pair in <a href="/category/Set">$\Set$</a> is $R$, hence also in the full subcategory $\Set_{\infty}$.'
+    proof: 'Let $q_1,q_2 : R \rightrightarrows X$ be a congruence. Since $q_1,q_2$ are jointly monomorphic, the map $(q_1,q_2) : R \to X \times X$ is a monomorphism, hence injective (<a href="/category/Set_inf?proof=monomorphism" data-allow-deduced>proof</a>). Thus, we may assume that $R \subseteq X \times X$ and that $q_1,q_2$ are the two projections. Using constant maps $\IN \to X$, we see that $R$ is an equivalence relation on $X$. Let $h : X \to (X/R) \sqcup \IN$ be the composite of the projection $X \to X/R$ with the coproduct inclusion (we add $\IN$ since $X/R$ may be finite). Its kernel pair in <a href="/category/Set">$\Set$</a> is $R$, hence also in the full subcategory $\Set_{\infty}$.'
 
   - property: ℵ₁-filtered
     proof: 'Every diagram $(X_i)_{i \in I}$ in $\Set_{\infty}$ admits a cocone with vertex $\IN$, given by the constant maps $X_i \to \IN$ with value $0$.'

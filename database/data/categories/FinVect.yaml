@@ -29,7 +29,7 @@ satisfied_properties:
     proof: 'Let $(V_i)_{i \in \I}$ be a finite diagram in $\FinVect_K$. Its colimit in $\Vect_K$ (<a href="/category/Vect?proof=cocomplete" data-allow-deduced>proof</a>) is a quotient of the direct sum $\bigoplus_{i \in \I} V_i$, which is finite-dimensional. Hence, the colimit is finite-dimensional, and $\FinVect_K$ is closed under finite colimits in $\Vect_K$.'
 
   - property: all epimorphisms split
-    proof: Every epimorphism is a surjective linear map (<a href="/category/FinVect?proof=epimorphism">proof</a>), which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+    proof: Every epimorphism is a surjective linear map (<a href="/category/FinVect?proof=epimorphism" data-allow-deduced>proof</a>), which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
   - property: self-dual
     proof: The functor $V \mapsto V^*$ defines an equivalence of categories $\FinVect_K^{\op} \simeq \FinVect_K$. In fact, the natural map $V \to V^{**}$, $v \mapsto (\omega \mapsto \omega(v))$ is an isomorphism by standard linear algebra.

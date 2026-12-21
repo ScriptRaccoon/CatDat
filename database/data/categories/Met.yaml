@@ -71,7 +71,7 @@ satisfied_properties:
       Consequently, every countable metric space is $\aleph_1$-presentable in $\Met$, since it is $\aleph_1$-presentable in $\PMet$. Likewise, every metric space is the $\aleph_1$-directed colimit of its countable subspaces in $\Met$, since this holds in $\PMet$. Hence, $\Met$ is $\aleph_1$-accessible.
 
   - property: well-copowered
-    proof: 'If $f : (X,d_X) \to (Y,d_Y)$ is an epimorphism, then $f(X)$ is dense in $Y$ (<a href="/category/Met?proof=epimorphism">proof</a>). Hence, there is an injective map $Y \to X^{\IN}$, which bounds the size of $Y$.'
+    proof: 'If $f : (X,d_X) \to (Y,d_Y)$ is an epimorphism, then $f(X)$ is dense in $Y$ (<a href="/category/Met?proof=epimorphism" data-allow-deduced>proof</a>). Hence, there is an injective map $Y \to X^{\IN}$, which bounds the size of $Y$.'
 
   - property: extremal generator
     proof: >-
@@ -83,7 +83,7 @@ satisfied_properties:
 
       In fact, $(\IR_{>0},d)$ is an extremal cogenerator. To see this, suppose that $f : (X,d_X) \to (Y,d_Y)$ is a morphism such that
       $${-} \circ f : \Hom((Y,d_Y), (\IR_{>0},d)) \to \Hom((X,d_X), (\IR_{>0},d))$$
-      is a bijection. First of all, since ${-} \circ f$ is injective and $(\IR_{>0},d)$ is a cogenerator, $f$ is an epimorphism, so it has dense image (<a href="/category/Met?proof=epimorphism">proof</a>). Now for each $x \in X$, we have a morphism
+      is a bijection. First of all, since ${-} \circ f$ is injective and $(\IR_{>0},d)$ is a cogenerator, $f$ is an epimorphism, so it has dense image (<a href="/category/Met?proof=epimorphism" data-allow-deduced>proof</a>). Now for each $x \in X$, we have a morphism
       $$\varphi : (X,d_X) \to (\IR_{>0},d), \quad x' \mapsto d_X(x, x') + 1.$$
       By the assumption, there exists a morphism $\psi : (Y,d_Y) \to (\IR_{>0},d)$ such that $\psi \circ f = \varphi$. Therefore,
       $$\begin{align*}
@@ -103,7 +103,7 @@ satisfied_properties:
 
   - property: finite-product-stable epimorphisms
     proof: >-
-      Let $(f_i : (X_i,d_{X_i}) \to (Y_i,d_{Y_i}))_{i \in I}$ be a finite family of epimorphisms, i.e. non-expansive maps with dense image (<a href="/category/Met?proof=epimorphism">proof</a>). Their product is the map $f \coloneqq \prod_{i \in I} f_i : (\prod_{i \in I} X_i, d_X) \to (\prod_{i \in I} Y_i, d_Y)$, where $d_X$ and $d_Y$ are the supremum metrics, for example
+      Let $(f_i : (X_i,d_{X_i}) \to (Y_i,d_{Y_i}))_{i \in I}$ be a finite family of epimorphisms, i.e. non-expansive maps with dense image (<a href="/category/Met?proof=epimorphism" data-allow-deduced>proof</a>). Their product is the map $f \coloneqq \prod_{i \in I} f_i : (\prod_{i \in I} X_i, d_X) \to (\prod_{i \in I} Y_i, d_Y)$, where $d_X$ and $d_Y$ are the supremum metrics, for example
       $$\textstyle d_Y(y,y') \coloneqq \sup_{i \in I} d_{Y_i}(y_i,y'_i).$$
       Let $y \in \prod_{i \in I} Y_i$ and $\varepsilon > 0$. There is some $x \in \prod_{i \in I} X_i$ with $d_{Y_i}(f_i(x_i),y_i) < \varepsilon/2$ for all $i \in I$. Then
       $$\textstyle d_Y(f(x),y) = \sup_{i \in I} d_{Y_i}(f_i(x_i),y_i) \leq \varepsilon/2 < \varepsilon.$$

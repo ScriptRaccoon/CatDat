@@ -30,10 +30,10 @@ unsatisfied_properties:
 
   - property: preserves monomorphisms
     proof: >-
-      Let $L \coloneqq \IR \sqcup_{\IR \setminus \{0\}} \IR$ be the <a href="https://ncatlab.org/nlab/show/line+with+two+origins">line with two origins</a> $0_1,0_2$. Its Hausdorff reflection is $\IR$, with the unit $L \to \IR$ mapping both origins to $0$, since $\IR \setminus \{0\}$ is dense in $\IR$, so that every continuous map from $L$ to a Hausdorff space takes the same value at $0_1$ and $0_2$. The subspace $\{0_1,0_2\} \subseteq L$ is discrete, hence Hausdorff, so the inclusion $\{0_1,0_2\} \hookrightarrow L$ is mapped by $H$ to the constant map $\{0_1,0_2\} \to \IR$ with value $0$. This is not injective, hence not a monomorphism in $\Haus$ (<a href="/category/Haus?proof=monomorphism">proof</a>).
+      Let $L \coloneqq \IR \sqcup_{\IR \setminus \{0\}} \IR$ be the <a href="https://ncatlab.org/nlab/show/line+with+two+origins">line with two origins</a> $0_1,0_2$. Its Hausdorff reflection is $\IR$, with the unit $L \to \IR$ mapping both origins to $0$, since $\IR \setminus \{0\}$ is dense in $\IR$, so that every continuous map from $L$ to a Hausdorff space takes the same value at $0_1$ and $0_2$. The subspace $\{0_1,0_2\} \subseteq L$ is discrete, hence Hausdorff, so the inclusion $\{0_1,0_2\} \hookrightarrow L$ is mapped by $H$ to the constant map $\{0_1,0_2\} \to \IR$ with value $0$. This is not injective, hence not a monomorphism in $\Haus$ (<a href="/category/Haus?proof=monomorphism" data-allow-deduced>proof</a>).
 
   - property: preserves regular monomorphisms
-    proof: The inclusion $\{0_1,0_2\} \hookrightarrow L$ from the <a href="/functor/hausdorff_reflection?proof=preserves_monomorphisms">proof</a> for monomorphisms is an embedding, hence a regular monomorphism in $\Top$ (<a href="/category/Top?proof=regular_monomorphism">proof</a>).
+    proof: The inclusion $\{0_1,0_2\} \hookrightarrow L$ from the <a href="/functor/hausdorff_reflection?proof=preserves_monomorphisms">proof</a> for monomorphisms is an embedding, hence a regular monomorphism in $\Top$ (<a href="/category/Top?proof=regular_monomorphism" data-allow-deduced>proof</a>).
 
   - property: cofinitary
     proof: >-

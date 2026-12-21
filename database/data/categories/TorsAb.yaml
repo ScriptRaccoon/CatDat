@@ -30,10 +30,10 @@ satisfied_properties:
     proof: It is a full subcategory of the preadditive category $\Ab$.
 
   - property: normal
-    proof: 'If $f : A \to B$ is a monomorphism, it is injective (<a href="/category/TorsAb?proof=monomorphism">proof</a>). In <a href="/category/Ab">$\Ab$</a> it is then the kernel of $B \to B/f(A)$. Since $B/f(A)$ is torsion, it is also the kernel in $\TorsAb$.'
+    proof: 'If $f : A \to B$ is a monomorphism, it is injective (<a href="/category/TorsAb?proof=monomorphism" data-allow-deduced>proof</a>). In <a href="/category/Ab">$\Ab$</a> it is then the kernel of $B \to B/f(A)$. Since $B/f(A)$ is torsion, it is also the kernel in $\TorsAb$.'
 
   - property: conormal
-    proof: 'If $f : A \to B$ is an epimorphism, it is surjective (<a href="/category/TorsAb?proof=epimorphism">proof</a>). In <a href="/category/Ab">$\Ab$</a> it is then the cokernel of its kernel $K \hookrightarrow A$. Since $K$ is torsion, it is also the cokernel in $\TorsAb$.'
+    proof: 'If $f : A \to B$ is an epimorphism, it is surjective (<a href="/category/TorsAb?proof=epimorphism" data-allow-deduced>proof</a>). In <a href="/category/Ab">$\Ab$</a> it is then the cokernel of its kernel $K \hookrightarrow A$. Since $K$ is torsion, it is also the cokernel in $\TorsAb$.'
 
   - property: finitely accessible
     proof: We already know that (filtered) colimits exist and are preserved by the forgetful functor to $\Ab$ (<a href="/category/TorsAb?proof=cocomplete">proof</a>). Every torsion abelian group is the filtered colimit of its finitely generated subgroups (which are finite). These are finitely presentable in $\Ab$, hence also in $\TorsAb$.
@@ -51,7 +51,7 @@ unsatisfied_properties:
 
   - property: product-stable epimorphisms
     proof: >-
-      For $n \geq 1$ consider the surjective homomorphism $f_n : \IZ/2^n \to \IZ/2$. The product of the $f_n$ in $\TorsAb$ is the restriction of $\prod_{n \geq 1} f_n$ to the torsion subgroups. The element $y \coloneqq (1,1,\dotsc) \in \prod_{n \geq 1} \IZ/2$ is torsion, since $2y = 0$. Every preimage $x \in \prod_{n \geq 1} \IZ/2^n$ of $y$ has odd components $x_n \in \IZ/2^n$, which have order $2^n$, so that $x$ is not torsion. Hence, the product morphism is not surjective, hence not an epimorphism (<a href="/category/TorsAb?proof=epimorphism">proof</a>).
+      For $n \geq 1$ consider the surjective homomorphism $f_n : \IZ/2^n \to \IZ/2$. The product of the $f_n$ in $\TorsAb$ is the restriction of $\prod_{n \geq 1} f_n$ to the torsion subgroups. The element $y \coloneqq (1,1,\dotsc) \in \prod_{n \geq 1} \IZ/2$ is torsion, since $2y = 0$. Every preimage $x \in \prod_{n \geq 1} \IZ/2^n$ of $y$ has odd components $x_n \in \IZ/2^n$, which have order $2^n$, so that $x$ is not torsion. Hence, the product morphism is not surjective, hence not an epimorphism (<a href="/category/TorsAb?proof=epimorphism" data-allow-deduced>proof</a>).
 
 universal_constructions:
   initial object:
@@ -73,7 +73,7 @@ special_objects:
   injective objects:
     description: divisible torsion abelian groups
     proof: >-
-      Let $Q$ be a divisible torsion abelian group. Then $Q$ is injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). Since monomorphisms in $\TorsAb$ are injective (<a href="/category/TorsAb?proof=monomorphism">proof</a>), the fully faithful inclusion $\TorsAb \hookrightarrow \Ab$ preserves monomorphisms and hence reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+      Let $Q$ be a divisible torsion abelian group. Then $Q$ is injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). Since monomorphisms in $\TorsAb$ are injective (<a href="/category/TorsAb?proof=monomorphism" data-allow-deduced>proof</a>), the fully faithful inclusion $\TorsAb \hookrightarrow \Ab$ preserves monomorphisms and hence reflects injective objects by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
 
       Conversely, let $Q$ be an injective torsion abelian group, $x \in Q$, and $n \geq 1$. Let $m$ be the order of $x$. The homomorphism $\IZ/m \to \IZ/nm$ with $[1] \mapsto [n]$ is injective, hence a monomorphism, and the homomorphism $\IZ/m \to Q$ with $[1] \mapsto x$ is well-defined. Since $Q$ is injective, the latter extends to a homomorphism $g : \IZ/nm \to Q$. Then $y \coloneqq g([1])$ satisfies $n y = g([n]) = x$. Hence, $Q$ is divisible.
 

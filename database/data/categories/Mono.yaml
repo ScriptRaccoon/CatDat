@@ -70,7 +70,7 @@ satisfied_properties:
 
   - property: regular subobject classifier
     proof: >-
-      The object $(\{ \top, \bot \}, \{ \top, \bot \})$ is a regular subobject classifier, with $\top : (\{\ast\}, \{\ast\}) \to (\{ \top, \bot \}, \{ \top, \bot \})$ consisting of the function with image $\top$. This follows since the regular monomorphisms are the morphisms $f : (X, X') \to (Y, Y')$ such that $f : X \to Y$ is injective and $f^*(Y') = X'$ (<a href="/category/Mono?proof=regular_monomorphism">proof</a>).
+      The object $(\{ \top, \bot \}, \{ \top, \bot \})$ is a regular subobject classifier, with $\top : (\{\ast\}, \{\ast\}) \to (\{ \top, \bot \}, \{ \top, \bot \})$ consisting of the function with image $\top$. This follows since the regular monomorphisms are the morphisms $f : (X, X') \to (Y, Y')$ such that $f : X \to Y$ is injective and $f^*(Y') = X'$ (<a href="/category/Mono?proof=regular_monomorphism" data-allow-deduced>proof</a>).
 
   - property: locally finitely presentable
     proof: >-
@@ -82,7 +82,7 @@ satisfied_properties:
       \end{CD}$$
       Alternatively, we already know $\Mono$ is cocomplete (<a href="/category/Mono?proof=cocomplete" data-allow-deduced>proof</a>). We claim that both $(\{\ast\}, \varnothing)$ and $(\{\ast\}, \{\ast\})$ are finitely presentable objects of $\Mono$. For the first, $(\{\ast\}, \varnothing)$ represents the forgetful functor $(X, X') \mapsto X$; and this functor has a right adjoint $X \mapsto (X, X)$ so it preserves filtered colimits (in fact all colimits). For the second, $(\{\ast\}, \{\ast\})$ represents the functor $(X, X') \mapsto X'$. Now by the previous description of colimits, for a filtered diagram $((X_i, X_i'))_{i\in\I}$, first form the filtered colimit of $X_i$ in <a href="/category/Set">$\Set$</a> with cocone $c_i : X_i \to \colim_{i\in\I} X_i$. Then the filtered colimit in $\Mono$ is $(\colim_{i\in\I} X_i, \bigcup_{i\in\I} (c_i)_*(X_i'))$. This makes it easy to see that the canonical function
       $$\colim_{i\in\I} \Hom((\{\ast\}, \{\ast\}), (X_i,X_i')) \to \Hom((\{\ast\}, \{\ast\}), \colim_{i\in\I} (X_i,X_i'))$$
-      is surjective. To see it is injective, use the fact that the unique morphism $(\{\ast\}, \varnothing) \to (\{\ast\}, \{\ast\})$ is an epimorphism (<a href="/category/Mono?proof=epimorphism">proof</a>), and we have already seen that the corresponding function for $(\{\ast\}, \varnothing)$ is injective.
+      is surjective. To see it is injective, use the fact that the unique morphism $(\{\ast\}, \varnothing) \to (\{\ast\}, \{\ast\})$ is an epimorphism (<a href="/category/Mono?proof=epimorphism" data-allow-deduced>proof</a>), and we have already seen that the corresponding function for $(\{\ast\}, \varnothing)$ is injective.
 
       Therefore, any finite coproduct of $(\{\ast\}, \varnothing)$ and $(\{\ast\}, \{\ast\})$ is finitely presentable; this means any object of the form $([n], [m])$ with $m, n \in \IN$ and $m \le n$ is finitely presentable. All such objects form a set. Moreover, any object $(X,X')$ of $\Mono$ is a filtered colimit of the subobjects $(F, F \cap X')$ where $F$ is a finite subset of $X$, and each $(F, F \cap X')$ is isomorphic to some $([n], [m])$.
 
@@ -95,7 +95,7 @@ satisfied_properties:
     check_redundancy: false
 
   - property: product-stable epimorphisms
-    proof: The forgetful functor $\Mono \to \Set$, $(X,X') \mapsto X$ is faithful and preserves products (<a href="/category/Mono?proof=complete">proof</a>) and epimorphisms (<a href="/category/Mono?proof=epimorphism">proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Mono$.
+    proof: The forgetful functor $\Mono \to \Set$, $(X,X') \mapsto X$ is faithful and preserves products (<a href="/category/Mono?proof=complete">proof</a>) and epimorphisms (<a href="/category/Mono?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has product-stable epimorphisms (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>), so does $\Mono$.
 
   - property: enough projectives
     proof: >-
@@ -141,13 +141,13 @@ special_objects:
   projective objects:
     description: pairs $(X,\varnothing)$
     proof: >-
-      The forgetful functor $U : \Mono \to \Set$, $(X,X') \mapsto X$, has a left adjoint $D : \Set \to \Mono$, $X \mapsto (X,\varnothing)$. Since the epimorphisms are the morphisms whose underlying maps are surjective (<a href="/category/Mono?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $D(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+      The forgetful functor $U : \Mono \to \Set$, $(X,X') \mapsto X$, has a left adjoint $D : \Set \to \Mono$, $X \mapsto (X,\varnothing)$. Since the epimorphisms are the morphisms whose underlying maps are surjective (<a href="/category/Mono?proof=epimorphism" data-allow-deduced>proof</a>), $U$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $D(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
 
       Conversely, let $(P,P')$ be projective. The identity map $p : D(P) \to (P,P')$ is surjective, hence an epimorphism. Since $(P,P')$ is projective, there is a morphism $s : (P,P') \to D(P)$ with $p \circ s = \id_P$. Thus, $s$ is the identity map, which maps $P'$ into $\varnothing$, so that $P' = \varnothing$.
   injective objects:
     description: pairs $(X,X)$ with $X$ non-empty
     proof: >-
-      The forgetful functor $U : \Mono \to \Set$, $(X,X') \mapsto X$, has a right adjoint $I : \Set \to \Mono$, $X \mapsto (X,X)$. Since the monomorphisms are the morphisms whose underlying maps are injective (<a href="/category/Mono?proof=monomorphism">proof</a>), $U$ preserves monomorphisms. Since every non-empty set $X$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), $I(X)$ is injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+      The forgetful functor $U : \Mono \to \Set$, $(X,X') \mapsto X$, has a right adjoint $I : \Set \to \Mono$, $X \mapsto (X,X)$. Since the monomorphisms are the morphisms whose underlying maps are injective (<a href="/category/Mono?proof=monomorphism" data-allow-deduced>proof</a>), $U$ preserves monomorphisms. Since every non-empty set $X$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>), $I(X)$ is injective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
 
       Conversely, let $(E,E')$ be injective. The morphism $(\varnothing,\varnothing) \to (E,E')$ extends along the monomorphism $(\varnothing,\varnothing) \to I(\{\ast\})$, so $E$ is non-empty. The identity map $i : (E,E') \to I(E)$ is injective, hence a monomorphism. Since $(E,E')$ is injective, there is a morphism $r : I(E) \to (E,E')$ with $r \circ i = \id_E$. Thus, $r$ is the identity map, which maps $E$ into $E'$, so that $E' = E$.
 

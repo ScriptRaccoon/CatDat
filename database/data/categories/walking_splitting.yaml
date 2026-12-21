@@ -38,7 +38,7 @@ satisfied_properties:
     check_redundancy: false
 
   - property: all monomorphisms split
-    proof: The only non-identity monomorphism is $i$ (<a href="/category/walking_splitting?proof=monomorphism">proof</a>), and $p i = \id_0$.
+    proof: The only non-identity monomorphism is $i$ (<a href="/category/walking_splitting?proof=monomorphism" data-allow-deduced>proof</a>), and $p i = \id_0$.
 
   - property: extremal generator
     proof: 'The object $1$ is a generator, since the only parallel pair of non-equal morphisms is $\id_1, ip : 1 \rightrightarrows 1$ with domain $1$. It is also an extremal generator since the sets $\Hom(1, 0) = \{ p \}$ and $\Hom(1, 1) = \{ \id_1, ip \}$ are not isomorphic. The only other non-isomorphism to check is $ip : 1 \to 1$, where left multiplication by the non-unit $ip$ cannot induce a bijection on $\End(1)$.'

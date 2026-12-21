@@ -72,7 +72,7 @@ satisfied_properties:
     proof: The object $(\{\ast\},\varnothing)$ is a generator because it represents the forgetful functor $\Bin_{\symm,\irr} \to \Set$, $(X,R) \mapsto X$, which is faithful.
 
   - property: well-copowered
-    proof: This follows easily since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_symm_irr?proof=epimorphism">proof</a>).
+    proof: This follows easily since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_symm_irr?proof=epimorphism" data-allow-deduced>proof</a>).
 
   - property: effective cocongruences
     proof: >-
@@ -129,7 +129,7 @@ special_objects:
   projective objects:
     description: objects $(X,\varnothing)$
     proof: >-
-      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Bin_{\symm,\irr} \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Bin_{\symm,\irr}$, $X \mapsto (X,\varnothing)$, is fully faithful. Since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_symm_irr?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective objects are those of the form $D(X)$ for a set $X$, that is, the objects $(X,\varnothing)$.
+      Apply <a href="/content/projective-objects#lemma_8">Lemma 8 on projective objects</a> to the forgetful functor $U : \Bin_{\symm,\irr} \to \Set$. It is faithful, and its left adjoint $D : \Set \to \Bin_{\symm,\irr}$, $X \mapsto (X,\varnothing)$, is fully faithful. Since the epimorphisms are the surjective relation-preserving maps (<a href="/category/Bin_symm_irr?proof=epimorphism" data-allow-deduced>proof</a>), $U$ preserves epimorphisms. Since every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the projective objects are those of the form $D(X)$ for a set $X$, that is, the objects $(X,\varnothing)$.
   injective objects:
     description: none
     proof: The <a href="/category/Bin_irr?proof=injective_objects">proof</a> for $\Bin_{\irr}$ works verbatim, with the relation $\{(0,1),(1,0)\}$ in place of $\{(0,1)\}$.

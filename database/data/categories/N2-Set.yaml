@@ -58,9 +58,9 @@ special_objects:
   # we override the descriptions from the parent M-Set
   projective objects:
     description: 'free $\IN^2$-sets, i.e. coproducts of copies of $(\IN^2,\sigma,\tau)$ with $\sigma(n,m) = (n+1,m)$ and $\tau(n,m) = (n,m+1)$'
-    proof: The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $(0,0)$ is the only idempotent element of the additive monoid $\IN^2$, the projective $\IN^2$-sets are the coproducts of copies of $\IN^2$, acting on itself by addition. The generators $(1,0)$ and $(0,1)$ act by $\sigma$ and $\tau$, respectively.
+    proof: The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects" data-allow-deduced>proof</a>). Since $(0,0)$ is the only idempotent element of the additive monoid $\IN^2$, the projective $\IN^2$-sets are the coproducts of copies of $\IN^2$, acting on itself by addition. The generators $(1,0)$ and $(0,1)$ act by $\sigma$ and $\tau$, respectively.
   injective objects:
     description: 'retracts of $\IN^2$-sets of the form $(X^{\IN^2},\sigma,\tau)$ for non-empty sets $X$, where $\sigma(f)(n,m) = f(n+1,m)$ and $\tau(f)(n,m) = f(n,m+1)$'
-    proof: The injective $M$-sets, for a monoid $M$, are the retracts of the $M$-sets $X^M$ with $(p \cdot f)(q) = f(qp)$ for non-empty sets $X$ (<a href="/category/M-Set?proof=injective_objects">proof</a>). For the additive monoid $M = \IN^2$, this action is $(p \cdot f)(q) = f(q + p)$, so that the generators $(1,0)$ and $(0,1)$ act by $\sigma$ and $\tau$, respectively.
+    proof: The injective $M$-sets, for a monoid $M$, are the retracts of the $M$-sets $X^M$ with $(p \cdot f)(q) = f(qp)$ for non-empty sets $X$ (<a href="/category/M-Set?proof=injective_objects" data-allow-deduced>proof</a>). For the additive monoid $M = \IN^2$, this action is $(p \cdot f)(q) = f(q + p)$, so that the generators $(1,0)$ and $(0,1)$ act by $\sigma$ and $\tau$, respectively.
 
 special_morphisms: {}

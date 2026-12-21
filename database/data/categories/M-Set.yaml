@@ -71,6 +71,6 @@ special_objects:
 
       For the second characterization, observe that the forgetful functor $M{-}\Set \to \Set$ preserves monomorphisms (<a href="/category/M-Set?proof=monomorphism" data-allow-deduced>proof</a>) and has the right adjoint $X \mapsto X^M$. Every non-empty set is injective (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Hence, $X^M$ is injective for every non-empty set $X$ by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, and so are its retracts. Conversely, let $Q$ be an injective $M$-set. Then $Q$ is non-empty, since the morphism $\varnothing \to Q$ extends along $\varnothing \to \{\ast\}$. Since the forgetful functor is faithful, the unit $Q \to Q^M$ of the adjunction is a monomorphism (see Prop. 3.4 at the <a href="https://ncatlab.org/nlab/show/adjoint+functor#FullyFaithfulAndInvertibleAdjoints">nLab</a>). Since $Q$ is injective, it splits. This characterization is essentially due to <a href="https://doi.org/10.4153/CMB-1967-026-1">Berthiaume</a>, Corollary 3 of Theorem 6, who states it for actions of semigroups.
 
-      <strong>Remark.</strong> If $M$ is a group, then an $M$-set is injective if and only if it has a fixed point (<a href="/category/G-Set?proof=injective_objects">proof</a>).
+      <strong>Remark.</strong> If $M$ is a group, then an $M$-set is injective if and only if it has a fixed point (<a href="/category/G-Set?proof=injective_objects" data-allow-deduced>proof</a>).
 
 special_morphisms: {}

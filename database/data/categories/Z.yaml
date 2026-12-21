@@ -26,7 +26,7 @@ satisfied_properties:
     proof: This follows immediately from the fact that $\Set$ is infinitary extensive (<a href="/category/Set?proof=infinitary_extensive" data-allow-deduced>proof</a>).
 
   - property: product-stable epimorphisms
-    proof: Since products (<a href="/category/Z?proof=complete">proof</a>) and epimorphisms (<a href="/category/Z?proof=epimorphism">proof</a>) are computed pointwise, this follows from the fact that $\Set$ has this property (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>).
+    proof: Since products (<a href="/category/Z?proof=complete">proof</a>) and epimorphisms (<a href="/category/Z?proof=epimorphism" data-allow-deduced>proof</a>) are computed pointwise, this follows from the fact that $\Set$ has this property (<a href="/category/Set?proof=product-stable_epimorphisms" data-allow-deduced>proof</a>).
 
   - property: regular
     proof: This follows immediately from the fact that $\Set$ is regular (<a href="/category/Set?proof=regular" data-allow-deduced>proof</a>).
@@ -104,7 +104,7 @@ unsatisfied_properties:
     proof: >-
       Let $Q : \CRing \to \Set$ be the constant functor with value $\{0,1\}$. We first show that $Q$ is injective. Since the zero ring $0$ is terminal in $\CRing$, every functor $F : \CRing \to \Set$ satisfies $\colim(F) = F(0)$. Hence, naturally in $F$, we have
       $$\Hom(F,Q) \cong \Hom(\colim(F),\{0,1\}) = \Hom(F(0),\{0,1\}).$$
-      So $\Hom(-,Q)$ is isomorphic to the composition of the evaluation $F \mapsto F(0)$ and $\Hom(-,\{0,1\}) : \Set^{\op} \to \Set$. The evaluation preserves monomorphisms, since these are pointwise injective (<a href="/category/Z?proof=monomorphism">proof</a>), and $\{0,1\}$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Thus, $Q$ is injective.
+      So $\Hom(-,Q)$ is isomorphic to the composition of the evaluation $F \mapsto F(0)$ and $\Hom(-,\{0,1\}) : \Set^{\op} \to \Set$. The evaluation preserves monomorphisms, since these are pointwise injective (<a href="/category/Z?proof=monomorphism" data-allow-deduced>proof</a>), and $\{0,1\}$ is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). Thus, $Q$ is injective.
 
       Let $Q' : \CRing \to \Set$ be the functor with $Q'(R) \coloneqq \{0,1\}$ for $R \neq 0$ and $Q'(0) \coloneqq \{\ast\}$, which maps homomorphisms between non-zero rings to the identity and homomorphisms into the zero ring to the unique map into $\{\ast\}$. It is a functor, since there are no homomorphisms from the zero ring to a non-zero ring. Let $e : Q \to Q'$ be the morphism that is the identity at non-zero rings. It is natural, since $Q$ and $Q'$ map homomorphisms between non-zero rings to the identity, and every map into $\{\ast\}$ is unique. It is pointwise surjective, hence an epimorphism (<a href="/category/Z?proof=epimorphism" data-allow-deduced>proof</a>). We show that $Q'$ is not injective.
 

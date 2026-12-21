@@ -114,7 +114,7 @@ unsatisfied_properties:
 
       Now let $g,h : X \rightrightarrows Z$ be two morphisms with $g \circ \pi = h \circ \pi$, and let $\p \in M$. Since $\pi$ maps the component $\Spec(K[T]/\p)$ to the point $\p$, we have $|g|(\p) = |h|(\p)$. Choose an affine open subset $W \subseteq |Z|$ containing $|g|(\p)$. Then $|g|^*(W) \cap |h|^*(W) = D(f)$ for some non-zero $f \in K[T]$ with $\p \in D(f)$. Since $W$ is affine, the restrictions of $g$ and $h$ to $D(f)$ correspond to two homomorphisms $\O_Z(W) \rightrightarrows K[T][f^{-1}]$. Their composites with the injective homomorphism $\pi^\sharp$ from above agree, since $g \circ \pi = h \circ \pi$. Hence, $g$ and $h$ agree on $D(f)$. These open subsets cover all closed points of $|X|$, and every non-empty open subset contains the generic point, so they cover $|X|$. Hence, $g = h$.
 
-      <strong>Remark.</strong> In contrast, $\pi$ is not an epimorphism in $\LRS_R$, since epimorphisms of $\LRS_R$ have surjective underlying maps (<a href="/category/LRS_R?proof=epimorphism">proof</a>), but $|\pi|$ misses the generic point of $|X|$.
+      <strong>Remark.</strong> In contrast, $\pi$ is not an epimorphism in $\LRS_R$, since epimorphisms of $\LRS_R$ have surjective underlying maps (<a href="/category/LRS_R?proof=epimorphism" data-allow-deduced>proof</a>), but $|\pi|$ misses the generic point of $|X|$.
 
       <strong>Claim 2.</strong> Let $P \coloneqq \Spec(K(S))$. The morphism $\id_P \times \pi : P \times X' \to P \times X$ is not an epimorphism.
 
@@ -197,7 +197,7 @@ special_morphisms:
   monomorphism:
     description: 'A morphism $f : X \to Y$ is a monomorphism iff $|f| : |X| \to |Y|$ is injective and for every $x \in |X|$ the stalk map $f^\sharp_x : \O_{Y,|f|(x)} \to \O_{X,x}$ is an epimorphism of commutative rings.'
     proof: >-
-      Assume that $f$ satisfies the two conditions. Then every stalk map $f^\sharp_x$ is also an epimorphism in the category of local commutative rings and local homomorphisms. Hence, $f$ is a monomorphism in $\LRS_R$ (<a href="/category/LRS_R?proof=monomorphism">proof</a>), hence also in its full subcategory $\Sch_R$.
+      Assume that $f$ satisfies the two conditions. Then every stalk map $f^\sharp_x$ is also an epimorphism in the category of local commutative rings and local homomorphisms. Hence, $f$ is a monomorphism in $\LRS_R$ (<a href="/category/LRS_R?proof=monomorphism" data-allow-deduced>proof</a>), hence also in its full subcategory $\Sch_R$.
 
       Conversely, assume that $f$ is a monomorphism. The <a href="/category/LRS_R?proof=monomorphism">proof</a> for $\LRS_R$ shows that $|f|$ is injective, since the locally ringed spaces with a single point and a field $F$ as stalk used there are the schemes $\Spec(F)$. Now let $x \in |X|$ and $y \coloneqq |f|(x)$. Recall that there is a canonical morphism $\iota_x : \Spec(\O_{X,x}) \to X$, and that the square
       $$\begin{CD} \Spec(\O_{X,x}) @>{\iota_x}>> X \\ @V{\Spec(f^\sharp_x)}VV @VV{f}V \\ \Spec(\O_{Y,y}) @>>{\iota_y}> Y \end{CD}$$

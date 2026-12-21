@@ -117,7 +117,7 @@ special_objects:
 
       <strong>Claim 1.</strong> A suplattice is projective if and only if it is a retract of a power set $(P(A),\subseteq)$.
 
-      First, we show that every retract of a power set is projective. The forgetful functor $U : \SupLat \to \Set$ has the left adjoint $\Set \to \SupLat$, $A \mapsto (P(A),\subseteq)$, since a supremum-preserving map $P(A) \to X$ is determined by its values on the singletons, which can be arbitrary. Since the epimorphisms are the surjective supremum-preserving maps (<a href="/category/SupLat?proof=epimorphism">proof</a>), $U$ preserves epimorphisms. Since every set $A$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $(P(A),\subseteq)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, and so are its retracts.
+      First, we show that every retract of a power set is projective. The forgetful functor $U : \SupLat \to \Set$ has the left adjoint $\Set \to \SupLat$, $A \mapsto (P(A),\subseteq)$, since a supremum-preserving map $P(A) \to X$ is determined by its values on the singletons, which can be arbitrary. Since the epimorphisms are the surjective supremum-preserving maps (<a href="/category/SupLat?proof=epimorphism" data-allow-deduced>proof</a>), $U$ preserves epimorphisms. Since every set $A$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), $(P(A),\subseteq)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>, and so are its retracts.
 
       Conversely, let $(X,\leq)$ be a projective suplattice. The morphism $p : (P(X),\subseteq) \to (X,\leq)$, $S \mapsto \bigvee S$ is surjective, hence an epimorphism. Since $(X,\leq)$ is projective, there is a morphism $s : (X,\leq) \to (P(X),\subseteq)$ with $p \circ s = \id_X$. Thus, $(X,\leq)$ is a retract of $(P(X),\subseteq)$. This proves Claim 1.
 
@@ -144,7 +144,7 @@ special_objects:
   injective objects:
     description: completely distributive lattices
     proof: >-
-      Consider the isomorphism $\SupLat \to \SupLat^{\op}$ that maps $(X,\leq)$ to $(X,\geq)$ (<a href="/category/SupLat?proof=self-dual">proof</a>). A suplattice $(X,\leq)$ is injective in $\SupLat$ if and only if $(X,\geq)$ is injective in $\SupLat^{\op}$, i.e. projective in $\SupLat$. By the <a href="/category/SupLat?proof=projective_objects">classification</a> of projective objects, this means that $(X,\geq)$ is completely distributive. Since the definition of complete distributivity is self-dual, this means that $(X,\leq)$ is completely distributive.
+      Consider the isomorphism $\SupLat \to \SupLat^{\op}$ that maps $(X,\leq)$ to $(X,\geq)$ (<a href="/category/SupLat?proof=self-dual">proof</a>). A suplattice $(X,\leq)$ is injective in $\SupLat$ if and only if $(X,\geq)$ is injective in $\SupLat^{\op}$, i.e. projective in $\SupLat$. By the <a href="/category/SupLat?proof=projective_objects" data-allow-deduced>classification</a> of projective objects, this means that $(X,\geq)$ is completely distributive. Since the definition of complete distributivity is self-dual, this means that $(X,\leq)$ is completely distributive.
 
 special_morphisms:
   isomorphism:

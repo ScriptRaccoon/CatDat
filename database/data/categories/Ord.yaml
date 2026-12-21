@@ -95,13 +95,13 @@ satisfied_properties:
 
   - property: mono-regular
     proof: >-
-      Let $i : (X,\leq) \to (Y,\leq)$ be a monomorphism, i.e. an injective order-preserving map (<a href="/category/Ord?proof=monomorphism">proof</a>). Since $i$ is strictly increasing, it reflects the order, so we may assume that $X \subseteq Y$ is a subset with the restricted order and that $i$ is the inclusion. Consider the set $C \coloneqq Y \times \{0,1\}$ with the lexicographic order, and define $f,g : (Y,\leq) \rightrightarrows (C,\leq)$ by $f(y) \coloneqq (y,0)$ and
+      Let $i : (X,\leq) \to (Y,\leq)$ be a monomorphism, i.e. an injective order-preserving map (<a href="/category/Ord?proof=monomorphism" data-allow-deduced>proof</a>). Since $i$ is strictly increasing, it reflects the order, so we may assume that $X \subseteq Y$ is a subset with the restricted order and that $i$ is the inclusion. Consider the set $C \coloneqq Y \times \{0,1\}$ with the lexicographic order, and define $f,g : (Y,\leq) \rightrightarrows (C,\leq)$ by $f(y) \coloneqq (y,0)$ and
       $$g(y) \coloneqq \begin{cases} (y,0) & y \in X, \\ (y,1) & y \notin X. \end{cases}$$
       Both maps are order-preserving, since $y < y'$ implies $(y,m) < (y',n)$ for all $m,n \in \{0,1\}$. By the <a href="/category/Ord?proof=equalizers">proof</a> for equalizers, the equalizer of $f,g$ in $\Ord$ is computed as in $\Pos$, so it is $(X,\leq)$, since $\{y \in Y : f(y) = g(y)\} = X$. Hence, $i$ is a regular monomorphism.
 
   - property: all epimorphisms split
     proof: >-
-      Let $p : (X,\leq) \to (Y,\leq)$ be an epimorphism, i.e. a surjective order-preserving map (<a href="/category/Ord?proof=epimorphism">proof</a>). Choose a map $s : Y \to X$ with $s(y) \in p^*(\{y\})$ for all $y \in Y$, so that $p \circ s = \id_Y$. To see that $s$ is order-preserving, let $y < y'$ in $Y$. If $s(y') \leq s(y)$, then $y' = p(s(y')) \leq p(s(y)) = y$, a contradiction. Hence, $s(y) < s(y')$.
+      Let $p : (X,\leq) \to (Y,\leq)$ be an epimorphism, i.e. a surjective order-preserving map (<a href="/category/Ord?proof=epimorphism" data-allow-deduced>proof</a>). Choose a map $s : Y \to X$ with $s(y) \in p^*(\{y\})$ for all $y \in Y$, so that $p \circ s = \id_Y$. To see that $s$ is order-preserving, let $y < y'$ in $Y$. If $s(y') \leq s(y)$, then $y' = p(s(y')) \leq p(s(y)) = y$, a contradiction. Hence, $s(y) < s(y')$.
 
   - property: effective cocongruences
     proof: >-
@@ -109,7 +109,7 @@ satisfied_properties:
 
   - property: enough injectives
     proof: >-
-      The injective objects are the ordered sets in which every subset has a supremum (<a href="/category/Ord?proof=injective_objects">proof</a>). Let $(X,\leq)$ be an ordered set, and let $L$ be the set of down-sets of $X$, ordered by inclusion. As in that proof, $L$ is totally ordered, and the map $X \to L$, $x \mapsto {\downarrow} x$ is injective and order-preserving, hence a monomorphism. Every subset of $L$ has a supremum, namely its union, which is a down-set. Hence, $L$ is injective.
+      The injective objects are the ordered sets in which every subset has a supremum (<a href="/category/Ord?proof=injective_objects" data-allow-deduced>proof</a>). Let $(X,\leq)$ be an ordered set, and let $L$ be the set of down-sets of $X$, ordered by inclusion. As in that proof, $L$ is totally ordered, and the map $X \to L$, $x \mapsto {\downarrow} x$ is injective and order-preserving, hence a monomorphism. Every subset of $L$ has a supremum, namely its union, which is a down-set. Hence, $L$ is injective.
 
   - property: smallest quotients
     proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $(X,\leq)$ there is a morphism $\{\ast\} \to (X,\leq)$.'

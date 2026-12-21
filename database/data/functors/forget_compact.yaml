@@ -31,7 +31,7 @@ satisfied_properties:
     proof: This follows from the fact that a finite coproduct of compact Hausdorff spaces is again compact Hausdorff.
 
   - property: preserves regular epimorphisms
-    proof: Every regular epimorphism in $\CompHaus$ is an epimorphism, hence a surjective quotient map (<a href="/category/CompHaus?proof=epimorphism">proof</a>), and these are regular epimorphisms in $\Top$ (<a href="/category/Top?proof=regular_epimorphism">proof</a>).
+    proof: Every regular epimorphism in $\CompHaus$ is an epimorphism, hence a surjective quotient map (<a href="/category/CompHaus?proof=epimorphism" data-allow-deduced>proof</a>), and these are regular epimorphisms in $\Top$ (<a href="/category/Top?proof=regular_epimorphism" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
   - property: preserves coproducts

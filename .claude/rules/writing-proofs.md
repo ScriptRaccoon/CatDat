@@ -147,7 +147,7 @@ When a proof cites a property assignment or a classification of special morphism
 - **Classifications**: state the part that is used, e.g. "every epimorphism is surjective (proof)".
 - **One link per fact and structure**: "`\Grp` is locally small (proof) and `\Set` is locally small (proof)", not "(proof for `\Grp` and proof for `\Set`)". A fact used several times is linked at its first use only.
 - A proof link replaces a plain link to the structure. Plain links to structures remain for constructions and universal constructions.
-- **When changing or removing a proof**, search for its `?proof=` link in `database/data/` and `content/`, and check the citing proofs. When adding a classification of projective or injective objects, connect the other proofs of the structure that mention them.
+- **When changing or removing a proof, or the description of a classification**, search for its `?proof=` link in `database/data/` and `content/`, and check the citing proofs. When adding a classification of projective or injective objects, connect the other proofs of the structure that mention them.
 
 ### Other links
 

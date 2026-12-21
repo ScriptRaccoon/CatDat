@@ -35,7 +35,7 @@ satisfied_properties:
     proof: Finite coproducts exist (<a href="/category/FinSet_even?proof=finite_coproducts">proof</a>) and are disjoint just as in $\FinSet$ (<a href="/category/FinSet?proof=disjoint_finite_coproducts" data-allow-deduced>proof</a>).
 
   - property: finite-coproduct-stable monomorphisms
-    proof: The inclusion functor $\FinSet_{\even} \to \Set$ is faithful and preserves finite coproducts (<a href="/category/FinSet_even?proof=finite_coproducts">proof</a>) and monomorphisms (<a href="/category/FinSet_even?proof=monomorphism">proof</a>). Since $\Set$ has coproduct-stable monomorphisms (<a href="/category/Set?proof=coproduct-stable_monomorphisms" data-allow-deduced>proof</a>), it follows that $\FinSet_{\even}$ has finite-coproduct-stable monomorphisms.
+    proof: The inclusion functor $\FinSet_{\even} \to \Set$ is faithful and preserves finite coproducts (<a href="/category/FinSet_even?proof=finite_coproducts">proof</a>) and monomorphisms (<a href="/category/FinSet_even?proof=monomorphism" data-allow-deduced>proof</a>). Since $\Set$ has coproduct-stable monomorphisms (<a href="/category/Set?proof=coproduct-stable_monomorphisms" data-allow-deduced>proof</a>), it follows that $\FinSet_{\even}$ has finite-coproduct-stable monomorphisms.
 
   - property: binary products
     proof: This follows from the fact that the product of two even natural numbers is again even.
@@ -48,10 +48,10 @@ satisfied_properties:
       If $f : X \to Y$ is a map of finite sets with even cardinality, then we claim that its kernel pair in $\FinSet$, the set $\{(x,x') \in X \times X : f(x) = f(x')\}$, also has even cardinality. It decomposes into the diagonal $\{(x,x): x \in X\} \cong X$, which has even cardinality, and the set of pairs $(x,x')$ with $x \neq x'$ and $f(x) = f(x')$. The latter has even cardinality since $C_2$ acts on it via $(x,x') \mapsto (x',x)$ without fixed points.
 
   - property: mono-regular
-    proof: 'If $f : X \to Y$ is a monomorphism, i.e. an injective map (<a href="/category/FinSet_even?proof=monomorphism">proof</a>), then $f$ is the equalizer of two maps $Y \rightrightarrows \{0,1\}$ in $\Set$, and therefore also in $\FinSet_{\even}$.'
+    proof: 'If $f : X \to Y$ is a monomorphism, i.e. an injective map (<a href="/category/FinSet_even?proof=monomorphism" data-allow-deduced>proof</a>), then $f$ is the equalizer of two maps $Y \rightrightarrows \{0,1\}$ in $\Set$, and therefore also in $\FinSet_{\even}$.'
 
   - property: all epimorphisms split
-    proof: The inclusion $\FinSet_{\even} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet_{\even}$ (<a href="/category/FinSet_even?proof=epimorphism">proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism">proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\even}$.
+    proof: The inclusion $\FinSet_{\even} \hookrightarrow \Set$ is fully faithful and preserves epimorphisms, since these are surjective in $\FinSet_{\even}$ (<a href="/category/FinSet_even?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Set$ (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Set$ has all epimorphisms split (<a href="/category/Set?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), so does $\FinSet_{\even}$.
 
   - property: extremal generator
     proof: The two-element set is an extremal generator even in $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinSet_{\even}$.

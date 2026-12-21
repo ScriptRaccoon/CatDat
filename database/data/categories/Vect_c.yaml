@@ -29,7 +29,7 @@ satisfied_properties:
     proof: The category is a full subcategory of <a href="/category/Vect">$\Vect_K$</a> that is closed under finite direct sums, kernels, and cokernels. Hence, it is abelian since $\Vect_K$ is.
 
   - property: all epimorphisms split
-    proof: Every epimorphism is a surjective linear map (<a href="/category/Vect_c?proof=epimorphism">proof</a>), which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
+    proof: Every epimorphism is a surjective linear map (<a href="/category/Vect_c?proof=epimorphism" data-allow-deduced>proof</a>), which splits since $\Vect_K$ has all epimorphisms split (<a href="/category/Vect?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
   - property: generator
     proof: We know that $K$ is a generator even in $\Vect_K$ (<a href="/category/Vect?proof=extremal_generator">proof</a>).

@@ -54,7 +54,7 @@ special_objects:
   projective objects:
     description: 'free $\IN$-sets, i.e. coproducts of copies of $(\IN, n \mapsto n + 1)$, equivalently, $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$'
     proof: >-
-      The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects">proof</a>). Since $0$ is the only idempotent element of the additive monoid $\IN$, the projective $\IN$-sets are the coproducts of copies of $\IN$, acting on itself by addition, i.e. of $(\IN,S)$ with $S(n) \coloneqq n + 1$.
+      The projective $M$-sets, for a monoid $M$, are the coproducts of the $M$-sets $M e$ for idempotent elements $e \in M$ (<a href="/category/M-Set?proof=projective_objects" data-allow-deduced>proof</a>). Since $0$ is the only idempotent element of the additive monoid $\IN$, the projective $\IN$-sets are the coproducts of copies of $\IN$, acting on itself by addition, i.e. of $(\IN,S)$ with $S(n) \coloneqq n + 1$.
 
       It remains to prove that these are exactly the $\IN$-sets $(X,\sigma)$ such that $\sigma$ is injective and $\bigcap_{n \in \IN} \im(\sigma^n) = \varnothing$. The $\IN$-set $(\IN,S)$ satisfies both conditions, and they are preserved by coproducts. Conversely, let $(X,\sigma)$ satisfy both conditions, and let $X_0 \coloneqq X \setminus \im(\sigma)$. The inclusion $X_0 \hookrightarrow X$ induces a morphism from the free $\IN$-set on $X_0$,
       $$f : \IN \times X_0 \to X, \, (n,x) \mapsto \sigma^n(x).$$

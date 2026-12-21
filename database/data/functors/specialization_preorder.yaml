@@ -31,14 +31,14 @@ satisfied_properties:
     proof: Let $(X,\T)$ be the coproduct in $\Top$ of a family of spaces $(X_i,\T_i)$, i.e. their disjoint union, in which each $X_i$ is open and closed. For $y \in X_i$, the closure of $\{y\}$ in $X$ is therefore contained in $X_i$, and it coincides with the closure in $X_i$. Hence, the specialization preorder of $(X,\T)$ is the disjoint union of the specialization preorders of the $(X_i,\T_i)$, which is their coproduct in $\PreOrd$.
 
   - property: preserves epimorphisms
-    proof: The epimorphisms in $\Top$ are the surjective continuous maps (<a href="/category/Top?proof=epimorphism">proof</a>). They are mapped to surjective order-preserving maps, which are epimorphisms in $\PreOrd$ (<a href="/category/PreOrd?proof=epimorphism">proof</a>).
+    proof: The epimorphisms in $\Top$ are the surjective continuous maps (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>). They are mapped to surjective order-preserving maps, which are epimorphisms in $\PreOrd$ (<a href="/category/PreOrd?proof=epimorphism" data-allow-deduced>proof</a>).
 
 unsatisfied_properties:
   - property: preserves regular epimorphisms
     proof: >-
       Let $Y \coloneqq \{a,b\}$, and let $q : [0,1] \to Y$ be the map with $q(0) = a$ and $q(x) = b$ for $x > 0$. We equip $Y$ with the quotient topology. The saturated open subsets of $[0,1]$ are $\varnothing$, $(0,1]$, and $[0,1]$, since an open set containing $0$ contains some point of $(0,1]$. So $Y$ is the Sierpiński space with the open subsets $\varnothing$, $\{b\}$, and $Y$. Then $a$ lies in the closure $Y$ of $\{b\}$, so $a \leq b$ holds in $S(Y)$, but $b \leq a$ does not.
 
-      The map $q$ is a surjective quotient map, hence a regular epimorphism in $\Top$ (<a href="/category/Top?proof=regular_epimorphism">proof</a>). Since $[0,1]$ is $T_1$, its specialization preorder is discrete, so we can identify $S(q)$ with the order-preserving map $q : ([0,1],=) \to (\{a,b\},\leq)$. It factors through the monomorphism $(\{a,b\},=) \to (\{a,b\},\leq)$, which is not an isomorphism. Hence, $S(q)$ is not an <a href="/morphism-property/extremal_epimorphism">extremal epimorphism</a>, and in particular not a regular epimorphism.
+      The map $q$ is a surjective quotient map, hence a regular epimorphism in $\Top$ (<a href="/category/Top?proof=regular_epimorphism" data-allow-deduced>proof</a>). Since $[0,1]$ is $T_1$, its specialization preorder is discrete, so we can identify $S(q)$ with the order-preserving map $q : ([0,1],=) \to (\{a,b\},\leq)$. It factors through the monomorphism $(\{a,b\},=) \to (\{a,b\},\leq)$, which is not an isomorphism. Hence, $S(q)$ is not an <a href="/morphism-property/extremal_epimorphism">extremal epimorphism</a>, and in particular not a regular epimorphism.
 
   - property: finitary
     proof: >-
