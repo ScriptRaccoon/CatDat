@@ -164,11 +164,10 @@ special_objects:
 special_morphisms:
   isomorphism:
     description: morphisms $(\varphi,f)$ such that $\varphi$ and $f$ are bijective
-    proof: 'This holds in every finitary algebraic category: the inverse of a morphism with bijective components is again a morphism.'
+    proof: The category $\GrpAct$ is finitary algebraic, with one sort for the group and one sort for the set (<a href="/category/GrpAct?proof=finitary_algebraic">proof</a>). Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
   monomorphism:
     description: morphisms $(\varphi,f)$ such that $\varphi$ and $f$ are injective
-    proof: 'This holds in every finitary algebraic category: the forgetful functors to sets, one for each sort, are jointly faithful and hence jointly reflect monomorphisms, and they are representable (by free algebras) and hence preserve monomorphisms.'
+    proof: The category $\GrpAct$ is finitary algebraic, with one sort for the group and one sort for the set (<a href="/category/GrpAct?proof=finitary_algebraic">proof</a>). Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
   epimorphism:
     description: morphisms $(\varphi,f)$ such that $\varphi$ and $f$ are surjective
-    proof: >-
-      For the non-trivial direction, let $(\varphi,f) : (G,X) \to (H,Y)$ be an epimorphism. Since $\varphi(g) \cdot f(x) = f(g \cdot x)$, the subset $f(X) \subseteq Y$ is invariant under the subgroup $\varphi(G) \subseteq H$. Hence, $(\varphi,f)$ factors through the inclusion $(\varphi(G),f(X)) \hookrightarrow (H,Y)$, which is therefore an epimorphism. It is also a monomorphism. Since $\GrpAct$ is balanced (<a href="/category/GrpAct?proof=balanced" data-allow-deduced>proof</a>), the inclusion is an isomorphism. Hence, $\varphi(G) = H$ and $f(X) = Y$.
+    proof: The category $\GrpAct$ is finitary algebraic, with one sort for the group and one sort for the set (<a href="/category/GrpAct?proof=finitary_algebraic">proof</a>), and it is balanced (<a href="/category/GrpAct?proof=balanced" data-allow-deduced>proof</a>). Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
