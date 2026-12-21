@@ -107,7 +107,8 @@ export type CategoryDefinition = {
 
 export type UniversalConstruction = {
 	kind: string
-	description: string
+	// description is null when the category has this construction, but it has not been described
+	description: string | null
 }
 
 export type SpecialObjectDB = {

@@ -54,6 +54,24 @@ test('user can see categories with missing data', async ({ page }) => {
 	await page.waitForURL('/category/*')
 })
 
+// this can be adjusted if at some point not all universal constructions are described
+test('user cannot see any categories with undescribed universal constructions', async ({
+	page
+}) => {
+	await page.goto('/missing', { waitUntil: 'networkidle' })
+
+	const constructions_section = page.locator('section', {
+		has: page.getByRole('heading', {
+			name: 'Categories with undescribed universal constructions',
+			exact: true
+		})
+	})
+
+	await expect(constructions_section).toBeVisible()
+
+	await expect(constructions_section.getByRole('link')).toHaveCount(0)
+})
+
 // this can be adjusted if at some point not all functors are understood
 test('user cannot see any functors with missing data', async ({ page }) => {
 	await page.goto('/missing', { waitUntil: 'networkidle' })

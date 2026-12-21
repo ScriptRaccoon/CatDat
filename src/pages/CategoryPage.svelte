@@ -29,7 +29,12 @@
 				<ul class="with-medium-margins no-bullets underline-formula-links">
 					{#each data.universal_constructions as construction}
 						<li>
-							<strong>{construction.kind}</strong>: {@html construction.description}
+							<strong>{construction.kind}</strong>:
+							{#if construction.description}
+								{@html construction.description}
+							{:else}
+								<Fa icon={faQuestion} scale={0.825} />
+							{/if}
 						</li>
 					{/each}
 				</ul>

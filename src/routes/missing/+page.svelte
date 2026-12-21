@@ -50,6 +50,31 @@
 {/each}
 
 <section>
+	<h2
+		class:sticky-header={data.categories_with_missing_universal_constructions.length >
+			0}
+	>
+		Categories with undescribed universal constructions
+	</h2>
+
+	<p class="hint">
+		{pluralize(data.categories_with_missing_universal_constructions.length, {
+			one: 'There is {count} category with at least one universal construction (e.g. products) that exists, but is not described.',
+			other: 'There are {count} categories with at least one universal construction (e.g. products) that exists, but is not described.'
+		})}
+
+		{#if data.categories_with_missing_universal_constructions.length === 0}
+			🎉
+		{/if}
+	</p>
+
+	<StructureList
+		structures={data.categories_with_missing_universal_constructions}
+		type="category"
+	/>
+</section>
+
+<section>
 	<h2 class:sticky-header={data.categories_with_missing_special_objects.length > 0}>
 		Categories with unknown special objects
 	</h2>

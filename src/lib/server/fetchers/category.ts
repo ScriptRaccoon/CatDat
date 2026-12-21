@@ -10,6 +10,7 @@ import {
 	display_special_morphism,
 	display_special_object
 } from '#lib/server/transforms.ts'
+import { find_covering } from '#shared/universal-constructions.ts'
 import { error } from '@sveltejs/kit'
 
 export function fetch_category(id: string) {
@@ -22,16 +23,7 @@ export function fetch_category(id: string) {
 
 	if (!category) error(404, `Could not find category with ID '${id}'`)
 
-	const universal_constructions = db
-		.prepare<[string], UniversalConstruction>(
-			`SELECT uca.kind, uca.description
-			FROM universal_construction_assignments uca
-			INNER JOIN universal_constructions uc
-			ON uc.kind = uca.kind
-			WHERE uca.category_id = ?
-			ORDER BY uc.id`
-		)
-		.all(id)
+	const universal_constructions = fetch_universal_constructions(id)
 
 	const special_objects = db
 		.prepare<[string], SpecialObjectDB>(
@@ -62,6 +54,51 @@ export function fetch_category(id: string) {
 		special_objects,
 		special_morphisms
 	}
+}
+
+/**
+ * Returns the universal constructions that exist in a category, i.e. the
+ * corresponding property is satisfied. Those without a description are
+ * only included if no other description covers them.
+ */
+function fetch_universal_constructions(category_id: string) {
+	const constructions = db
+		.prepare<[string], UniversalConstruction>(
+			`SELECT uc.kind, uca.description
+			FROM universal_constructions uc
+			INNER JOIN property_assignments pa ON pa.property_id = uc.kind
+			LEFT JOIN universal_construction_assignments uca
+			ON uca.category_id = pa.structure_id AND uca.kind = uc.kind
+			WHERE pa.structure_id = ? AND pa.is_satisfied = TRUE
+			ORDER BY uc.id`
+		)
+		.all(category_id)
+
+	const described_kinds = new Set(
+		constructions.filter((c) => c.description !== null).map((c) => c.kind)
+	)
+
+	return constructions.filter(
+		(c) => c.description !== null || !find_covering(c.kind, described_kinds)
+	)
+}
+
+export function fetch_categories_with_missing_universal_constructions() {
+	const categories = db
+		.prepare<never[], StructureShort>(
+			`SELECT id, name FROM structures
+			WHERE type = 'category'
+			ORDER BY lower(name)`
+		)
+		.all()
+
+	return categories
+		.map((category) => {
+			const constructions = fetch_universal_constructions(category.id)
+			const count = constructions.filter((c) => c.description === null).length
+			return { ...category, count }
+		})
+		.filter(({ count }) => count > 0)
 }
 
 export function fetch_categories_with_missing_morphisms() {
