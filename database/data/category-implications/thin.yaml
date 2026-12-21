@@ -36,6 +36,14 @@
     - thin
   proof: If $A,B$ are objects, we have a bijection $\Hom(A,B)^{\IN} \cong \Hom(A,B^{\IN})$. By assumption, this set is finite. Hence, $\Hom(A,B)$ has at most one element.
 
+- id: thin_via_locally-finite_non-empty_products
+  assumptions:
+    - locally finite
+    - non-empty products
+  conclusions:
+    - thin
+  proof: The proof of <a href="/category-implication/thin_via_locally-finite">the variant with countable powers</a> works verbatim, since it only uses powers of the form $B^{\IN}$, which are non-empty products.
+
 - id: thin_groupoids
   assumptions:
     - core-thin
