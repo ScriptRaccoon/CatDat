@@ -10,7 +10,7 @@ import {
 	display_special_morphism,
 	display_special_object
 } from '#lib/server/transforms.ts'
-import { find_covering } from '#shared/universal-constructions.ts'
+import { find_covering } from '#lib/server/universal-construction-coverings.ts'
 import { error } from '@sveltejs/kit'
 
 export function fetch_category(id: string) {
