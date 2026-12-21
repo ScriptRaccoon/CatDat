@@ -48,8 +48,8 @@ unsatisfied_properties:
 universal_constructions:
   initial object:
     description: $0$
-  binary products:
-    description: $1 \times 2 = 0$, $x \times x = x$, $0 \times x = 0$
+  non-empty products:
+    description: $\prod_{i \in I} x_i = x$ if $x_i = x$ for all $i \in I$, and $\prod_{i \in I} x_i = 0$ otherwise
 
 special_objects:
   projective objects:

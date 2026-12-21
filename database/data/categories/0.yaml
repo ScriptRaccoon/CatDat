@@ -43,7 +43,15 @@ unsatisfied_properties:
   - property: inhabited
     proof: This is trivial.
 
-universal_constructions: {}
+universal_constructions:
+  non-empty coproducts:
+    description: vacuous
+  non-empty products:
+    description: vacuous
+  exponentials:
+    description: vacuous
+  coexponentials:
+    description: vacuous
 
 special_objects: {}
 
