@@ -76,6 +76,16 @@ unsatisfied_properties:
   - property: pushout-stable binary products
     proof: The <a href="/category/Set_inf?proof=pushout-stable_binary_products">proof for $\Set_{\infty}$</a> works verbatim.
 
+  - property: non-empty products
+    proof: >-
+      Assume that the power $P \coloneqq \IN^{\IN}$ exists in $\Set_{\c,\infty}$, with projections $p_n : P \to \IN$ for $n \in \IN$. We claim that the map
+      $$P \to \Hom(\IN,\IN), \quad x \mapsto (n \mapsto p_n(x))$$
+      is surjective. To see this, let $a : \IN \to \IN$ be a map. For $n \in \IN$ let $c_n : \IN \to \IN$ be the constant map with value $a(n)$. By the universal property of $P$, there is a map $f : \IN \to P$ with $p_n \circ f = c_n$ for all $n \in \IN$. Then $x \coloneqq f(0) \in P$ satisfies $p_n(x) = c_n(0) = a(n)$ for all $n \in \IN$, so that $x$ is a preimage of $a$. This proves the claim. But $P$ is countable and $\Hom(\IN,\IN)$ is uncountable, a contradiction.
+
+  - property: non-empty coproducts
+    proof: >-
+      Let $I$ be an uncountable set, and assume that the coproduct $C \coloneqq \coprod_{i \in I} \IN$ exists in $\Set_{\c,\infty}$, with coproduct inclusions $\iota_i : \IN \to C$ for $i \in I$. We claim that the map $I \to C$, $i \mapsto \iota_i(0)$ is injective. To see this, let $i,j \in I$ with $i \neq j$. By the universal property of $C$, there is a map $f : C \to \IN$ such that $f \circ \iota_i$ is constant with value $1$ and $f \circ \iota_k$ is constant with value $0$ for all $k \neq i$. Then $f(\iota_i(0)) = 1$ and $f(\iota_j(0)) = 0$, hence $\iota_i(0) \neq \iota_j(0)$. This proves the claim. But $C$ is countable and $I$ is uncountable, a contradiction.
+
   - property: exponentials
     proof: >-
       Assume that the exponential $E \coloneqq [\IN,\IN]$ exists, with evaluation morphism $\ev : E \times \IN \to \IN$. Let $\varepsilon : E \to \Hom(\IN,\IN)$ be the map $e \mapsto \ev(e,-)$. By the universal property of $E$ and currying, for every countably infinite set $X$ the map
