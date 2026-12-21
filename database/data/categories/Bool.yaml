@@ -87,7 +87,7 @@ unsatisfied_properties:
 
   - property: cofiltered-limit-stable epimorphisms
     proof: >-
-      The epimorphisms are precisely the surjective homomorphisms (<a href="/category/Bool?proof=epimorphism">proof</a>). Let $A \subseteq \IF_2^{\IN}$ be the subring of eventually constant sequences, and let $\lambda : A \to \IF_2$ be the homomorphism that maps a sequence to its eventual value. Define $f : A \to \IF_2 \times \IF_2$ by $f(a) \coloneqq (a_0,\lambda(a))$. For $n \in \IN$, let $A_n \subseteq A$ be the subring of sequences $a$ with $a_0 = \dotsb = a_n$, so that $A_{n+1} \subseteq A_n$. The restriction $f|_{A_n} : A_n \to \IF_2 \times \IF_2$ is surjective, since every pair of elements of $\IF_2$ is the image of the sequence that starts with $n+1$ copies of the first element, followed by copies of the second one. These maps form a morphism from the sequence of inclusions $\cdots \hookrightarrow A_1 \hookrightarrow A_0$ to the constant sequence with value $\IF_2 \times \IF_2$. Since limits in $\Bool$ are computed as in $\Set$, the limit of this morphism is the restriction of $f$ to $\bigcap_{n \in \IN} A_n$. This intersection consists of the constant sequences, so that the image of the restriction is $\{(0,0),(1,1)\}$. So it is not surjective.
+      The epimorphisms are precisely the surjective homomorphisms (<a href="/category/Bool?proof=epimorphism" data-allow-deduced>proof</a>). Let $A \subseteq \IF_2^{\IN}$ be the subring of eventually constant sequences, and let $\lambda : A \to \IF_2$ be the homomorphism that maps a sequence to its eventual value. Define $f : A \to \IF_2 \times \IF_2$ by $f(a) \coloneqq (a_0,\lambda(a))$. For $n \in \IN$, let $A_n \subseteq A$ be the subring of sequences $a$ with $a_0 = \dotsb = a_n$, so that $A_{n+1} \subseteq A_n$. The restriction $f|_{A_n} : A_n \to \IF_2 \times \IF_2$ is surjective, since every pair of elements of $\IF_2$ is the image of the sequence that starts with $n+1$ copies of the first element, followed by copies of the second one. These maps form a morphism from the sequence of inclusions $\cdots \hookrightarrow A_1 \hookrightarrow A_0$ to the constant sequence with value $\IF_2 \times \IF_2$. Since limits in $\Bool$ are computed as in $\Set$, the limit of this morphism is the restriction of $f$ to $\bigcap_{n \in \IN} A_n$. This intersection consists of the constant sequences, so that the image of the restriction is $\{(0,0),(1,1)\}$. So it is not surjective.
 
   - property: regular quotient object classifier
     proof: >-
@@ -143,9 +143,4 @@ special_objects:
       $$g(a) = \rho(a,a) = h'(a) c + h'(a) (1 - c) = h'(a).$$
       So $g$ extends $h'$. By maximality, $\im(\pi) = A'$, so that $b \in A'$.
 
-special_morphisms:
-  # TODO: automate this proof by extending special-morphism-rules.yaml:
-  # every finitary algebraic category that is balanced has this description of epimorphisms
-  epimorphism:
-    description: surjective homomorphisms
-    proof: 'For the non-trivial direction, let $f : A \to B$ be an epimorphism. We factor it as $A \to \im(f) \hookrightarrow B$. The inclusion $\im(f) \hookrightarrow B$ is still an epimorphism, and it is a monomorphism. Since $\Bool$ is balanced (<a href="/category/Bool?proof=balanced" data-allow-deduced>proof</a>), it is an isomorphism, i.e. $\im(f) = B$.'
+special_morphisms: {}
