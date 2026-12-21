@@ -107,6 +107,8 @@ universal_constructions:
   terminal object:
     description: zero ring
   coproducts:
+    description: The coproduct of a family of Boolean rings $(A_i)_{i \in I}$ is the filtered colimit of the tensor products $\bigotimes_{i \in F} A_i$ over $\IF_2$, where $F$ runs through the finite subsets of $I$.
+  finite coproducts:
     description: tensor products over $\IF_2$
   products:
     description: direct products with pointwise operations
