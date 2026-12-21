@@ -93,6 +93,8 @@ unsatisfied_properties:
 universal_constructions:
   terminal object:
     description: singleton set
+  non-empty coproducts:
+    description: disjoint union
   products:
     description: direct products
   exponentials:
