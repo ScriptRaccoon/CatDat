@@ -97,10 +97,10 @@ special_morphisms:
   # we override the descriptions from the parent Sh(X)
   isomorphism:
     description: pairs $(\ell, r)$ where $\ell$ and $r$ are both bijections
-    proof: This is easy.
+    proof: $\Set^{\rightarrow}$ is the functor category $[I,\Set]$ for the <a href="/category/walking_morphism">walking morphism</a> $I$. The isomorphisms in a functor category are the natural transformations whose components are isomorphisms, and the isomorphisms in $\Set$ are the bijective maps (<a href="/category/Set?proof=isomorphism" data-allow-deduced>proof</a>).
   monomorphism:
     description: pairs $(\ell, r)$ where $\ell$ and $r$ are both injective
-    proof: For the non-trivial direction, use the fact that the domain functor taking an object $(X, Y, f)$ to $X$ and a morphism $(\ell, r)$ to $\ell$ is representable by $\{\ast\} \to \{\ast\}$; and moreover, the codomain functor taking an object $(X, Y, f)$ to $Y$ and a morphism $(\ell, r)$ to $r$ is representable by $\varnothing \to \{\ast\}$.
+    proof: $\Set^{\rightarrow}$ is the functor category $[I,\Set]$ for the <a href="/category/walking_morphism">walking morphism</a> $I$. In every functor category $[\C,\Set]$, the evaluation functors are jointly faithful, hence jointly reflect monomorphisms, and they preserve pullbacks, hence monomorphisms. Thus, the claim follows since the monomorphisms in $\Set$ are the injective maps (<a href="/category/Set?proof=monomorphism" data-allow-deduced>proof</a>).
   epimorphism:
     description: pairs $(\ell, r)$ where $\ell$ and $r$ are both surjective
-    proof: For the non-trivial direction, use the fact that the category is epi-regular (<a href="/category/Set_arrow?proof=epi-regular" data-allow-deduced>proof</a>), so any epimorphism is a coequalizer; and the fact that coequalizers can be calculated component-wise.
+    proof: $\Set^{\rightarrow}$ is the functor category $[I,\Set]$ for the <a href="/category/walking_morphism">walking morphism</a> $I$. In every functor category $[\C,\Set]$, the evaluation functors are jointly faithful, hence jointly reflect epimorphisms, and they preserve pushouts, hence epimorphisms. Thus, the claim follows since the epimorphisms in $\Set$ are the surjective maps (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>).

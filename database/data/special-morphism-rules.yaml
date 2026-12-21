@@ -44,27 +44,26 @@
     - one-sorted finitary algebraic
   kind: isomorphism
   description: bijective morphisms
-  proof: In such a category, the inverse of a bijective morphism is again a morphism.
+  proof: Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
 
 - assumptions:
     - one-sorted finitary algebraic
   kind: monomorphism
   description: injective morphisms
-  proof: In such a category, the forgetful functor to sets is faithful, hence reflects monomorphisms, and it is continuous (even representable), hence preserves monomorphisms.
+  proof: Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
 
 - assumptions:
     - one-sorted finitary algebraic
   kind: regular epimorphism
   description: surjective morphisms
-  proof: We prove the claim for every such category. The construction of coequalizers shows that every regular epimorphism is surjective. Conversely, the fundamental theorem on homomorphisms states that every surjective homomorphism $A \to B$ is the coequalizer of the two projections $A \times_B A \rightrightarrows A$.
+  proof: Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
 
 - assumptions:
     - one-sorted finitary algebraic
     - balanced
   kind: epimorphism
   description: surjective morphisms
-  proof: >-
-    We prove the claim for every such category. For the non-trivial direction, let $f : A \to B$ be an epimorphism. The image $\im(f) \subseteq B$ is closed under the operations of $B$, so that $f$ factors through the inclusion $i : \im(f) \hookrightarrow B$. Hence, $i$ is an epimorphism as well. It is also injective, hence a monomorphism. Since the category is balanced, $i$ is an isomorphism, hence bijective. Therefore, $\im(f) = B$, i.e. $f$ is surjective.
+  proof: Hence, the claim follows from <a href="/content/morphisms-in-algebraic-categories#proposition_1">Proposition 1 on morphisms in algebraic categories</a>.
 
 - assumptions:
     - mono-regular
