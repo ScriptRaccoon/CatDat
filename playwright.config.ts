@@ -74,7 +74,8 @@ export default defineConfig({
 
 	/* Run your local dev server before starting the tests */
 	webServer: {
-		command: `pnpm dev --port ${PORT} --strictPort`,
+		/* --bypass-lock: Vite refuses to start next to a running dev server otherwise */
+		command: `pnpm dev --port ${PORT} --strictPort --bypass-lock`,
 		url: `http://localhost:${PORT}`,
 		reuseExistingServer: false
 	}
