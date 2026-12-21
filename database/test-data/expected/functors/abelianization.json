@@ -13,6 +13,8 @@
 		"preserves finite coproducts",
 		"preserves finite products",
 		"preserves initial objects",
+		"preserves injective objects",
+		"preserves projective objects",
 		"preserves reflexive coequalizers",
 		"preserves regular epimorphisms",
 		"preserves terminal objects",

@@ -2381,6 +2381,14 @@
 		{
 			"type": "category",
 			"id": "non-empty products"
+		},
+		{
+			"type": "functor",
+			"id": "preserves injective objects"
+		},
+		{
+			"type": "functor",
+			"id": "preserves projective objects"
 		}
 	]
 }

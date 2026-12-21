@@ -171,3 +171,32 @@
   conclusions:
     - preserves monomorphisms
   proof: This is trivial since every morphism in the codomain is a monomorphism.
+
+- id: automatic_preserves_injective_objects
+  assumptions: []
+  associated_assumptions:
+    codomain:
+      - all monomorphisms split
+  conclusions:
+    - preserves injective objects
+  proof: Every object of the codomain is injective, since every monomorphism of the codomain splits.
+
+- id: only_terminal_injectives_preserves_injective_objects
+  assumptions:
+    - preserves terminal objects
+  associated_assumptions:
+    domain:
+      - only terminal injectives
+  conclusions:
+    - preserves injective objects
+  proof: 'Let $F : \C \to \D$ be a functor that preserves terminal objects, where $\C$ has only terminal injectives. If $Q$ is an injective object of $\C$, then $Q$ is terminal, so that $F(Q)$ is terminal and hence injective.'
+
+- id: only_terminal_injectives_preserves_terminal_objects
+  assumptions:
+    - preserves injective objects
+  associated_assumptions:
+    codomain:
+      - only terminal injectives
+  conclusions:
+    - preserves terminal objects
+  proof: 'Let $F : \C \to \D$ be a functor that preserves injective objects, where $\D$ has only terminal injectives. If $1$ is a terminal object of $\C$, then $1$ is injective, so that $F(1)$ is injective and hence terminal.'
