@@ -138,7 +138,9 @@ universal_constructions:
   coproducts:
     description: Given metric spaces $(X_i,d_i)$, where w.l.o.g. $d_i \leq 1$, take $(\coprod_i X_i,d)$, where $d$ extends the metrics $d_i$ and satisfies $d(x,y) = 1$ when $x,y$ are in different $X_i$.
   countable products:
-    description: Given metric spaces $(X_i,d_i)$, in the finite case take $(\prod_i X_i,d)$ with $d(x,y) = \sup_i d_i(x_i,y_i)$, but other metrics such as $d(x,y) = \sum_i d_i(x_i,y_i)$ also work. In the countable case, one can assume $d_i \leq 1$ and then define $d(x,y) = \sum_i d_i(x_i,y_i) / 2^i$.
+    description: Given metric spaces $(X_i,d_i)$ for $i \in I \subseteq \IN$, where w.l.o.g. $d_i \leq 1$, take $(\prod_i X_i,d)$ with $d(x,y) = \sum_i d_i(x_i,y_i) / 2^i$.
+  finite products:
+    description: Given metric spaces $(X_i,d_i)$, take $(\prod_i X_i,d)$ with $d(x,y) = \sup_i d_i(x_i,y_i)$. Other metrics such as $d(x,y) = \sum_i d_i(x_i,y_i)$ also work.
 
 special_objects:
   projective objects:

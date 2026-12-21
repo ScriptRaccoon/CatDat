@@ -118,7 +118,9 @@ universal_constructions:
   terminal object:
     description: singleton space
   coproducts:
-    description: Stone-Čech compactification of the disjoint union with the disjoint union topology (in the finite case, the disjoint union is already compact Hausdorff so Stone-Čech compactification is not necessary)
+    description: Stone-Čech compactification of the disjoint union with the disjoint union topology
+  finite coproducts:
+    description: disjoint union with the disjoint union topology
   products:
     description: direct product with the <a href="https://en.wikipedia.org/wiki/Product_topology">product topology</a> (which is compact by the Tychonoff product theorem)
 
