@@ -1,8 +1,10 @@
 CREATE TABLE universal_constructions (
     id INTEGER PRIMARY KEY,
     kind TEXT NOT NULL UNIQUE,
-    dual TEXT,
-    FOREIGN KEY (dual) REFERENCES universal_constructions (kind) ON DELETE SET NULL
+    property_type TEXT NOT NULL DEFAULT 'category'
+        CHECK (property_type = 'category'),
+    FOREIGN KEY (kind, property_type)
+        REFERENCES properties (id, type) ON DELETE RESTRICT
 );
 
 CREATE TABLE universal_construction_assignments (

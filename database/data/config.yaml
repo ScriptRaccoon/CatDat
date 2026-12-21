@@ -88,42 +88,24 @@ relations:
     conditional: would preserve
 
 universal_constructions:
-  - kind: terminal object
-    dual: initial object
-  - kind: initial object
-    dual: terminal object
-  - kind: products
-    dual: coproducts
-  - kind: coproducts
-    dual: products
-  - kind: countable products
-    dual: countable coproducts
-  - kind: countable coproducts
-    dual: countable products
-  - kind: non-empty products
-    dual: non-empty coproducts
-  - kind: non-empty coproducts
-    dual: non-empty products
-  - kind: finite products
-    dual: finite coproducts
-  - kind: finite coproducts
-    dual: finite products
-  - kind: binary products
-    dual: binary coproducts
-  - kind: binary coproducts
-    dual: binary products
-  - kind: exponentials
-    dual: coexponentials
-  - kind: coexponentials
-    dual: exponentials
-  - kind: subobject classifier
-    dual: quotient object classifier
-  - kind: quotient object classifier
-    dual: subobject classifier
-  - kind: regular subobject classifier
-    dual: regular quotient object classifier
-  - kind: regular quotient object classifier
-    dual: regular subobject classifier
+  - terminal object
+  - initial object
+  - products
+  - coproducts
+  - countable products
+  - countable coproducts
+  - non-empty products
+  - non-empty coproducts
+  - finite products
+  - finite coproducts
+  - binary products
+  - binary coproducts
+  - exponentials
+  - coexponentials
+  - subobject classifier
+  - quotient object classifier
+  - regular subobject classifier
+  - regular quotient object classifier
 
 special_objects:
   - kind: projective objects
@@ -131,7 +113,6 @@ special_objects:
   - kind: injective objects
     dual: projective objects
 
-# morphism properties; the dual of each one must be listed as well
 special_morphisms:
   - isomorphism
   - monomorphism

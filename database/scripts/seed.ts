@@ -39,7 +39,9 @@ function seed() {
 		seed_structures(type)
 	}
 
-	// special morphisms are morphism properties, so they are seeded afterwards
+	// universal constructions are category properties and special morphisms
+	// are morphism properties, so they are seeded afterwards
+	seed_universal_constructions()
 	seed_special_morphisms()
 	seed_special_morphism_rules()
 	seed_special_object_rules()
@@ -115,10 +117,6 @@ function seed_config() {
 		`INSERT INTO relations (relation, negation, conditional) VALUES (?, ?, ?)`
 	)
 
-	const universal_construction_insert = db.prepare(
-		`INSERT INTO universal_constructions (kind, dual) VALUES (?, ?)`
-	)
-
 	const special_object_insert = db.prepare(
 		`INSERT INTO special_objects (kind, dual) VALUES (?, ?)`
 	)
@@ -140,10 +138,6 @@ function seed_config() {
 
 		for (const { relation, negation, conditional } of config.relations) {
 			relation_insert.run(relation, negation, conditional)
-		}
-
-		for (const { kind, dual } of config.universal_constructions) {
-			universal_construction_insert.run(kind, dual)
 		}
 
 		for (const { kind, dual } of config.special_objects) {
@@ -547,6 +541,31 @@ function seed_implications(type: StructureType) {
 		get_data_folders(type).implications,
 		implications_yaml_schema,
 		insert_implications
+	)
+}
+
+/**
+ * Seeds the kinds of universal constructions from the global config file `config.yaml`.
+ */
+function seed_universal_constructions() {
+	const universal_construction_insert = db.prepare(
+		`INSERT INTO universal_constructions (kind) VALUES (?)`
+	)
+
+	function insert_universal_constructions(
+		config: v.InferOutput<typeof config_yaml_schema>
+	) {
+		for (const kind of config.universal_constructions) {
+			universal_construction_insert.run(kind)
+		}
+	}
+
+	seed_file(
+		db,
+		'universal constructions',
+		path.join(DATA_FOLDER, 'config.yaml'),
+		config_yaml_schema,
+		insert_universal_constructions
 	)
 }
 

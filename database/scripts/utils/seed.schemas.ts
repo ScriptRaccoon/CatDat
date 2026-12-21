@@ -29,12 +29,7 @@ export const config_yaml_schema = v.strictObject({
 		})
 	),
 
-	universal_constructions: v.array(
-		v.strictObject({
-			kind: v.string(),
-			dual: v.string()
-		})
-	),
+	universal_constructions: distinct_strings_schema,
 
 	special_objects: v.array(
 		v.strictObject({
