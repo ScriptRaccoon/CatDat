@@ -5,7 +5,7 @@ description: An elementary classification of the isomorphisms, monomorphisms, an
 
 # Morphisms in algebraic categories
 
-On this page, we classify several types of morphisms in categories of algebraic structures. The results on isomorphisms, monomorphisms, and regular epimorphisms are well-known and can be found in the literature, see [Adámek–Rosický–Vitale](https://doi.org/10.1017/CBO9780511760754), Prop. 14.8. We repeat them here with direct proofs for convenience and ease of access.
+On this page, we classify several types of morphisms in categories of algebraic structures. The results on isomorphisms, monomorphisms, and regular epimorphisms are well known and can be found in the literature, see [Adámek–Rosický–Vitale](https://doi.org/10.1017/CBO9780511760754), Prop. 14.8. We repeat them here with direct proofs for convenience and ease of access.
 
 Let us start with the [category of groups](/category/Grp). The isomorphisms are the bijective homomorphisms, since the inverse map of a bijective homomorphism $f : G \to H$ is again a homomorphism: for $h,h' \in H$ we have $f^{-1}(h \cdot h') = f^{-1}(h) \cdot f^{-1}(h')$ because the image under $f$ of both sides is $h \cdot h'$.
 

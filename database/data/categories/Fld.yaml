@@ -24,7 +24,7 @@ satisfied_properties:
     proof: For example, $\IQ$ is a field.
 
   - property: left cancellative
-    proof: It is well-known that every field homomorphism is injective and hence a monomorphism.
+    proof: It is well known that every field homomorphism is injective and hence a monomorphism.
 
   - property: well-copowered
     proof: Epimorphisms are the purely inseparable field extensions (<a href="/category/Fld?proof=epimorphism" data-allow-deduced>proof</a>). If $K \to L$ is purely inseparable, then for every $x \in L$ there is some $n \in \IN$ such that $x^n \in K$. An element of $K$ has at most $n$ $n$th roots. Hence, we can bound the cardinality of $L$.

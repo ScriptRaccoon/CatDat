@@ -68,7 +68,7 @@ special_objects:
   projective objects:
     description: direct summands of free modules
     proof: >-
-      This is well-known, see <a href="https://en.wikipedia.org/wiki/Projective_module#Direct_summands_of_free_modules">Wikipedia</a>. Here is a direct proof.
+      This is well known, see <a href="https://en.wikipedia.org/wiki/Projective_module#Direct_summands_of_free_modules">Wikipedia</a>. Here is a direct proof.
 
       Since the epimorphisms are the surjective $R$-linear maps (<a href="/category/R-Mod?proof=epimorphism" data-allow-deduced>proof</a>), the forgetful functor $U : R{-}\Mod \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free module $R^{\oplus X}$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>. Hence, every direct summand of a free module is projective.
 

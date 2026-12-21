@@ -122,7 +122,7 @@ special_objects:
       \end{align*}$$
       This proves the claim.
 
-      Now let $P$ be a projective finite group, and assume that $P$ is non-trivial. By Cauchy's theorem, it has a subgroup isomorphic to $C_p$ for some prime $p$. Then $C_p$ is projective by the claim. But it is well-known that the evident epimorphism $C_{p^2} \to C_p$ does not split, since $C_{p^2}$ is not isomorphic to $C_p \times C_p$.
+      Now let $P$ be a projective finite group, and assume that $P$ is non-trivial. By Cauchy's theorem, it has a subgroup isomorphic to $C_p$ for some prime $p$. Then $C_p$ is projective by the claim. But it is well known that the evident epimorphism $C_{p^2} \to C_p$ does not split, since $C_{p^2}$ is not isomorphic to $C_p \times C_p$.
 
       Alternatively, see <a href="https://math.stackexchange.com/a/3099737">MSE/3094857</a> for a proof using group cohomology.
   injective objects:

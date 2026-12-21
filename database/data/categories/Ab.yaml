@@ -76,7 +76,7 @@ special_objects:
   injective objects:
     description: divisible abelian groups
     proof: >-
-      This is well-known, see Proposition 2.3 at the <a href="https://ncatlab.org/nlab/show/injective+object#InjectiveAbelianGroupIsDivisibleGroup">nLab</a>. Here is a direct proof.
+      This is well known, see Proposition 2.3 at the <a href="https://ncatlab.org/nlab/show/injective+object#InjectiveAbelianGroupIsDivisibleGroup">nLab</a>. Here is a direct proof.
 
       Let $E$ be an injective abelian group, $a \in E$, and $n \geq 1$. Multiplication by $n$ is an injective homomorphism $\IZ \to \IZ$, hence a monomorphism. Since $E$ is injective, the homomorphism $\IZ \to E$, $1 \mapsto a$ extends along it to a homomorphism $g : \IZ \to E$, which means $a = n \cdot g(1)$. Hence, $E$ is divisible.
 

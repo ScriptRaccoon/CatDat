@@ -150,7 +150,7 @@ unsatisfied_properties:
     proof: >-
       Let $X$ be a set of cardinality $> 2^{\aleph_0}$. We equip $X$ with the discrete $\sigma$-algebra. Therefore, $X \cong \coprod_{x \in X} \{\ast\}$ in $\Meas$. However, we claim that the canonical bijective measurable map
       $$\textstyle\coprod_{x,y \in X} \{\ast\} \to X \times X$$
-      is not an isomorphism, i.e. that $X \times X$ does not carry the discrete $\sigma$-algebra. More precisely, we will show that the diagonal $\Delta \subseteq X \times X$ is not measurable. (This is well-known and is remarked for example in <a href="https://doi.org/10.1515/9783110203592">Wengenroth</a>, end of Ch. 1, but we include the proof nevertheless.)
+      is not an isomorphism, i.e. that $X \times X$ does not carry the discrete $\sigma$-algebra. More precisely, we will show that the diagonal $\Delta \subseteq X \times X$ is not measurable. (This is well known and is remarked for example in <a href="https://doi.org/10.1515/9783110203592">Wengenroth</a>, end of Ch. 1, but we include the proof nevertheless.)
 
       Assume that $\Delta \subseteq X \times X$ is measurable. Then (cf. <a href="https://math.stackexchange.com/questions/61617">MSE/61617</a>) there is a countable family of rectangles $(A_n \times B_n)_{n \in \IN}$ such that $\Delta \in \sigma(\{A_n \times B_n : n \in \IN\})$. Consider the product of the characteristic functions
       $$((\chi_{A_n})_n,(\chi_{B_n})_n) : X \to \{0,1\}^{\IN} \times \{0,1\}^{\IN}.$$
