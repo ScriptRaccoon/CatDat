@@ -2373,6 +2373,14 @@
 		{
 			"type": "category",
 			"id": "smallest subobjects"
+		},
+		{
+			"type": "category",
+			"id": "non-empty coproducts"
+		},
+		{
+			"type": "category",
+			"id": "non-empty products"
 		}
 	]
 }

@@ -1,0 +1,16 @@
+id: non-empty coproducts
+relation: has
+description: A category has <i>non-empty coproducts</i> if every family of objects $(A_i)_{i \in I}$ indexed by a non-empty set $I$ has a coproduct $\coprod_{i \in I} A_i$. Thus, in contrast to arbitrary coproducts, the initial object is missing.
+nlab_link: null
+dual: non-empty products
+invariant_under_equivalences: true
+
+related:
+  - coproducts
+  - initial object
+  - binary coproducts
+  - filtered colimits
+  - connected colimits
+
+tags:
+  - colimits

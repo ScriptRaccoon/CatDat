@@ -1,0 +1,16 @@
+id: non-empty products
+relation: has
+description: A category has <i>non-empty products</i> if every family of objects $(A_i)_{i \in I}$ indexed by a non-empty set $I$ has a product $\prod_{i \in I} A_i$. Thus, in contrast to arbitrary products, the terminal object is missing.
+nlab_link: null
+dual: non-empty coproducts
+invariant_under_equivalences: true
+
+related:
+  - products
+  - terminal object
+  - binary products
+  - cofiltered limits
+  - connected limits
+
+tags:
+  - limits

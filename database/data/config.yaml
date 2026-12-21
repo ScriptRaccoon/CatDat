@@ -100,7 +100,6 @@ universal_constructions:
     dual: countable coproducts
   - kind: countable coproducts
     dual: countable products
-  # TODO: add non-empty products and non-empty coproducts as properties as well
   - kind: non-empty products
     dual: non-empty coproducts
   - kind: non-empty coproducts

@@ -32,6 +32,28 @@
   is_equivalence: true
   check_redundancy: false
 
+- id: products_include_non-empty_products
+  assumptions:
+    - products
+  conclusions:
+    - non-empty products
+  proof: This is trivial.
+
+- id: products_via_non-empty_products
+  assumptions:
+    - non-empty products
+    - terminal object
+  conclusions:
+    - products
+  proof: Non-empty families have products by assumption, and a terminal object is a product of the empty family.
+
+- id: non-empty_products_consequence
+  assumptions:
+    - non-empty products
+  conclusions:
+    - binary products
+  proof: This is trivial.
+
 - id: products_criterion
   assumptions:
     - cofiltered limits
@@ -40,6 +62,24 @@
     - products
   proof: The product $\prod_{i \in I} X_i$ is the cofiltered limit of the finite partial products $\prod_{i \in E} X_i$ where $E$ ranges over the finite subsets of $I$.
   check_redundancy: false
+
+- id: non-empty_products_criterion
+  assumptions:
+    - binary products
+    - cofiltered limits
+  conclusions:
+    - non-empty products
+  proof: >-
+    Let $(X_i)_{i \in I}$ be a family of objects indexed by a non-empty set $I$. Using binary products, we construct the product $\prod_{i \in E} X_i$ for every non-empty finite subset $E \subseteq I$, as in the proof of <a href="/category-implication/finite_products_characterization">the characterization of finite products</a>. As in the proof of <a href="/category-implication/products_criterion">the construction of products via finite products</a>, the product $\prod_{i \in I} X_i$ is the cofiltered limit of these partial products.
+
+- id: non-empty_products_connected_limits
+  assumptions:
+    - non-empty products
+    - equalizers
+  conclusions:
+    - connected limits
+  proof: >-
+    More generally, let $\C$ be a category with equalizers and non-empty products, and let $D : \I \to \C$ be a diagram indexed by a non-empty small category $\I$. By <a href="https://ncatlab.org/nlab/show/Categories+for+the+Working+Mathematician">Mac Lane</a>, V.2, Thm. 1, $D$ has a limit if $\C$ has equalizers and products of families indexed by $\Ob(\I)$ and by $\Mor(\I)$. These products exist, since both $\Ob(\I)$ and $\Mor(\I)$ are non-empty.
 
 - id: products_criterion_countable
   assumptions:

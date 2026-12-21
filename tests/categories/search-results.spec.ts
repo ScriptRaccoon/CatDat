@@ -131,14 +131,14 @@ test('contradictions are detected', async ({ page }) => {
 		.getByRole('listitem')
 
 	const step = steps.filter({
-		hasText: /^\s*equalizers\s+∧\s+products\s+⟹\s+complete\s*$/
+		hasText: /^\s*binary products\s+∧\s+equalizers\s+⟹\s+pullbacks\s*$/
 	})
 
 	await expect(step).toBeVisible()
 
 	await expect(step.getByRole('link', { name: 'details' })).toHaveAttribute(
 		'href',
-		'/category-implication/complete_characterization'
+		'/category-implication/pullbacks_criterion'
 	)
 })
 
