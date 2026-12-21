@@ -31,6 +31,7 @@ import { get_proof_link } from '#shared/property.utils.ts'
  * Deduce satisfied properties for a given structure from given ones
  * by using a list of normalized implications.
  * Human-readable proofs are generated as well.
+ * Returns the number of newly deduced properties.
  * Warning: This mutates the set of satisfied properties.
  */
 function deduce_satisfied_properties(
@@ -71,6 +72,8 @@ function deduce_satisfied_properties(
 	save_satisfied_properties(db, structure.id, found, proofs, type)
 
 	devlog(`Deduced ${found.size} satisfied properties for ${structure.id}`)
+
+	return found.size
 }
 
 /**
@@ -328,6 +331,30 @@ function inherit_properties_from_parents(db: Database, type: StructureType) {
 }
 
 /**
+ * Ensures that when a property is deduced for a structure (e.g. a functor),
+ * it can be used right away in the deductions for all structures of the same type
+ * that are associated with it (e.g. its adjoints). For this, they share
+ * the same set of satisfied properties instead of having their own copies.
+ * Warning: This mutates the structures.
+ */
+function link_associated_structures_of_same_type(
+	structures: StructureMeta[],
+	assigned_properties: Record<string, { satisfied: Set<string> }>,
+	type: StructureType
+) {
+	for (const structure of structures) {
+		for (const [label, associated] of Object.entries(
+			structure.associated_structures ?? {}
+		)) {
+			if (associated?.type !== type) continue
+			structure.associated_satisfied_properties ??= {}
+			structure.associated_satisfied_properties[label] =
+				assigned_properties[associated.id].satisfied
+		}
+	}
+}
+
+/**
  * Main function: Deduce properties of structures from given ones
  * by using the stored implications.
  */
@@ -351,20 +378,37 @@ export function deduce_properties_for_structures(type: StructureType) {
 	const associated_dicts = get_associated_properties_dicts(db, type)
 	const get_assigned_properties = get_property_assignments(db, structures, type)
 
+	link_associated_structures_of_same_type(structures, get_assigned_properties, type)
+
 	const deduction = db.transaction(() => {
+		// the satisfied properties of a structure may depend on the deduced
+		// properties of an associated structure of the same type (e.g. an adjoint),
+		// so we repeat until nothing new is found
+		let has_new_properties = true
+
+		while (has_new_properties) {
+			has_new_properties = false
+
+			for (const structure of structures) {
+				const assigned = get_assigned_properties[structure.id]
+
+				const found_count = deduce_satisfied_properties(
+					db,
+					structure,
+					implications_without_requirements,
+					assigned.satisfied,
+					assigned.unsatisfied,
+					properties_dict,
+					associated_dicts,
+					type
+				)
+
+				if (found_count > 0) has_new_properties = true
+			}
+		}
+
 		for (const structure of structures) {
 			const assigned = get_assigned_properties[structure.id]
-
-			deduce_satisfied_properties(
-				db,
-				structure,
-				implications_without_requirements,
-				assigned.satisfied,
-				assigned.unsatisfied,
-				properties_dict,
-				associated_dicts,
-				type
-			)
 
 			deduce_unsatisfied_properties(
 				db,
