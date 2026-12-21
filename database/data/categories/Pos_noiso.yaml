@@ -19,8 +19,9 @@ satisfied_properties:
   - property: locally small
     proof: It is a full subcategory of $\Pos$, which is locally small (<a href="/category/Pos?proof=locally_small" data-allow-deduced>proof</a>).
 
-  - property: binary products
-    proof: Let $P,Q$ be two posets without isolated points. Then $P \times Q$ has no isolated points, because if a point $(p,q) \in P \times Q$ is isolated, it is easy to check that $p$ is isolated as well.
+  - property: non-empty products
+    proof: >-
+      Let $(P_i,\leq)_{i \in I}$ be a non-empty family of posets without isolated points. We claim that their product $(\prod_{i \in I} P_i,\leq)$ in <a href="/category/Pos">$\Pos$</a> has no isolated points. To see this, let $p \in \prod_{i \in I} P_i$. Choose some $i_0 \in I$. Since $p_{i_0}$ is not isolated, there is some $q \in P_{i_0}$ with $q \neq p_{i_0}$ that is comparable to $p_{i_0}$. Let $p' \in \prod_{i \in I} P_i$ be the element with $p'_{i_0} = q$ and $p'_i = p_i$ for all $i \neq i_0$. Then $p' \neq p$. Since the order on the product is defined component-wise, $p'$ is comparable to $p$: we have $p \leq p'$ if $p_{i_0} \leq q$, and $p' \leq p$ if $q \leq p_{i_0}$. Hence, $p$ is not isolated. This proves the claim. Therefore, the product in $\Pos$ is also a product in the full subcategory $\Pos_{\noiso}$.
 
   - property: coproducts
     proof: 'The full subcategory $\Pos_{\noiso} \subseteq \Pos$ is closed under coproducts: in the coproduct of a family of posets in $\Pos$, which is their disjoint union with the summands being incomparable, every element is comparable to the same elements as in its summand.'

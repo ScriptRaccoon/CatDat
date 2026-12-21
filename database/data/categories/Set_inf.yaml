@@ -34,14 +34,14 @@ satisfied_properties:
   - property: extremal cogenerator
     proof: The set $\IN$ is an extremal cogenerator even in $\Set$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>), hence also in the full subcategory $\Set_{\infty}$.
 
-  - property: binary products
-    proof: If $X,Y$ are infinite sets, then so is $X \times Y$. Hence, the product of $X,Y$ in <a href="/category/Set">$\Set$</a> is also a product in the full subcategory $\Set_{\infty}$.
+  - property: non-empty products
+    proof: If $(X_i)_{i \in I}$ is a non-empty family of infinite sets, then their product $\prod_{i \in I} X_i$ in <a href="/category/Set">$\Set$</a> is infinite. In fact, if we choose $i_0 \in I$ and elements $a_i \in X_i$ for all $i \in I$ with $i \neq i_0$, there is an injective map $X_{i_0} \to \prod_{i \in I} X_i$ that is composed from the identity of $X_{i_0}$ and the constant maps $X_{i_0} \to X_i$ with value $a_i$. Since $X_{i_0}$ is infinite, this means that $\prod_{i \in I} X_i$ is infinite as well. Hence, it is also a product in the full subcategory $\Set_{\infty}$.
 
-  - property: binary coproducts
-    proof: If $X,Y$ are infinite sets, then so is $X \sqcup Y$. Hence, the coproduct of $X,Y$ in <a href="/category/Set">$\Set$</a> is also a coproduct in the full subcategory $\Set_{\infty}$.
+  - property: non-empty coproducts
+    proof: Let $(X_i)_{i \in I}$ be a non-empty family of infinite sets, and choose $i_0 \in I$. Since the coproduct inclusion $X_{i_0} \to \coprod_{i \in I} X_i$ in <a href="/category/Set">$\Set$</a> is injective and $X_{i_0}$ is infinite, $\coprod_{i \in I} X_i$ is infinite as well. Hence, it is also a coproduct in the full subcategory $\Set_{\infty}$.
 
   - property: exponentials
-    proof: 'Let $X,Y$ be infinite sets. The set $[X,Y]$ of maps $X \to Y$ is infinite since the constant maps $X \to Y$ are pairwise different. Since binary products in $\Set_{\infty}$ are computed as in $\Set$ (<a href="/category/Set_inf?proof=binary_products">proof</a>), the exponential $[X,Y]$ in <a href="/category/Set">$\Set$</a> is also an exponential in the full subcategory $\Set_{\infty}$.'
+    proof: 'Let $X,Y$ be infinite sets. The set $[X,Y]$ of maps $X \to Y$ is infinite since the constant maps $X \to Y$ are pairwise different. Since non-empty products, in particular binary products in $\Set_{\infty}$ are computed as in $\Set$ (<a href="/category/Set_inf?proof=non-empty_products">proof</a>), the exponential $[X,Y]$ in <a href="/category/Set">$\Set$</a> is also an exponential in the full subcategory $\Set_{\infty}$.'
 
   - property: kernel pairs
     proof: >-
@@ -59,9 +59,6 @@ satisfied_properties:
 unsatisfied_properties:
   - property: skeletal
     proof: The sets $\IN$ and $\IZ$ are isomorphic, but different.
-
-  - property: locally finite
-    proof: The constant maps $\IN \to \IN$ are pairwise different, so $\Hom(\IN,\IN)$ is infinite.
 
   - property: terminal object
     proof: For every object $X$, there are at least two maps $\IN \to X$, for example two different constant maps. Hence, $X$ is not terminal.
