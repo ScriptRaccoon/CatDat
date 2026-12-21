@@ -27,6 +27,7 @@
   conclusions:
     - monadic
     - reflector
+    - preserves injective objects
   proof: This is easy.
   check_redundancy: false
 

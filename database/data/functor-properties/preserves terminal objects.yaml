@@ -7,6 +7,7 @@ dual: preserves initial objects
 related:
   - preserves finite products
   - continuous
+  - preserves injective objects
 
 tags:
   - limit preservation

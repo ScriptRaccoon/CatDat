@@ -1,0 +1,12 @@
+id: preserves projective objects
+relation: preserves
+description: 'A functor $F : \C \to \D$ <i>preserves projective objects</i> if $F(P)$ is <a href="/content/projective-objects">projective</a> in $\D$ for every projective object $P$ of $\C$.'
+nlab_link: https://ncatlab.org/nlab/show/projective+object
+invariant_under_equivalences: true
+dual: preserves injective objects
+related:
+  - preserves initial objects
+  - left adjoint
+
+tags:
+  - object behavior

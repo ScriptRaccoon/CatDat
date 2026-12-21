@@ -1,0 +1,12 @@
+id: preserves injective objects
+relation: preserves
+description: 'A functor $F : \C \to \D$ <i>preserves injective objects</i> if $F(Q)$ is <a href="/content/projective-objects">injective</a> in $\D$ for every injective object $Q$ of $\C$.'
+nlab_link: https://ncatlab.org/nlab/show/injective+object
+invariant_under_equivalences: true
+dual: preserves projective objects
+related:
+  - preserves terminal objects
+  - right adjoint
+
+tags:
+  - object behavior

@@ -141,7 +141,7 @@ When a proof cites a property assignment or a classification of special morphism
 
 - **Cited argument or construction**: a plain link, e.g. `<a href="/category/Ab?proof=all_epimorphisms_split">proof</a>`. The linked proof must be assigned, not deduced.
 - **Cited statement**: add `data-allow-deduced`, e.g. `$\Grp$ is mono-regular (<a href="/category/Grp?proof=mono-regular" data-allow-deduced>proof</a>)`. The linked proof may then also be deduced. This also applies to well-known facts such as "`\Set` is locally small".
-- **No link** for results outside the database, such as the Yoneda lemma, and for elementary facts and trivial directions, e.g. that injective homomorphisms are monomorphisms or that faithful functors reflect monomorphisms.
+- **No link** for results outside the database, such as the Yoneda lemma, and for elementary facts and trivial directions, e.g. that injective homomorphisms are monomorphisms or that faithful functors reflect monomorphisms. This also holds for the facts in Lemma 0 on projective objects, e.g. that terminal objects are injective.
 - **Label**: "proof", or a more specific noun such as "counterexample", in parentheses.
 - **Position**: directly after the statement that the link supports, not after phrases such as "inherited from `\Ab`". If the sentence gives its own reason, link the reason. The text is a valid argument without its links: "The projective objects are the discrete spaces (proof). ... but `X_{\indisc}` is not, since it is not discrete." Not: "..., since it is not discrete (proof)."
 - **Classifications**: state the part that is used, e.g. "every epimorphism is surjective (proof)".

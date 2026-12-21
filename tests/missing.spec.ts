@@ -189,8 +189,8 @@ test('user cannot see category combinations of undecidable implications', async 
 	).toHaveCount(0)
 })
 
-// this can be adjusted if at some point a functor combination is not witnessed
-test('user cannot see any missing functor combinations', async ({ page }) => {
+// this can be adjusted if at some point every functor combination is witnessed
+test('user can see missing functor combinations', async ({ page }) => {
 	await page.goto('/missing', { waitUntil: 'networkidle' })
 
 	const combinations_section = page.locator('section', {
@@ -202,9 +202,17 @@ test('user cannot see any missing functor combinations', async ({ page }) => {
 
 	await expect(combinations_section).toBeVisible()
 
-	await expect(combinations_section).toHaveText(
+	await expect(combinations_section).not.toHaveText(
 		/Every consistent functor property combination[\s\S]+is witnessed/
 	)
+
+	await combinations_section
+		.locator('summary', { hasText: /Show all \d+ combinations/ })
+		.click()
+
+	await expect(
+		combinations_section.locator('li', { hasText: /[A-Za-z]+ ∧ ¬[A-Za-z]+/ }).first()
+	).toBeVisible()
 })
 
 // this can be adjusted if at some point a morphism combination is not witnessed
