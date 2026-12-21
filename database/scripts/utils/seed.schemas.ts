@@ -43,14 +43,21 @@ export const config_yaml_schema = v.strictObject({
 
 export const special_morphism_rule_yaml_schema = v.array(
 	v.strictObject({
-		property: v.string(),
+		assumptions: v.pipe(distinct_strings_schema, v.minLength(1)),
 		kind: v.string(),
 		description: v.string(),
 		proof: v.optional(v.string())
 	})
 )
 
-export const special_object_rule_yaml_schema = special_morphism_rule_yaml_schema
+export const special_object_rule_yaml_schema = v.array(
+	v.strictObject({
+		property: v.string(),
+		kind: v.string(),
+		description: v.string(),
+		proof: v.optional(v.string())
+	})
+)
 
 export const subcategory_closed_properties_yaml_schema = v.array(
 	v.strictObject({

@@ -88,33 +88,52 @@ function inherit_special_morphisms_from_parents() {
 
 /**
  * Deduces special morphisms from the rules from the special_morphism_rules
- * table. The proof states the property with a link to its proof,
+ * table. A rule applies to the categories that satisfy all of its assumptions.
+ * The proof states the assumptions with links to their proofs,
  * followed by the argument of the rule, if any. We ignore duplicate
  * assignments here because of overlaps with previous deductions.
  */
 function deduce_special_morphisms_by_rules() {
 	type Rule = {
-		property_id: string
-		relation: string
+		id: number
 		kind: string
 		description: string
 		proof: string | null
 	}
 
+	type Assumption = { property_id: string; relation: string }
+
 	const rules = db
 		.prepare<[], Rule>(
-			`SELECT r.property_id, p.relation, r.kind, r.description, r.proof
-			FROM special_morphism_rules r
-			INNER JOIN properties p ON p.id = r.property_id AND p.type = r.property_type
-			ORDER BY r.id`
+			`SELECT id, kind, description, proof
+			FROM special_morphism_rules
+			ORDER BY id`
 		)
 		.all()
 
-	const get_categories = db.prepare<[string], { id: string }>(
-		`SELECT structure_id AS id
-		FROM property_assignments
-		WHERE type = 'category' AND property_id = ? AND is_satisfied = TRUE`
+	const get_assumptions = db.prepare<[number], Assumption>(
+		`SELECT a.property_id, p.relation
+		FROM special_morphism_rule_assumptions a
+		INNER JOIN properties p ON p.id = a.property_id AND p.type = a.property_type
+		WHERE a.rule_id = ?
+		ORDER BY a.rowid`
 	)
+
+	/** Returns the categories without missing assumptions for a rule. */
+	const get_categories = db
+		.prepare<[number], string>(
+			`SELECT c.id FROM categories c
+			WHERE NOT EXISTS (
+				SELECT property_id
+				FROM special_morphism_rule_assumptions
+				WHERE rule_id = ?
+				EXCEPT
+				SELECT property_id
+				FROM property_assignments
+				WHERE structure_id = c.id AND type = 'category' AND is_satisfied = TRUE
+			)`
+		)
+		.pluck()
 
 	const insert_special_morphism = db.prepare(
 		`INSERT INTO special_morphism_assignments (
@@ -123,19 +142,30 @@ function deduce_special_morphisms_by_rules() {
 		ON CONFLICT (category_id, kind) DO NOTHING`
 	)
 
-	for (const { property_id, relation, kind, description, proof } of rules) {
+	for (const rule of rules) {
+		const { kind, description, proof } = rule
+		const assumptions = get_assumptions.all(rule.id)
 		let count = 0
 
-		for (const { id } of get_categories.all(property_id)) {
-			const proof_link = get_proof_link('category', id, property_id)
-			const statement = `The category ${relation} ${property_id} (${proof_link}).`
+		for (const category_id of get_categories.all(rule.id)) {
+			const phrases = assumptions.map(({ property_id, relation }) => {
+				const proof_link = get_proof_link('category', category_id, property_id)
+				return `${relation} ${property_id} (${proof_link})`
+			})
+			const statement = `The category ${phrases.join(' and ')}.`
 			const full_proof = proof ? `${statement} ${proof}` : statement
-			const res = insert_special_morphism.run(id, kind, description, full_proof)
+			const res = insert_special_morphism.run(
+				category_id,
+				kind,
+				description,
+				full_proof
+			)
 			count += res.changes
 		}
 
+		const assumption_list = assumptions.map((a) => a.property_id).join(' ∧ ')
 		devlog(
-			`Deduced ${count} descriptions of ${get_special_morphism_plural(kind)} in ${property_id} categories`
+			`Deduced ${count} descriptions of ${get_special_morphism_plural(kind)} in categories with: ${assumption_list}`
 		)
 	}
 }
