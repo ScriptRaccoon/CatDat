@@ -89,13 +89,15 @@ function deduce_universal_constructions_of_dual_categories() {
             )
             SELECT
                 s.dual_structure_id,
-                uc.dual,
+                p.dual_property_id,
                 uca.description,
                 TRUE
             FROM structures s
             INNER JOIN universal_construction_assignments uca ON uca.category_id = s.id
-            INNER JOIN universal_constructions uc ON uc.kind = uca.kind
-            WHERE s.type = 'category' AND s.dual_structure_id IS NOT NULL`
+            INNER JOIN properties p ON p.id = uca.kind AND p.type = 'category'
+            WHERE s.type = 'category'
+                AND s.dual_structure_id IS NOT NULL
+                AND p.dual_property_id IS NOT NULL`
 		)
 		.run()
 
