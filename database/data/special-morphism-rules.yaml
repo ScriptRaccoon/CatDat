@@ -59,6 +59,14 @@
   proof: We prove the claim for every such category. The construction of coequalizers shows that every regular epimorphism is surjective. Conversely, the fundamental theorem on homomorphisms states that every surjective homomorphism $A \to B$ is the coequalizer of the two projections $A \times_B A \rightrightarrows A$.
 
 - assumptions:
+    - one-sorted finitary algebraic
+    - balanced
+  kind: epimorphism
+  description: surjective morphisms
+  proof: >-
+    We prove the claim for every such category. For the non-trivial direction, let $f : A \to B$ be an epimorphism. The image $\im(f) \subseteq B$ is closed under the operations of $B$, so that $f$ factors through the inclusion $i : \im(f) \hookrightarrow B$. Hence, $i$ is an epimorphism as well. It is also injective, hence a monomorphism. Since the category is balanced, $i$ is an isomorphism, hence bijective. Therefore, $\im(f) = B$, i.e. $f$ is surjective.
+
+- assumptions:
     - mono-regular
   kind: regular monomorphism
   description: same as monomorphisms

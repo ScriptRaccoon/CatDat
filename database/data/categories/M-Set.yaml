@@ -73,7 +73,4 @@ special_objects:
 
       <strong>Remark.</strong> If $M$ is a group, then an $M$-set is injective if and only if it has a fixed point (<a href="/category/G-Set?proof=injective_objects">proof</a>).
 
-special_morphisms:
-  epimorphism:
-    description: surjective morphisms
-    proof: More generally, epimorphisms in functor categories $[\C,\Set]$ can be detected pointwise, since pushouts can be constructed pointwise. This is applied here to the one-object category corresponding to a monoid.
+special_morphisms: {}

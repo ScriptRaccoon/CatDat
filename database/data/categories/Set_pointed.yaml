@@ -25,7 +25,7 @@ satisfied_properties:
     proof: Take the one-sorted algebraic theory with just one constant.
 
   - property: all epimorphisms split
-    proof: 'Let $p : X \to Y$ be an epimorphism, i.e. a surjective pointed map (<a href="/category/Set_*?proof=epimorphism">proof</a>). Choose a section $s : Y \to X$ of the underlying map with $s(\ast_Y) = \ast_X$, which is possible since $p(\ast_X) = \ast_Y$. Then $s$ is a pointed map.'
+    proof: 'Let $p : X \to Y$ be an epimorphism, i.e. a surjective pointed map (<a href="/category/Set_*?proof=epimorphism" data-allow-deduced>proof</a>). Choose a section $s : Y \to X$ of the underlying map with $s(\ast_Y) = \ast_X$, which is possible since $p(\ast_X) = \ast_Y$. Then $s$ is a pointed map.'
 
   - property: all monomorphisms split
     proof: 'Let $i : X \to Y$ be a monomorphism, i.e. an injective pointed map (<a href="/category/Set_*?proof=monomorphism" data-allow-deduced>proof</a>). Then the map $r : Y \to X$ with $r(i(x)) = x$ for $x \in X$ and $r(y) = \ast_X$ for $y \notin i(X)$ is pointed and satisfies $r \circ i = \id_X$.'
@@ -77,7 +77,4 @@ universal_constructions:
 
 special_objects: {}
 
-special_morphisms:
-  epimorphism:
-    description: surjective morphisms
-    proof: 'If $f : X \to Y$ is an epimorphism of pointed sets, then the inclusion $i : f(X) \hookrightarrow Y$ is an epimorphism as well. But it is also a split monomorphism (we may map everything in $Y \setminus f(X)$ to the base point of $f(X)$, and do not touch the rest), hence an isomorphism.'
+special_morphisms: {}

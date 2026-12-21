@@ -36,7 +36,7 @@ satisfied_properties:
     proof: See Prop. 4.2 at the <a href="https://ncatlab.org/nlab/show/regular+monomorphism#Examples">nLab</a>.
 
   - property: conormal
-    proof: Since epimorphisms are surjective (<a href="/category/Grp?proof=epimorphism">proof</a>), this is the first isomorphism theorem for groups.
+    proof: Since epimorphisms are surjective (<a href="/category/Grp?proof=epimorphism" data-allow-deduced>proof</a>), this is the first isomorphism theorem for groups.
 
   - property: Malcev
     proof: >-
@@ -66,7 +66,7 @@ unsatisfied_properties:
     proof: The trivial groups with underlying sets $\{0\}$ and $\{1\}$ are zero objects, hence isomorphic, but not equal.
 
   - property: all epimorphisms split
-    proof: The inclusion $\Ab \hookrightarrow \Grp$ is fully faithful and preserves epimorphisms, since these are surjective in $\Ab$ (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Grp$ (<a href="/category/Grp?proof=epimorphism">proof</a>). Since $\Ab$ does not have all epimorphisms split (<a href="/category/Ab?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $\Grp$.
+    proof: The inclusion $\Ab \hookrightarrow \Grp$ is fully faithful and preserves epimorphisms, since these are surjective in $\Ab$ (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Grp$ (<a href="/category/Grp?proof=epimorphism" data-allow-deduced>proof</a>). Since $\Ab$ does not have all epimorphisms split (<a href="/category/Ab?proof=all_epimorphisms_split" data-allow-deduced>proof</a>), neither does $\Grp$.
 
   - property: normal
     proof: Every non-normal subgroup (such as $C_2 \hookrightarrow S_3$) provides a counterexample.
@@ -84,7 +84,7 @@ unsatisfied_properties:
     proof: 'Assume that $\Grp$ has a (regular) quotient object classifier, i.e. a group $P$ such that every surjective homomorphism $G \to H$ is the cokernel of a unique homomorphism $\varphi : P \to G$. Equivalently, every normal subgroup $N \subseteq G$ is $\langle \langle \varphi(P) \rangle \rangle$ for a unique homomorphism $\varphi : P \to G$, where $\langle \langle - \rangle \rangle$ denotes the normal closure. If $c_g : G \to G$ denotes the conjugation with $g \in G$, then the images of $\varphi$ and $c_g \circ \varphi$ have the same normal closures, so the homomorphisms must be equal. In other words, $\varphi$ factors through the center $Z(G)$. But then every normal subgroup of $G$, in particular $G$ itself, would be contained in $Z(G)$, which is wrong for every non-abelian group $G$.'
 
   - property: cofiltered-limit-stable epimorphisms
-    proof: We already know that $\Ab$ does not have this property (<a href="/category/Ab?proof=cofiltered-limit-stable_epimorphisms" data-allow-deduced>proof</a>). The forgetful functor $\Ab \to \Grp$ is faithful and preserves limits, and it preserves epimorphisms since these are surjective in $\Ab$ (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Grp$ (<a href="/category/Grp?proof=epimorphism">proof</a>). Hence, $\Grp$ does not have the property either.
+    proof: We already know that $\Ab$ does not have this property (<a href="/category/Ab?proof=cofiltered-limit-stable_epimorphisms" data-allow-deduced>proof</a>). The forgetful functor $\Ab \to \Grp$ is faithful and preserves limits, and it preserves epimorphisms since these are surjective in $\Ab$ (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>) and in $\Grp$ (<a href="/category/Grp?proof=epimorphism" data-allow-deduced>proof</a>). Hence, $\Grp$ does not have the property either.
 
   - property: cocartesian cofiltered limits
     proof: >-
@@ -108,7 +108,7 @@ special_objects:
   projective objects:
     description: free groups
     proof: >-
-      Since the epimorphisms are the surjective homomorphisms (<a href="/category/Grp?proof=epimorphism">proof</a>), the forgetful functor $U : \Grp \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free group $F(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
+      Since the epimorphisms are the surjective homomorphisms (<a href="/category/Grp?proof=epimorphism" data-allow-deduced>proof</a>), the forgetful functor $U : \Grp \to \Set$ preserves epimorphisms. Since every set $X$ is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>), the free group $F(X)$ is projective by <a href="/content/projective-objects#lemma_1">Lemma 1 on projective objects</a>.
 
       Conversely, let $P$ be a projective group. The surjective homomorphism $p : F(U(P)) \to P$ that maps each generator to the corresponding element of $P$ is an epimorphism. Since $P$ is projective, there is a homomorphism $s : P \to F(U(P))$ with $p \circ s = \id_P$. Thus, $P$ is isomorphic to a subgroup of a free group and therefore free by the Nielsen–Schreier theorem.
   injective objects:
@@ -132,7 +132,4 @@ special_objects:
 
       By Claim 3, every $a \in E$ is of the form $a = b^2$ with $b \in E$, and $b^2 = 1$ by Claim 2. Hence, $E$ is trivial.
 
-special_morphisms:
-  epimorphism:
-    description: surjective morphisms
-    proof: 'For the non-trivial direction, if $f : G \to H$ is an epimorphism, we may factor it as $G \to f(G) \to H$, and $f(G) \to H$ is still an epimorphism, but also an inclusion and hence a monomorphism. Since the category is balanced (<a href="/category/Grp?proof=balanced" data-allow-deduced>proof</a>), $f(G) \to H$ must be an isomorphism.'
+special_morphisms: {}
