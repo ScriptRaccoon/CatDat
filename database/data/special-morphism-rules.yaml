@@ -44,19 +44,19 @@
     - one-sorted finitary algebraic
   kind: isomorphism
   description: bijective morphisms
-  proof: The inverse of a bijective morphism is again a morphism.
+  proof: In such a category, the inverse of a bijective morphism is again a morphism.
 
 - assumptions:
     - one-sorted finitary algebraic
   kind: monomorphism
   description: injective morphisms
-  proof: The forgetful functor to sets is faithful, hence reflects monomorphisms, and it is continuous (even representable), hence preserves monomorphisms.
+  proof: In such a category, the forgetful functor to sets is faithful, hence reflects monomorphisms, and it is continuous (even representable), hence preserves monomorphisms.
 
 - assumptions:
     - one-sorted finitary algebraic
   kind: regular epimorphism
   description: surjective morphisms
-  proof: The construction of coequalizers shows that every regular epimorphism is surjective. Conversely, the fundamental theorem on homomorphisms states that every surjective homomorphism $A \to B$ is the coequalizer of the two projections $A \times_B A \rightrightarrows A$.
+  proof: We prove the claim for every such category. The construction of coequalizers shows that every regular epimorphism is surjective. Conversely, the fundamental theorem on homomorphisms states that every surjective homomorphism $A \to B$ is the coequalizer of the two projections $A \times_B A \rightrightarrows A$.
 
 - assumptions:
     - mono-regular
