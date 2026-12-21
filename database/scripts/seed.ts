@@ -61,6 +61,7 @@ function clear_all_tables() {
 	const tx = db.transaction(() => {
 		db.pragma('defer_foreign_keys = ON')
 
+		db.prepare(`DELETE FROM special_morphism_rule_assumptions`).run()
 		db.prepare(`DELETE FROM special_morphism_rules`).run()
 		db.prepare(`DELETE FROM special_morphism_assignments`).run()
 		db.prepare(`DELETE FROM special_morphisms`).run()
@@ -596,17 +597,30 @@ function seed_special_morphisms() {
  * Seeds special morphism deduction rules from a YAML file.
  */
 function seed_special_morphism_rules() {
-	const rule_insert = db.prepare(
+	const rule_insert = db.prepare<[string, string, string | null], { id: number }>(
 		`INSERT INTO special_morphism_rules
-			(property_id, kind, description, proof)
-		VALUES (?, ?, ?, ?)`
+			(kind, description, proof)
+		VALUES (?, ?, ?)
+		RETURNING id`
+	)
+
+	const assumption_insert = db.prepare(
+		`INSERT INTO special_morphism_rule_assumptions
+			(rule_id, property_id)
+		VALUES (?, ?)`
 	)
 
 	function insert_rules(
 		rules: v.InferOutput<typeof special_morphism_rule_yaml_schema>
 	) {
-		for (const { property, kind, description, proof } of rules) {
-			rule_insert.run(property, kind, description, proof ?? null)
+		for (const rule of rules) {
+			const { assumptions, kind, description, proof } = rule
+			const inserted_rule = rule_insert.get(kind, description, proof ?? null)
+			if (!inserted_rule) throw new Error(`Failed to insert rule for ${kind}`)
+
+			for (const assumption of assumptions) {
+				assumption_insert.run(inserted_rule.id, assumption)
+			}
 		}
 	}
 

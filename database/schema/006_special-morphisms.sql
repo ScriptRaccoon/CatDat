@@ -49,12 +49,19 @@ CREATE INDEX idx_special_morphisms_by_category ON special_morphism_assignments (
 
 CREATE TABLE special_morphism_rules (
     id INTEGER PRIMARY KEY,
-    property_id TEXT NOT NULL,
-    property_type TEXT NOT NULL DEFAULT 'category',
     kind TEXT NOT NULL,
     description TEXT NOT NULL,
     proof TEXT,
-    FOREIGN KEY (property_id, property_type)
-        REFERENCES properties (id, type) ON DELETE CASCADE,
     FOREIGN KEY (kind) REFERENCES special_morphisms (kind) ON DELETE RESTRICT
+);
+
+CREATE TABLE special_morphism_rule_assumptions (
+    rule_id INTEGER NOT NULL,
+    property_id TEXT NOT NULL,
+    property_type TEXT NOT NULL DEFAULT 'category'
+        CHECK (property_type = 'category'),
+    PRIMARY KEY (rule_id, property_id),
+    FOREIGN KEY (rule_id) REFERENCES special_morphism_rules (id) ON DELETE CASCADE,
+    FOREIGN KEY (property_id, property_type)
+        REFERENCES properties (id, type) ON DELETE CASCADE
 );
