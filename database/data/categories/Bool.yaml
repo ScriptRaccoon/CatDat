@@ -101,6 +101,18 @@ unsatisfied_properties:
     proof: >-
       Free Boolean rings are projective (<a href="/category/Bool?proof=projective_objects" data-allow-deduced>proof</a>). By <a href="https://doi.org/10.4064/fm-57-3-287-304">Engelking</a>, Theorem 17, the free Boolean ring on $\aleph_1$ generators contains a subring that is not projective.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective ring homomorphisms (<a href="/category/Bool?proof=monomorphism" data-allow-deduced>proof</a>). Hence, the subobjects of a Boolean ring correspond to its subrings, ordered by inclusion. The power set $P(\IN)$ is a Boolean ring with symmetric difference $+$ as addition and intersection as multiplication. Its smallest subring is $\{\varnothing,\IN\}$. Let $I \subseteq P(\IN)$ be the ideal of finite subsets, and let $p : P(\IN) \to P(\IN)/I$ be the projection. Then $A \coloneqq \{\varnothing,\IN\} + I$ is the subring of subsets that are finite or cofinite. We show that $A$ has no complement.
+
+      Let $B \subseteq P(\IN)$ be a complement of $A$. We show that the restriction $q : B \to P(\IN)/I$ of $p$ is an isomorphism. The subring $B \cap A$ is contained in $B$ and $A$, hence in $\{\varnothing,\IN\}$, since $B$ is a complement of $A$. Since $I \subseteq A$ and $\IN \notin I$, it follows that $\ker(q) = B \cap I = \{\varnothing\}$, i.e. $q$ is injective. Since $I$ is an ideal, $B + I$ is a subring. It contains $B$ and $A$, hence equals $P(\IN)$, since $B$ is a complement of $A$. Thus, $q$ is surjective.
+
+      Next, we construct an uncountable set $J$ and a family $(S_j)_{j \in J}$ of infinite subsets of $\IN$ with pairwise finite intersections. It suffices to find such a family in any other countably infinite set, e.g. the set of finite $0$-$1$ sequences. Let $J$ be the set of infinite $0$-$1$ sequences, and for $j \in J$, let $S_j$ be the set of finite initial segments of $j$. Every $S_j$ is infinite, and for $i \neq j$, the set $S_i \cap S_j$ is finite, since $i$ and $j$ have only finitely many common initial segments.
+
+      Finally, we derive a contradiction. By construction, the images of the sets $S_j$ in $P(\IN)/I$ are non-zero, and their pairwise products are zero. Hence, using the injective ring homomorphism $P(\IN)/I \xrightarrow{q^{-1}} B \hookrightarrow P(\IN)$, we obtain uncountably many non-zero elements of $P(\IN)$ whose pairwise products are zero, i.e. non-empty pairwise disjoint subsets of $\IN$. Choosing an element of each of them gives an injective map from an uncountable set to $\IN$, which is impossible.
+
+      <strong>Remark.</strong> In contrast, the category of finite Boolean rings has complemented subobjects. In fact, since the finite Stone spaces are the finite discrete spaces, <a href="https://ncatlab.org/nlab/show/Stone+duality">Stone duality</a> restricts to an equivalence between this category and $\FinSet^{\op}$, and $\FinSet$ has complemented quotients (<a href="/category/FinSet?proof=complemented_quotients">proof</a>).
+
 universal_constructions:
   initial object:
     description: $\IF_2$

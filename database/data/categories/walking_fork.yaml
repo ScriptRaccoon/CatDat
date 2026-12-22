@@ -50,6 +50,10 @@ satisfied_properties:
   - property: locally cartesian closed
     proof: We need to check that every slice category is cartesian closed. The slice category over $0$ is the trivial category, which is cartesian closed (<a href="/category/1?proof=cartesian_closed" data-allow-deduced>proof</a>). The slice category over $1$ is the walking morphism, which is cartesian closed (<a href="/category/walking_morphism?proof=cartesian_closed" data-allow-deduced>proof</a>). Finally, the slice category over $2$ is the walking commutative square, which is cartesian closed (<a href="/category/walking_commutative_square?proof=cartesian_closed" data-allow-deduced>proof</a>).
 
+  - property: complemented subobjects
+    proof: >-
+      We show that $\Sub(x)$ is a Boolean algebra, hence complemented, for every object $x$. Every morphism is a monomorphism (<a href="/category/walking_fork?proof=monomorphism" data-allow-deduced>proof</a>). Hence, $\Sub(0) = \{\id_0\}$ is trivial, and $\Sub(1) = \{i < \id_1\}$ is a Boolean algebra. The subobjects of $2$ are represented by the morphisms with codomain $2$, namely $f \circ i$, $f$, $g$, and $\id_2$. Since the objects are pairwise non-isomorphic (<a href="/category/walking_fork?proof=skeletal">proof</a>), morphisms with distinct domains represent distinct subobjects. Since the only morphism $1 \to 1$ is $\id_1$ and $f \neq g$, neither of $f$ and $g$ factors through the other. Hence, $\Sub(2)$ consists of $f \circ i$, $f$, $g$, $\id_2$, ordered by $f \circ i < f < \id_2$ and $f \circ i < g < \id_2$, which makes it isomorphic to the Boolean algebra $\{0 < 1\}^2$.
+
   - property: only initial projectives
     proof: 'The only projective object is the object $0$ (<a href="/category/walking_fork?proof=projective_objects" data-allow-deduced>proof</a>), which is initial.'
 

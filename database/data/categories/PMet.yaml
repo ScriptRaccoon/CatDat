@@ -234,6 +234,12 @@ unsatisfied_properties:
   - property: enough projectives
     proof: 'The projective objects are the pseudo-metric spaces with at most one point (<a href="/category/PMet?proof=projective_objects" data-allow-deduced>proof</a>), and every epimorphism is surjective (<a href="/category/PMet?proof=epimorphism" data-allow-deduced>proof</a>). Hence, a pseudo-metric space with two points does not admit an epimorphism from a projective object.'
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective non-expansive maps (<a href="/category/PMet?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the bijective isometries (<a href="/category/PMet?proof=isomorphism" data-allow-deduced>proof</a>). Let $d_1$ and $d_2$ be the metrics on $\{0,1\}$ with $d_1(0,1) = 1$ and $d_2(0,1) = 2$. The map $m : (\{0,1\},d_2) \hookrightarrow (\{0,1\},d_1)$ given by the identity map of $\{0,1\}$ is a non-expansive bijection, but not an isometry. Hence, $m$ is a monomorphism, but not an isomorphism.
+
+      Assume that $\PMet$ has complemented subobjects. It has a strict initial object (<a href="/category/PMet?proof=strict_initial_object" data-allow-deduced>proof</a>), and every non-initial, i.e. non-empty, pseudo-metric space admits a morphism from the terminal object $(\{\ast\},!)$. Since $\Hom((\{\ast\},!),-)$ is the forgetful functor and $m$ is bijective, <a href="/content/complemented-subobjects#lemma_6">Lemma 6 on complemented subobjects</a> implies that $m$ is an isomorphism, which is not the case.
+
 universal_constructions:
   initial object:
     description: empty set with its unique pseudo-metric

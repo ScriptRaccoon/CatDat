@@ -65,6 +65,9 @@ satisfied_properties:
   - property: extremal generator
     proof: The one-point set is an extremal generator even in $\Set$ (<a href="/category/Set?proof=extremal_generator">proof</a>), hence also in the full subcategory $\FinSet$.
 
+  - property: complemented quotients
+    proof: The <a href="/category/Set?proof=complemented_quotients">proof</a> for $\Set$ works verbatim, since the epimorphisms are the surjective maps (<a href="/category/FinSet?proof=epimorphism" data-allow-deduced>proof</a>) and every quotient set of a finite set is finite.
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singletons is not a set, since every set $X$ yields the singleton $\{X\}$.

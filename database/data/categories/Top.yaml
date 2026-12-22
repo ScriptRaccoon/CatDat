@@ -110,6 +110,12 @@ unsatisfied_properties:
 
       To see this, suppose we have a continuous function $f : G \to \kappa + 1$, and consider $T \coloneqq \im(f) \cap \kappa$. Then $T \subseteq \kappa$ and $\card(T) \leq \card(G) < \kappa$. Since $\kappa$ is regular, this implies $\alpha \coloneqq \sup(T) < \kappa$. Therefore, $f^*(\{ \kappa \}) = f^*((\alpha, \kappa])$ is open, showing that $f$ is also continuous as a function $G \to \kappa \sqcup \{ \kappa \}$.
 
+  - property: complemented quotients
+    proof: >-
+      The epimorphisms are the surjective continuous maps (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>), and the isomorphisms are the homeomorphisms (<a href="/category/Top?proof=isomorphism" data-allow-deduced>proof</a>). Let $S$ be the Sierpiński space with underlying set $\{0,1\}$ and open point $1$, and let $I$ be the indiscrete space with underlying set $\{0,1\}$. By the dual of <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>, it suffices to show that $\Quot(S)$ is totally ordered and has more than two elements. In fact, we show that $\Quot(S)$ consists of three elements $(S \to \{\ast\}) < p < \id_S$, where $p : S \to I$ is given by the identity map of $\{0,1\}$.
+
+      Let $q : S \to A$ be an epimorphism. If $A$ has one point, then $q$ represents the quotient $S \to \{\ast\}$. Otherwise, $q$ is bijective, and transporting the topology of $A$ along $q$ gives a topology on $\{0,1\}$ that is coarser than the topology of $S$, i.e. the topology of $S$ or of $I$. Hence, $q$ represents $\id_S$ or $p$. These three quotients are distinct, since $I$ has two points and $p$ is not a homeomorphism, and they are ordered as stated, since $S \to \{\ast\}$ factors through $p$.
+
 universal_constructions:
   initial object:
     description: empty space
@@ -136,7 +142,7 @@ special_objects:
 special_morphisms:
   isomorphism:
     description: homeomorphisms
-    proof: This is easy.
+    proof: 'If $f : X \to Y$ is an isomorphism in $\Top$, there is a continuous map $g : Y \to X$ with $g \circ f = \id_X$ and $f \circ g = \id_Y$. Thus, $f$ is bijective with inverse map $g$, which is continuous, so that $f$ is a homeomorphism. Conversely, the inverse map of a homeomorphism is continuous and hence an inverse in $\Top$.'
   monomorphism:
     description: injective continuous maps
     proof: For the non-trivial direction, the forgetful functor to $\Set$ is representable (by the terminal object), hence preserves monomorphisms.

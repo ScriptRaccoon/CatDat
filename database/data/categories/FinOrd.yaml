@@ -82,6 +82,9 @@ satisfied_properties:
   - property: smallest quotients
     proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $(X,\leq)$ there is a morphism $\{\ast\} \to (X,\leq)$.'
 
+  - property: complemented subobjects
+    proof: The <a href="/category/Ord?proof=complemented_subobjects">proof</a> for $\Ord$ works verbatim, since every subset of a finite ordered set is finite, the monomorphisms are the injective order-preserving maps (<a href="/category/FinOrd?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the bijective order-preserving maps (<a href="/category/FinOrd?proof=isomorphism" data-allow-deduced>proof</a>).
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singleton ordered sets is not small, since every set $X$ yields the singleton ordered set $(\{X\},\leq)$.

@@ -35,6 +35,9 @@ unsatisfied_properties:
   - property: semi-strongly connected
     proof: The functor $\IN{-}\Set \to \{a,b\}^*{-}\Set$ that maps $(X,\sigma) \mapsto (X,\sigma,\id_X)$ is fully faithful. Since $\IN{-}\Set$ is not semi-strongly connected (<a href="/category/N-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\{a,b\}^*{-}\Set$ is not semi-strongly connected.
 
+  - property: complemented subobjects
+    proof: The <a href="/category/N-Set?proof=complemented_subobjects">proof</a> for $\IN{-}\Set$ works verbatim with the object $(\IN,S,S)$, since its subsets that are closed under the action are the subsets closed under $S$, and the monomorphisms are the injective morphisms (<a href="/category/Free2-Set?proof=monomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   # we override the descriptions from the parent M-Set
   exponentials:

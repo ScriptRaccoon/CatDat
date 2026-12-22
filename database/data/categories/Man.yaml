@@ -118,6 +118,12 @@ unsatisfied_properties:
   - property: quotients of congruences
     proof: If $\Man$ had quotients of congruences, then by <a href="/content/pushouts-of-monos-via-congruence-quotients">this lemma</a>, it would have a pushout of $\IR \leftarrow \{0\} \rightarrow \IR$. This contradicts <a href="https://mathoverflow.net/questions/19916">MO/19916</a>.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective smooth maps (<a href="/category/Man?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the diffeomorphisms (<a href="/category/Man?proof=isomorphism" data-allow-deduced>proof</a>). The map $m : \IR \to \IR$, $x \mapsto x^3$ is a smooth bijection, but not a diffeomorphism. Hence, $m$ is a monomorphism, but not an isomorphism.
+
+      Assume that $\Man$ has complemented subobjects. It has a strict initial object (<a href="/category/Man?proof=strict_initial_object" data-allow-deduced>proof</a>), and every non-initial, i.e. non-empty, manifold admits a morphism from the terminal object, the singleton manifold $\{\ast\}$. Since $\Hom(\{\ast\},-)$ is the forgetful functor and $m$ is bijective, <a href="/content/complemented-subobjects#lemma_6">Lemma 6 on complemented subobjects</a> implies that $m$ is an isomorphism, which is not the case.
+
 universal_constructions:
   initial object:
     description: empty manifold

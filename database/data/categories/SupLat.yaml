@@ -69,6 +69,15 @@ unsatisfied_properties:
   - property: normal
     proof: 'The kernel of a morphism $f : (X,\leq) \to (Y,\leq)$ is the inclusion of the subset $\{x \in X : f(x) = \bot\}$, which is downward closed. But the image of the diagonal monomorphism $\{0 < 1\} \to \{0 < 1\}^2$ is $\{(0,0),(1,1)\}$, which is not downward closed. Hence, it is not a kernel.'
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective supremum-preserving maps (<a href="/category/SupLat?proof=monomorphism" data-allow-deduced>proof</a>). Hence, the subobjects of a suplattice $(X,\leq)$ correspond to the subsets of $X$ that are closed under suprema, ordered by inclusion.
+
+      Next, we determine the subobjects of the suplattice $(P(\{0,1\}),\subseteq)$, whose suprema are unions. Every subset of $P(\{0,1\})$ that is closed under unions contains the empty union $\varnothing$. Of the eight subsets of $P(\{0,1\})$ that contain $\varnothing$, only $\{\varnothing,\{0\},\{1\}\}$ is not closed under unions. Hence, $\Sub((P(\{0,1\}),\subseteq))$ has seven elements: the bottom element $\bot$ given by $\{\varnothing\}$, $S_0$ given by $\{\varnothing,\{0\}\}$, $S_1$ given by $\{\varnothing,\{1\}\}$, $S_{01}$ given by $\{\varnothing,\{0,1\}\}$, $S_{0,01}$ given by $\{\varnothing,\{0\},\{0,1\}\}$, $S_{1,01}$ given by $\{\varnothing,\{1\},\{0,1\}\}$, and the top element $\top$ given by $P(\{0,1\})$. Its Hasse diagram is as follows:
+      $$\begin{array}{ccccc} && \top && \\ && \mathllap{\diagup\;\;}\mathrlap{\;\;\diagdown} && \\ & S_{0,01} && S_{1,01} & \\ & \mathllap{\diagup\,}\mathrlap{\quad\diagdown} && \mathllap{\diagup\quad}\mathrlap{\,\diagdown} & \\ S_0 && S_{01} && S_1 \\ && \mathllap{\diagdown\qquad}\vert\mathrlap{\qquad\diagup} && \\[1ex] && \bot && \end{array}$$
+
+      We show that $S_{01}$ has no complement. The elements $S_{01}$, $S_{0,01}$, $S_{1,01}$, $\top$ lie above $S_{01}$, so that their meet with $S_{01}$ is $S_{01} \neq \bot$. The joins of the remaining elements $\bot$, $S_0$, $S_1$ with $S_{01}$ are $S_{01}$, $S_{0,01}$, $S_{1,01}$, respectively, none of which is $\top$.
+
   - property: filtered-colimit-stable monomorphisms
     proof: >-
       For $n \in \IN$ let $X_n \coloneqq P(\IN_{\geq n})$, ordered by inclusion. Consider the sequence

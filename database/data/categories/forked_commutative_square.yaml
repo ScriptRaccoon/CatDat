@@ -80,6 +80,14 @@ unsatisfied_properties:
   - property: smallest quotients
     proof: 'The only morphism with domain $E$ is the identity. Hence, $u,v : D \rightrightarrows E$ are epimorphisms. Assume that $D$ has a smallest quotient $q$. Then $q = h \circ u = k \circ v$ for some morphisms $h,k$ with domain $E$. Since $h$ and $k$ must be the identity, it follows that $u = v$, a contradiction.'
 
+  - property: complemented subobjects
+    proof: >-
+      We show that $\Sub(E)$ is not complemented. Let $P$ be the partially ordered set with elements $\bot$, $a_1$, $a_2$, $b_1$, $b_2$, $\top$, where $\bot$ is the least element, $\top$ is the greatest element, $a_i < b_j$ for all $i,j \in \{1,2\}$, and there are no further relations.
+
+      <strong>Step 1.</strong> We show that $\Sub(E) \cong P$. Every morphism is a monomorphism (<a href="/category/forked_commutative_square?proof=monomorphism" data-allow-deduced>proof</a>). The morphisms with codomain $E$ are $u \circ g \circ e$, $u \circ g$, $u \circ m$, $u$, $v$, and $\id_E$. They represent pairwise distinct subobjects: the objects are pairwise non-isomorphic (<a href="/category/forked_commutative_square?proof=skeletal">proof</a>), and $u$ and $v$ do not factor through each other, since the only morphism $D \to D$ is $\id_D$ and $u \neq v$. We map them, in this order, to $\bot$, $a_1$, $a_2$, $b_1$, $b_2$, $\top$. Since $A$ is initial, $u \circ g \circ e$ is the least subobject, and $\id_E$ is the greatest one. Since $u \circ g = v \circ g$ and $u \circ m = v \circ m$, both $u \circ g$ and $u \circ m$ factor through $u$ and $v$. There are no further relations, since there is no morphism between $B$ and $C$, there is none from $D$ to $B$ or $C$, and $u$ and $v$ do not factor through each other. This proves Step 1.
+
+      <strong>Step 2.</strong> We show that $a_1$ has no complement in $P$. For every $x \in \{a_1,b_1,b_2,\top\}$, we have $a_1 \wedge x = a_1 \neq \bot$. Next, $a_1 \vee \bot = a_1 \neq \top$. Finally, $a_1$ and $a_2$ have the upper bound $b_1 \neq \top$, so $\top$ is not their join.
+
 universal_constructions:
   initial object:
     description: $A$

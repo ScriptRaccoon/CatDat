@@ -180,6 +180,10 @@ unsatisfied_properties:
     proof: >-
       The <a href="/category/NormVect?proof=filtered-colimit-stable_monomorphisms">counterexample</a> for $\NormVect$ works here as well: the spaces $X_n$ there are Banach spaces, and since the completion functor $\NormVect \to \Ban$ is a left adjoint, the colimit in $\Ban$ is the completion of the colimit $0$ in $\NormVect$, which is $0$.
 
+  - property: complemented subobjects
+    proof: >-
+      The <a href="/category/SemiNormVect?proof=complemented_subobjects">proof</a> for $\SemiNormVect$ works verbatim, since the spaces $\IC_r$ there are Banach spaces, the monomorphisms are the injective linear contractions (<a href="/category/Ban?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the bijective linear isometries (<a href="/category/Ban?proof=isomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: trivial Banach space

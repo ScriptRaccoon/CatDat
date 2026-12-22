@@ -59,6 +59,16 @@ satisfied_properties:
     proof: For every set $X$, the inclusion $X \hookrightarrow X \sqcup \{\ast\}$ is a monomorphism into a non-empty set, which is therefore injective (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).
     check_redundancy: false # many proofs use that Set has enough injectives, and the detour via elementary topos is overkill
 
+  - property: complemented subobjects
+    proof: Since the monomorphisms are the injective maps (<a href="/category/Set?proof=monomorphism" data-allow-deduced>proof</a>), the subobjects of a set $X$ correspond to the subsets of $X$, ordered by inclusion. The smallest one is $\varnothing$. Let $U \subseteq X$ be a subset. Every subset of $X$ that is contained in $U$ and in $X \setminus U$ is contained in $U \cap (X \setminus U) = \varnothing$, and every subset of $X$ that contains $U$ and $X \setminus U$ contains $U \cup (X \setminus U) = X$. Hence, $X \setminus U$ is a complement of $U$. More abstractly, $\Sub(X) \cong (P(X),\subseteq) \cong \{0 < 1\}^X$ is even a Boolean algebra, since $\{0 < 1\}$ is one, hence complemented.
+    check_redundancy: false # the deduction via Diaconescu's theorem is overkill, and the variants of Set link to this direct argument
+
+  - property: complemented quotients
+    proof: >-
+      The epimorphisms are the surjective maps (<a href="/category/Set?proof=epimorphism" data-allow-deduced>proof</a>). Let $X$ be a set, and let $\Eq(X)$ be the set of equivalence relations on $X$. Every surjective map $q : X \to A$ is isomorphic to the projection $X \to X/E$ for the equivalence relation $E \coloneqq \{(x,y) \in X \times X : q(x) = q(y)\}$, and for $E,F \in \Eq(X)$, the projection $X \to X/E$ factors through the projection $X \to X/F$ if and only if $F \subseteq E$. Hence, $\Quot(X) \cong (\Eq(X),\supseteq)$. Since the definition of a complemented partially ordered collection is self-dual, it suffices to show that $(\Eq(X),\subseteq)$ is complemented. Its smallest element is the diagonal $\Delta_X$, and its largest element is $X \times X$.
+
+      Let $E \in \Eq(X)$. Choose a subset $R \subseteq X$ that contains exactly one element of each equivalence class of $E$, and let $E' \coloneqq \Delta_X \cup (R \times R)$, which is an equivalence relation on $X$. We show that $E'$ is a complement of $E$. First, let $(x,y) \in E \cap E'$. Then $(x,y) \in \Delta_X$ or $(x,y) \in R \times R$. In the second case, $x$ and $y$ are elements of $R$ in the same equivalence class of $E$, hence $x = y$. Thus, $E \cap E' = \Delta_X$, so that every $G \in \Eq(X)$ with $G \subseteq E$ and $G \subseteq E'$ is equal to $\Delta_X$. Next, let $G \in \Eq(X)$ with $E \subseteq G$ and $E' \subseteq G$, and let $x,y \in X$. Let $r,s \in R$ be the elements of $R$ in the equivalence classes of $x$ and $y$ with respect to $E$. Then $(x,r) \in E$, $(r,s) \in E'$, and $(s,y) \in E$. Since $G$ contains $E$ and $E'$ and is transitive, it follows that $(x,y) \in G$. Thus, $G = X \times X$.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

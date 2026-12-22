@@ -88,9 +88,6 @@ unsatisfied_properties:
   - property: skeletal
     proof: The quivers whose vertex set and edge set are both $\{0\}$, respectively both $\{1\}$, are terminal objects, hence isomorphic, but not equal.
 
-  - property: all epimorphisms split
-    proof: Let $Q$ be the quiver with two vertices and one edge between them, and let $T$ be the terminal quiver, which has one vertex and one loop. The unique morphism $Q \to T$ is surjective on vertices and edges, hence an epimorphism. It has no section, since $Q$ has no loop.
-
   - property: semi-strongly connected
     proof: We can recycle the <a href="/category/Quiv?proof=semi-strongly_connected">proof</a> from $\Quiv$, which only uses finite auxiliary quivers.
 
@@ -106,6 +103,12 @@ unsatisfied_properties:
   - property: enough injectives
     proof: >-
       Let $X$ be the quiver with vertex set $\IN$ and no edges. Its connected components are finite, so $X$ belongs to $\Quiv_{\fc}$. The injective objects are finite (<a href="/category/Quiv_fc?proof=injective_objects" data-allow-deduced>proof</a>), and the monomorphisms are injective on vertices (<a href="/category/Quiv_fc?proof=monomorphism" data-allow-deduced>proof</a>). Hence, $X$ admits no monomorphism into an injective object.
+
+  - property: complemented subobjects
+    proof: >-
+      Let $X$ be the quiver with vertices $0,1$ and a single edge $e$ from $0$ to $1$. It is finite, hence an object of $\Quiv_{\fc}$. We show that every morphism $f : X \to A_1 + A_2$ to a coproduct of two objects factors through one of the coproduct inclusions. To see this, recall that coproducts are computed as in $\Quiv$ (<a href="/category/Quiv_fc?proof=coproducts">proof</a>), i.e. as disjoint unions of vertices and of edges. Hence, the edge $f_E(e)$ lies in $A_i$ for some $i \in \{1,2\}$, and then so do its source $f_V(0)$ and its target $f_V(1)$. Thus, $f$ factors through the coproduct inclusion $A_i \hookrightarrow A_1 + A_2$.
+
+      The subobjects of a quiver with finite components correspond to its subquivers (<a href="/category/Quiv_fc?proof=monomorphism" data-allow-deduced>proof</a>). Now assume that $\Quiv_{\fc}$ has complemented subobjects. Since it is extensive (<a href="/category/Quiv_fc?proof=extensive" data-allow-deduced>proof</a>) and has pullbacks (<a href="/category/Quiv_fc?proof=pullbacks" data-allow-deduced>proof</a>), <a href="/content/complemented-subobjects#corollary_4">Corollary 4 on complemented subobjects</a> implies that $\Sub_{\Quiv_{\fc}}(X)$ has at most two elements. This is absurd, since $X$ has five subquivers (the empty quiver, the vertex $0$, the vertex $1$, both vertices without the edge, and $X$ itself).
 
 universal_constructions:
   initial object:

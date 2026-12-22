@@ -142,6 +142,14 @@ unsatisfied_properties:
 
       Together with Claim 1, this shows that $\CAlg(R)$ does not have product-stable epimorphisms.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective homomorphisms (<a href="/category/CAlg(R)?proof=monomorphism" data-allow-deduced>proof</a>). Since $R \neq 0$, there is a maximal ideal $\m \subseteq R$. Let $K \coloneqq R/\m$, and consider the commutative $K$-algebra $A \coloneqq K[T]/\langle T^3 \rangle$ as an $R$-algebra. We write $t \in A$ for the class of $T$. The subobjects of $A$ correspond to its $R$-subalgebras, which are its $K$-subalgebras, since $R \to K$ is surjective. We claim that these are
+      $$K \subsetneq K + K t^2 \subsetneq A.$$
+      All three are $K$-subalgebras, since $t^2 \cdot t^2 = 0$. Let $B \subseteq A$ be a $K$-subalgebra. If $B$ contains an element $a + bt + ct^2$ with $a,b,c \in K$ and $b \neq 0$, then $u \coloneqq bt + ct^2 \in B$ and $u^2 = b^2 t^2 \in B$. Hence, $t^2 \in B$ and $t = b^{-1}(u - ct^2) \in B$, so that $B = A$. Otherwise, $B \subseteq K + Kt^2$. If moreover $B \neq K$, then $B$ contains an element $a + ct^2$ with $a,c \in K$ and $c \neq 0$. Hence, $t^2 \in B$, so that $B = K + Kt^2$. This proves the claim.
+
+      Thus, the collection of $K$-subalgebras is totally ordered, so if $\CAlg(R)$ had complemented subobjects, there would be at most two of them by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
 undecidable_properties:
   - property: coproduct-stable monomorphisms
     proof: >-

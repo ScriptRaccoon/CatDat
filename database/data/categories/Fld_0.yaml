@@ -73,6 +73,9 @@ unsatisfied_properties:
   - property: generator
     proof: Assume that $G$ is a generator of $\Fld_0$. It must distinguish the two homomorphisms $\IQ(\sqrt{2}) \rightrightarrows \IQ(\sqrt{2})$. Since $\IQ(\sqrt{2})$ has only two subfields, we see that $G \cong \IQ(\sqrt{2})$. But $G$ must also distinguish the two homomorphisms $\IQ(\sqrt{3}) \rightrightarrows \IQ(\sqrt{3})$, so we likewise obtain $G \cong \IQ(\sqrt{3})$. This contradicts $\IQ(\sqrt{2}) \not\cong \IQ(\sqrt{3})$.
 
+  - property: complemented subobjects
+    proof: Every morphism is a monomorphism (<a href="/category/Fld_0?proof=monomorphism" data-allow-deduced>proof</a>). Let $\zeta \in \IC$ be a primitive fifth root of unity. The subobjects of $\IQ(\zeta)$ correspond to its subfields. The extension $\IQ(\zeta)/\IQ$ is Galois with Galois group $(\IZ/5)^\times$, which is cyclic of order $4$. By Galois theory, the subfields of $\IQ(\zeta)$ correspond, reversing inclusions, to the subgroups of $\IZ/4$, which are $\{0\} \subsetneq \{0,2\} \subsetneq \IZ/4$. Thus, the collection of subfields of $\IQ(\zeta)$ is totally ordered, so if $\Fld_0$ had complemented subobjects, there would be at most two of them by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
 universal_constructions:
   initial object:
     description: $\IQ$

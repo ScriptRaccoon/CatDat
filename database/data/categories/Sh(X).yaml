@@ -45,6 +45,9 @@ undecidable_properties:
   - property: all epimorphisms split
     proof: This depends on the space $X$. If $X$ is the Sierpiński space, then $\Sh(X)$ is equivalent to $\Set^{\rightarrow}$, which does not have all epimorphisms split (<a href="/category/Set_arrow?proof=all_epimorphisms_split" data-allow-deduced>proof</a>). If $X = \{0,1,2\}$ with the open sets $\varnothing, \{0,1\}, \{2\}, X$, then a sheaf $F$ on $X$ is determined by $F(\{0,1\})$ and $F(\{2\})$, so that $\Sh(X) \simeq \Set \times \Set$, which has all epimorphisms split.
 
+  - property: complemented subobjects
+    proof: This depends on the space $X$. If $X$ is the Sierpiński space, then $\Sh(X)$ is equivalent to $\Set^{\rightarrow}$, which does not have complemented subobjects (<a href="/category/Set_arrow?proof=complemented_subobjects" data-allow-deduced>proof</a>). If $X = \{0,1,2\}$ with the open sets $\varnothing, \{0,1\}, \{2\}, X$, then $\Sh(X) \simeq \Set \times \Set$ (<a href="/category/Sh(X)?proof=all_epimorphisms_split">proof</a>), which has complemented subobjects (<a href="/category/SetxSet?proof=complemented_subobjects" data-allow-deduced>proof</a>).
+
   - property: only initial projectives
     proof: >-
       This depends on the space $X$. For an open set $W \subseteq X$, let $y_W \coloneqq \Hom({-},W)$. The projective objects are the coproducts of sheaves $y_W$ for open sets $W$ such that every open covering of $W$ can be refined to a covering of $W$ by pairwise disjoint open sets (<a href="/category/Sh(X)?proof=projective_objects" data-allow-deduced>proof</a>). If $X$ is the Sierpiński space with underlying set $\{0,1\}$ and open point $1$, then $y_{\{1\}}$ is projective, since every open covering of $\{1\}$ contains $\{1\}$. But it is not initial, since $y_{\{1\}}(\{1\})$ is non-empty.

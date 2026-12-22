@@ -46,6 +46,12 @@ satisfied_properties:
   - property: subobject classifier
     proof: If $G$ is any group, then $\{0,1\}$ equipped with the trivial $G$-action is a subobject classifier of $G{-}\Set$, because a map of sets $X \to \{0,1\}$ lifts to a morphism of $G$-sets if and only if the fiber at $1$ is $G$-stable. The same proof works when $G$ is a large group.
 
+  - property: complemented subobjects
+    proof: >-
+      The <a href="/category/G-Set?proof=complemented_subobjects">proof</a> for $G{-}\Set$ works verbatim for the large group $F(I)$, since the monomorphisms are the injective morphisms (<a href="/category/F(I)-Set?proof=monomorphism" data-allow-deduced>proof</a>).
+
+      <strong>Remark.</strong> Alternatively, since $F(I){-}\Set = [B(F(I)),\Set]$ and $B(F(I))$ is a groupoid, this follows from <a href="/content/complemented-subobjects#proposition_5">Proposition 5 on complemented subobjects</a>.
+
   - property: cartesian closed
     proof: If $G$ is a group and $(X,\sigma),(Y,\tau)$ are two $G$-sets, their exponential is $\Hom(X,Y)$ equipped with the $G$-action $(g f)(x) = g f(g^{-1} x)$. The same proof works when $G$ is a large group.
 

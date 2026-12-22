@@ -42,6 +42,9 @@ satisfied_properties:
   - property: subobject classifier
     proof: The set $\{0,1\}$ with the trivial action is a subobject classifier in $G{-}\Set$ (<a href="/category/G-Set?proof=subobject_classifier">proof</a>). It is finite, and the full subcategory $G{-}\FinSet \subseteq G{-}\Set$ is closed under finite limits (<a href="/category/G-FinSet?proof=finitely_complete">proof</a>) and subobjects. Hence, it is also a subobject classifier in $G{-}\FinSet$.
 
+  - property: complemented subobjects
+    proof: The <a href="/category/G-Set?proof=complemented_subobjects">proof</a> for $G{-}\Set$ works verbatim, since the monomorphisms are the injective morphisms (<a href="/category/G-FinSet?proof=monomorphism" data-allow-deduced>proof</a>) and every subset of a finite set is finite.
+
   - property: ℵ₁-accessible
     proof: >-
       Since $\FinSet$ has $\aleph_1$-filtered colimits, and they are computed as in $\Set$ (<a href="/category/FinSet?proof=aleph1-filtered_colimits">proof</a>), the functor category $[BG,\FinSet]$ has them as well, and they are computed as in $\Set$. Since the category is essentially small (<a href="/category/G-FinSet?proof=essentially_small">proof</a>), it suffices to show that every object $X$ is $\aleph_1$-presentable.

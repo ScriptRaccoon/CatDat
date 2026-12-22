@@ -148,6 +148,9 @@ unsatisfied_properties:
   - property: effective cocongruences
     proof: A counterexample, based on the <a href="/category/Pos?proof=effective_cocongruences">counterexample</a> for $\Pos$, is given at <a href="https://mathoverflow.net/questions/511792">MO/511792</a>.
 
+  - property: complemented subobjects
+    proof: The <a href="/category/Mon?proof=complemented_subobjects">proof</a> for $\Mon$ works verbatim, since the monoid $(\IZ/4,+)$ is commutative and the monomorphisms of $\CMon$ are the injective homomorphisms as well (<a href="/category/CMon?proof=monomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: trivial monoid

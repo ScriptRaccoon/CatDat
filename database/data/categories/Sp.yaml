@@ -45,6 +45,12 @@ satisfied_properties:
   - property: quotient-closed injectives
     proof: By <a href="/content/projective-objects#lemma_2">Lemma 2 on projective objects</a>, it suffices to show that each $\Sigma_n{-}\FinSet$ has quotient-closed injectives. But this holds for $G{-}\FinSet$ for every group $G$ (<a href="/category/G-FinSet?proof=quotient-closed_injectives">proof</a>).
 
+  - property: complemented subobjects
+    proof: >-
+      For every group $G$, the category $G{-}\FinSet$ has complemented subobjects (<a href="/category/G-FinSet?proof=complemented_subobjects" data-allow-deduced>proof</a>). In particular, each $\Sigma_n{-}\FinSet$ has complemented subobjects. Hence, their product, which is equivalent to $\Sp$, has complemented subobjects as well.
+
+      <strong>Remark.</strong> Alternatively, the proof of <a href="/content/complemented-subobjects#proposition_5">Proposition 5 on complemented subobjects</a> shows that for every groupoid $\C$, the functor category $[\C,\FinSet]$ has complemented subobjects, since every subset of a finite set is finite. Now apply this to the groupoid $\IB$.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The constant species with values $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

@@ -116,6 +116,12 @@ unsatisfied_properties:
   - property: extremal generating collection
     proof: 'The argument is similar to the <a href="/category/Top?proof=extremal_generating_collection">proof</a> for $\Top$: if $S$ is a set of pointed topological spaces and $\kappa$ is an infinite regular cardinal greater than $\card(G)$ for every $G\in S$, we show as before that morphisms from $S$ cannot detect the failure of $(\kappa \sqcup \{ \kappa \}, 0) \to (\kappa + 1, 0)$ to be an isomorphism (where as before, we use the standard order topology on both $\kappa$ and $\kappa + 1$).'
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective pointed continuous maps (<a href="/category/Top_*?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the pointed homeomorphisms (<a href="/category/Top_*?proof=isomorphism" data-allow-deduced>proof</a>). Let $S$ be the Sierpiński space with underlying set $\{0,1\}$ and open point $1$, and let $D$ be the discrete space with underlying set $\{0,1\}$. By <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>, it suffices to show that $\Sub((S,0))$ is totally ordered and has more than two elements. In fact, we show that $\Sub((S,0))$ consists of three elements $((\{\ast\},\ast) \hookrightarrow (S,0)) < m < \id_{(S,0)}$, where $m : (D,0) \hookrightarrow (S,0)$ is given by the identity map of $\{0,1\}$, which is continuous, since $D$ is discrete.
+
+      Let $n : (X,x_0) \hookrightarrow (S,0)$ be a monomorphism. If $X$ has one point, then $n$ represents the subobject $(\{\ast\},\ast) \hookrightarrow (S,0)$. Otherwise, $n$ is bijective, and transporting the topology of $X$ along $n$ gives a topology on $\{0,1\}$ that is finer than the topology of $S$, i.e. the topology of $S$ or of $D$. Hence, $n$ represents $\id_{(S,0)}$ or $m$. These three subobjects are distinct, since $D$ has two points and $m$ is not a homeomorphism, and they are ordered as stated, since $(\{\ast\},\ast) \hookrightarrow (S,0)$ factors through $m$ via $\ast \mapsto 0$.
+
 universal_constructions:
   initial object:
     description: singleton space with the unique base point
@@ -147,7 +153,7 @@ special_objects:
 special_morphisms:
   isomorphism:
     description: pointed homeomorphisms
-    proof: This is easy.
+    proof: 'The isomorphisms in $\Top$ are the homeomorphisms (<a href="/category/Top?proof=isomorphism" data-allow-deduced>proof</a>). Hence, a pointed continuous map $f : (X,x) \to (Y,y)$ is an isomorphism in $\Top_*$ if and only if it is a homeomorphism, since the inverse $f^{-1} : Y \to X$ is automatically pointed: $f^{-1}(y) = f^{-1}(f(x)) = x$.'
   monomorphism:
     description: injective pointed continuous maps
     proof: For the non-trivial direction, the forgetful functor to $\Set$ is representable (by the discrete two-point space), hence preserves monomorphisms.

@@ -75,6 +75,9 @@ satisfied_properties:
     proof: >-
       For every finite set $X$ of even cardinality, the inclusion $X \hookrightarrow X \sqcup \{0,1\}$ is injective, hence a monomorphism, into a non-empty finite set of even cardinality, which is injective (<a href="/category/FinSet_even?proof=injective_objects" data-allow-deduced>proof</a>).
 
+  - property: complemented subobjects
+    proof: Since the monomorphisms are the injective maps (<a href="/category/FinSet_even?proof=monomorphism" data-allow-deduced>proof</a>), the subobjects of a finite set $X$ of even cardinality correspond to the subsets of $X$ of even cardinality, ordered by inclusion. For every such subset $U \subseteq X$, the subset $X \setminus U$ has even cardinality as well, since $\card(X \setminus U) = \card(X) - \card(U)$. Thus, the <a href="/category/Set?proof=complemented_subobjects">proof</a> for $\Set$ works verbatim.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The two sets $\{0,1\}$ and $\{2,3\}$ are isomorphic but not equal.
