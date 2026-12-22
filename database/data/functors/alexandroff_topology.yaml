@@ -41,6 +41,9 @@ satisfied_properties:
     proof: >-
       Equalizers in $\PreOrd$ and in $\Top$ are subsets of the domain with the restricted preorder and the subspace topology, respectively, and $A$ does not change underlying sets. So it suffices to show that for a subset $E \subseteq X$ of a preordered set $(X,\leq)$ with the restricted preorder, the subspace topology on $E$ induced by $A(X,\leq)$ is the topology of $A(E,\leq)$. The subspace topology consists of the sets $U \cap E$ with $U \subseteq X$ upward-closed, and these are upward-closed in $E$. Conversely, if $V \subseteq E$ is upward-closed in $E$, then $U \coloneqq \{x \in X : \exists v \in V,\, v \leq x\}$ is upward-closed in $X$ with $U \cap E = V$.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\PreOrd$ are the non-empty chaotic preordered sets (<a href="/category/PreOrd?proof=injective_objects" data-allow-deduced>proof</a>). For such a preordered set $(X,X \times X)$, the only upward-closed subsets are $\varnothing$ and $X$, so that $A(X,X \times X)$ is a non-empty indiscrete space, which is injective in $\Top$ (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: preserves products
     proof: >-

@@ -28,6 +28,15 @@ satisfied_properties:
   - property: finitary
     proof: 'It suffices to prove that for every $n \in \IN$, the composite functor $N_n : \Cat \to \Set$ is finitary, where $N_n$ maps a small category to its set of $n$-chains of morphisms. This is easy to check directly using the concrete descriptions of filtered colimits in $\Cat$ and $\Set$. Alternatively, one can observe that $N_n$ is represented by the thin category $\{0 \to 1 \to \cdots \to n\}$, which is a finitely presentable object in $\Cat$.'
 
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Cat$ are the discrete categories (<a href="/category/Cat?proof=projective_objects" data-allow-deduced>proof</a>), and the projective objects of $\sSet$ are the coproducts of standard simplices $\Delta^n$ (<a href="/category/sSet?proof=projective_objects" data-allow-deduced>proof</a>). If $\C$ is a discrete category, every chain of morphisms $X_0 \to \cdots \to X_n$ in $\C$ consists of identities, so that $N(\C)$ is the coproduct of copies of $\Delta^0$, one for each object of $\C$.'
+
+  - property: preserves injective objects
+    proof: >-
+      The injective objects of $\Cat$ are the non-empty indiscrete categories (<a href="/category/Cat?proof=injective_objects" data-allow-deduced>proof</a>). Let $\C$ be a non-empty indiscrete category. Since functors into $\C$ correspond to maps into $\Ob(\C)$, and the objects of the thin category $[n] = \{0 < \cdots < n\}$ are the functors $[0] \to [n]$, we get bijections
+      $$N(\C)_n = \Hom([n],\C) \cong \Hom(\Ob([n]),\Ob(\C)) \cong \Hom(\Hom([0],[n]),\Ob(\C)),$$
+      which are natural in $[n]$. Hence, $N(\C)$ is isomorphic to $\Hom(\Hom([0],-),\Ob(\C))$, which is injective in $\sSet$ by <a href="/content/projective-objects#lemma_13">Lemma 13 on projective objects</a>, applied to the object $[0]$ of $\Delta^{\op}$.
+
 unsatisfied_properties:
   - property: preserves regular epimorphisms
     proof: >-

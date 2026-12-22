@@ -36,6 +36,9 @@ satisfied_properties:
   - property: essentially injective
     proof: Let $X,Y$ be two sets with $X + X \cong Y + Y$. If $X$ is finite, then $X + X$ and hence $Y + Y$ is finite, so that also $Y$ is finite. For the cardinalities we deduce $2 \card(X) = 2 \card(Y)$ and hence $\card(X) = \card(Y)$. This yields $X \cong Y$. If $X$ is infinite, then $Y$ is infinite, and $X \cong X + X \cong Y + Y \cong Y$.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Set$ are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). If $X$ is a non-empty set, then $X + X$ is non-empty as well.'
+
 unsatisfied_properties:
   - property: full on isomorphisms
     proof: If $X$ is non-empty, the swap map $2X \to 2X$ is not induced by any map $X \to X$.

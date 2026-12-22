@@ -27,6 +27,9 @@ satisfied_properties:
   - property: reflector
     proof: 'The <a href="/functor/stone-cech-compactification?proof=left_adjoint">right adjoint</a> $\CompHaus \hookrightarrow \Top$ is fully faithful.'
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Top$ are the non-empty indiscrete spaces (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>). As in the <a href="/functor/hausdorff_reflection?proof=preserves_injective_objects">proof</a> for the Hausdorff reflection, every continuous map from such a space $X$ into a compact Hausdorff space factors uniquely through $X \to \{\ast\}$. Hence, $\beta(X) \cong \{\ast\}$, which is terminal and therefore injective in $\CompHaus$.'
+
 unsatisfied_properties:
   - property: faithful
     proof: If $X$ is an indiscrete space with $n \geq 2$ points, then $\Hom(X,X)$ has $n^n$ elements, but $\Hom(\beta(X),\beta(X))$ has exactly one element, and $n^n > 1$.

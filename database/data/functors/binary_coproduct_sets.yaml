@@ -34,6 +34,9 @@ satisfied_properties:
   - property: cofinitary
     proof: We already know that $\Set$ has cocartesian cofiltered limits (<a href="/category/Set?proof=cocartesian_cofiltered_limits" data-allow-deduced>proof</a>); this is a consequence of <a href="/category-implication/extensive_cocartesian_cofiltered_limits">this result</a>.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Set \times \Set$ are the pairs of non-empty sets (<a href="/category/SetxSet?proof=injective_objects" data-allow-deduced>proof</a>). For such a pair $(A,B)$, the set $A + B$ is non-empty and hence injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: preserves terminal objects
     proof: The terminal object is mapped to a set with two elements, which is not terminal.

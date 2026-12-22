@@ -57,3 +57,9 @@ unsatisfied_properties:
 
   - property: essentially injective
     proof: By <a href="https://en.wikipedia.org/wiki/Sierpi%C5%84ski's_theorem_on_metric_spaces">Sierpiński's theorem on metric spaces</a>, there is a homeomorphism between $\IQ$ and the coproduct $\IQ \sqcup \IQ$. Alternatively, this can be deduced from <a href="https://en.wikipedia.org/wiki/Cantor's_isomorphism_theorem">Cantor's isomorphism theorem on dense linear orders</a>. Thus, $\{0\} \times \IQ \cong \{0,1\} \times \IQ$, but of course $\{0\} \not\cong \{0,1\}$, where $\{0,1\}$ carries the discrete topology.
+
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Top$ are the discrete topological spaces (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>). The singleton space $\{\ast\}$ is discrete, but $\{\ast\} \times \IQ \cong \IQ$ is not discrete.'
+
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Top$ are the non-empty indiscrete topological spaces (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>). The singleton space $\{\ast\}$ is non-empty and indiscrete, but $\{\ast\} \times \IQ \cong \IQ$ is not indiscrete.'

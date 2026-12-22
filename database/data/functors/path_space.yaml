@@ -31,6 +31,9 @@ satisfied_properties:
   - property: monadic
     proof: Apply <a href="/content/products-and-exponentials#theorem_6">Theorem 6 on products and exponentials</a> as in the <a href="/functor/path_space?proof=dominant">proof</a> that this functor is dominant, since $\Top$ is Cauchy complete (<a href="/category/Top?proof=Cauchy_complete" data-allow-deduced>proof</a>).
 
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Top$ are the discrete spaces (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>). Let $X$ be a discrete space. Since $[0,1]$ is connected, every path $[0,1] \to X$ is constant. For $x \in X$, the set of paths $\gamma$ with $\gamma([0,1]) \subseteq \{x\}$ is open in the compact-open topology, and it consists only of the constant path at $x$. Hence, $X^{[0,1]}$ is discrete and therefore projective.'
+
 unsatisfied_properties:
   - property: essentially injective
     proof: >-

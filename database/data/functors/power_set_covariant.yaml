@@ -28,6 +28,9 @@ satisfied_properties:
       Let $f,g : X \rightrightarrows Y$ be a coreflexive pair in $\Set$. Choose a common retraction $r : Y \to X$, so that $rf = rg = \id_X$. Let $E = \{x \in X : f(x)=g(x)\}$ be the usual equalizer in $\Set$. We must show that for every subset $A \subseteq X$, the equality $f_*(A) = g_*(A)$ implies $A \subseteq E$.
       To see this, let $a \in A$. Then $f(a)=g(a')$ for some $a' \in A$. Applying $r$ to both sides yields $a=a'$. Hence $f(a)=g(a)$, so $a \in E$.
 
+  - property: preserves injective objects
+    proof: 'For every set $X$, the set $P_{\exists}(X)$ contains $\varnothing$. Hence, it is non-empty and therefore injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: dominant
     proof: There is no split monomorphism $\varnothing \hookrightarrow P(X)$ for any set $X$ since $P(X)$ is non-empty.

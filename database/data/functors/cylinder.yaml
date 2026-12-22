@@ -45,3 +45,9 @@ unsatisfied_properties:
 
   - property: essentially injective
     proof: There are non-homeomorphic spaces $X$ and $Y$ with $[0,1] \times X \cong [0,1] \times Y$, for example a torus with one hole and a disk with two holes. See <a href="https://mathoverflow.net/a/26404">MO/26385</a>.
+
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Top$ are the discrete topological spaces (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>). The singleton space $\{\ast\}$ is discrete, but $[0,1] \times \{\ast\} \cong [0,1]$ is not.'
+
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Top$ are the non-empty indiscrete spaces (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>). The singleton space $\{\ast\}$ is non-empty and indiscrete, but $[0,1] \times \{\ast\} \cong [0,1]$ is not indiscrete.'

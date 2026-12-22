@@ -34,6 +34,12 @@ satisfied_properties:
 
       Surjectivity: Assume we have a torsion element in $\colim_i A_i$. It has a preimage in some $A_i$. When we multiply it with some integer $\geq 1$, it becomes zero in the colimit. This means that there exists some $i \to j$ such that this multiple becomes zero in $A_j$. Therefore, the image in $A_j$ is a torsion element. It provides the desired preimage.
 
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>). A free abelian group $A$ is torsion-free, so that $T(A)$ is trivial and hence projective.'
+
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Ab$ are the divisible abelian groups (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). Let $A$ be divisible. To show that $T(A)$ is divisible, consider an element $a \in T(A)$ and $n \geq 1$. Choose $m \geq 1$ with $ma = 0$ and $b \in A$ with $nb = a$. Then $mnb = 0$, so that $b \in T(A)$.'
+
 unsatisfied_properties:
   - property: essentially injective
     proof: We have $T(\IZ) = 0 = T(0)$, but $\IZ \not\cong 0$.

@@ -32,6 +32,9 @@ satisfied_properties:
   - property: preserves reflexive coequalizers
     proof: This follows from Theorem 2.5 at the <a href="https://ncatlab.org/nlab/show/reflexive+coequalizer">nLab</a>.
 
+  - property: preserves injective objects
+    proof: 'Every vector space is non-empty, hence its underlying set is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: essentially injective
     proof: This is trivial.

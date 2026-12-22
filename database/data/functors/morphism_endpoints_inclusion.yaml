@@ -40,3 +40,9 @@ unsatisfied_properties:
 
   - property: left adjoint
     proof: Assume that $E$ is a left adjoint. Since $\{0 \to 1\}$ is connected, by the dual of <a href="/content/functors_on_discrete_categories#corollary_4">Corollary 4 on functors on discrete categories</a>, $\{0,1\}$ is trivial, which is not the case.
+
+  - property: preserves projective objects
+    proof: 'Every object of the discrete category $\{0,1\}$ is projective (<a href="/category/2?proof=projective_objects" data-allow-deduced>proof</a>). But $E(1) = 1$ is not projective in $I$, whose only projective object is $0$ (<a href="/category/walking_morphism?proof=projective_objects" data-allow-deduced>proof</a>).'
+
+  - property: preserves injective objects
+    proof: 'Every object of the discrete category $\{0,1\}$ is injective (<a href="/category/2?proof=injective_objects" data-allow-deduced>proof</a>). But $E(0) = 0$ is not injective in $I$, whose only injective object is $1$ (<a href="/category/walking_morphism?proof=injective_objects" data-allow-deduced>proof</a>).'

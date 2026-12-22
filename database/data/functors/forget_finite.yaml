@@ -30,6 +30,9 @@ satisfied_properties:
   - property: cocontinuous
     proof: This follows from <a href="/content/extremal-cogenerators-colimits">this lemma</a> since $\Set$ has an extremal cogenerator $\{0,1\}$ (<a href="/category/Set?proof=extremal_cogenerator">proof</a>) that belongs to $\FinSet$.
 
+  - property: preserves injective objects
+    proof: 'Every injective object of $\FinSet$ is non-empty (<a href="/category/FinSet?proof=injective_objects" data-allow-deduced>proof</a>) and hence injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: left-invertible
     proof: >-

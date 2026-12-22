@@ -20,6 +20,10 @@ satisfied_properties:
 
   - property: preserves initial objects
     proof: The initial object in $\Top^{\op}$ is the singleton space, which is mapped to $\IR$, the initial commutative $\IR$-algebra.
+    check_redundancy: false
+
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Top^{\op}$ are the non-empty indiscrete spaces (<a href="/category/Top_op?proof=projective_objects" data-allow-deduced>proof</a>). Let $X$ be such a space. Since $\IR$ is Hausdorff, every continuous function $X \to \IR$ is constant (<a href="/functor/hausdorff_reflection?proof=preserves_injective_objects">proof</a>). Thus, $C(X)$ consists of the constant functions, so that the unique homomorphism $\IR \to C(X)$ is an isomorphism. Hence, $C(X)$ is initial and therefore projective in $\CAlg(\IR)$.'
 
 unsatisfied_properties:
   - property: essentially injective
@@ -53,3 +57,6 @@ unsatisfied_properties:
       For $n \geq 0$ consider the discrete space $X_n \coloneqq \{0,\dotsc,n\}$. Using the evident truncation maps $X_{n+1} \twoheadrightarrow X_n$, their limit is isomorphic to $\IN \cup \{\infty\}$, the one-point compactification of the discrete space $\IN$. The canonical homomorphism
       $$\textstyle \colim_n C(X_n) \to C(\lim_n X_n)$$
       can then be identified with the inclusion of the algebra of eventually constant sequences in $\IR$ into the algebra of convergent sequences in $\IR$. Thus, it is not surjective.
+
+  - property: preserves injective objects
+    proof: 'The singleton space is discrete and therefore injective in $\Top^{\op}$ (<a href="/category/Top_op?proof=injective_objects" data-allow-deduced>proof</a>). But $C(\{\ast\}) \cong \IR$ is not the zero algebra and hence not injective in $\CAlg(\IR)$, in which only the zero algebra is injective (<a href="/category/CAlg(R)?proof=injective_objects" data-allow-deduced>proof</a>).'

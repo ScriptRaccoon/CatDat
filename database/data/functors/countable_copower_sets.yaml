@@ -34,6 +34,9 @@ satisfied_properties:
   - property: dominant
     proof: This follows from <a href="/content/products-and-exponentials#lemma_3">Lemma 3 on products and exponentials</a>, since $\IN$ is non-empty.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Set$ are the non-empty sets (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). If $X$ is a non-empty set, then $\IN \times X$ is non-empty as well.'
+
 unsatisfied_properties:
   - property: preserves terminal objects
     proof: This follows from <a href="/content/products-and-exponentials#lemma_5">Lemma 5 on products and exponentials</a>, since $\IN$ is non-empty and not a singleton.

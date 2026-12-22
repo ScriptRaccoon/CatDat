@@ -24,6 +24,9 @@ satisfied_properties:
   - property: reflector
     proof: The <a href="/functor/hausdorff_reflection?proof=left_adjoint">right adjoint</a> $\Haus \hookrightarrow \Top$ is fully faithful.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Top$ are the non-empty indiscrete spaces (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>). Let $X$ be such a space. Every continuous map $f : X \to Y$ into a Hausdorff space $Y$ is constant: for $x \in X$, the preimage $f^*(\{f(x)\})$ is closed and contains $x$, hence equals $X$. Since $X$ is non-empty, it follows that every continuous map from $X$ into a Hausdorff space factors uniquely through $X \to \{\ast\}$. Hence, $H(X) \cong \{\ast\}$, which is terminal and therefore injective in $\Haus$.'
+
 unsatisfied_properties:
   - property: faithful
     proof: Let $X$ be an indiscrete space with at least two points. Every continuous map from $X$ to a Hausdorff space is constant, so $H(X)$ is a point. Hence, the two different constant maps $X \to X$ have the same image under $H$.
@@ -87,3 +90,6 @@ unsatisfied_properties:
   - property: full
     proof: >-
       Let $Y$ be the space from the <a href="/functor/hausdorff_reflection?proof=preserves_binary_products">proof</a> for binary products, with $H(Y) = \IR / \IZ_{>0}$, unit $p : Y \to \IR / \IZ_{>0}$, and quotient map $q : \IR \to \IR / \IZ_{>0}$. A left adjoint is full if and only if every component of the unit is a split epimorphism (Prop. 3.4 at the <a href="https://ncatlab.org/nlab/show/adjoint+functor#FullyFaithfulAndInvertibleAdjoints">nLab</a>). So it suffices to show that no section of $p$ is continuous. Let $s : \IR / \IZ_{>0} \to Y$ be a map with $p \circ s = \id$. Then $s(q(x)) = x$ for every $x \in \IR \setminus \IZ_{>0}$, and $s(\ast) \in \IZ_{>0} \cup \{a_n : n \geq 1\}$. We show that $s$ is not continuous at $\ast$. The idea is that $s(\ast)$ has a neighborhood whose intersection with $\IR$ is bounded, whereas every neighborhood of $\ast$ contains points near every positive integer. If $s(\ast) = n$, let $U \coloneqq (n - 1, n + 1)$. If $s(\ast) = a_n$, let $U \coloneqq U_{n,1}$ be the open set defined in the proof for binary products. In both cases, $U$ is an open neighborhood of $s(\ast)$ with $U \cap \IR \subseteq (n - 1, n + 2)$. Let $N$ be an open neighborhood of $\ast$ in $\IR / \IZ_{>0}$. Then $q^*(N)$ is an open subset of $\IR$ containing all positive integers, so it contains a non-integer $x > n + 2$. Then $q(x) \in N$ and $s(q(x)) = x \notin U$. Hence, $s$ maps no open neighborhood of $\ast$ into $U$.
+
+  - property: preserves projective objects
+    proof: 'The singleton space is discrete and hence projective in $\Top$ (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>). Since it is Hausdorff, we have $H(\{\ast\}) \cong \{\ast\}$, which is not projective in $\Haus$ (<a href="/category/Haus?proof=projective_objects" data-allow-deduced>proof</a>).'
