@@ -2389,6 +2389,14 @@
 		{
 			"type": "functor",
 			"id": "preserves projective objects"
+		},
+		{
+			"type": "category",
+			"id": "complemented quotients"
+		},
+		{
+			"type": "category",
+			"id": "complemented subobjects"
 		}
 	]
 }

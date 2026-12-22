@@ -1,0 +1,23 @@
+id: complemented quotients
+relation: has
+description: >-
+  A category $\C$ has <i>complemented quotients</i> if it has <a href="/category-property/smallest quotients">smallest quotients</a> and for every object $X$ the bounded partially ordered collection $\Quot_{\C}(X)$ is <a href="https://en.wikipedia.org/wiki/Complemented_lattice">complemented</a>: for every quotient $X \twoheadrightarrow A$ there is a quotient $X \twoheadrightarrow A'$ with
+  $$(X \twoheadrightarrow A) \wedge (X \twoheadrightarrow A') = (X \twoheadrightarrow \bot_X),$$
+  $$(X \twoheadrightarrow A) \vee (X \twoheadrightarrow A') = (\id_X : X \to X).$$
+  This means that every epimorphism $X \twoheadrightarrow B$ that factors through $X \twoheadrightarrow A$ and $X \twoheadrightarrow A'$ factors through $X \twoheadrightarrow \bot_X$, and that every epimorphism $X \twoheadrightarrow B$ through which $X \twoheadrightarrow A$ and $X \twoheadrightarrow A'$ factor is an isomorphism.
+
+  The partially ordered collection $\Quot_{\C}(X)$ does not have to be a lattice, no colimits in $\C$ are required, and complements do not have to be unique: in the <a href="/category/Vect">category of vector spaces</a>, the quotients $V \twoheadrightarrow V/U$ and $V \twoheadrightarrow V/U'$ are complements whenever $U'$ is a complementary subspace of $U$.
+nlab_link: null
+dual: complemented subobjects
+invariant_under_equivalences: true
+
+requires:
+  - smallest quotients
+
+related:
+  - quotient-trivial
+  - all epimorphisms split
+  - split abelian
+
+tags:
+  - morphism behavior

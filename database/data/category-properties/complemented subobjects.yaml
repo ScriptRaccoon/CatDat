@@ -1,0 +1,23 @@
+id: complemented subobjects
+relation: has
+description: >-
+  A category $\C$ has <i>complemented subobjects</i> if it has <a href="/category-property/smallest subobjects">smallest subobjects</a> and for every object $X$ the bounded partially ordered collection $\Sub_{\C}(X)$ is <a href="https://en.wikipedia.org/wiki/Complemented_lattice">complemented</a>: for every subobject $A \hookrightarrow X$ there is a subobject $A' \hookrightarrow X$ with
+  $$(A \hookrightarrow X) \wedge (A' \hookrightarrow X) = (\bot_X \hookrightarrow X),$$
+  $$(A \hookrightarrow X) \vee (A' \hookrightarrow X) = (\id_X : X \to X).$$
+  This means that every monomorphism $B \hookrightarrow X$ that factors through $A \hookrightarrow X$ and $A' \hookrightarrow X$ factors through $\bot_X \hookrightarrow X$, and that every monomorphism $B \hookrightarrow X$ through which $A \hookrightarrow X$ and $A' \hookrightarrow X$ factor is an isomorphism.
+
+  The partially ordered collection $\Sub_{\C}(X)$ does not have to be a lattice, no limits in $\C$ are required, and complements do not have to be unique: in the <a href="/category/Vect">category of vector spaces</a>, every complementary subspace is a complement. For coherent categories, this property agrees with the definition in the nLab, and the category is then a <a href="https://ncatlab.org/nlab/show/Boolean+category">Boolean category</a>.
+nlab_link: https://ncatlab.org/nlab/show/complemented+subobject
+dual: complemented quotients
+invariant_under_equivalences: true
+
+requires:
+  - smallest subobjects
+
+related:
+  - subobject-trivial
+  - all monomorphisms split
+  - split abelian
+
+tags:
+  - morphism behavior
