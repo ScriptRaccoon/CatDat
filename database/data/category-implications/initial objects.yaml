@@ -11,6 +11,15 @@
   is_equivalence: true
   check_redundancy: false
 
+- id: cauchy_complete_zero_morphisms_pointed
+  assumptions:
+    - Cauchy complete
+    - inhabited
+    - zero morphisms
+  conclusions:
+    - pointed
+  proof: 'Choose an object $X$. Since the category is Cauchy complete, the idempotent $0 : X \to X$ splits, i.e. there are morphisms $p : X \to Y$ and $i : Y \to X$ with $i \circ p = 0$ and $p \circ i = \id_Y$. Then $\id_Y = p \circ i \circ p \circ i = p \circ 0 \circ i = 0$. Hence, every morphism $f : Y \to Z$ satisfies $f = f \circ \id_Y = 0$, and every morphism $g : Z \to Y$ satisfies $g = \id_Y \circ g = 0$. Thus, $Y$ is a zero object.'
+
 - id: strict_initial_trivial
   assumptions:
     - pointed

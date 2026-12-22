@@ -6,7 +6,7 @@ description: >-
   $$(A \hookrightarrow X) \vee (A' \hookrightarrow X) = (\id_X : X \to X).$$
   This means that every monomorphism $B \hookrightarrow X$ that factors through $A \hookrightarrow X$ and $A' \hookrightarrow X$ factors through $\bot_X \hookrightarrow X$, and that every monomorphism $B \hookrightarrow X$ through which $A \hookrightarrow X$ and $A' \hookrightarrow X$ factor is an isomorphism.
 
-  The partially ordered collection $\Sub_{\C}(X)$ does not have to be a lattice, no limits in $\C$ are required, and complements do not have to be unique: in the <a href="/category/Vect">category of vector spaces</a>, every complementary subspace is a complement. For coherent categories, this property agrees with the definition in the nLab, and the category is then a <a href="https://ncatlab.org/nlab/show/Boolean+category">Boolean category</a>.
+  The partially ordered collection $\Sub_{\C}(X)$ does not have to be a lattice, no limits in $\C$ are required, and complements do not have to be unique: in the <a href="/category/Vect">category of vector spaces</a>, every complementary subspace is a complement. For coherent categories, this property agrees with the definition in the nLab, and the category is then a <a href="https://ncatlab.org/nlab/show/Boolean+category">Boolean category</a>. By the implications below, an abelian category has complemented subobjects if and only if it is <a href="/category-property/split abelian">split abelian</a>.
 nlab_link: https://ncatlab.org/nlab/show/complemented+subobject
 dual: complemented quotients
 invariant_under_equivalences: true

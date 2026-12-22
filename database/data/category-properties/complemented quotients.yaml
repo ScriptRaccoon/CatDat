@@ -6,7 +6,7 @@ description: >-
   $$(X \twoheadrightarrow A) \vee (X \twoheadrightarrow A') = (\id_X : X \to X).$$
   This means that every epimorphism $X \twoheadrightarrow B$ that factors through $X \twoheadrightarrow A$ and $X \twoheadrightarrow A'$ factors through $X \twoheadrightarrow \bot_X$, and that every epimorphism $X \twoheadrightarrow B$ through which $X \twoheadrightarrow A$ and $X \twoheadrightarrow A'$ factor is an isomorphism.
 
-  The partially ordered collection $\Quot_{\C}(X)$ does not have to be a lattice, no colimits in $\C$ are required, and complements do not have to be unique: in the <a href="/category/Vect">category of vector spaces</a>, the quotients $V \twoheadrightarrow V/U$ and $V \twoheadrightarrow V/U'$ are complements whenever $U'$ is a complementary subspace of $U$.
+  The partially ordered collection $\Quot_{\C}(X)$ does not have to be a lattice, no colimits in $\C$ are required, and complements do not have to be unique: in the <a href="/category/Vect">category of vector spaces</a>, the quotients $V \twoheadrightarrow V/U$ and $V \twoheadrightarrow V/U'$ are complements whenever $U'$ is a complementary subspace of $U$. By the implications below, an abelian category has complemented quotients if and only if it is <a href="/category-property/split abelian">split abelian</a>.
 nlab_link: null
 dual: complemented subobjects
 invariant_under_equivalences: true
