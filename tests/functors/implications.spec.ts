@@ -85,7 +85,7 @@ test('user can navigate to the dual implication', async ({ page }) => {
 	await page.goto('/functor-implication/equivalence_consequences')
 
 	await expect(page.locator('body')).toContainText(
-		'If a functor is an equivalence, then it is monadic and is a reflector.'
+		'If a functor is an equivalence, then it is monadic and preserves injective objects and is a reflector.'
 	)
 
 	await page.getByRole('link', { name: 'dual' }).click()
@@ -93,7 +93,7 @@ test('user can navigate to the dual implication', async ({ page }) => {
 	await expect(page).toHaveURL('/functor-implication/dual_equivalence_consequences')
 
 	await expect(page.locator('body')).toContainText(
-		'If a functor is an equivalence, then it is comonadic and is a coreflector.'
+		'If a functor is an equivalence, then it is comonadic and is a coreflector and preserves projective objects.'
 	)
 })
 
