@@ -87,3 +87,6 @@ unsatisfied_properties:
 
       One way of proving that this group is non-trivial is by using the Faddeev exact sequence which actually computes $\Br(\IF_p(T))$ as an infinite direct sum of copies of $\IQ / \IZ$; see <a href="https://doi.org/10.1017/CBO9780511607219">Gille–Szamuely</a>, Corollary 6.4.6.
   # TODO: find a more elementary proof that Br(F_p(T)) is non-trivial.
+
+  - property: preserves projective objects
+    proof: 'The field $\IR$ has characteristic $0$ and is therefore projective in $\Fld$ (<a href="/category/Fld?proof=projective_objects" data-allow-deduced>proof</a>). But $\Br(\IR)$ is cyclic of order $2$ (<a href="/functor/brauer_group?proof=full" data-allow-deduced>proof</a>), hence not free, and therefore not projective in $\Ab$ (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>).'

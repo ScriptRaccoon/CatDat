@@ -28,3 +28,9 @@ satisfied_properties:
 unsatisfied_properties:
   - property: left-invertible
     proof: 'Assume that there is a functor $F : \Span \to \{1,2\}$ with $F(E(X)) \cong X$ for $X \in \{1,2\}$. Thus, $F(1) = 1$ and $F(2) = 2$. There are two possible choices for $F(0)$. Without loss of generality, assume that $F(0) = 1$. Then the morphism $0 \to 2$ in the walking span induces a morphism $1 = F(0) \to F(2) = 2$ in the discrete category, but no such morphism exists.'
+
+  - property: preserves projective objects
+    proof: 'Every object of the discrete category $\{1,2\}$ is projective (<a href="/category/2?proof=projective_objects" data-allow-deduced>proof</a>). But $E(1) = 1$ is not projective in $\Span$, whose only projective object is $0$ (<a href="/category/walking_span?proof=projective_objects" data-allow-deduced>proof</a>).'
+
+  - property: preserves injective objects
+    proof: 'Every object of the discrete category $\{1,2\}$ is injective (<a href="/category/2?proof=injective_objects" data-allow-deduced>proof</a>), but $\Span$ has no injective objects (<a href="/category/walking_span?proof=injective_objects" data-allow-deduced>proof</a>).'

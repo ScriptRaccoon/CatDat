@@ -33,6 +33,9 @@ satisfied_properties:
   - property: preserves epimorphisms
     proof: The epimorphisms in $\Top$ are the surjective continuous maps (<a href="/category/Top?proof=epimorphism" data-allow-deduced>proof</a>). They are mapped to surjective order-preserving maps, which are epimorphisms in $\PreOrd$ (<a href="/category/PreOrd?proof=epimorphism" data-allow-deduced>proof</a>).
 
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Top$ are the discrete spaces (<a href="/category/Top?proof=projective_objects" data-allow-deduced>proof</a>). If $(X,\T)$ is a discrete space, the closure of $\{y\}$ is $\{y\}$ for every $y \in X$, so that $S(X,\T) = (X,=)$ is discrete. Hence, it is projective in $\PreOrd$ (<a href="/category/PreOrd?proof=projective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: preserves regular epimorphisms
     proof: >-

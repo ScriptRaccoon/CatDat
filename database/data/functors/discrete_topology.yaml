@@ -36,3 +36,6 @@ unsatisfied_properties:
 
   - property: preserves products
     proof: An infinite product of discrete spaces is usually not discrete, e.g. $\{0,1\}^{\IN}$.
+
+  - property: preserves injective objects
+    proof: 'Every non-empty set is injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>). But $D(\{0,1\})$ is not indiscrete and hence not injective in $\Top$ (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>).'

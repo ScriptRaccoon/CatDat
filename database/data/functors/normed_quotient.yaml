@@ -33,6 +33,9 @@ satisfied_properties:
       $$\textstyle |([v_i])_i| = \sup_i |[v_i]| = \sup_i |v_i| = |v| = |[v]|.$$
       It is surjective: for $y \in Q$ choose $v_i \in V_i$ with $[v_i] = y_i$. Then $|v_i| = |y_i|$, so $v \coloneqq (v_i)_i$ lies in $P$ and is mapped to $y$. Hence, the canonical morphism is a bijective linear isometry, hence an isomorphism (<a href="/category/NormVect?proof=isomorphism" data-allow-deduced>proof</a>).
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\SemiNormVect$ are the spaces with the zero semi-norm (<a href="/category/SemiNormVect?proof=injective_objects" data-allow-deduced>proof</a>). For such a space $V$, every vector is a null vector, so that $R(V)$ is the zero space, which is injective in $\NormVect$ (<a href="/category/NormVect?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: preserves monomorphisms
     proof: Let $V$ be any non-zero normed vector space, and let $W$ be the same vector space with the zero semi-norm. The identity map $V \to W$ is an injective linear contraction, hence a monomorphism, but $R$ maps it to $V \to 0$, which is not a monomorphism since $V \neq 0$.

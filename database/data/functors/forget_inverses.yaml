@@ -32,3 +32,6 @@ satisfied_properties:
 unsatisfied_properties:
   - property: dominant
     proof: Every submonoid of a group is cancellative. Thus, if $M$ is a non-cancellative monoid such as $(\IN,\cdot,1)$, there cannot be a group $G$ with a (split) monomorphism $M \hookrightarrow G$.
+
+  - property: preserves projective objects
+    proof: 'The free group $\IZ$ is projective in $\Grp$ (<a href="/category/Grp?proof=projective_objects" data-allow-deduced>proof</a>). But the underlying monoid is not trivial and hence not projective in $\Mon$ (<a href="/category/Mon?proof=projective_objects" data-allow-deduced>proof</a>).'

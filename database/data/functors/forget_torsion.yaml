@@ -30,6 +30,9 @@ satisfied_properties:
   - property: left adjoint
     proof: 'This functor is left adjoint to the torsion subgroup functor $T : \Ab \to \TorsAb$, since for every torsion abelian group $A$ and every abelian group $B$, every homomorphism $A \to B$ restricts to a homomorphism $A \to T(B)$.'
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\TorsAb$ are the divisible torsion abelian groups (<a href="/category/TorsAb?proof=injective_objects" data-allow-deduced>proof</a>), and divisible abelian groups are injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: dominant
     proof: This is trivial.

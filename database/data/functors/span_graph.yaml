@@ -92,3 +92,6 @@ unsatisfied_properties:
       & = \card(\{x \in D : \pi_n(x) = y\}) = \aleph_0
       \end{align*}$$
       for every $n \in \IN$ and $y \in \{0,1\}^n$. Since $y$ also has infinitely many extensions in $D'$, we similarly get $(\Gamma(\pi_n) \circ w')(y) = \aleph_0$. Hence, $\Gamma(\pi_n) \circ w = \Gamma(\pi_n) \circ w'$ for all $n \in \IN$, but $w \neq w'$ since $D \neq D'$. So the morphisms $\Gamma(\pi_n)$ are not jointly monomorphic, and $\Gamma(\{0,1\}^{\IN})$ with the morphisms $\Gamma(\pi_n)$ is not a limit of the image of the diagram under $\Gamma$.
+
+  - property: preserves projective objects
+    proof: 'Every set is projective in $\Set$ (<a href="/category/Set?proof=projective_objects" data-allow-deduced>proof</a>). But $\Gamma(\{\ast\}) = \{\ast\}$ is not projective in $\Span(\Set)$, whose only projective object is the empty set (<a href="/category/Span(Set)?proof=projective_objects" data-allow-deduced>proof</a>).'

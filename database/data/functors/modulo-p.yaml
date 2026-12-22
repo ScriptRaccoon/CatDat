@@ -26,6 +26,9 @@ satisfied_properties:
       as subgroups of $\prod_{i \in I} A_i$. Hence,
       $$\textstyle \prod_{i \in I} A_i / p \prod_{i \in I} A_i = \prod_{i \in I} A_i / \prod_{i \in I} p A_i \cong \prod_{i \in I} A_i / p A_i.$$
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Ab$ are the divisible abelian groups (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). If $A$ is divisible, then $pA = A$, so that $T^p(A)$ is trivial and hence injective.'
+
 unsatisfied_properties:
   - property: dominant
     proof: The essential image consists precisely of the elementary abelian $p$-groups, equivalently, the vector spaces over $\IF_p$, and these are closed under retracts. For example, $\IZ$ is not contained in it.
@@ -49,3 +52,6 @@ unsatisfied_properties:
       Its limit is $0$ since each entry needs to be $q^\infty$-divisible. However, the sequence modulo $p$
       $$\cdots \xrightarrow{q} \IZ/p \xrightarrow{q} \IZ/p \xrightarrow{q} \IZ/p$$
       consists entirely of isomorphisms, so that its limit is $\IZ/p$.
+
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>). In particular, $\IZ$ is projective, but $T^p(\IZ) = \IZ/p$ is not, since it has torsion.'

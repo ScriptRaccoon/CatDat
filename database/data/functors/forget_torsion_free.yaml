@@ -33,6 +33,9 @@ satisfied_properties:
   - property: preserves regular epimorphisms
     proof: In both $\Ab$ and $\TorsFreeAb$, regular epimorphisms are exactly the surjective group homomorphisms.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\TorsFreeAb$ are the divisible torsion-free abelian groups (<a href="/category/TorsFreeAb?proof=injective_objects" data-allow-deduced>proof</a>), and divisible abelian groups are injective in $\Ab$ (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: preserves epimorphisms
     proof: 'The homomorphism $2 : \IZ \to \IZ$ is an epimorphism in $\TorsFreeAb$, since $\IZ/2$ is torsion (<a href="/category/TorsFreeAb?proof=epimorphism" data-allow-deduced>proof</a>), but it is not an epimorphism in $\Ab$, since it is not surjective (<a href="/category/Ab?proof=epimorphism" data-allow-deduced>proof</a>).'

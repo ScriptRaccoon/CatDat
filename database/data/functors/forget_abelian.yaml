@@ -41,3 +41,9 @@ unsatisfied_properties:
 
   - property: dominant
     proof: Any subgroup of an abelian group is again abelian. Thus, if $G$ is any non-abelian group such as $S_3$, there cannot be an abelian group $A$ with a (split) monomorphism $G \hookrightarrow A$.
+
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>), whereas the projective objects of $\Grp$ are the free groups (<a href="/category/Grp?proof=projective_objects" data-allow-deduced>proof</a>). Thus, it suffices to remark that the free abelian group $\IZ^2$ is not a free group, because the only abelian free groups are $1$ and $\IZ$.'
+
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Ab$ are the divisible abelian groups (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>), but the only injective object in $\Grp$ is the trivial group (<a href="/category/Grp?proof=injective_objects" data-allow-deduced>proof</a>). Therefore, any non-trivial divisible abelian group, such as $\IQ$, provides a counterexample.'

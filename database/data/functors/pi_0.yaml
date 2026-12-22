@@ -31,6 +31,9 @@ satisfied_properties:
   - property: preserves epimorphisms
     proof: If $X \to Y$ is an epimorphism in $\Top$, this means that $U(X) \to U(Y)$ is surjective. Hence, also $U(X)/{\sim} = \pi_0(X) \to \pi_0(Y) = U(Y)/{\sim}$ is surjective.
 
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Top$ are the non-empty indiscrete spaces (<a href="/category/Top?proof=injective_objects" data-allow-deduced>proof</a>). Such a space $X$ is connected, so that $\pi_0(X)$ is a singleton and hence injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: conservative
     proof: 'The inclusion map $\{0\} \hookrightarrow [0,1]$ induces an isomorphism $\pi_0(\{0\}) \to \pi_0([0,1])$, but is not an isomorphism itself.'

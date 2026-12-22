@@ -24,6 +24,12 @@ satisfied_properties:
   - property: right-invertible
     proof: See <a href="https://pi.math.cornell.edu/~hatcher/AT/ATpage.html">Hatcher</a>, Example 1B.7.
 
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Top_*$ are the discrete pointed spaces (<a href="/category/Top_*?proof=projective_objects" data-allow-deduced>proof</a>). If $(X,x_0)$ is such a space, every continuous map $[0,1] \to X$ is constant, since $[0,1]$ is connected. Hence, $\pi_1(X,x_0)$ is trivial and therefore projective in $\Grp$.'
+
+  - property: preserves injective objects
+    proof: 'The injective objects of $\Top_*$ are the indiscrete pointed spaces (<a href="/category/Top_*?proof=injective_objects" data-allow-deduced>proof</a>). Let $(X,x_0)$ be such a space and $\gamma : [0,1] \to X$ a loop at $x_0$. Since every map into an indiscrete space is continuous, the map $h : [0,1] \times [0,1] \to X$ with $h(s,t) \coloneqq \gamma(s)$ for $t < 1$ and $h(s,1) \coloneqq x_0$ is a homotopy from $\gamma$ to the constant loop. Hence, $\pi_1(X,x_0)$ is trivial and therefore injective in $\Grp$.'
+
 unsatisfied_properties:
   - property: conservative
     proof: 'The inclusion map $(\{0\},0) \hookrightarrow ([0,1],0)$ induces an isomorphism of groups $\pi_1(\{0\},0) \to \pi_1([0,1],0)$ (both groups are trivial), but is not an isomorphism itself.'

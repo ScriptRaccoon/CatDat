@@ -41,6 +41,9 @@ satisfied_properties:
       (2) $\sim_1$ is contained in $\sim_2$: Let $A,B \subseteq X$ be subsets with $i^*(A) = i^*(B)$. We claim that $g^*(f_*(A)) = g^*(f_*(B))$. In fact, if $x \in g^*(f_*(A))$, then $g(x) = f(a)$ for some $a \in A$. Applying $r : Y \to X$ shows that $x = a$. Thus, $a \in A \cap E = B \cap E$, and we get $x \in g^*(f_*(B))$. The claim now implies
       $$A = f^*(f_*(A)) \sim_2 g^*(f_*(A)) = g^*(f_*(B)) \sim_2 f^*(f_*(B)) = B.$$
 
+  - property: preserves injective objects
+    proof: 'For every set $X$, the set $P_{\forall}(X)$ contains $\varnothing$. Hence, it is non-empty and therefore injective in $\Set$ (<a href="/category/Set?proof=injective_objects" data-allow-deduced>proof</a>).'
+
 unsatisfied_properties:
   - property: full on isomorphisms
     proof: 'If $f : X \to Y$ is any map, then $f^* : P(Y) \to P(X)$ preserves the empty set (in fact, all unions). Thus, it suffices to take any bijective map $P(X) \to P(X)$ that does not preserve $\varnothing$, such as the transposition of $\varnothing$ and $X$ (where $X$ is non-empty).'

@@ -32,6 +32,9 @@ satisfied_properties:
 
       Surjectivity: Assume we have a $p$-torsion element in $\colim_i A_i$. It has a preimage in some $A_i$. When we multiply it with $p$, it becomes zero in the colimit. This means that there exists some $i \to j$ such that this multiple becomes zero in $A_j$. Therefore, the image in $A_j$ is a $p$-torsion element. It provides the desired preimage.
 
+  - property: preserves projective objects
+    proof: 'The projective objects of $\Ab$ are the free abelian groups (<a href="/category/Ab?proof=projective_objects" data-allow-deduced>proof</a>). A free abelian group $A$ is torsion-free, so that $T_p(A)$ is trivial and hence projective.'
+
 unsatisfied_properties:
   - property: essentially injective
     proof: 'We have $T_p(\IZ) = 0 = T_p(0)$, but $\IZ \not\cong 0$.'
@@ -47,3 +50,6 @@ unsatisfied_properties:
 
   - property: preserves epimorphisms
     proof: The surjective homomorphism $\IZ \to \IZ/p$ is mapped to the homomorphism $0 \to \IZ/p$, which is not surjective.
+
+  - property: preserves injective objects
+    proof: 'The injective abelian groups are the divisible abelian groups (<a href="/category/Ab?proof=injective_objects" data-allow-deduced>proof</a>). The abelian group $\IQ/\IZ$ is divisible, but $T_p(\IQ/\IZ) = \langle [1/p] \rangle$ is the cyclic group of order $p$, hence not divisible.'
