@@ -3,10 +3,12 @@ name: category of cochain complexes of abelian groups
 notation: $\Ch(\Ab)$
 objects: 'cochain complexes of abelian groups indexed by $\IZ$, that is, sequences $\cdots \to A_0 \xrightarrow{d_0} A_1 \xrightarrow{d_1} A_2 \to \cdots$ of abelian groups $A_n$ and homomorphisms $d_n : A_n \to A_{n+1}$ for $n \in \IZ$ satisfying $d_{n+1} \circ d_n = 0$'
 morphisms: commutative diagrams
-description: For every category $\A$ with zero morphisms, we can construct the category $\Ch(\A)$ of cochain complexes in $\A$. In this entry, $\A$ is the <a href="/category/Ab">category of abelian groups</a>. The category $\Ch(\Ab)$ is isomorphic to the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ[T]/\langle T^2 \rangle$, with the grading concentrated in degrees $0$ and $1$. In the proofs, we write $d$ for each $d_n$, so that $d^2 = 0$ is a shorthand for $d_{n+1} \circ d_n = 0$.
+description: For every category $\A$ with zero morphisms, we can construct the category $\Ch(\A)$ of cochain complexes in $\A$, which can be described as the full subcategory of $[(\IZ,\leq),\A]$ of those functors $F$ with $F(n \leq n+2) = 0$ for all $n \in \IZ$. Since $(\IZ,\leq) \cong (\IZ,\geq)$ via $n \mapsto -n$, it is isomorphic to the category of chain complexes in $\A$. In this entry, $\A$ is the <a href="/category/Ab">category of abelian groups</a>. The category $\Ch(\Ab)$ is isomorphic to the <a href="/category/grMod_G(R)">category of $\IZ$-graded modules</a> over the $\IZ$-graded ring $\IZ[T]/\langle T^2 \rangle$, with the grading concentrated in degrees $0$ and $1$. In the proofs, we write $d$ for each $d_n$, so that $d^2 = 0$ is a shorthand for $d_{n+1} \circ d_n = 0$.
 nlab_link: https://ncatlab.org/nlab/show/cochain+complex
 parent: grMod_G(R)
 has_strict_parent: false
+keywords:
+  - chain complexes
 
 tags:
   - algebra
