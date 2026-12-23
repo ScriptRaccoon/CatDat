@@ -111,13 +111,15 @@
 
 - id: cartesian_closed_thin_criterion
   assumptions:
-    - complete
+    - thin
     - essentially small
     - infinitary distributive
-    - thin
   conclusions:
     - cartesian closed
-  proof: This is an application of the adjoint functor theorem. Specifically, if $P$ is a complete lattice in which $\sup_i \inf(t,x_i) = \inf(t, \sup_i x_i)$ always holds, then the functor $\inf(t,-)$ is a left adjoint because it preserves all suprema.
+  proof: >-
+    Since the category is thin and essentially small, we may work in a partially ordered set $(P,\leq)$, considered as a category. Products are infima, and coproducts are suprema. Let $a,b \in P$. Since $P$ has coproducts, the set $\{x \in P : \inf(x,a) \leq b\}$ has a supremum, which we denote by $[a,b]$. We claim that $[a,b]$ is an exponential, i.e. that for every $y \in P$ we have $y \leq [a,b]$ if and only if $\inf(y,a) \leq b$. If $\inf(y,a) \leq b$, then $y \leq [a,b]$ by the definition of $[a,b]$. Conversely, since $P$ is infinitary distributive, $\inf([a,b],a) = \sup \{\inf(x,a) : x \in P,\, \inf(x,a) \leq b\} \leq b$. Hence, $y \leq [a,b]$ implies $\inf(y,a) \leq \inf([a,b],a) \leq b$.
+
+    <strong>Remark.</strong> The implication does not hold without the assumption that the category is essentially small, i.e. it fails for some partially ordered collections. One can show that the partially ordered collection $(\SetColl \cup \{\top\},\leq)$, where $\leq$ is the inclusion on $\SetColl$ and $\top$ is an additional largest element, is infinitary distributive, but not cartesian closed.
 
 - id: sequential_implies_lcc
   assumptions:
@@ -125,7 +127,8 @@
     - thin
   conclusions:
     - locally cartesian closed
-  proof: Each slice is thin, semi-strongly connected, and has a terminal object. Thus, it corresponds to a linear order with a largest element $1$. Every such category is cartesian closed, where the exponential $a \Rightarrow b$ (Heyting implication) is $1$ when $a \leq b$ and otherwise $b$.
+  proof: >-
+    Each slice is thin, semi-strongly connected, and has a terminal object. Thus, it corresponds to a totally ordered set with a largest element $\top$. Every such category is cartesian closed: binary products are minima, and the exponential $[a,b]$ is $\top$ if $a \leq b$, and $b$ otherwise. To see this, let $y$ be an object; we need to show that $y \leq [a,b]$ if and only if $\min(y,a) \leq b$. If $a \leq b$, both conditions hold. Otherwise, we have $b < a$, and both conditions are equivalent to $y \leq b$.
 
 - id: exponentials_thin_implies_lcc
   assumptions:
