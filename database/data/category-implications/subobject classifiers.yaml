@@ -23,13 +23,13 @@
     - normal
   proof: 'The universal property of $\top : 0 \to \Omega$ precisely says that every monomorphism $A \to B$ is the kernel of a unique morphism $B \to \Omega$, so it is normal.'
 
-- id: regular_subobjects_trivial
+- id: trivial_regular_subobject_classifier
   assumptions:
     - finitely complete
-    - right cancellative
+    - regular-subobject-trivial
   conclusions:
     - regular subobject classifier
-  proof: In a right cancellative category, every regular monomorphism is an isomorphism, so that a terminal object is a regular subobject classifier.
+  proof: The terminal object is a regular subobject classifier since for every object $X$ we have $\Sub_{\reg}(X) \cong \{\ast\} \cong \Hom(X,1)$, and this bijection is automatically natural in $X$.
 
 - id: regular_subobject_weaker
   assumptions:
