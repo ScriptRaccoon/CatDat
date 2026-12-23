@@ -6,6 +6,7 @@ dual: finitely cocomplete
 invariant_under_equivalences: true
 
 keywords:
+  - finite limits
   - lex
 
 related:

@@ -6,6 +6,7 @@ dual: finitely complete
 invariant_under_equivalences: true
 
 keywords:
+  - finite colimits
   - rex
 
 related:
