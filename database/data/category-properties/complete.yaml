@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/complete+category
 dual: cocomplete
 invariant_under_equivalences: true
 
+keywords:
+  - limits
+
 related:
   - products
   - equalizers

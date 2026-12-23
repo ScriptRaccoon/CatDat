@@ -5,6 +5,9 @@ nlab_link: https://ncatlab.org/nlab/show/cocomplete+category
 dual: complete
 invariant_under_equivalences: true
 
+keywords:
+  - colimits
+
 related:
   - coproducts
   - coequalizers
