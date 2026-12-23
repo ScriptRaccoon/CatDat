@@ -1,6 +1,6 @@
 id: cartesian closed
 relation: is
-description: A category is <i>cartesian closed</i> if all finite products and exponentials $[X,Y]$ exist, defined by the adjunction $\Hom(T,[X,Y]) \cong \Hom(T \times X,Y)$.
+description: A category is <i>cartesian closed</i> if all finite products and exponentials $[X,Y]$ exist, defined by the adjunction $\Hom(T,[X,Y]) \cong \Hom(T \times X,Y)$. A partially ordered set with finite suprema, considered as a category, is cartesian closed if and only if it is a <a href="https://ncatlab.org/nlab/show/Heyting+algebra">Heyting algebra</a>.
 nlab_link: https://ncatlab.org/nlab/show/cartesian+closed+category
 dual: cocartesian coclosed
 invariant_under_equivalences: true
