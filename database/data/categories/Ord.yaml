@@ -114,6 +114,10 @@ satisfied_properties:
   - property: smallest quotients
     proof: 'This follows from <a href="/content/smallest-quotients-terminal-object">this lemma</a>: $\varnothing$ is initial, $\{\ast\}$ is terminal, and for every non-empty $(X,\leq)$ there is a morphism $\{\ast\} \to (X,\leq)$.'
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective order-preserving maps (<a href="/category/Ord?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the bijective order-preserving maps (<a href="/category/Ord?proof=isomorphism" data-allow-deduced>proof</a>). Let $(X,\leq)$ be an ordered set. Every monomorphism $m : (A,\leq) \hookrightarrow (X,\leq)$ is injective, so that its corestriction $(A,\leq) \to (\im(m),\leq)$, where $\im(m)$ carries the restricted order, is a bijective order-preserving map and therefore an isomorphism. Hence, the subobjects of $(X,\leq)$ are represented by the inclusions of the subsets of $X$ with the restricted order, and the inclusion of a subset $S$ factors through the inclusion of a subset $T$ if and only if $S \subseteq T$. Thus, $\Sub(X,\leq) \cong (P(X),\subseteq)$. Since $(P(X),\subseteq)$ is a Boolean algebra, it is complemented.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The ordered sets with underlying sets $\{0\}$ and $\{1\}$ are terminal objects, hence isomorphic, but not equal.

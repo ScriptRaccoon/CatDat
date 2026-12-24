@@ -63,6 +63,9 @@ unsatisfied_properties:
 
       By the three claims, $N(e)$ is an epimorphism from an injective simplicial set to a non-injective one.
 
+  - property: complemented subobjects
+    proof: If $\sSet = [\Delta^{\op},\Set]$ had complemented subobjects, then $\Delta^{\op}$ would be a groupoid by <a href="/content/complemented-subobjects#proposition_5">Proposition 5 on complemented subobjects</a>. But $\Delta$ and hence $\Delta^{\op}$ is not a groupoid (<a href="/category/Delta?proof=groupoid" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: simplicial set $X$ with $X_n = \varnothing$

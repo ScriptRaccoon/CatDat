@@ -61,6 +61,10 @@ satisfied_properties:
     proof: >-
       We will show that $(\Set \times \Set)_{\varnothing,\fin}$ is closed under $\aleph_1$-cofiltered limits in $\Set \times \Set$. Let $D : \I \to (\Set \times \Set)_{\varnothing,\fin}$ be an $\aleph_1$-cofiltered diagram. Write $D(i) = (A(i),B(i))$, so that $\lim(D) = (\lim(A),\lim(B))$. If some $A(i)$ is empty, then $\lim(A)$ is empty, and we are done. If not, since $D(i) \in (\Set \times \Set)_{\varnothing,\fin}$, each $B(i)$ is finite. Since we know that $\FinSet$ is closed under $\aleph_1$-cofiltered limits in $\Set$ (<a href="/category/FinSet?proof=aleph1-cofiltered_limits">proof</a>), we conclude that $\lim(B)$ is finite. Hence, $(\lim(A), \lim(B))$ is an object of $(\Set \times \Set)_{\varnothing,\fin}$.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms of $(\Set \times \Set)_{\varnothing,\fin}$ are the pairs of injective maps (<a href="/category/SetxSet_0_fin?proof=monomorphism" data-allow-deduced>proof</a>), and so are those of $\Set \times \Set$ (<a href="/category/SetxSet?proof=monomorphism" data-allow-deduced>proof</a>). If $(U,V) \to (A,B)$ is such a pair with $(A,B) \in (\Set \times \Set)_{\varnothing,\fin}$, then $(U,V) \in (\Set \times \Set)_{\varnothing,\fin}$: if $A$ is empty, then so is $U$, and if $B$ is finite, then so is $V$. Since the subcategory $(\Set \times \Set)_{\varnothing,\fin} \subseteq \Set \times \Set$ is full, it follows that every object $(A,B) \in (\Set \times \Set)_{\varnothing,\fin}$ has the same partially ordered collection of subobjects in both categories. Since $\Set \times \Set$ has complemented subobjects (<a href="/category/SetxSet?proof=complemented_subobjects" data-allow-deduced>proof</a>), so does $(\Set \times \Set)_{\varnothing,\fin}$.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The objects $(\{0\},\{0\})$ and $(\{1\},\{1\})$ are terminal objects, hence isomorphic, but not equal.

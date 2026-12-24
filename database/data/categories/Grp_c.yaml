@@ -117,6 +117,9 @@ unsatisfied_properties:
       $$\varepsilon(r)_C = \begin{cases} r & r \in C \\ 0 & r \notin C \end{cases}$$
       It is easily checked that this indeed lies in the limit. Moreover, $\varepsilon(r) = \varepsilon(r')$ implies $r=r'$, since evaluating at $C \coloneqq \{r\}$ yields $r = r'$. Hence, $\lim(X)$ is uncountable.
 
+  - property: complemented subobjects
+    proof: The <a href="/category/Grp?proof=complemented_subobjects">proof</a> for $\Grp$ works verbatim, since $\IZ/4$ is countable and the monomorphisms are the injective homomorphisms as well (<a href="/category/Grp_c?proof=monomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: trivial group

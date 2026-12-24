@@ -25,6 +25,12 @@ related:
   - BG
 
 satisfied_properties:
+  - property: complemented subobjects
+    proof: >-
+      Since the monomorphisms are the injective morphisms (<a href="/category/G-Set?proof=monomorphism" data-allow-deduced>proof</a>), the subobjects of a $G$-set $X$ correspond to the $G$-invariant subsets of $X$, ordered by inclusion. The smallest one is $\varnothing$. Let $U \subseteq X$ be $G$-invariant. Then $X \setminus U$ is $G$-invariant as well: if $x \in X$ and $g \in G$ with $g \cdot x \in U$, then $x = g^{-1} \cdot (g \cdot x) \in U$; this is where we use that $G$ is a group. Since $U \cap (X \setminus U) = \varnothing$ and $U \cup (X \setminus U) = X$, the subset $X \setminus U$ is a complement of $U$.
+
+      <strong>Remark.</strong> Alternatively, since $G{-}\Set = [BG,\Set]$ and $BG$ is a groupoid, this follows from <a href="/content/complemented-subobjects#proposition_5">Proposition 5 on complemented subobjects</a>.
+
   - property: exponentials
     # This can be deduced, but only with a long detour, and the proof for G-FinSet
     # uses the concrete description of the exponentials.
@@ -81,7 +87,7 @@ special_objects:
     proof: >-
       Let $Q$ be an injective $G$-set. The morphism $\varnothing \to Q$ extends along the monomorphism $\varnothing \to \{\ast\}$, where $\{\ast\}$ carries the trivial action, to a morphism $\{\ast\} \to Q$. Its image is a fixed point.
 
-      Conversely, let $Q$ be a $G$-set with a fixed point $q \in Q$. Let $i : A \to B$ be a monomorphism of $G$-sets and let $f : A \to Q$ be a morphism. The forgetful functor $G{-}\Set \to \Set$ is right adjoint to $X \mapsto G \times X$, so it preserves monomorphisms, and $i : A \to B$ is injective. Its image $\im(i)$ is $G$-invariant, hence so is its complement $B \setminus \im(i)$; this is where we use that $G$ is a group. Define $\tilde{f} : B \to Q$ by $\tilde{f}(i(a)) \coloneqq f(a)$ for $a \in A$ and $\tilde{f}(b) \coloneqq q$ for $b \in B \setminus \im(i)$. Then $\tilde{f} \circ i = f$, and $\tilde{f}$ is a morphism of $G$-sets: for $a \in A$ and $g \in G$, we have
+      Conversely, let $Q$ be a $G$-set with a fixed point $q \in Q$. Let $i : A \to B$ be a monomorphism of $G$-sets and let $f : A \to Q$ be a morphism. The forgetful functor $G{-}\Set \to \Set$ is right adjoint to $X \mapsto G \times X$, so it preserves monomorphisms, and $i : A \to B$ is injective. Its image $\im(i)$ is $G$-invariant, hence so is its complement $B \setminus \im(i)$ (<a href="/category/G-Set?proof=complemented_subobjects">proof</a>). Define $\tilde{f} : B \to Q$ by $\tilde{f}(i(a)) \coloneqq f(a)$ for $a \in A$ and $\tilde{f}(b) \coloneqq q$ for $b \in B \setminus \im(i)$. Then $\tilde{f} \circ i = f$, and $\tilde{f}$ is a morphism of $G$-sets: for $a \in A$ and $g \in G$, we have
       $$\begin{align*}
       \tilde{f}(g \cdot i(a)) & = \tilde{f}(i(g \cdot a)) \\
       & = f(g \cdot a) \\

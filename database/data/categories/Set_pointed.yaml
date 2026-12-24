@@ -53,6 +53,10 @@ satisfied_properties:
   - property: Barr-coexact
     proof: We have that $\Set_*^{\op}$ is a slice category of $\Set^{\op}$, which in turn is monadic over $\Set$. Therefore, by combining results from <a href="http://www.springer.com/us/book/9781402019616">Borceux–Bourn</a>, Appendix A, and the <a href="https://ncatlab.org/nlab/show/colimits+in+categories+of+algebras#exact">nLab</a>, $\Set_*^{\op}$ is Barr-exact.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective pointed maps (<a href="/category/Set_*?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the bijective pointed maps (<a href="/category/Set_*?proof=isomorphism" data-allow-deduced>proof</a>). Let $(X,x_0)$ be a pointed set. Every monomorphism $m : (A,a_0) \hookrightarrow (X,x_0)$ is injective, so that its corestriction $(A,a_0) \to (\im(m),x_0)$ is a bijective pointed map and therefore an isomorphism. Hence, the subobjects of $(X,x_0)$ are represented by the inclusions of the subsets of $X$ that contain $x_0$, and the inclusion of such a subset $S$ factors through the inclusion of such a subset $T$ if and only if $S \subseteq T$. Removing the base point, we see that $\Sub(X,x_0) \cong (P(X \setminus \{x_0\}),\subseteq)$. Since $(P(X \setminus \{x_0\}),\subseteq)$ is a Boolean algebra, it is complemented.
+
 unsatisfied_properties:
   - property: skeletal
     proof: The pointed sets $(\{0\},0)$ and $(\{1\},1)$ are zero objects, hence isomorphic, but not equal.

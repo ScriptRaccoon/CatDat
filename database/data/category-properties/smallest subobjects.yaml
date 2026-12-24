@@ -3,9 +3,9 @@ relation: has
 description: >-
   A category $\C$ has <i>smallest subobjects</i> if for every object $X$ there is a monomorphism $\bot_X \hookrightarrow X$ that factors through every monomorphism $A \hookrightarrow X$.
 
-  Equivalently, the partially ordered collection $\Sub(X)$ of subobjects of $X$ has a least element. Here, $(A \hookrightarrow X) \leq (B \hookrightarrow X)$ means that $A \hookrightarrow X$ factors through $B \hookrightarrow X$. The greatest element $\top_X \hookrightarrow X$ always exists: it is given by $\id_X : X \to X$.
+  Equivalently, the partially ordered collection $\Sub_{\C}(X)$ of subobjects of $X$ has a least element. Here, $(A \hookrightarrow X) \leq (B \hookrightarrow X)$ means that $A \hookrightarrow X$ factors through $B \hookrightarrow X$. The greatest element $\top_X \hookrightarrow X$ always exists: it is given by $\id_X : X \to X$. Hence, if $\C$ has smallest subobjects, every $\Sub_{\C}(X)$ is a bounded partially ordered collection.
 
-  If there is an initial object $0$ and the unique morphism $0 \to X$ is a monomorphism, then it is the smallest subobject of $X$. But smallest subobjects do not have to be of this form: in the <a href="/category/Ring">category of rings</a>, the smallest subobject of a ring $R$ is its smallest subring, i.e. the image of the unique homomorphism $\IZ \to R$, which is not injective in general.
+  If there is an initial object $0$ and the unique morphism $0 \to X$ is a monomorphism, then it is the smallest subobject of $X$. This applies in particular to <a href="/category-property/pointed">pointed</a> categories, where $0 \to X$ is a split monomorphism. But smallest subobjects do not have to be of this form: in the <a href="/category/Ring">category of rings</a>, the smallest subobject of a ring $R$ is its smallest subring, i.e. the image of the unique homomorphism $\IZ \to R$, which is not injective in general.
 nlab_link: null
 dual: smallest quotients
 invariant_under_equivalences: true
@@ -18,6 +18,7 @@ related:
   - strict initial object
   - quasi-pointed
   - subobject-trivial
+  - complemented subobjects
 
 tags:
-  - morphism behavior
+  - subobject behavior

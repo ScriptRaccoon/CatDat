@@ -53,6 +53,9 @@ satisfied_properties:
   - property: only terminal injectives
     proof: 'There are no injective objects (<a href="/category/FI?proof=injective_objects" data-allow-deduced>proof</a>).'
 
+  - property: complemented subobjects
+    proof: Every morphism is a monomorphism (<a href="/category/FI?proof=left_cancellative" data-allow-deduced>proof</a>). Every injective map $A \to X$ factors as a bijection onto its image followed by the inclusion of the image, and every subset of a finite set is finite. Hence, the subobjects of a finite set $X$ correspond to the subsets of $X$, ordered by inclusion, and the <a href="/category/Set?proof=complemented_subobjects">proof</a> for $\Set$ works verbatim.
+
 unsatisfied_properties:
   - property: small
     proof: Even the collection of all singletons is not small, since every set $X$ yields the singleton $\{X\}$.

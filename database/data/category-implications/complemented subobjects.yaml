@@ -1,0 +1,106 @@
+# results on complemented subobjects
+
+- id: subobject-trivial_complemented_subobjects
+  assumptions:
+    - subobject-trivial
+  conclusions:
+    - complemented subobjects
+    # we need 'smallest subobjects' as well since this is
+    # a requirement for 'complemented subobjects', thus not deduced
+    - smallest subobjects
+  proof: Let $X$ be an object. Since every monomorphism is an isomorphism, the partially ordered collection $\Sub(X)$ has only one element. It is the smallest element, and it is a complement of itself.
+  check_redundancy: false
+
+- id: thin_semi-strongly_connected_complemented_subobjects
+  assumptions:
+    - complemented subobjects
+    - semi-strongly connected
+    - thin
+  conclusions:
+    - essentially finite
+  proof: >-
+    Without loss of generality, we can work in a non-empty totally ordered collection $(P,\leq)$, considered as a thin category. We show that $P$ has at most two elements.
+
+    For every $x \in P$, we have $\Sub(x) = {\downarrow} x = \{y \in P : y \leq x\}$, which is totally ordered, hence has at most two elements by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
+    Now let $x,y,z \in P$ with $x \leq y \leq z$. These are elements of ${\downarrow} z$, so two of them are equal. Hence, $P$ has at most two elements.
+
+- id: complemented_subobjects_extensive_criterion
+  assumptions:
+    - all epimorphisms split
+    - extensive
+    - cokernel pairs
+    - mono-regular
+  conclusions:
+    - complemented subobjects
+  proof: This follows from <a href="/content/complemented-subobjects#proposition_7">Proposition 7 on complemented subobjects</a>, a generalization of Diaconescu's theorem.
+
+- id: preadditive_split_monos_complemented_subobjects
+  assumptions:
+    - all monomorphisms split
+    - Cauchy complete
+    - preadditive
+  conclusions:
+    - complemented subobjects
+  proof: >-
+    Since the conclusion is a statement about all objects, we may assume that the category is inhabited. Then it has a zero object $0$ by <a href="/category-implication/cauchy_complete_zero_morphisms_pointed">this result</a>. For every object $X$, the unique morphism $0 \to X$ is the smallest subobject of $X$.
+
+    Let $X$ be an object, and let $i : A \hookrightarrow X$ be a monomorphism. By assumption, it has a retraction $r : X \to A$. Because of $r \circ i = \id_A$, the element $i \circ r$ of the ring $\End(X)$ is idempotent, hence so is $e \coloneqq \id_X - i \circ r$. Since the category is Cauchy complete, there are an object $A'$ and morphisms $r' : X \to A'$ and $i' : A' \to X$ with $i' \circ r' = e$ and $r' \circ i' = \id_{A'}$. In particular, $i'$ is a monomorphism. We show that $i' : A' \hookrightarrow X$ is a complement of $i : A \hookrightarrow X$. This requires two steps.
+
+    <strong>Claim 1.</strong> We have $(A \hookrightarrow X) \wedge (A' \hookrightarrow X) = (0 \to X)$.
+
+    First, we have $r \circ e = r - r \circ i \circ r = 0$, hence
+    $$r \circ i' = r \circ i' \circ r' \circ i' = r \circ e \circ i' = 0.$$
+    Let $j : B \hookrightarrow X$ be a monomorphism that factors through $i$ and $i'$, say $j = i \circ a = i' \circ a'$ with morphisms $a : B \to A$ and $a' : B \to A'$. Then $a = r \circ i \circ a = r \circ i' \circ a' = 0$, hence $j = i \circ a = 0$. This means that $j$ factors through $0 \to X$.
+
+    <strong>Claim 2.</strong> We have $(A \hookrightarrow X) \vee (A' \hookrightarrow X) = (\id_X : X \to X)$.
+
+    Let $j : B \hookrightarrow X$ be a monomorphism through which $i$ and $i'$ factor, say $i = j \circ b$ and $i' = j \circ b'$ with morphisms $b : A \to B$ and $b' : A' \to B$. Then
+    $$\id_X = i \circ r + e = i \circ r + i' \circ r' = j \circ (b \circ r + b' \circ r').$$
+    Thus, $j$ is a split epimorphism. Since it is also a monomorphism, it is an isomorphism.
+
+- id: additive_complemented_subobjects_split_monos
+  assumptions:
+    - additive
+    - complemented subobjects
+    - pullbacks
+  conclusions:
+    - all monomorphisms split
+  proof: >-
+    The category has biproducts, in particular a zero object $0$. Thus, for every object $X$, the unique morphism $0 \to X$ is the smallest subobject of $X$.
+
+    Let $X$ be an object, and let $i : A \hookrightarrow X$ be a monomorphism. By assumption, it has a complement $i' : A' \hookrightarrow X$. Let $A \oplus A'$ be the biproduct of $A$ and $A'$, with inclusions and projections
+    $$A \xrightarrow{~\iota_A~} A \oplus A' \xleftarrow{~\iota_{A'}~} A',$$
+    $$A \xleftarrow{~p_A~} A \oplus A' \xrightarrow{~p_{A'}~} A'.$$
+    Let $f : A \oplus A' \to X$ be the morphism with $f \circ \iota_A = i$ and $f \circ \iota_{A'} = i'$.
+
+    We claim that $f$ is a monomorphism. Since the category is preadditive, it suffices to show that every morphism $g : T \to A \oplus A'$ with $f \circ g = 0$ is zero. Using $\iota_A \circ p_A + \iota_{A'} \circ p_{A'} = \id_{A \oplus A'}$, we compute
+    $$0 = f \circ g = i \circ p_A \circ g + i' \circ p_{A'} \circ g.$$
+    Consider the pullback square
+    $$\begin{CD} A \times_X A' @>{q_{A'}}>> A' \\ @V{q_A}VV @VV{i'}V \\ A @>>{i}> X \end{CD}$$
+    The projection $q_A$ is a monomorphism, since it is a pullback of the monomorphism $i'$. Hence, $i \circ q_A = i' \circ q_{A'}$ is a monomorphism that factors through $i$ and $i'$. Since $i'$ is a complement of $i$, it factors through $0 \to X$, so that $i \circ q_A = 0$. Since $i \circ q_A$ is a monomorphism, it follows that $A \times_X A'$ is a zero object. Since $i \circ (p_A \circ g) = i' \circ (-p_{A'} \circ g)$, there is a morphism $h : T \to A \times_X A'$ with $q_A \circ h = p_A \circ g$ and $q_{A'} \circ h = -p_{A'} \circ g$. Since its codomain is a zero object, we have $h = 0$, hence $p_A \circ g = 0$ and $p_{A'} \circ g = 0$. Therefore,
+    $$g = \iota_A \circ p_A \circ g + \iota_{A'} \circ p_{A'} \circ g = 0.$$
+    This proves the claim.
+
+    Since $i$ and $i'$ factor through the monomorphism $f$ and $i'$ is a complement of $i$, the morphism $f$ is an isomorphism. Hence, $r \coloneqq p_A \circ f^{-1} : X \to A$ satisfies
+    $$r \circ i = p_A \circ f^{-1} \circ f \circ \iota_A = p_A \circ \iota_A = \id_A,$$
+    showing that $i$ is a split monomorphism.
+
+- id: extensive_complemented_subobjects_mono_regular
+  assumptions:
+    - complemented subobjects
+    - extensive
+    - pullbacks
+  conclusions:
+    - mono-regular
+  proof: >-
+    By <a href="/category-implication/extensive_characterization">this result</a>, the category has pullback-stable finite coproducts and disjoint finite coproducts. In particular, it has an initial object $0$ and pullback-stable binary coproducts, so $0$ is strict by <a href="/category-implication/pullback-stable_binary_coproducts_strict">this result</a>.
+
+    Let $X$ be an object, and let $m_1 : A_1 \hookrightarrow X$ be a monomorphism. By assumption, it has a complement $m_2 : A_2 \hookrightarrow X$. By <a href="/content/complemented-subobjects#lemma_3">Lemma 3 on complemented subobjects</a>, we have $X = A_1 + A_2$ with coproduct inclusions $m_1$ and $m_2$. Using this, we define a morphism $f : X \to X + X$ by $f \circ m_1 = \iota_1 \circ m_1$ and $f \circ m_2 = \iota_2 \circ m_2$, where $\iota_1, \iota_2 : X \rightrightarrows X + X$ are the coproduct inclusions. We show that $m_1$ is an equalizer of $\iota_1$ and $f$. We already have $\iota_1 \circ m_1 = f \circ m_1$. Let $t : T \to X$ be a morphism with $\iota_1 \circ t = f \circ t$. Since finite coproducts are pullback-stable, we have $T \cong T_1 + T_2$ with inclusions $e_i : T_i \to T$ for $i \in \{1,2\}$, and there are morphisms $t_i : T_i \to A_i$ with $t \circ e_i = m_i \circ t_i$. We compute
+    $$\begin{align*}
+    \iota_1 \circ m_2 \circ t_2 & = \iota_1 \circ t \circ e_2 = f \circ t \circ e_2 \\
+    & = f \circ m_2 \circ t_2 = \iota_2 \circ m_2 \circ t_2.
+    \end{align*}$$
+    Since the coproduct $X + X$ is disjoint, the pullback of $\iota_1$ and $\iota_2$ is initial, so this gives a morphism $T_2 \to 0$. Since $0$ is strict, $T_2$ is initial. Hence, the coproduct inclusion $e_1 : T_1 \to T$ is an isomorphism, and
+    $$t = t \circ e_1 \circ e_1^{-1} = m_1 \circ t_1 \circ e_1^{-1}$$
+    factors through $m_1$. The factorization is unique, since $m_1$ is a monomorphism.

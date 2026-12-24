@@ -39,6 +39,9 @@ unsatisfied_properties:
   - property: extremal generator
     proof: The corresponding poset contains two distinct non-minimal elements $1,2$. Therefore, by <a href="/content/thin_extremal_generator#corollary">this corollary</a>, an extremal generator cannot exist.
 
+  - property: complemented subobjects
+    proof: Every morphism is a monomorphism, since $\Comp$ is thin (<a href="/category/walking_composable_pair?proof=thin" data-allow-deduced>proof</a>). Hence, the subobjects of $2$ correspond to the objects $0,1,2$, which are pairwise non-isomorphic. Thus, the collection of subobjects of $2$ is totally ordered, so if $\Comp$ had complemented subobjects, there would be at most two of them by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
 universal_constructions:
   initial object:
     description: $0$

@@ -82,6 +82,9 @@ unsatisfied_properties:
   - property: cogenerator
     proof: 'We apply <a href="/content/missing_cogenerator">this lemma</a> to the collection of finite simple groups: Any non-trivial homomorphism from a finite simple group to a finite group must be injective, and for every $n \in \IN$ there is a finite simple group of size $\geq n$ (for example, the alternating group on $n+5$ elements).'
 
+  - property: complemented subobjects
+    proof: The <a href="/category/Grp?proof=complemented_subobjects">proof</a> for $\Grp$ works verbatim, since $\IZ/4$ is finite and the monomorphisms are the injective homomorphisms as well (<a href="/category/FinGrp?proof=monomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: trivial group

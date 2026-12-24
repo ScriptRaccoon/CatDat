@@ -43,6 +43,9 @@ satisfied_properties:
   - property: one-sorted finitary algebraic
     proof: Take the one-sorted algebraic theory with no operations and the equation $x=y$, required to hold for all elements $x,y$. Its models are precisely the empty set and the singleton set, yielding an equivalence with $I$.
 
+  - property: complemented subobjects
+    proof: We show that $\Sub(x)$ is a Boolean algebra, hence complemented, for every object $x$. The category $I$ is the partially ordered set $\{0 < 1\}$. Hence, $\Sub(0) = \{0\}$ is trivial, and $\Sub(1) = \{0 < 1\}$ is a Boolean algebra.
+
 unsatisfied_properties:
   - property: strongly connected
     proof: There is no morphism $1 \to 0$.

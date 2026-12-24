@@ -112,6 +112,12 @@ unsatisfied_properties:
     proof: >-
       The injective objects are the retracts of powers of $[0,1]$ (<a href="/category/CompHaus?proof=injective_objects" data-allow-deduced>proof</a>). The circle $S^1$ is a quotient of the injective object $[0,1]$. But it is not injective, since every retract of a power of $[0,1]$ is contractible, while $S^1$ is not.
 
+  - property: complemented subobjects
+    proof: >-
+      We first show that every continuous map $f : [0,1] \to A_1 + A_2$ to a coproduct of two compact Hausdorff spaces factors through one of the coproduct inclusions. To see this, recall that finite coproducts in $\CompHaus$ are disjoint unions with the disjoint union topology. Hence, the preimages $f^*(A_1)$ and $f^*(A_2)$ are disjoint open subsets that cover $[0,1]$. Since $[0,1]$ is a connected topological space, we have $f^*(A_i) = [0,1]$ for some $i \in \{1,2\}$. Since $A_i$ carries the subspace topology of $A_1 + A_2$, the map $f$ factors through the coproduct inclusion $A_i \hookrightarrow A_1 + A_2$.
+
+      The subobjects of a compact Hausdorff space correspond to its closed subspaces (<a href="/category/CompHaus?proof=monomorphism" data-allow-deduced>proof</a>). Now assume that $\CompHaus$ has complemented subobjects. Since it is extensive (<a href="/category/CompHaus?proof=extensive">proof</a>) and has pullbacks (<a href="/category/CompHaus?proof=pullbacks" data-allow-deduced>proof</a>), <a href="/content/complemented-subobjects#corollary_4">Corollary 4 on complemented subobjects</a> implies that $\Sub_{\CompHaus}([0,1])$ has at most two elements. This is absurd, since $[0,1]$ has infinitely many closed subspaces.
+
 universal_constructions:
   initial object:
     description: empty space

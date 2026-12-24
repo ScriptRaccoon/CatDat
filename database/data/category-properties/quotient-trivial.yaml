@@ -10,6 +10,8 @@ related:
   - groupoid
   - epi-regular
   - smallest quotients
+  - complemented quotients
 
 tags:
   - morphism behavior
+  - quotient behavior

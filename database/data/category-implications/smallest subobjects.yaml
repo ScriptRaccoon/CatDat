@@ -1,12 +1,5 @@
 # results on smallest subobjects and smallest quotients
 
-- id: subobject-trivial_smallest_subobjects
-  assumptions:
-    - subobject-trivial
-  conclusions:
-    - smallest subobjects
-  proof: For every object $X$, the poset $\Sub(X)$ is trivial, hence has a smallest element.
-
 - id: quasi_pointed_smallest_subobjects
   assumptions:
     - quasi-pointed
@@ -43,7 +36,7 @@
   conclusions:
     - smallest quotients
     - smallest subobjects
-  proof: We may assume that the category is inhabited. Since it has kernels, it has a terminal object by <a href="/category-implication/kernels_terminal_object">this result</a>. Since it also has zero morphisms, it is pointed by <a href="/category-implication/dual_pointed_characterization">this result</a>. Thus, for every object $X$, the morphism $0 \to X$ is a split monomorphism, hence the smallest subobject of $X$, and the morphism $X \to 0$ is a split epimorphism, hence the smallest quotient of $X$.
+  proof: Both claims are statements about all objects, so we may assume that the category is inhabited. Since it has kernels, it has a terminal object by <a href="/category-implication/kernels_terminal_object">this result</a>. Since it also has zero morphisms, it is pointed by <a href="/category-implication/dual_pointed_characterization">this result</a>. Thus, for every object $X$, the morphism $0 \to X$ is the smallest subobject of $X$, and the morphism $X \to 0$ is the smallest quotient of $X$.
 
 - id: cauchy_complete_zero_morphisms_smallest_subobjects
   assumptions:
@@ -51,7 +44,7 @@
     - zero morphisms
   conclusions:
     - smallest subobjects
-  proof: 'Let $X$ be an object. The zero morphism $0 : X \to X$ is idempotent, so there are morphisms $p : X \to Y$ and $i : Y \to X$ with $i \circ p = 0$ and $p \circ i = \id_Y$. Then $\id_Y = p \circ i \circ p \circ i = p \circ 0 \circ p = 0$, so that $Y$ is a zero object. Since $i : Y \to X$ is a monomorphism and $Y$ is initial, it is the smallest subobject of $X$.'
+  proof: Since the claim is a statement about all objects, we may assume that the category is inhabited. Then it is pointed by <a href="/category-implication/cauchy_complete_zero_morphisms_pointed">this result</a>. Thus, for every object $X$, the morphism $0 \to X$ is the smallest subobject of $X$.
 
 - id: regular_smallest_subobjects
   assumptions:

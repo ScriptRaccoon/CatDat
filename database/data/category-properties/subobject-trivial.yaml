@@ -10,6 +10,8 @@ related:
   - groupoid
   - mono-regular
   - smallest subobjects
+  - complemented subobjects
 
 tags:
   - morphism behavior
+  - subobject behavior

@@ -3,7 +3,7 @@ name: category of finitely generated free modules over Z x Z
 notation: $\Free_{\fg}(\IZ \times \IZ)$
 objects: $\IZ \times \IZ$-modules that are finitely generated and free, i.e. $\cong (\IZ \times \IZ)^n$ for some $n$
 morphisms: $\IZ \times \IZ$-linear maps
-description: This is a typical example of an additive category that is not Cauchy complete. It can also be seen as the free additive category on the walking idempotent.
+description: This is a typical example of an additive category that is not Cauchy complete. It can also be seen as the free additive category on the <a href="/category/walking_idempotent">walking idempotent</a>.
 nlab_link: null
 
 tags:
@@ -68,6 +68,12 @@ unsatisfied_properties:
 
   - property: Cauchy complete
     proof: 'The idempotent endomorphism $(1,0) : \IZ \times \IZ \to \IZ \times \IZ$ does not split.'
+
+  - property: complemented subobjects
+    proof: >-
+      More generally, let $R$ be a commutative ring and $r \in R$ a regular element that is not invertible, such as $r = (2,2)$ in $\IZ \times \IZ$. We show that in $\Free_{\fg}(R)$, the morphism $m \coloneqq r \cdot \id_R : R \to R$ is a subobject without a complement. Since $r$ is regular, $m$ is injective and hence a monomorphism. Since $r$ is not invertible, $m$ is not an isomorphism, i.e. not the largest subobject. Since the zero module is a zero object, the smallest subobject of $R$ is $0 \hookrightarrow R$.
+
+      Let $n : A \hookrightarrow R$ be a monomorphism. Since $A \cong R^k$ for some $k$ and $r$ is regular, $r \cdot \id_A$ is injective. If $A \neq 0$, then $n \circ (r \cdot \id_A) = m \circ n$ is a monomorphism that factors through $m$ and $n$, and it is not the smallest subobject, since $A \neq 0$. If $A = 0$, then $m$ and $n$ both factor through $m$, which is not the largest subobject. In both cases, $n$ is not a complement of $m$.
 
 universal_constructions:
   initial object:

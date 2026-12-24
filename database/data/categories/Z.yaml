@@ -110,6 +110,9 @@ unsatisfied_properties:
 
       Let $T \cong \Hom(\IZ,-)$ be the terminal object, the constant functor with value $\{\ast\}$, and let $A \subseteq T$ be the image of the unique morphism $\Hom(\IZ/2,-) + \Hom(\IZ/3,-) \to T$. Thus, $A(R) = \{\ast\}$ if $2 = 0$ or $3 = 0$ in $R$, and $A(R) = \varnothing$ otherwise. No non-zero ring satisfies both equations, since then $1 = 3 - 2 = 0$. Hence, there is a morphism $g : A \to Q'$ that maps $\ast$ to $0$ at non-zero rings with $2 = 0$, to $1$ at non-zero rings with $3 = 0$, and to $\ast$ at the zero ring. It is natural, since homomorphisms between non-zero rings preserve the equations and $Q'$ maps them to the identity, and every map into $Q'(0) = \{\ast\}$ is unique. Since $Q'$ maps the homomorphisms $\IZ \to \IF_2$ and $\IZ \to \IF_3$ to the identity, every morphism $f : T \to Q'$ satisfies $f_{\IF_2}(\ast) = f_{\IZ}(\ast) = f_{\IF_3}(\ast)$. But $g_{\IF_2}(\ast) = 0$ and $g_{\IF_3}(\ast) = 1$. Hence, $g$ does not extend along the monomorphism $A \hookrightarrow T$.
 
+  - property: complemented subobjects
+    proof: If the category of Z-functors $[\CRing,\Set]$ had complemented subobjects, then $\CRing$ would be a groupoid by <a href="/content/complemented-subobjects#proposition_5">Proposition 5 on complemented subobjects</a>. But $\CRing$ is not a groupoid (<a href="/category/CRing?proof=groupoid" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: constant functor with value $\varnothing$

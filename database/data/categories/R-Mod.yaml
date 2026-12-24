@@ -54,6 +54,9 @@ undecidable_properties:
   - property: all monomorphisms split
     proof: Since the category is abelian (<a href="/category/R-Mod?proof=abelian" data-allow-deduced>proof</a>), this is equivalent to having all epimorphisms split, which is undecidable (<a href="/category/R-Mod?proof=all_epimorphisms_split" data-allow-deduced>proof</a>).
 
+  - property: complemented subobjects
+    proof: The category is additive, Cauchy complete, and has pullbacks, since it is abelian (<a href="/category/R-Mod?proof=abelian" data-allow-deduced>proof</a>). Hence, by <a href="/category-implication/additive_complemented_subobjects_split_monos">this result</a> and <a href="/category-implication/preadditive_split_monos_complemented_subobjects">this result</a>, it has complemented subobjects if and only if it has all monomorphisms split, which is undecidable (<a href="/category/R-Mod?proof=all_monomorphisms_split" data-allow-deduced>proof</a>).
+
 universal_constructions:
   initial object:
     description: zero module

@@ -65,6 +65,9 @@ unsatisfied_properties:
   - property: extremal cogenerator
     proof: The category is equivalent to $(\IN,\mid)$, which has infinitely many non-maximal elements. Therefore, by <a href="/content/thin_extremal_generator#corollary">this corollary</a>, an extremal cogenerator cannot exist.
 
+  - property: complemented subobjects
+    proof: Every morphism is a monomorphism, since the category is thin. Hence, the subobjects of $4$ correspond to the divisors of $4$ up to isomorphism, i.e. up to sign. These are $1 \mid 2 \mid 4$. Thus, the collection of subobjects of $4$ is totally ordered, so if $(\IZ,\mid)$ had complemented subobjects, there would be at most two of them by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
 universal_constructions:
   initial object:
     description: $\pm 1$

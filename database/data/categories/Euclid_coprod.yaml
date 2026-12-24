@@ -139,6 +139,12 @@ unsatisfied_properties:
   - property: quotients of congruences
     proof: Since the category is extensive (<a href="/category/Euclid_coprod?proof=extensive" data-allow-deduced>proof</a>), if it had quotients of congruences, by <a href="/content/pushouts-of-monos-via-congruence-quotients">this lemma</a> it would have pushouts of monomorphisms. But we have seen before that $\IR \sqcup_{0} \IR$ does not exist (<a href="/category/Euclid_coprod?proof=cokernel_pairs">proof</a>).
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective continuous maps (<a href="/category/Euclid_coprod?proof=monomorphism" data-allow-deduced>proof</a>), and the isomorphisms are the homeomorphisms (<a href="/category/Euclid_coprod?proof=isomorphism" data-allow-deduced>proof</a>). The discrete space $|\IR|_{\disc}$ is a coproduct of copies of $\IR^0$, hence an object of the category. The map $m : |\IR|_{\disc} \to \IR$ given by the identity map of $|\IR|$ is a continuous bijection, but not a homeomorphism. Hence, $m$ is a monomorphism, but not an isomorphism.
+
+      Assume that $\Euclidsqcup$ has complemented subobjects. It has a strict initial object (<a href="/category/Euclid_coprod?proof=strict_initial_object" data-allow-deduced>proof</a>), and every non-initial, i.e. non-empty, space in $\Euclidsqcup$ admits a morphism from the terminal object $\IR^0$. Since $\Hom(\IR^0,-)$ is the forgetful functor and $m$ is bijective, <a href="/content/complemented-subobjects#lemma_6">Lemma 6 on complemented subobjects</a> implies that $m$ is an isomorphism, which is not the case.
+
 universal_constructions:
   initial object:
     description: empty space

@@ -45,6 +45,9 @@ unsatisfied_properties:
       $$\{1\} = a \cdot \{a\} = a \cdot b \cdot T = b \cdot a \cdot T = b \cdot \{a\} = \varnothing,$$
       a contradiction.
 
+  - property: complemented subobjects
+    proof: The <a href="/category/N-Set?proof=complemented_subobjects">proof</a> for $\IN{-}\Set$ works verbatim with the object $(\IN,S,S)$, since its subsets that are closed under the action are the subsets closed under $S$, and the monomorphisms are the injective morphisms (<a href="/category/N2-Set?proof=monomorphism" data-allow-deduced>proof</a>).
+
 universal_constructions:
   # we override the descriptions from the parent M-Set
   exponentials:

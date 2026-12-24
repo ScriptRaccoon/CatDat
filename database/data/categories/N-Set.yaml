@@ -42,6 +42,9 @@ unsatisfied_properties:
   - property: semi-strongly connected
     proof: The functor $\IZ{-}\Set \to \IN{-}\Set$ that restricts the action along the inclusion $\IN \hookrightarrow \IZ$ is fully faithful, since a map that is compatible with a permutation is also compatible with its inverse. Since $\IZ{-}\Set$ is not semi-strongly connected (<a href="/category/Z-Set?proof=semi-strongly_connected" data-allow-deduced>proof</a>), it follows that $\IN{-}\Set$ is not semi-strongly connected.
 
+  - property: complemented subobjects
+    proof: The monomorphisms are the injective morphisms (<a href="/category/N-Set?proof=monomorphism" data-allow-deduced>proof</a>). Hence, the subobjects of $(\IN,S)$ with $S(n) \coloneqq n + 1$ correspond to the subsets of $\IN$ that are closed under $S$, which are $\varnothing$ and the sets $\IN_{\geq n}$ for $n \in \IN$. Thus, the collection of these subsets is totally ordered, so if $\IN{-}\Set$ had complemented subobjects, there would be at most two of them by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
 universal_constructions:
   # we override the descriptions from the parent M-Set
   exponentials:

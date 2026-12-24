@@ -85,6 +85,12 @@ unsatisfied_properties:
   - property: effective cocongruences
     proof: We can reuse the <a href="/category/Pos?proof=effective_cocongruences">proof</a> from $\Pos$, since the posets considered there have no isolated points.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the injective order-preserving maps (<a href="/category/Pos_noiso?proof=monomorphism" data-allow-deduced>proof</a>). Hence, for a poset $(X,\leq)$ without isolated points, the subobjects of $(X,\leq)$ correspond to the pairs $(S,\leq')$ of a subset $S \subseteq X$ and a partial order $\leq'$ on $S$ without isolated points that is contained in the order of $X$, ordered by inclusion in both components.
+
+      We consider the poset $\{0 < 1 < 2\}$ and show that the chain $\{0 < 2\}$ has no complement in $\Sub(\{0 < 1 < 2\})$. Let $(S,\leq')$ be a complement. Since $0$ is the smallest and $2$ the largest element of $\{0 < 1 < 2\}$, adding the relation $0 < 2$ to $\leq'$ gives a partial order on $S \cup \{0,2\}$ without isolated points, which is an upper bound of $(S,\leq')$ and $\{0 < 2\}$. Since $(S,\leq')$ is a complement, this upper bound is $\{0 < 1 < 2\}$, so that $\leq'$ contains $0 < 1$ and $1 < 2$, and hence also $0 < 2$ by transitivity. Thus, $\{0 < 2\}$ lies below $(S,\leq')$, so that their meet is $\{0 < 2\}$ and not the empty poset.
+
 universal_constructions:
   initial object:
     description: empty poset

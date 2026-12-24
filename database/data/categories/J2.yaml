@@ -79,8 +79,15 @@ unsatisfied_properties:
       $$\alpha^{-1}(n,m) = 2^n (2m+1) - 1 \geq (2m+1)-1 = 2m \geq m,$$
       and equality can only hold if $m=0$ and $n=0$, which we already excluded.
 
-  - property: all epimorphisms split
-    proof: 'Let $\alpha = (\lambda,\rho) : \IN \to \IN \times \IN$ be the bijection from the <a href="/category/J2?proof=semi-strongly_connected">proof</a> that $\J_2$ is not semi-strongly connected, for which $\rho$ has no fixed point. The unique morphism $(\IN,\alpha) \to (\{\ast\},!)$ is surjective, hence an epimorphism. A section would be given by an element $x \in \IN$ with $\alpha(x) = (x,x)$, which is impossible since $\rho(x) \neq x$.'
+  - property: complemented subobjects
+    proof: >-
+      Let $\Omega$ be the algebra of open subsets of the Cantor space $C \coloneqq \{l,r\}^{\IN}$ from the <a href="/category/J2?proof=subobject_classifier">proof</a> that $\J_2$ has a subobject classifier. As there, let $M$ be the free monoid on $\{l,r\}$, regard $\J_2$ as the full subcategory of those right $M$-sets $X$ for which the map $X \to X \times X$, $x \mapsto (x \cdot l, x \cdot r)$ is bijective, and call its objects algebras. The action on $\Omega$ is given by $O \cdot u = \{w \in C : uw \in O\}$. By Step 3 there, the subobjects of an algebra $X$ correspond to the subsets $A \subseteq X$ such that $x \in A$ if and only if $x \cdot l \in A$ and $x \cdot r \in A$, for all $x \in X$. We call them subalgebras. They are ordered by inclusion, and every subalgebra $A$ satisfies $x \cdot u \in A$ for all $x \in A$ and $u \in M$, by induction on the length of $u$. The smallest subalgebra is $\varnothing$. Moreover, by Step 1 there, every $O \in \Omega$ satisfies $O = l(O \cdot l) \cup r(O \cdot r)$, and the maps $w \mapsto lw$ and $w \mapsto rw$ are homeomorphisms from $C$ onto $lC$ and $rC$, which are open, disjoint, and cover $C$, hence clopen.
+
+      We show that the subalgebra $\{C\}$ of $\Omega$ has no complement. It is a subalgebra, since it is the image of the morphism $\top : \{\ast\} \to \Omega$, $\ast \mapsto C$ from there, which is a monomorphism, since $\{\ast\}$ is terminal. Let $B \subseteq \Omega$ be a subalgebra whose meet with $\{C\}$ is $\varnothing$. If $C \in B$, then $\{C\}$ is a lower bound of $B$ and $\{C\}$ other than $\varnothing$. Hence, $C \notin B$. Every non-empty $O \in \Omega$ contains some $w \in C$, and by Step 2 there is a finite prefix $u$ of $w$ with $O \cdot u = C$. Since $B$ is a subalgebra and $C \notin B$, it follows that $B \subseteq \{\varnothing\}$. It remains to show that $B$ and $\{C\}$ are contained in a subalgebra other than $\Omega$. We show that the subset $\Omega' \subseteq \Omega$ of clopen subsets of $C$ is such a subalgebra. It contains $B$ and $\{C\}$, since $\varnothing$ and $C$ are clopen.
+
+      First, $\Omega'$ is a subalgebra. To see this, let $O \in \Omega$. If $O$ is clopen, then so are $O \cdot l$ and $O \cdot r$, since they are the preimages of $O$ under the continuous maps $C \to C$, $w \mapsto lw$ and $w \mapsto rw$. Conversely, if $O \cdot l$ and $O \cdot r$ are clopen, then so are their images $l(O \cdot l)$ and $r(O \cdot r)$ under the homeomorphisms onto the clopen subsets $lC$ and $rC$, and hence so is their union $O$.
+
+      Next, $\Omega' \neq \Omega$. In fact, for every $w \in C$, the set $C \setminus \{w\}$ is open, since $C$ is Hausdorff, but not closed, since every neighborhood of $w$ contains a set $uC$ for some finite prefix $u$ of $w$ (see Step 2 there), and $uC$ is infinite.
 
 universal_constructions:
   initial object:

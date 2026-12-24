@@ -59,6 +59,28 @@ satisfied_properties:
 
       Conversely, if $(a,a') \in S \circ R$, there is some $b \in B$ with $(a,b) \in R$ and $(b,a') \in S$. Since $a'$ is the only element of $A$ related to $b$, we get $a = a'$.
 
+  - property: complemented subobjects
+    proof: >-
+      The monomorphisms are the relations $R : A \to X$ for which $R_* : P(A) \to P(X)$ is injective (<a href="/category/Rel?proof=monomorphism" data-allow-deduced>proof</a>). For such a relation and every $a \in A$, the injectivity of $R_*$ gives $R_*(A \setminus \{a\}) \subsetneq R_*(A)$. Hence, there is some $x \in R_*(A) \setminus R_*(A \setminus \{a\})$, i.e. $x$ is related to some element of $A$, but to no element of $A \setminus \{a\}$. Thus, $x$ is related to $a$, but to no other element of $A$. Since $\varnothing$ is a zero object (<a href="/category/Rel?proof=pointed">proof</a>), the smallest subobject of a set $X$ is represented by the empty relation $\varnothing \to X$.
+
+      Let $R : A \to X$ be a monomorphism. For every $a \in A$, choose an element $x_a \in X$ that is related to $a$, but to no other element of $A$, and let $X' \coloneqq \{x_a : a \in A\}$. Since $x_a$ is related to $a$, and $x_{a'}$ is not related to $a$ for $a' \neq a$, we have
+      $$R_*(\{a\}) \cap X' = \{x_a\}$$
+      for every $a \in A$. Let $I : X \setminus X' \to X$ be the relation given by the graph of the inclusion map. It is a monomorphism, since $I_*$ is the inclusion map $P(X \setminus X') \hookrightarrow P(X)$. We show that $I$ is a complement of $R$.
+
+      <strong>Claim 1.</strong> Every monomorphism $N : B \to X$ that factors through $R$ and $I$ is the empty relation $\varnothing \to X$.
+
+      Let $S : B \to A$ and $T : B \to X \setminus X'$ be relations with $N = R \circ S = I \circ T$. We show that $B = \varnothing$. To see this, let $b \in B$. Then $N_*(\{b\}) = I_*(T_*(\{b\})) \subseteq X \setminus X'$. Since $N_*(\{b\}) = R_*(S_*(\{b\}))$ contains $x_a$ for every $a \in S_*(\{b\})$, it follows that $S_*(\{b\}) = \varnothing$, hence $N_*(\{b\}) = \varnothing = N_*(\varnothing)$, which contradicts the injectivity of $N_*$. This proves Claim 1.
+
+      <strong>Claim 2.</strong> Every monomorphism $N : B \to X$ through which $R$ and $I$ factor is an isomorphism.
+
+      Let $S : A \to B$ and $T : X \setminus X' \to B$ be relations with $R = N \circ S$ and $I = N \circ T$. We construct a right inverse of $N$ in three steps.
+
+      <strong>Step 1.</strong> Let $x \in X \setminus X'$. We show that there is exactly one $b \in B$ with $x \in N_*(\{b\})$, and that it satisfies $N_*(\{b\}) = \{x\}$. To see this, note that the set $\{x\} = I_*(\{x\}) = N_*(T_*(\{x\}))$ is the union of the sets $N_*(\{b\})$ for $b \in T_*(\{x\})$, which are non-empty, since $N_*(\{b\}) \neq N_*(\varnothing) = \varnothing$ by the injectivity of $N_*$. Hence, there is some $b \in T_*(\{x\})$, and it satisfies $N_*(\{b\}) = \{x\}$. If $b' \in B$ also satisfies $x \in N_*(\{b'\})$, then $N_*(\{b,b'\}) = \{x\} \cup N_*(\{b'\}) = N_*(\{b'\})$, hence $b = b'$, since $N_*$ is injective.
+
+      <strong>Step 2.</strong> Let $a \in A$. We show that there is some $b \in B$ with $N_*(\{b\}) = \{x_a\}$. To see this, note that $x_a \in R_*(\{a\}) = N_*(S_*(\{a\}))$, so that there is some $b \in S_*(\{a\})$ with $x_a \in N_*(\{b\})$. Then $N_*(\{b\}) \subseteq N_*(S_*(\{a\})) = R_*(\{a\})$, hence $N_*(\{b\}) \cap X' = \{x_a\}$. Moreover, $N_*(\{b\})$ contains no element $x \in X \setminus X'$, since otherwise $N_*(\{b\}) = \{x\}$ by Step 1, which does not contain $x_a$. Hence, $N_*(\{b\}) = \{x_a\}$.
+
+      <strong>Step 3.</strong> Let $N' : X \to B$ be the relation consisting of all pairs $(x,b)$ with $N_*(\{b\}) = \{x\}$. For every $x \in X$, the set $(N \circ N')_*(\{x\}) = N_*(N'_*(\{x\}))$ is the union of the sets $N_*(\{b\}) = \{x\}$ for $b \in N'_*(\{x\})$. By Step 1 if $x \notin X'$, and by Step 2 if $x = x_a$ with $a \in A$, there is some $b \in B$ with $N_*(\{b\}) = \{x\}$, i.e. $b \in N'_*(\{x\})$. Hence, this union is $\{x\}$. Hence, $N \circ N' = \id_X$. Thus, $N$ is a split epimorphism and a monomorphism, i.e. an isomorphism.
+
   - property: quotients of congruences
     proof: This follows from <a href="/content/congruences_in_rel">this proposition</a>.
 

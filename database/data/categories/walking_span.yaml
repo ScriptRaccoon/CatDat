@@ -38,6 +38,9 @@ satisfied_properties:
   - property: extremal cogenerator
     proof: It follows from <a href="/content/thin_extremal_generator#corollary">this corollary</a> that $0$, being the unique non-maximal element of the poset $\{ 0 < 1, 0 < 2 \}$, is an extremal cogenerator.
 
+  - property: complemented subobjects
+    proof: We show that $\Sub(x)$ is a Boolean algebra, hence complemented, for every object $x$. The category $\Span$ is the partially ordered set $\{0 < 1, 0 < 2\}$. Hence, $\Sub(0) = \{0\}$ is trivial, and for $x \in \{1,2\}$ the poset $\Sub(x) = \{0 < x\}$ is a Boolean algebra.
+
 unsatisfied_properties:
   - property: sifted
     proof: There is no cospan between $1$ and $2$.

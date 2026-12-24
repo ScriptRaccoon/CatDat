@@ -89,6 +89,9 @@ unsatisfied_properties:
   - property: effective cocongruences
     proof: '<a href="https://mathoverflow.net/a/510809">MO/510744</a> presents a counterexample for $\Ring$, and it can be easily generalized to $\Alg(R)$: Let $X \coloneqq R[p] / (p^2-p)$ with cocongruence $C \coloneqq R \langle p, q \rangle / (p^2-p, q^2-q, pq-q, qp-p)$.'
 
+  - property: complemented subobjects
+    proof: The <a href="/category/CAlg(R)?proof=complemented_subobjects">proof</a> for $\CAlg(R)$ works verbatim, since the monomorphisms of $\Alg(R)$ are the injective homomorphisms as well (<a href="/category/Alg(R)?proof=monomorphism" data-allow-deduced>proof</a>).
+
 undecidable_properties:
   - property: coproduct-stable monomorphisms
     proof: >-

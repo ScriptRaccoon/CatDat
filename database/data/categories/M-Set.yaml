@@ -36,6 +36,10 @@ unsatisfied_properties:
     proof: Assume that all epimorphisms split. Then, by <a href="/content/split-epis-functor-categories">this lemma</a>, $BM$ is essentially discrete. But this is not the case since $M$ is non-trivial.
 
 undecidable_properties:
+  - property: complemented subobjects
+    proof: >-
+      This depends on the monoid $M$. The property holds if $M$ is a group (<a href="/category/G-Set?proof=complemented_subobjects">proof</a>), and it fails for $M = \IN$ (<a href="/category/N-Set?proof=complemented_subobjects">proof</a>). In fact, it holds only if $M$ is a group: since $M{-}\Set = [BM,\Set]$ and $BM$ is locally small, <a href="/content/complemented-subobjects#proposition_5">Proposition 5 on complemented subobjects</a> shows that the property holds if and only if $BM$ is a groupoid, i.e. $M$ is a group.
+
   - property: semi-strongly connected
     proof: This depends on the monoid $M$. For $M = \IZ/p$ with a prime $p$, the property holds (<a href="/category/G-Set?proof=semi-strongly_connected">proof</a>). For $M = \IZ$ (<a href="/category/Z-Set?proof=semi-strongly_connected">proof</a>) and $M = \IN$ (<a href="/category/N-Set?proof=semi-strongly_connected">proof</a>), it fails.
 

@@ -31,7 +31,7 @@ satisfied_properties:
     proof: The isomorphism $\Span(\Set) \to \Span(\Set)^{\op}$ that transposes matrices (<a href="/category/Span(Set)?proof=self-dual">proof</a>) restricts to an isomorphism $\Span(\FinSet) \to \Span(\FinSet)^{\op}$.
 
   - property: pointed
-    proof: The empty set is a zero object of $\Span(\Set)$ (<a href="/category/Span(Set)?proof=pointed">proof</a>), and it belongs to $\Span(\FinSet)$, which is a full subcategory.
+    proof: The empty set is a zero object, since for every finite set $A$ there is exactly one matrix of natural numbers indexed by $\varnothing \times A$ and exactly one indexed by $A \times \varnothing$.
 
   - property: finite coproducts
     proof: >-
@@ -88,6 +88,10 @@ unsatisfied_properties:
 
   - property: balanced
     proof: 'The morphism $2 : \{\ast\} \to \{\ast\}$ is a monomorphism since its only column is linearly independent over $\IQ$ (<a href="/category/Span(FinSet)?proof=monomorphism" data-allow-deduced>proof</a>), and for the same reason an epimorphism (<a href="/category/Span(FinSet)?proof=epimorphism" data-allow-deduced>proof</a>). It is not an isomorphism, since every isomorphism is a permutation matrix (<a href="/category/Span(FinSet)?proof=isomorphism" data-allow-deduced>proof</a>).'
+
+  - property: complemented subobjects
+    proof: >-
+      The <a href="/category/Span(Set)?proof=complemented_subobjects">proof</a> for $\Span(\Set)$ works verbatim, using the following facts. The empty set is a zero object (<a href="/category/Span(FinSet)?proof=pointed">proof</a>), and every morphism that factors through it has all entries equal to $0$, as these are empty sums. The isomorphisms are the permutation matrices (<a href="/category/Span(FinSet)?proof=isomorphism" data-allow-deduced>proof</a>). The morphisms $\{\ast\} \to \{\ast\}$ are the natural numbers, and their composition is multiplication. The monomorphisms are the matrices whose columns are linearly independent over $\IQ$ (<a href="/category/Span(FinSet)?proof=monomorphism" data-allow-deduced>proof</a>). Hence, a morphism $n : B \to \{\ast\}$ with $B \neq \varnothing$ is a monomorphism if and only if $B$ has exactly one element $b$ and $n(\ast,b) \neq 0$.
 
   - property: kernel pairs
     proof: >-

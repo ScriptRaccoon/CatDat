@@ -87,6 +87,9 @@ unsatisfied_properties:
     proof: >-
       Let $p$ be a prime number, and assume that there is an epimorphism $P \to \IF_p(T)$ from a projective field $P$. Every epimorphism is purely inseparable (<a href="/category/Fld?proof=epimorphism" data-allow-deduced>proof</a>), in particular algebraic. The projective fields are the fields of characteristic $0$ and the algebraic extensions of $\IF_p$ for primes $p$ (<a href="/category/Fld?proof=projective_objects" data-allow-deduced>proof</a>). Since homomorphisms preserve the characteristic, $P$ is algebraic over $\IF_p$, so that the composition $\IF_p \to P \to \IF_p(T)$ is algebraic. But $T$ is transcendental over $\IF_p$.
 
+  - property: complemented subobjects
+    proof: Every morphism is a monomorphism (<a href="/category/Fld?proof=monomorphism" data-allow-deduced>proof</a>). Hence, the subobjects of the field $\IF_{16}$ correspond to its subfields, which are $\IF_2 \subsetneq \IF_4 \subsetneq \IF_{16}$. Thus, the collection of subfields is totally ordered, so if $\Fld$ had complemented subobjects, there would be at most two of them by <a href="/content/complemented-subobjects#corollary_2">Corollary 2 on complemented subobjects</a>.
+
 universal_constructions: {}
 
 special_objects:
