@@ -3,7 +3,7 @@ name: category of schemes
 notation: $\Sch_R$
 objects: schemes over $R \neq 0$, i.e. locally ringed spaces over $R$ that have an open covering by affine schemes over $R$
 morphisms: morphisms of locally ringed spaces over $R$
-description: Here, $R$ is a fixed non-trivial commutative ring. The general properties of this category will not depend on the choice of $R$. For $R = \IZ$ we obtain the category $\Sch$ of schemes.
+description: Here, $R$ is a fixed non-trivial commutative ring. Most properties of this category do not depend on the choice of $R$. For $R = \IZ$ we obtain the category $\Sch$ of schemes.
 nlab_link: https://ncatlab.org/nlab/show/scheme
 
 tags:
@@ -128,6 +128,10 @@ unsatisfied_properties:
 
   - property: regular subobject classifier
     proof: The <a href="/category/LRS_R?proof=regular_subobject_classifier">proof</a> for $\LRS_R$ translates verbatim to $\Sch_R$.
+
+undecidable_properties:
+  - property: smallest quotients
+    proof: This depends on $R$. It holds when $R$ is a principal ideal ring, e.g. when $R = \IZ$ or when $R$ is a field, by <a href="/content/smallest-quotients-of-schemes#proposition_2">Proposition 2 on smallest quotients of schemes</a>. It fails for every countable Boolean ring $R$ such that $|\Spec(R)|$ has infinitely many non-isolated points by <a href="/content/smallest-quotients-of-schemes#proposition_10">Proposition 10 on smallest quotients of schemes</a>, e.g. for $R = \IF_2[X_0,X_1,\dotsc]/\langle X_0^2 - X_0, X_1^2 - X_1, \dotsc \rangle$.
 
 universal_constructions:
   initial object:
